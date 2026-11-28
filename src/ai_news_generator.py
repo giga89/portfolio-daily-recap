@@ -1219,9 +1219,10 @@ TEXT TO TRANSLATE:
     else:
         print("   ℹ️ GROQ_API_KEY not set, skipping Groq translation.")
 
-    # ── Provider 2: Mistral ───────────────────────────────────────────────────
+    # ── Provider 2: Mistral (disabled unless MISTRAL_ENABLED=true) ────────────
     mistral_key = os.environ.get("MISTRAL_API_KEY")
-    if mistral_key:
+    mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    if mistral_key and mistral_enabled:
         mistral_models = _ext_mistral_models
         mistral_url = "https://api.mistral.ai/v1/chat/completions"
         mistral_headers = {"Authorization": f"Bearer {mistral_key}", "Content-Type": "application/json"}
@@ -1258,8 +1259,6 @@ TEXT TO TRANSLATE:
             except Exception as e:
                 print(f"   ⚠️ Mistral {model} exception: {e}")
                 continue
-    else:
-        print("   ℹ️ MISTRAL_API_KEY not set, skipping Mistral translation.")
 
     # ── Provider 3: Gemini (tertiary) ─────────────────────────────────────────
     if client is not None and GENAI_AVAILABLE:
@@ -1333,9 +1332,10 @@ def _generate_text_with_groq_or_mistral(prompt: str, system_prompt: str = "") ->
             except Exception as e:
                 print(f"   ⚠️ Groq {model} error: {e}")
 
-    # 2. Try Mistral
+    # 2. Try Mistral (disabled unless MISTRAL_ENABLED=true)
     mistral_key = os.environ.get("MISTRAL_API_KEY")
-    if mistral_key:
+    mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    if mistral_key and mistral_enabled:
         mistral_models = _ext_mistral_models
         mistral_url = "https://api.mistral.ai/v1/chat/completions"
         headers = {"Authorization": f"Bearer {mistral_key}", "Content-Type": "application/json"}

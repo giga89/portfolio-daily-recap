@@ -263,41 +263,43 @@ def run_tests():
             groq_status = f"❌ Error: {e}"
     print(f"🔍 Groq LPU Auditor: {groq_status}")
 
-    # Mistral (all configured models paced cleanly + audit_with_mistral)
+    # Mistral (disabled unless MISTRAL_ENABLED=true)
     mistral_key = os.environ.get("MISTRAL_API_KEY")
-    mistral_status = "⚠️ Not configured"
-    if mistral_key:
-        try:
-            import requests as _req
-            from independent_fact_checker import MISTRAL_MODELS, audit_with_mistral
-            mistral_ok_models = []
-            for idx_m, mm in enumerate(MISTRAL_MODELS):
-                t0 = time.time()
-                r = _req.post(
-                    "https://api.mistral.ai/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {mistral_key}", "Content-Type": "application/json"},
-                    json={
-                        "model": mm,
-                        "messages": [{"role": "user", "content": "Reply OK"}],
-                        "temperature": 0.0,
-                        "max_tokens": 32,
-                    },
-                    timeout=15,
-                )
-                lat = round((time.time() - t0) * 1000)
-                if r.status_code == 200:
-                    mistral_ok_models.append(f"{mm} ({lat}ms)")
+    mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    if mistral_enabled:
+        mistral_status = "⚠️ Not configured"
+        if mistral_key:
+            try:
+                import requests as _req
+                from independent_fact_checker import MISTRAL_MODELS, audit_with_mistral
+                mistral_ok_models = []
+                for idx_m, mm in enumerate(MISTRAL_MODELS):
+                    t0 = time.time()
+                    r = _req.post(
+                        "https://api.mistral.ai/v1/chat/completions",
+                        headers={"Authorization": f"Bearer {mistral_key}", "Content-Type": "application/json"},
+                        json={
+                            "model": mm,
+                            "messages": [{"role": "user", "content": "Reply OK"}],
+                            "temperature": 0.0,
+                            "max_tokens": 32,
+                        },
+                        timeout=15,
+                    )
+                    lat = round((time.time() - t0) * 1000)
+                    if r.status_code == 200:
+                        mistral_ok_models.append(f"{mm} ({lat}ms)")
+                    else:
+                        print(f"   ⚠️ Mistral model {mm} -> HTTP {r.status_code}")
+                    time.sleep(1.3)
+                m_res = audit_with_mistral("Il mercato USA ha chiuso regolarmente oggi.", session_name="US_CLOSE")
+                if m_res and "decision" in m_res:
+                    mistral_status = f"✅ OK ({m_res.get('auditor')}, {m_res.get('latency_sec', 0)}s -> {m_res.get('decision')}); Attivi: {', '.join(mistral_ok_models)}"
                 else:
-                    print(f"   ⚠️ Mistral model {mm} -> HTTP {r.status_code}")
-                time.sleep(1.3)
-            m_res = audit_with_mistral("Il mercato USA ha chiuso regolarmente oggi.", session_name="US_CLOSE")
-            if m_res and "decision" in m_res:
-                mistral_status = f"✅ OK ({m_res.get('auditor')}, {m_res.get('latency_sec', 0)}s -> {m_res.get('decision')}); Attivi: {', '.join(mistral_ok_models)}"
-            else:
-                mistral_status = f"⚠️ audit_with_mistral None (probe OK: {mistral_ok_models})"
-        except Exception as e:
-            mistral_status = f"❌ Error: {e}"
-    print(f"🔍 Mistral Auditor: {mistral_status}")
+                    mistral_status = f"⚠️ audit_with_mistral None (probe OK: {mistral_ok_models})"
+            except Exception as e:
+                mistral_status = f"❌ Error: {e}"
+        print(f"🔍 Mistral Auditor: {mistral_status}")
 
     # Tavily (ALL accounts via GET /usage + failover search verification)
     tavily_status = "⚠️ Not configured"

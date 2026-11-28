@@ -669,7 +669,8 @@ REGOLE TASSATIVE: Zero markdown (**), usa solo i 4 cashtag autorizzati con spazi
                 time.sleep(1.5)
 
         mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
-        if mistral_key:
+        mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+        if mistral_key and mistral_enabled:
             mistral_probe_list = [
                 "mistral-medium-2604",
                 "mistral-medium-3-5",
@@ -820,7 +821,8 @@ REGOLE TASSATIVE: Zero markdown (**), usa solo i 4 cashtag autorizzati con spazi
             time.sleep(0.8)
 
     mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
-    if mistral_key:
+    mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    if mistral_key and mistral_enabled:
         for idx, mmodel in enumerate(("ministral-14b-latest", "ministral-8b-latest", "codestral-latest")):
             if idx > 0:
                 time.sleep(2.2)
@@ -875,26 +877,27 @@ def main() -> int:
         ],
         max_candidates=12,
     )
-    _probe_openai_compat(
-        provider_name="3. MISTRAL LIVE DISCOVERY & AUDIT PROBE",
-        models_url="https://api.mistral.ai/v1/models",
-        chat_url="https://api.mistral.ai/v1/chat/completions",
-        api_key=os.environ.get("MISTRAL_API_KEY", "").strip(),
-        min_delay=1.5,
-        skip_substrings=("embed", "ocr", "moderation", "voxtral", "transcribe", "lean", "240"),
-        extra_priority=[
-            "codestral-latest",
-            "mistral-small-latest",
-            "mistral-medium-latest",
-            "mistral-large-latest",
-            "ministral-8b-latest",
-            "ministral-14b-latest",
-            "ministral-3b-latest",
-            "magistral-small-latest",
-            "magistral-medium-latest",
-        ],
-        max_candidates=10,
-    )
+    if os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes"):
+        _probe_openai_compat(
+            provider_name="3. MISTRAL LIVE DISCOVERY & AUDIT PROBE",
+            models_url="https://api.mistral.ai/v1/models",
+            chat_url="https://api.mistral.ai/v1/chat/completions",
+            api_key=os.environ.get("MISTRAL_API_KEY", "").strip(),
+            min_delay=1.5,
+            skip_substrings=("embed", "ocr", "moderation", "voxtral", "transcribe", "lean", "240"),
+            extra_priority=[
+                "codestral-latest",
+                "mistral-small-latest",
+                "mistral-medium-latest",
+                "mistral-large-latest",
+                "ministral-8b-latest",
+                "ministral-14b-latest",
+                "ministral-3b-latest",
+                "magistral-small-latest",
+                "magistral-medium-latest",
+            ],
+            max_candidates=10,
+        )
     probe_tavily()
     print("\n✅ Live discovery probe completed.")
     return 0

@@ -369,8 +369,6 @@ def format_telegram_health_report(
                     lines.append(f"• <b>Mistral ({html.escape(m)})</b>: 🟡 {detail}")
                 else:
                     lines.append(f"• <b>Mistral ({html.escape(m)})</b>: ⚠️ {detail}")
-    else:
-        lines.append("• <b>Mistral</b>: ℹ️ Non configurato")
 
     tavily_active_count = sum(1 for a in tavily_accounts if a.get("status") == "ok")
     tavily_exhausted_count = sum(1 for a in tavily_accounts if a.get("status") == "quota_exceeded")
@@ -410,8 +408,9 @@ def format_telegram_health_report(
         )
     else:
         tavily_summary = f"{tavily_active_count}/{len(tavily_accounts)} account" if tavily_accounts else "N/D"
+        fc_label = "Fact-Checkers (Groq+Mistral)" if mistral_results else "Fact-Checker (Groq)"
         lines.append(
-            f"\n✅ <i>Generatore (Gemini), Fact-Checkers (Groq+Mistral) e Live Search (Tavily {tavily_summary}) operativi.</i>"
+            f"\n✅ <i>Generatore (Gemini), {fc_label} e Live Search (Tavily {tavily_summary}) operativi.</i>"
         )
 
     lines.append("\n🔗 <a href='https://tavily.com'>Tavily</a> | <a href='https://console.groq.com'>Groq</a> | <a href='https://aistudio.google.com'>Google AI Studio</a>")
@@ -475,32 +474,35 @@ def run_health_check(notify_always: bool = False) -> int:
     else:
         print("   ⚠️ GROQ_API_KEY non configurata.")
 
-    # 3. Mistral Independent Fact-Checker
+    # 3. Mistral Independent Fact-Checker (temporarily disabled unless MISTRAL_ENABLED=true)
     mistral_results = {}
-    print("\n--- 3. Mistral Independent Fact-Checkers ---")
-    if mistral_key:
-        for idx, (model_name, descr) in enumerate(ACTIVE_MISTRAL_MODELS):
-            print(f"🔍 Testing Mistral: {model_name} ({descr})...")
-            res = test_mistral_model(mistral_key, model_name)
-            mistral_results[model_name] = res
-            status_emoji = (
-                "✅" if res["status"] == "ok"
-                else "ℹ️" if res["status"] in ("unverified", "billing_inactive")
-                else "⚠️"
-            )
-            print(f"   {status_emoji} Status: {res['status']} ({res['latency']}ms) — {res['detail']}")
-            if res["status"] in ("billing_inactive", "auth_error"):
-                for rem_model, _ in ACTIVE_MISTRAL_MODELS[idx + 1:]:
-                    mistral_results[rem_model] = dict(res)
-                break
-            # Free Tier enforces 1 RPS across Mistral endpoints
-            if idx < len(ACTIVE_MISTRAL_MODELS) - 1:
-                time.sleep(1.3)
-    else:
-        print("   ⚠️ MISTRAL_API_KEY non configurata.")
+    mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    if mistral_enabled:
+        print("\n--- 3. Mistral Independent Fact-Checkers ---")
+        if mistral_key:
+            for idx, (model_name, descr) in enumerate(ACTIVE_MISTRAL_MODELS):
+                print(f"🔍 Testing Mistral: {model_name} ({descr})...")
+                res = test_mistral_model(mistral_key, model_name)
+                mistral_results[model_name] = res
+                status_emoji = (
+                    "✅" if res["status"] == "ok"
+                    else "ℹ️" if res["status"] in ("unverified", "billing_inactive")
+                    else "⚠️"
+                )
+                print(f"   {status_emoji} Status: {res['status']} ({res['latency']}ms) — {res['detail']}")
+                if res["status"] in ("billing_inactive", "auth_error"):
+                    for rem_model, _ in ACTIVE_MISTRAL_MODELS[idx + 1:]:
+                        mistral_results[rem_model] = dict(res)
+                    break
+                # Free Tier enforces 1 RPS across Mistral endpoints
+                if idx < len(ACTIVE_MISTRAL_MODELS) - 1:
+                    time.sleep(1.3)
+        else:
+            print("   ⚠️ MISTRAL_API_KEY non configurata.")
 
-    # 4. All Configured Tavily Accounts (0-credit /usage check + failover count)
-    print("\n--- 4. Tavily Live Search & Ground Truth Accounts ---")
+    # All Configured Tavily Accounts (0-credit /usage check + failover count)
+    tavily_section_num = 4 if mistral_enabled else 3
+    print(f"\n--- {tavily_section_num}. Tavily Live Search & Ground Truth Accounts ---")
     tavily_accounts = check_all_tavily_accounts()
     if tavily_accounts:
         for acct in tavily_accounts:
@@ -517,10 +519,16 @@ def run_health_check(notify_always: bool = False) -> int:
     groq_ok = sum(1 for r in groq_results.values() if r.get("status") == "ok")
     mistral_ok = sum(1 for r in mistral_results.values() if r.get("status") == "ok")
     tavily_ok = sum(1 for a in tavily_accounts if a.get("status") == "ok")
-    print(
-        f"📊 Summary: Gemini {ok_count}/{len(ACTIVE_MODELS)} | Groq {groq_ok}/{len(ACTIVE_GROQ_MODELS)} | "
-        f"Mistral {mistral_ok}/{len(ACTIVE_MISTRAL_MODELS)} | Tavily {tavily_ok}/{len(tavily_accounts)} account attivi"
-    )
+    if mistral_results:
+        print(
+            f"📊 Summary: Gemini {ok_count}/{len(ACTIVE_MODELS)} | Groq {groq_ok}/{len(ACTIVE_GROQ_MODELS)} | "
+            f"Mistral {mistral_ok}/{len(ACTIVE_MISTRAL_MODELS)} | Tavily {tavily_ok}/{len(tavily_accounts)} account attivi"
+        )
+    else:
+        print(
+            f"📊 Summary: Gemini {ok_count}/{len(ACTIVE_MODELS)} | Groq {groq_ok}/{len(ACTIVE_GROQ_MODELS)} | "
+            f"Tavily {tavily_ok}/{len(tavily_accounts)} account attivi"
+        )
     print("=" * 60)
 
     flash_quota_exceeded_count = sum(
@@ -532,7 +540,7 @@ def run_health_check(notify_always: bool = False) -> int:
         (flash_quota_exceeded_count > 0)
         or (bool(gemini_key) and ok_count == 0)
         or (bool(tavily_accounts) and tavily_ok == 0)
-        or (bool(groq_key) and groq_ok == 0 and bool(mistral_key) and mistral_ok == 0)
+        or (bool(groq_key) and groq_ok == 0 and (not mistral_results or mistral_ok == 0))
     )
     should_alert = is_alert or notify_always
 

@@ -389,6 +389,29 @@ class TestAIUpgradesAndHealth(unittest.TestCase):
         self.assertIn("TUTTI GLI ACCOUNT TAVILY ESAURITI", sent_msg)
         self.assertIn("TAVILY_API_KEY", sent_msg)
         self.assertIn("TAVILY_API_KEY_SECONDARY", sent_msg)
+        mock_mis.assert_not_called()
+
+    @patch("independent_fact_checker.requests.post")
+    def test_mistral_disabled_by_default_skips_api_and_omits_health_line(self, mock_post):
+        independent_fact_checker._MISTRAL_AVAILABLE = None
+        with patch.dict(os.environ, {"MISTRAL_API_KEY": "some-key", "MISTRAL_ENABLED": ""}):
+            res = independent_fact_checker.audit_with_mistral("Testo di prova.", session_name="US_CLOSE")
+        self.assertIsNone(res)
+        mock_post.assert_not_called()
+
+        msg = gemini_health_monitor.format_telegram_health_report(
+            results={m: {"status": "ok", "latency": 500, "detail": "OK"} for m, _ in gemini_health_monitor.ACTIVE_MODELS},
+            groq_results={m: {"status": "ok", "latency": 200, "detail": "OK"} for m, _ in gemini_health_monitor.ACTIVE_GROQ_MODELS},
+            mistral_results={},
+            tavily_accounts=[
+                {"index": 1, "env_var": "TAVILY_API_KEY", "masked_key": "tvly...1", "status": "ok", "latency_ms": 100, "detail": "10/1000"}
+            ],
+            is_alert=False,
+            ok_count=len(gemini_health_monitor.ACTIVE_MODELS),
+            flash_quota_exceeded_count=0,
+        )
+        self.assertNotIn("Mistral", msg)
+        self.assertIn("Fact-Checker (Groq)", msg)
 
 
 if __name__ == "__main__":

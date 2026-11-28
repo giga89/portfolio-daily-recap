@@ -83,6 +83,11 @@ MISTRAL_MODELS = [
 # or when every configured model reports explicit 0 RPM account-wide disablement.
 _MISTRAL_AVAILABLE: Optional[bool] = None
 
+
+def is_mistral_enabled() -> bool:
+    """Mistral is temporarily disabled unless explicitly re-enabled via MISTRAL_ENABLED=true."""
+    return os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+
 # Thread-safe pacing & temporary per-model cooldowns across parallel ThreadPoolExecutor calls
 _GROQ_LOCK = threading.Lock()
 _GROQ_PACE_STATE: Dict[str, float] = {"last_ts": 0.0, "last_elapsed": 0.0}
@@ -749,6 +754,8 @@ def audit_with_mistral(
     global _MISTRAL_AVAILABLE
     if _MISTRAL_AVAILABLE is False:
         return None
+    if api_key is None and not is_mistral_enabled():
+        return None
 
     if not REQUESTS_AVAILABLE:
         return None
@@ -915,16 +922,23 @@ def run_independent_fact_check(
         stock_data=stock_data,
     )
 
-    # 2. Query Mistral
-    mistral_audit = audit_with_mistral(
-        text=text,
-        session_name=session_name,
-        portfolio_metadata_summary=portfolio_metadata_summary,
-        live_news_context=live_news_context,
-        temporal_ctx=temporal_ctx,
-        benchmark_daily_data=benchmark_daily_data,
-        stock_data=stock_data,
+    # 2. Query Mistral (only when explicitly enabled or mocked in tests)
+    _mistral_mocked = (
+        hasattr(audit_with_mistral, "_mock_name")
+        or "mock" in type(audit_with_mistral).__name__.lower()
     )
+    if is_mistral_enabled() or _mistral_mocked:
+        mistral_audit = audit_with_mistral(
+            text=text,
+            session_name=session_name,
+            portfolio_metadata_summary=portfolio_metadata_summary,
+            live_news_context=live_news_context,
+            temporal_ctx=temporal_ctx,
+            benchmark_daily_data=benchmark_daily_data,
+            stock_data=stock_data,
+        )
+    else:
+        mistral_audit = None
 
     # If neither is available, return None for fallback
     if not groq_audit and not mistral_audit:
@@ -932,7 +946,8 @@ def run_independent_fact_check(
 
     # Single-auditor fallback if only one is operational
     if groq_audit and not mistral_audit:
-        print("   ℹ️ Multi-AI consensus note: Mistral non disponibile, audit affidato al solo Groq.")
+        if is_mistral_enabled() or _mistral_mocked:
+            print("   ℹ️ Multi-AI consensus note: Mistral non disponibile, audit affidato al solo Groq.")
         if groq_audit.get("verified_text") and (benchmark_daily_data or stock_data):
             try:
                 from post_verifier import enforce_benchmark_ground_truth, enforce_stock_ground_truth

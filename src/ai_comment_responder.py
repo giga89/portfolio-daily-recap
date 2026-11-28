@@ -985,7 +985,8 @@ def _generate_reply_with_groq_or_mistral(prompt: str) -> Tuple[Optional[str], Op
             [(m, {"reasoning_effort": "low"} if "gpt-oss" in m else {}) for m in _GROQ_LIST],
         ))
     mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
-    if mistral_key:
+    mistral_enabled = os.environ.get("MISTRAL_ENABLED", "").strip().lower() in ("1", "true", "yes")
+    if mistral_key and mistral_enabled:
         providers.append((
             "Mistral",
             "https://api.mistral.ai/v1/chat/completions",
