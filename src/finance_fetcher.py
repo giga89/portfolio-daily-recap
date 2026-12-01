@@ -418,10 +418,22 @@ def fetch_stock_data():
             # Daily change will be calculated after rigorous date, volume, and market hours verification
             daily_change = 0.0
             
-            # Calculate monthly change (MTD - Month-To-Date from start of current month)
+            # Calculate monthly change (MTD - Month-To-Date, or full target month on Monthly recap catch-up runs)
             # Use the same hist data we already fetched (period='1y') to ensure consistency
-            current_year = datetime.now().year
-            current_month = datetime.now().month
+            is_monthly_session = "MONTHLY" in os.getenv("MARKET_SESSION", "").upper()
+            target_month_env = os.getenv("TARGET_MONTH", "").strip()
+            m_start_str = None
+            m_end_str = None
+            if is_monthly_session or target_month_env:
+                import schedule_guard
+                current_year, current_month, m_start_str, m_end_str, _ = (
+                    schedule_guard.get_monthly_recap_target_month(
+                        target_month_override=target_month_env or None
+                    )
+                )
+            else:
+                current_year = datetime.now().year
+                current_month = datetime.now().month
             try:
                 # Use the existing hist data instead of making another API call
                 if not hist.empty:
@@ -431,8 +443,14 @@ def fetch_stock_data():
                         hist_copy.index = hist_copy.index.tz_localize(None)
                     hist_copy.index = pd.to_datetime(hist_copy.index).normalize()
                     
-                    current_month_start = pd.Timestamp(f'{current_year}-{current_month:02d}-01')
-                    mtd_hist_filtered = hist_copy[hist_copy.index >= current_month_start]
+                    if m_start_str and m_end_str:
+                        mtd_hist_filtered = hist_copy[
+                            (hist_copy.index >= pd.Timestamp(m_start_str))
+                            & (hist_copy.index <= pd.Timestamp(m_end_str))
+                        ]
+                    else:
+                        current_month_start = pd.Timestamp(f'{current_year}-{current_month:02d}-01')
+                        mtd_hist_filtered = hist_copy[hist_copy.index >= current_month_start]
                     
                     # Debug: log data points for sample tickers to verify
                     if etoro_symbol in ['INDO.PA', 'MSFT', 'NVDA', 'AZN.L', 'GLEN.L']:
@@ -916,19 +934,22 @@ def fetch_benchmarks_performance(start_date='2020-01-01'):
 
 def fetch_benchmarks_monthly_performance():
     """
-    Fetch real Month-To-Date (MTD) performance for all configured benchmarks.
+    Fetch real Month-To-Date (MTD) or target-month performance for all configured benchmarks.
     Returns a dictionary of monthly percentage returns for each benchmark, e.g.:
     {'SPX500': 0.26, 'NSDQ100': 1.15, ...}
     """
-    now = datetime.now()
-    month_start = f"{now.year}-{now.month:02d}-01"
-    print(f"📈 Fetching benchmark monthly performance since {month_start}...")
+    import schedule_guard
+    t_year, t_month, month_start, month_end, _ = schedule_guard.get_monthly_recap_target_month()
+    next_month_start = (
+        f"{t_year + 1}-01-01" if t_month == 12 else f"{t_year}-{t_month + 1:02d}-01"
+    )
+    print(f"📈 Fetching benchmark monthly performance ({month_start} to {month_end})...")
     bench_data = {}
     
     for etoro_ticker, yahoo_ticker in BENCHMARKS.items():
         try:
             stock = yf.Ticker(yahoo_ticker)
-            hist = stock.history(start=month_start)
+            hist = stock.history(start=month_start, end=next_month_start)
             hist = _sanitize_history_close(hist, symbol=etoro_ticker)
             if not hist.empty and len(hist) >= 2:
                 start_p = hist['Close'].iloc[0]

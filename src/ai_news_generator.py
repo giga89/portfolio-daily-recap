@@ -1469,9 +1469,9 @@ def generate_monthly_ai_recap(
 - Do NOT use any $ tags in this section.
 """
 
-    # Get current month/year for context
-    now = datetime.now()
-    current_month = now.strftime('%B %Y')
+    # Get target month/year for context (handles early-month catch-up runs)
+    import schedule_guard
+    _, _, _, _, current_month = schedule_guard.get_monthly_recap_target_month()
 
     # Fetch real MTD benchmark performance
     bench_mtd = {}

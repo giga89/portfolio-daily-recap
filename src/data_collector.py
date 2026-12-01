@@ -38,10 +38,10 @@ def _fetch_etoro_current_month_gain():
             return None
 
         from datetime import datetime
+        import schedule_guard
         now = datetime.now()
-        current_year = now.year
-        current_month = now.month
-        target_prefix = f"{current_year}-{current_month:02d}"
+        target_year, target_month, _, _, _ = schedule_guard.get_monthly_recap_target_month()
+        target_prefix = f"{target_year}-{target_month:02d}"
 
         # Strategy 1: fetch_gain_history monthly array
         gain_history = etoro_client.fetch_gain_history(granularity="monthly")
@@ -58,13 +58,14 @@ def _fetch_etoro_current_month_gain():
                     return gain
             print(f"⚠️  No entry found for prefix '{target_prefix}' in gain_history")
 
-        # Strategy 2: fetch_trader_rankings with period=CurrMonth
-        print("   Trying fetch_trader_rankings(period='CurrMonth')...")
-        rankings = etoro_client.fetch_trader_rankings(period="CurrMonth")
-        if rankings and "gain" in rankings:
-            gain_val = float(rankings["gain"]) * 100.0
-            print(f"✓ eToro real monthly gain (rankings CurrMonth): {gain_val:+.2f}%")
-            return gain_val
+        # Strategy 2: fetch_trader_rankings with period=CurrMonth (only valid for current calendar month)
+        if (target_year, target_month) == (now.year, now.month):
+            print("   Trying fetch_trader_rankings(period='CurrMonth')...")
+            rankings = etoro_client.fetch_trader_rankings(period="CurrMonth")
+            if rankings and "gain" in rankings:
+                gain_val = float(rankings["gain"]) * 100.0
+                print(f"✓ eToro real monthly gain (rankings CurrMonth): {gain_val:+.2f}%")
+                return gain_val
 
         return None
     except Exception as e:

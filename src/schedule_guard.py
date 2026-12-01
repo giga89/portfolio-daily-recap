@@ -4,6 +4,8 @@ Schedule window guard and trading-date helpers for GitHub Actions fallback crons
 and Gist session deduplication.
 """
 
+import calendar
+import os
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Tuple
 
@@ -147,3 +149,58 @@ def is_schedule_within_window(
         f"Outside {norm} window: local={local_str}, dow={dow}; "
         f"allowed {allowed_desc} ({tz_name})",
     )
+
+
+_EN_MONTHS = (
+    "",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+
+
+def get_monthly_recap_target_month(
+    now_utc: Optional[datetime] = None,
+    target_month_override: Optional[str] = None,
+) -> Tuple[int, int, str, str, str]:
+    """
+    Resolve the target calendar month for Monthly recap as
+    ``(year, month, start_iso, end_iso, label_en)``.
+
+    During the first 5 days of a month (catch-up runs for a missed end-of-month
+    recap), automatically resolves to the just-completed previous month in
+    ``America/New_York`` unless overridden via ``TARGET_MONTH=YYYY-MM``.
+    """
+    override = (target_month_override or os.getenv("TARGET_MONTH", "")).strip()
+    year = month = None
+    if override and len(override) == 7 and override[4] == "-":
+        try:
+            y_str, m_str = override.split("-", 1)
+            y, m = int(y_str), int(m_str)
+            if 2000 <= y <= 2100 and 1 <= m <= 12:
+                year, month = y, m
+        except ValueError:
+            pass
+
+    if year is None or month is None:
+        now_ny = _ensure_utc(now_utc).astimezone(_get_tz("America/New_York"))
+        if now_ny.day <= 5:
+            prev_last = now_ny.replace(day=1) - timedelta(days=1)
+            year, month = prev_last.year, prev_last.month
+        else:
+            year, month = now_ny.year, now_ny.month
+
+    last_day = calendar.monthrange(year, month)[1]
+    start_iso = f"{year}-{month:02d}-01"
+    end_iso = f"{year}-{month:02d}-{last_day:02d}"
+    label_en = f"{_EN_MONTHS[month]} {year}"
+    return year, month, start_iso, end_iso, label_en

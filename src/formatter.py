@@ -57,8 +57,15 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
     is_weekly = "WEEKLY" in market_session.upper()
     is_monthly = "MONTHLY" in market_session.upper()
     
-    # Check if we're in January (for special handling)
-    current_month = datetime.now().month
+    # Check if target month is January (for special handling)
+    if is_monthly:
+        try:
+            import schedule_guard
+            current_month = schedule_guard.get_monthly_recap_target_month()[1]
+        except Exception:
+            current_month = datetime.now().month
+    else:
+        current_month = datetime.now().month
     is_january = (current_month == 1)
     
     # Filter out assets with NaN values or degraded Yahoo Finance data (safety net)

@@ -464,7 +464,11 @@ def get_live_market_news_context(
     # 1. Determine macro query (use days=1 for close sessions to avoid yesterday's market crash/rally headlines)
     is_close_macro = False
     if "monthly" in session_str:
-        current_month = _dt.now().strftime('%B %Y')
+        try:
+            import schedule_guard
+            _, _, _, _, current_month = schedule_guard.get_monthly_recap_target_month()
+        except Exception:
+            current_month = _dt.now().strftime('%B %Y')
         macro_query = f"{current_month} stock market monthly recap Federal Reserve inflation ECB interest rates Wall Street"
         days = 30
     elif "open" in session_str and "eu" in session_str:

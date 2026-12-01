@@ -152,6 +152,34 @@ class TestScheduleGuard(unittest.TestCase):
         )
         self.assertTrue(ok_force)
 
+    def test_monthly_recap_target_month_catchup_and_override(self):
+        # Dec 1 catch-up -> November 2026
+        self.assertEqual(
+            schedule_guard.get_monthly_recap_target_month(
+                now_utc=datetime(2026, 12, 1, 17, 0, tzinfo=timezone.utc)
+            ),
+            (2026, 11, "2026-11-01", "2026-11-30", "November 2026"),
+        )
+        # Jan 1 catch-up -> December 2026 (year boundary)
+        self.assertEqual(
+            schedule_guard.get_monthly_recap_target_month(
+                now_utc=datetime(2027, 1, 1, 15, 0, tzinfo=timezone.utc)
+            ),
+            (2026, 12, "2026-12-01", "2026-12-31", "December 2026"),
+        )
+        # Nov 30 on-time -> November 2026
+        self.assertEqual(
+            schedule_guard.get_monthly_recap_target_month(
+                now_utc=datetime(2026, 11, 30, 21, 5, tzinfo=timezone.utc)
+            ),
+            (2026, 11, "2026-11-01", "2026-11-30", "November 2026"),
+        )
+        # Explicit override -> October 2026
+        self.assertEqual(
+            schedule_guard.get_monthly_recap_target_month(target_month_override="2026-10"),
+            (2026, 10, "2026-10-01", "2026-10-31", "October 2026"),
+        )
+
 
 class TestGistDeduplicationAndCooldown(unittest.TestCase):
     def setUp(self):
@@ -504,6 +532,30 @@ class TestMonthlySchedulerAndWorkflowGuards(unittest.TestCase):
             'elif [ "$SESSION" = "U.S. market close" ] || [ "$SESSION" = "Monthly recap" ]; then',
             raw,
         )
+
+    def test_fetch_benchmarks_monthly_performance_uses_target_month(self):
+        history_calls = []
+
+        class _FakeBenchTicker:
+            def __init__(self, sym):
+                self.sym = sym
+
+            def history(self, start=None, end=None, **kwargs):
+                history_calls.append((self.sym, start, end))
+                idx = pd.to_datetime(["2026-11-02", "2026-11-30"])
+                return pd.DataFrame({"Close": [100.0, 105.0]}, index=idx)
+
+        with patch(
+            "schedule_guard.get_monthly_recap_target_month",
+            return_value=(2026, 11, "2026-11-01", "2026-11-30", "November 2026"),
+        ), patch("finance_fetcher.yf.Ticker", side_effect=lambda s: _FakeBenchTicker(s)):
+            perf = finance_fetcher.fetch_benchmarks_monthly_performance()
+
+        self.assertTrue(history_calls)
+        for _, start, end in history_calls:
+            self.assertEqual(start, "2026-11-01")
+            self.assertEqual(end, "2026-12-01")
+        self.assertAlmostEqual(perf["SPX500"], 5.0, places=2)
 
 
 if __name__ == "__main__":
