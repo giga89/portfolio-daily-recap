@@ -11,7 +11,7 @@ on:
     - cron: '15 14 * * 1-5'   # US open fallback:    14:15 UTC (15:15 ITA winter -> waits for 14:35 UTC / 15:35 ITA)
     - cron: '20 16 * * *'     # Daily crypto recap:  16:20 UTC (17:20 ITA winter)
     - cron: '45 20 * * 1-5'   # US close fallback:   20:45 UTC (21:45 ITA winter -> waits for 21:05 UTC / 22:05 ITA)
-    - cron: '0 20 28-31 * *'  # Monthly recap:       20:00 UTC (last day of month)
+    - cron: '50 20 28-31 * *' # Monthly recap fallback: 20:50 UTC (15:50 EST winter -> waits for 16:05 EST; 16:50 EDT summer)
     - cron: '30 9 * * 6'      # Weekly recap (Sat):  09:30 UTC (10:30 ITA winter)
     - cron: '30 21 * * 0'     # Weekly recap (Sun):  21:30 UTC (22:30 ITA winter)
     - cron: '15 10 * * 6'     # Saturday Copy Trading: 10:15 UTC (11:15 ITA winter)
@@ -114,12 +114,15 @@ jobs:
                 SESSION_NAME="U.S. market open" ;;
               "20 16 * * *")
                 SESSION_NAME="Daily crypto recap" ;;
-              "0 20 28-31 * *")
+              "50 20 28-31 * *")
                 TOMORROW=$(TZ=America/New_York date -d "+1 day" +%d)
                 if [ "$TOMORROW" == "01" ]; then
                   SESSION_NAME="Monthly recap"
                 else
                   echo "Not the last day of the month, skipping monthly recap cron."
+                  echo "session=Monthly recap" >> "$GITHUB_OUTPUT"
+                  echo "trigger=$TRIGGER" >> "$GITHUB_OUTPUT"
+                  echo "skip_run=true" >> "$GITHUB_OUTPUT"
                   exit 0
                 fi
                 ;;
@@ -182,11 +185,18 @@ jobs:
           MARKET_SESSION: ${{ steps.market_session.outputs.session }}
           TRIGGER: ${{ steps.market_session.outputs.trigger }}
           FORCE_RUN: ${{ inputs.force_run }}
+          SKIP_RUN: ${{ steps.market_session.outputs.skip_run }}
         run: |
           python - <<'PYEOF'
           import os, sys
           sys.path.insert(0, 'src')
           import schedule_guard
+
+          if os.environ.get('SKIP_RUN', '') == 'true':
+              print("🛑 Session marked as not applicable today (e.g. monthly cron on a non-last day) — skipping run.")
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                  f.write('stale=true\n')
+              sys.exit(0)
 
           session = os.environ.get('MARKET_SESSION', '')
           trigger = os.environ.get('TRIGGER', '')
@@ -243,7 +253,7 @@ jobs:
             TARGET_EPOCH=$(TZ=Europe/Rome date -d "$ROME_TODAY 09:20:00" +%s)
           elif [ "$SESSION" = "U.S. market open" ]; then
             TARGET_EPOCH=$(TZ=America/New_York date -d "$NY_TODAY 09:35:00" +%s)
-          elif [ "$SESSION" = "U.S. market close" ]; then
+          elif [ "$SESSION" = "U.S. market close" ] || [ "$SESSION" = "Monthly recap" ]; then
             TARGET_EPOCH=$(TZ=America/New_York date -d "$NY_TODAY 16:05:00" +%s)
           fi
 

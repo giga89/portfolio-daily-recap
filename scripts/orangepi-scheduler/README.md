@@ -28,7 +28,7 @@ All cron entries are scheduled directly in Italian local time (`Europe/Rome` - C
 | **US Open** | Mon–Fri 14:32 / 15:32 | 09:32 New York | Wall Street opening moves (guarded by ET) |
 | **Crypto Recap** | Mon–Sat 18:00 / Sun 14:00 | — | Crypto card, fear & greed, altcoins |
 | **US Close** | Mon–Fri 21:02 / 22:02 | 16:02 New York | Daily wrap-up & benchmark charts (guarded by ET) |
-| **Monthly Recap** | Month end 21:02 / 22:02 | 16:02 New York | Full month recap (replaces US close on final day) |
+| **Monthly Recap** | Month end 21:02 / 22:02 | 16:02 New York | Full month recap (replaces US close on final day; last-day check is in `dispatch.sh`, since `%` is not allowed in crontab) |
 | **Weekly (Sun)** | Sun 22:00 | — | Sunday macro & week ahead preview |
 | **Dashboard Sync** | Daily 02:00 | — | Nightly metrics & track record sync |
 | **Comment Responder** | Daily 08:15, 11:15, 14:15, 17:15, 20:15, 23:15 | — | AI community comment & sub-thread replies |

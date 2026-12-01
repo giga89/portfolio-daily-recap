@@ -11,12 +11,15 @@ Unit tests verifying fixes for:
 
 import math
 import os
+import re
+import subprocess
 import sys
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
 import pandas as pd
+import yaml
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT_DIR, "src"))
@@ -443,6 +446,64 @@ class TestDataCollectorCircuitBreaker(unittest.TestCase):
             weekend_data, "Daily crypto recap"
         )
         self.assertTrue(ok_crypto, reason_crypto)
+
+
+class TestMonthlySchedulerAndWorkflowGuards(unittest.TestCase):
+    def test_crontab_has_no_unescaped_percent_and_invokes_monthly(self):
+        crontab_path = os.path.join(ROOT_DIR, "scripts", "orangepi-scheduler", "crontab.txt")
+        with open(crontab_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+
+        active_lines = [
+            line.strip()
+            for line in lines
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertTrue(active_lines)
+        for line in active_lines:
+            self.assertIsNone(
+                re.search(r"(?<!\\)%", line),
+                f"Unescaped '%' breaks cron execution in line: {line}",
+            )
+
+        self.assertTrue(
+            any("/opt/portfolio-dispatch/dispatch.sh monthly" in line for line in active_lines),
+            "Expected active crontab line invoking dispatch.sh monthly",
+        )
+
+    def test_dispatch_sh_syntax_and_monthly_last_day_guards(self):
+        dispatch_path = os.path.join(ROOT_DIR, "scripts", "orangepi-scheduler", "dispatch.sh")
+        res = subprocess.run(["bash", "-n", dispatch_path], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr)
+
+        with open(dispatch_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        self.assertIn('if [ "$SESSION" = "monthly" ] && [ "$FORCE" != "true" ]; then', content)
+        self.assertIn('if [ "$SESSION" = "us_close" ] && [ "$FORCE" != "true" ]; then', content)
+
+    def test_daily_recap_workflow_monthly_cron_and_clean_skip(self):
+        wf_path = os.path.join(ROOT_DIR, ".github", "workflows", "daily-recap.yml")
+        with open(wf_path, "r", encoding="utf-8") as f:
+            raw = f.read()
+        parsed = yaml.safe_load(raw)
+        self.assertIsInstance(parsed, dict)
+
+        # In PyYAML, unquoted `on:` parses as boolean True
+        on_cfg = parsed.get("on") or parsed.get(True)
+        schedules = [item["cron"] for item in on_cfg["schedule"]]
+        self.assertIn("50 20 28-31 * *", schedules)
+        self.assertIn('"50 20 28-31 * *")', raw)
+
+        self.assertIn('echo "session=Monthly recap" >> "$GITHUB_OUTPUT"', raw)
+        self.assertIn('echo "trigger=$TRIGGER" >> "$GITHUB_OUTPUT"', raw)
+        self.assertIn('echo "skip_run=true" >> "$GITHUB_OUTPUT"', raw)
+        self.assertIn("SKIP_RUN: ${{ steps.market_session.outputs.skip_run }}", raw)
+        self.assertIn("if os.environ.get('SKIP_RUN', '') == 'true':", raw)
+        self.assertIn(
+            'elif [ "$SESSION" = "U.S. market close" ] || [ "$SESSION" = "Monthly recap" ]; then',
+            raw,
+        )
 
 
 if __name__ == "__main__":

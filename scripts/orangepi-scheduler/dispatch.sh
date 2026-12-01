@@ -70,10 +70,20 @@ if [[ "$SESSION" =~ ^(eu_open|community_poll|stock_focus|us_open|stock_news|us_c
 fi
 
 # On the last day of the month, us_close is skipped because monthly recap handles the close
-if [ "$SESSION" = "us_close" ]; then
+if [ "$SESSION" = "us_close" ] && [ "$FORCE" != "true" ]; then
     TOMORROW=$(TZ=America/New_York date -d "+1 day" +%d)
     if [ "$TOMORROW" = "01" ]; then
         echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') SKIP us_close — last day of the month (handled by monthly recap)" >> "$LOG_DIR/dispatch.log"
+        exit 0
+    fi
+fi
+
+# Monthly recap runs only on the last calendar day of the month (New York date).
+# (Checked here because a bare % cannot be used inside crontab.)
+if [ "$SESSION" = "monthly" ] && [ "$FORCE" != "true" ]; then
+    TOMORROW=$(TZ=America/New_York date -d "+1 day" +%d)
+    if [ "$TOMORROW" != "01" ]; then
+        echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') SKIP monthly — not the last day of the month" >> "$LOG_DIR/dispatch.log"
         exit 0
     fi
 fi
