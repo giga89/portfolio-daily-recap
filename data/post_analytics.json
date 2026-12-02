@@ -1,6 +1,24 @@
 {
-  "last_updated": "2026-12-02T08:34:49.026309+00:00",
+  "last_updated": "2026-12-02T09:02:43.520724+00:00",
   "posts": [
+    {
+      "id": "22500860-ee2f-11f1-8080-80000821c235",
+      "platform": "etoro",
+      "session": "Earnings Release: $MRVL Q3 2026",
+      "published_at": "2026-12-02T09:02:43Z",
+      "day_of_week": "Wednesday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "Analisi trimestrale Q3 2026: $MRVL conferma la sua centralità strategica nell'in...",
+      "tickers": [
+        "MRVL"
+      ],
+      "image_type": "earnings_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "ea5e8990-ee29-11f1-8080-800163cb4697",
       "platform": "etoro",
