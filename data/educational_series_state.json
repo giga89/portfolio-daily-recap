@@ -1,7 +1,7 @@
 {
-  "last_published_episode": 8,
-  "last_published_date": "2026-11-25",
-  "total_published_count": 8,
+  "last_published_episode": 9,
+  "last_published_date": "2026-12-03",
+  "total_published_count": 9,
   "history": [
     {
       "episode": 1,
@@ -50,6 +50,12 @@
       "title": "JOHN BOGLE E LA RIVOLUZIONE DEGLI ETF",
       "date": "2026-11-25T21:53:08.412986",
       "post_id": "998d1ea0-e91a-11f1-8080-80011415c8a8"
+    },
+    {
+      "episode": 9,
+      "title": "LA TRAPPOLA DELL'HOME BIAS",
+      "date": "2026-12-03T15:11:57.535607",
+      "post_id": "e19003e0-ef2b-11f1-8080-8000300481e1"
     }
   ]
 }
