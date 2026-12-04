@@ -1,0 +1,59 @@
+{
+  "name": "ISHARES CORE MSCI EUROPE ETF",
+  "tagline": "L'Europa al miglior prezzo",
+  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
+  "subtitle": "Esposizione completa e a basso costo alle migliori multinazionali europee, scambiate a multipli storicamente a sconto.",
+  "kpis": [
+    {
+      "label": "EXPENSE RATIO",
+      "val": "0.09%",
+      "sub": "Costo annuo tra i più bassi sul mercato"
+    },
+    {
+      "label": "P/E MEDIO",
+      "val": "~14.5x",
+      "sub": "Sconto significativo rispetto all'S&P 500"
+    },
+    {
+      "label": "PESO IN PORTAFOGLIO",
+      "val": "4.50%",
+      "sub": "Allocazione gestita nel portafoglio"
+    },
+    {
+      "label": "DIVIDEND YIELD",
+      "val": "~2.5%",
+      "sub": "Distribuzione semestrale diversificata"
+    }
+  ],
+  "pillars": [
+    [
+      "Fossato Competitivo:",
+      "Accesso diretto a campioni globali europei (ASML, Novo Nordisk, LVMH) con un singolo strumento."
+    ],
+    [
+      "Catalizzatore di Crescita:",
+      "Rivalutazione dei multipli azionari europei e ripresa della domanda globale nei settori lusso e industriale."
+    ],
+    [
+      "Solidità e Finanze:",
+      "Ampia diversificazione su oltre 1.000 titoli large, mid e small cap con bilanci solidi e flussi di cassa stabili."
+    ],
+    [
+      "Visione Decennale:",
+      "Pilastro fondamentale per la diversificazione geografica, offrendo protezione valutaria e rendimenti da dividendo sostenibili."
+    ]
+  ],
+  "quote": "Investire in Europa significa acquistare leader globali di alta qualità a valutazioni da saldo.",
+  "tags": [
+    "#IEUR",
+    "#Investing",
+    "#Portfolio",
+    "#LongTerm",
+    "#Value"
+  ],
+  "color": [
+    20,
+    100,
+    200
+  ]
+}
