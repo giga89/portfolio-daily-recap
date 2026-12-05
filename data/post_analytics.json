@@ -1,6 +1,31 @@
 {
-  "last_updated": "2026-12-05T10:25:31.984280+00:00",
+  "last_updated": "2026-12-05T11:13:13.682781+00:00",
   "posts": [
+    {
+      "id": "844de2d0-f09b-11f1-8080-8001541ebf83",
+      "platform": "etoro",
+      "session": "Copy trading post",
+      "published_at": "2026-12-05T11:03:35Z",
+      "day_of_week": "Saturday",
+      "hour_utc": 11,
+      "hour_local": 13,
+      "title": "🌆 Concentrare tutto il capitale su indici come $SPX500 o su colossi tech come $N...",
+      "tickers": [
+        "PLTR",
+        "NVDA",
+        "CCJ",
+        "MSFT",
+        "AMZN",
+        "SX7PEX.DE",
+        "TSM"
+      ],
+      "image_type": "copy_trading_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli",
+      "last_synced": "2026-12-05T11:03:45.517828+00:00"
+    },
     {
       "id": "a1d28ec0-f08a-11f1-8080-800006158997",
       "platform": "etoro",
@@ -21,7 +46,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:47.637478+00:00"
+      "last_synced": "2026-12-05T11:03:46.665392+00:00"
     },
     {
       "id": "3b8fcf60-f026-11f1-8080-8001467cd4cf",
@@ -44,7 +69,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:48.698500+00:00"
+      "last_synced": "2026-12-05T11:03:47.830003+00:00"
     },
     {
       "id": "9165f670-f004-11f1-8080-800041f5fe3f",
@@ -66,7 +91,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:49.807150+00:00"
+      "last_synced": "2026-12-05T11:03:49.011842+00:00"
     },
     {
       "id": "eb53b5b0-efef-11f1-8080-800139e94921",
@@ -89,7 +114,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:50.902960+00:00"
+      "last_synced": "2026-12-05T11:03:50.839351+00:00"
     },
     {
       "id": "18fa0850-efe3-11f1-8080-80016e68b26f",
@@ -108,7 +133,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:53.100909+00:00"
+      "last_synced": "2026-12-05T11:03:51.991891+00:00"
     },
     {
       "id": "d2042060-efde-11f1-8080-800077eef510",
@@ -133,7 +158,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:54.160863+00:00"
+      "last_synced": "2026-12-05T11:03:53.161220+00:00"
     },
     {
       "id": "2a5ddbb0-efd6-11f1-8080-800001dd7373",
@@ -156,7 +181,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:55.226816+00:00"
+      "last_synced": "2026-12-05T11:03:54.320186+00:00"
     },
     {
       "id": "e3655db0-efbb-11f1-8080-800126d7a427",
@@ -179,7 +204,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:56.298776+00:00"
+      "last_synced": "2026-12-05T11:03:55.437252+00:00"
     },
     {
       "id": "c1b9c000-efae-11f1-8080-800063415163",
@@ -198,7 +223,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:57.353539+00:00"
+      "last_synced": "2026-12-05T11:03:56.808255+00:00"
     },
     {
       "id": "9f3e3880-ef3b-11f1-8080-800170ca61fc",
@@ -220,7 +245,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:15:59.314420+00:00"
+      "last_synced": "2026-12-05T11:03:57.954472+00:00"
     },
     {
       "id": "cad9e7b0-ef26-11f1-8080-8001321008ae",
@@ -243,7 +268,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:00.561262+00:00"
+      "last_synced": "2026-12-05T11:03:59.095225+00:00"
     },
     {
       "id": "23e822c0-ef1a-11f1-8080-80013f936687",
@@ -262,7 +287,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:01.607968+00:00"
+      "last_synced": "2026-12-05T11:04:00.223989+00:00"
     },
     {
       "id": "12fa7980-ef16-11f1-8080-800034af13a1",
@@ -287,7 +312,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:02.681057+00:00"
+      "last_synced": "2026-12-05T11:04:01.359296+00:00"
     },
     {
       "id": "170735b0-eef6-11f1-8080-800134ae7126",
@@ -306,7 +331,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:03.784424+00:00"
+      "last_synced": "2026-12-05T11:04:02.543252+00:00"
     },
     {
       "id": "957d9e10-eef2-11f1-8080-8000298a79d5",
@@ -329,7 +354,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:04.861450+00:00"
+      "last_synced": "2026-12-05T11:04:03.701233+00:00"
     },
     {
       "id": "689a72a0-ee76-11f1-8080-800010ab7092",
@@ -351,7 +376,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:05.906546+00:00"
+      "last_synced": "2026-12-05T11:04:04.829343+00:00"
     },
     {
       "id": "98c347e0-ee5d-11f1-8080-80004ba771e6",
@@ -374,7 +399,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:06.995857+00:00"
+      "last_synced": "2026-12-05T11:04:05.964869+00:00"
     },
     {
       "id": "b59c74c0-ee50-11f1-8080-80002c6dd7f1",
@@ -393,7 +418,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:08.059865+00:00"
+      "last_synced": "2026-12-05T11:04:07.098530+00:00"
     },
     {
       "id": "8673d7a0-ee4c-11f1-8080-800024df4fee",
@@ -418,7 +443,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:09.237770+00:00"
+      "last_synced": "2026-12-05T11:04:08.231712+00:00"
     },
     {
       "id": "c7c2fbe0-ee43-11f1-8080-80005d1e0e9d",
@@ -439,7 +464,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:10.390434+00:00"
+      "last_synced": "2026-12-05T11:04:09.399125+00:00"
     },
     {
       "id": "22500860-ee2f-11f1-8080-80000821c235",
@@ -458,7 +483,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:11.445390+00:00"
+      "last_synced": "2026-12-05T11:04:10.986170+00:00"
     },
     {
       "id": "ea5e8990-ee29-11f1-8080-800163cb4697",
@@ -481,7 +506,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:12.474503+00:00"
+      "last_synced": "2026-12-05T11:04:12.153470+00:00"
     },
     {
       "id": "dd3b8c40-edca-11f1-8080-8000451420ff",
@@ -504,7 +529,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:03:13.845518+00:00"
+      "last_synced": "2026-12-05T11:04:13.334469+00:00"
     },
     {
       "id": "f5dcfd80-edaa-11f1-8080-80012218954d",
@@ -527,7 +552,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:03:14.986124+00:00"
+      "last_synced": "2026-12-05T11:04:14.541260+00:00"
     },
     {
       "id": "1e4a5580-eda9-11f1-8080-8001771416e6",
@@ -549,7 +574,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:39.303422+00:00"
+      "last_synced": "2026-12-05T11:04:15.712105+00:00"
     },
     {
       "id": "600b6be0-ed94-11f1-8080-80017d0d68b0",
@@ -572,7 +597,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:40.408320+00:00"
+      "last_synced": "2026-12-05T11:04:17.335228+00:00"
     },
     {
       "id": "e1093180-ed87-11f1-8080-8001335331c4",
@@ -591,7 +616,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:41.544160+00:00"
+      "last_synced": "2026-12-05T11:04:18.757210+00:00"
     },
     {
       "id": "b9421350-ed83-11f1-8080-800057c8743f",
@@ -639,7 +664,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:43.790942+00:00"
+      "last_synced": "2026-12-05T11:04:35.090703+00:00"
     },
     {
       "id": "e8636da0-ecfc-11f1-8080-80015bef7b00",
@@ -658,7 +683,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:44.843683+00:00"
+      "last_synced": "2026-12-05T11:04:36.271840+00:00"
     },
     {
       "id": "d136aec0-ecdf-11f1-8080-80007ef18bfc",
@@ -680,7 +705,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:45.907340+00:00"
+      "last_synced": "2026-12-05T11:04:37.438214+00:00"
     },
     {
       "id": "2289d2d0-eccb-11f1-8080-800005477d95",
@@ -703,7 +728,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:46.951289+00:00"
+      "last_synced": "2026-12-05T11:04:38.618623+00:00"
     },
     {
       "id": "848c61d0-ecbe-11f1-8080-80011d99b783",
@@ -722,7 +747,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:48.042438+00:00"
+      "last_synced": "2026-12-05T11:04:39.813415+00:00"
     },
     {
       "id": "603982d0-ecba-11f1-8080-800029c2ff69",
@@ -747,7 +772,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:49.125521+00:00"
+      "last_synced": "2026-12-05T11:04:40.962126+00:00"
     },
     {
       "id": "9d636760-ecb1-11f1-8080-80014f333217",
@@ -769,7 +794,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:51.287335+00:00"
+      "last_synced": "2026-12-05T11:04:42.126071+00:00"
     },
     {
       "id": "81e5b630-ec9a-11f1-8080-80000bebb3a4",
@@ -788,7 +813,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:52.338475+00:00"
+      "last_synced": "2026-12-05T11:04:43.263503+00:00"
     },
     {
       "id": "26ee3c00-ec97-11f1-8080-80006b8b06a1",
@@ -811,7 +836,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:53.408436+00:00"
+      "last_synced": "2026-12-05T11:04:44.405152+00:00"
     },
     {
       "id": "3521eca0-ec5f-11f1-8080-80006da10731",
@@ -830,7 +855,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:54.485924+00:00"
+      "last_synced": "2026-12-05T11:04:45.538028+00:00"
     },
     {
       "id": "3adc0ee0-ec38-11f1-8080-8000406ac1f3",
@@ -849,7 +874,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:55.543047+00:00"
+      "last_synced": "2026-12-05T11:04:46.698252+00:00"
     },
     {
       "id": "3be4eed0-ebf5-11f1-8080-80013e05fd94",
@@ -871,7 +896,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:56.950619+00:00"
+      "last_synced": "2026-12-05T11:04:48.610180+00:00"
     },
     {
       "id": "30bab870-eb8f-11f1-8080-800065029dca",
@@ -890,7 +915,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:58.006580+00:00"
+      "last_synced": "2026-12-05T11:04:49.740477+00:00"
     },
     {
       "id": "94b5fd40-eb4d-11f1-8080-800005253f70",
@@ -912,7 +937,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:16:59.042122+00:00"
+      "last_synced": "2026-12-05T11:04:50.868735+00:00"
     },
     {
       "id": "547a6db0-eb1b-11f1-8080-80017dae73bd",
@@ -937,7 +962,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:00.093078+00:00"
+      "last_synced": "2026-12-05T11:04:52.027228+00:00"
     },
     {
       "id": "589f47f0-eb0a-11f1-8080-800014800825",
@@ -959,7 +984,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:01.136435+00:00"
+      "last_synced": "2026-12-05T11:04:53.159063+00:00"
     },
     {
       "id": "1c48a670-eaa6-11f1-8080-8001467cfc54",
@@ -982,7 +1007,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:02.236691+00:00"
+      "last_synced": "2026-12-05T11:04:54.308134+00:00"
     },
     {
       "id": "8c223230-ea84-11f1-8080-80007c75cddc",
@@ -1004,7 +1029,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:03.354558+00:00"
+      "last_synced": "2026-12-05T11:04:55.488963+00:00"
     },
     {
       "id": "e5e9a4c0-ea6f-11f1-8080-8001500a9354",
@@ -1027,7 +1052,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:04.427502+00:00"
+      "last_synced": "2026-12-05T11:04:56.637331+00:00"
     },
     {
       "id": "f662f110-ea62-11f1-8080-80012771008d",
@@ -1046,7 +1071,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:05.447950+00:00"
+      "last_synced": "2026-12-05T11:04:57.844446+00:00"
     },
     {
       "id": "b2441df0-ea5e-11f1-8080-80011a8ecaf6",
@@ -1071,7 +1096,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:06.575060+00:00"
+      "last_synced": "2026-12-05T11:04:59.016760+00:00"
     },
     {
       "id": "fcee6e40-ea55-11f1-8080-80001facc84d",
@@ -1094,7 +1119,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:07.646698+00:00"
+      "last_synced": "2026-12-05T11:05:00.187803+00:00"
     },
     {
       "id": "ac463b90-ea3b-11f1-8080-8001289fc515",
@@ -1117,7 +1142,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:08.683049+00:00"
+      "last_synced": "2026-12-05T11:05:01.372456+00:00"
     },
     {
       "id": "671e4400-e9c2-11f1-8080-80011a75653d",
@@ -1136,7 +1161,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:09.742954+00:00"
+      "last_synced": "2026-12-05T11:05:02.522222+00:00"
     },
     {
       "id": "50caf330-e9bb-11f1-8080-80003b08c7f5",
@@ -1158,7 +1183,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:10.837295+00:00"
+      "last_synced": "2026-12-05T11:05:03.677405+00:00"
     },
     {
       "id": "39744480-e9a6-11f1-8080-80005cb15fbd",
@@ -1180,7 +1205,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:11.951385+00:00"
+      "last_synced": "2026-12-05T11:05:04.853603+00:00"
     },
     {
       "id": "fb6feb00-e999-11f1-8080-8001284dc5d6",
@@ -1199,7 +1224,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:04:17.337478+00:00"
+      "last_synced": "2026-12-05T11:05:05.977223+00:00"
     },
     {
       "id": "91e970b0-e995-11f1-8080-80007074d577",
@@ -1224,7 +1249,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:04:18.479946+00:00"
+      "last_synced": "2026-12-05T11:05:07.104575+00:00"
     },
     {
       "id": "dc847630-e975-11f1-8080-800175268c1d",
@@ -1243,7 +1268,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:41.213159+00:00"
+      "last_synced": "2026-12-05T11:05:08.227340+00:00"
     },
     {
       "id": "cc792130-e972-11f1-8080-8001488fe7e5",
@@ -1266,7 +1291,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:43.039459+00:00"
+      "last_synced": "2026-12-05T11:05:09.377231+00:00"
     },
     {
       "id": "d22ef820-e913-11f1-8080-8001481e7f87",
@@ -1334,7 +1359,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:46.411160+00:00"
+      "last_synced": "2026-12-05T11:05:36.390279+00:00"
     },
     {
       "id": "959fde80-e8d0-11f1-8080-8000373f70f4",
@@ -1353,7 +1378,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:47.457760+00:00"
+      "last_synced": "2026-12-05T11:05:37.532768+00:00"
     },
     {
       "id": "4c873da0-e8cc-11f1-8080-80016da3b53b",
@@ -1378,7 +1403,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:48.523616+00:00"
+      "last_synced": "2026-12-05T11:05:38.687293+00:00"
     },
     {
       "id": "a2f1ac10-e8c3-11f1-8080-80002234675c",
@@ -1401,7 +1426,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:49.633680+00:00"
+      "last_synced": "2026-12-05T11:05:39.843064+00:00"
     },
     {
       "id": "6d9feaf0-e8a9-11f1-8080-80016323231e",
@@ -1424,7 +1449,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:50.702100+00:00"
+      "last_synced": "2026-12-05T11:05:40.961924+00:00"
     },
     {
       "id": "a5a9d230-e84a-11f1-8080-800132cef079",
@@ -1447,7 +1472,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:51.754381+00:00"
+      "last_synced": "2026-12-05T11:05:42.137615+00:00"
     },
     {
       "id": "0daa6510-e829-11f1-8080-800021f30d19",
@@ -1469,7 +1494,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:53.186092+00:00"
+      "last_synced": "2026-12-05T11:05:43.299947+00:00"
     },
     {
       "id": "67b7ba40-e814-11f1-8080-80010082a413",
@@ -1492,7 +1517,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:54.230531+00:00"
+      "last_synced": "2026-12-05T11:05:44.417200+00:00"
     },
     {
       "id": "84ebd860-e807-11f1-8080-800158c8182f",
@@ -1511,7 +1536,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:55.291145+00:00"
+      "last_synced": "2026-12-05T11:05:45.624046+00:00"
     },
     {
       "id": "5e8e3540-e803-11f1-8080-800100bf9e15",
@@ -1536,7 +1561,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:56.355820+00:00"
+      "last_synced": "2026-12-05T11:05:46.733259+00:00"
     },
     {
       "id": "2a862140-e7e0-11f1-8080-8000083b7fef",
@@ -1559,7 +1584,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:57.420866+00:00"
+      "last_synced": "2026-12-05T11:05:47.902457+00:00"
     },
     {
       "id": "6c72b410-e781-11f1-8080-8001050bd0c8",
@@ -1582,7 +1607,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:58.473003+00:00"
+      "last_synced": "2026-12-05T11:05:49.093232+00:00"
     },
     {
       "id": "92487240-e774-11f1-8080-80015d56aae1",
@@ -1601,7 +1626,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:17:59.505370+00:00"
+      "last_synced": "2026-12-05T11:05:50.264608+00:00"
     },
     {
       "id": "ef26e8d0-e75f-11f1-8080-80004e54e6d5",
@@ -1623,7 +1648,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:00.564302+00:00"
+      "last_synced": "2026-12-05T11:05:51.400280+00:00"
     },
     {
       "id": "ff3bc7a0-e74a-11f1-8080-8000694127a8",
@@ -1646,7 +1671,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:01.675611+00:00"
+      "last_synced": "2026-12-05T11:05:52.554063+00:00"
     },
     {
       "id": "60446640-e73e-11f1-8080-800125f33717",
@@ -1665,7 +1690,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:02.751325+00:00"
+      "last_synced": "2026-12-05T11:05:53.702313+00:00"
     },
     {
       "id": "2d07ee90-e73a-11f1-8080-8000411cb221",
@@ -1690,7 +1715,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:03.927666+00:00"
+      "last_synced": "2026-12-05T11:05:54.871062+00:00"
     },
     {
       "id": "75907050-e731-11f1-8080-80017a9e4362",
@@ -1712,7 +1737,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:04.989685+00:00"
+      "last_synced": "2026-12-05T11:05:56.055535+00:00"
     },
     {
       "id": "831a9780-e71a-11f1-8080-80013a422f75",
@@ -1731,7 +1756,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:06.008794+00:00"
+      "last_synced": "2026-12-05T11:05:57.224757+00:00"
     },
     {
       "id": "2e54ced0-e717-11f1-8080-80015233ed31",
@@ -1754,7 +1779,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:07.066304+00:00"
+      "last_synced": "2026-12-05T11:05:58.390453+00:00"
     },
     {
       "id": "123f8640-e6b8-11f1-8080-800049283aec",
@@ -1773,7 +1798,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:08.133791+00:00"
+      "last_synced": "2026-12-05T11:05:59.552061+00:00"
     },
     {
       "id": "58ae0e00-e675-11f1-8080-80012ba9f129",
@@ -1795,7 +1820,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:09.235772+00:00"
+      "last_synced": "2026-12-05T11:06:00.685683+00:00"
     },
     {
       "id": "e4f7af90-e5cd-11f1-8080-80001e9e63ea",
@@ -1817,7 +1842,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:10.282911+00:00"
+      "last_synced": "2026-12-05T11:06:01.819304+00:00"
     },
     {
       "id": "7cb95b90-e59b-11f1-8080-80014b829a0d",
@@ -1842,7 +1867,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:11.339892+00:00"
+      "last_synced": "2026-12-05T11:06:02.970535+00:00"
     },
     {
       "id": "6e339d80-e58a-11f1-8080-80011f54314f",
@@ -1864,7 +1889,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:12.360914+00:00"
+      "last_synced": "2026-12-05T11:06:04.119194+00:00"
     },
     {
       "id": "36877140-e526-11f1-8080-80013149fc40",
@@ -1887,7 +1912,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:13.406139+00:00"
+      "last_synced": "2026-12-05T11:06:05.265145+00:00"
     },
     {
       "id": "9bc847e0-e504-11f1-8080-800043e572ef",
@@ -1909,7 +1934,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:05:19.442297+00:00"
+      "last_synced": "2026-12-05T11:06:06.492672+00:00"
     },
     {
       "id": "c4803810-e4ef-11f1-8080-800033d3a573",
@@ -1932,7 +1957,7 @@
       "comments": 3,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:05:20.615183+00:00"
+      "last_synced": "2026-12-05T11:06:07.672934+00:00"
     },
     {
       "id": "d8af6070-e4e2-11f1-8080-800018698824",
@@ -1951,7 +1976,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:41.190971+00:00"
+      "last_synced": "2026-12-05T11:06:08.805923+00:00"
     },
     {
       "id": "b8ac0570-e4de-11f1-8080-800113a42481",
@@ -1976,7 +2001,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:42.249913+00:00"
+      "last_synced": "2026-12-05T11:06:09.946254+00:00"
     },
     {
       "id": "d48db620-e4d5-11f1-8080-8001778446e3",
@@ -2045,7 +2070,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:45.639340+00:00"
+      "last_synced": "2026-12-05T11:06:36.311922+00:00"
     },
     {
       "id": "d1e6c000-e43b-11f1-8080-800146f854a3",
@@ -2067,7 +2092,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:46.082700+00:00"
+      "last_synced": "2026-12-05T11:06:36.813935+00:00"
     },
     {
       "id": "56e8b020-e42c-11f1-8080-800045ff3058",
@@ -2086,7 +2111,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:46.513669+00:00"
+      "last_synced": "2026-12-05T11:06:37.337342+00:00"
     },
     {
       "id": "7e23c680-e426-11f1-8080-80016cc3b784",
@@ -2109,7 +2134,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:46.959086+00:00"
+      "last_synced": "2026-12-05T11:06:37.857411+00:00"
     },
     {
       "id": "1d7908b0-e41a-11f1-8080-800121a05e3d",
@@ -2128,7 +2153,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:47.416844+00:00"
+      "last_synced": "2026-12-05T11:06:38.341706+00:00"
     },
     {
       "id": "d248f980-e415-11f1-8080-80010145e4d3",
@@ -2153,7 +2178,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:47.882837+00:00"
+      "last_synced": "2026-12-05T11:06:38.822764+00:00"
     },
     {
       "id": "7a719190-e3f2-11f1-8080-800129007c7e",
@@ -2176,7 +2201,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:48.326925+00:00"
+      "last_synced": "2026-12-05T11:06:39.315868+00:00"
     },
     {
       "id": "55065b00-e3bd-11f1-8080-8000762319a7",
@@ -2198,7 +2223,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:48.750843+00:00"
+      "last_synced": "2026-12-05T11:06:39.799795+00:00"
     },
     {
       "id": "55686d40-e372-11f1-8080-80011c14c7ce",
@@ -2220,7 +2245,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:49.209065+00:00"
+      "last_synced": "2026-12-05T11:06:40.301753+00:00"
     },
     {
       "id": "5f7f7bd0-e35d-11f1-8080-800042effb96",
@@ -2243,7 +2268,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:49.652355+00:00"
+      "last_synced": "2026-12-05T11:06:40.792979+00:00"
     },
     {
       "id": "cc92af10-e350-11f1-8080-800146c16998",
@@ -2262,7 +2287,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:50.089818+00:00"
+      "last_synced": "2026-12-05T11:06:41.267904+00:00"
     },
     {
       "id": "6e735d70-e34c-11f1-8080-80015e3e9ef2",
@@ -2287,7 +2312,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:50.574543+00:00"
+      "last_synced": "2026-12-05T11:06:41.747847+00:00"
     },
     {
       "id": "78e47c70-e343-11f1-8080-80011b3bf1c0",
@@ -2309,7 +2334,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:51.065543+00:00"
+      "last_synced": "2026-12-05T11:06:42.232543+00:00"
     },
     {
       "id": "ad98f780-e32e-11f1-8080-8001071191e3",
@@ -2328,7 +2353,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:51.521260+00:00"
+      "last_synced": "2026-12-05T11:06:42.719093+00:00"
     },
     {
       "id": "3a2cb9d0-e329-11f1-8080-800032c59338",
@@ -2351,7 +2376,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:52.331726+00:00"
+      "last_synced": "2026-12-05T11:06:43.224037+00:00"
     },
     {
       "id": "27c17540-e2f9-11f1-8080-800023eadd05",
@@ -2374,7 +2399,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:53.387869+00:00"
+      "last_synced": "2026-12-05T11:06:43.758862+00:00"
     },
     {
       "id": "88ec8aa0-e2d9-11f1-8080-80006ae3957f",
@@ -2393,7 +2418,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:53.834595+00:00"
+      "last_synced": "2026-12-05T11:06:44.261519+00:00"
     },
     {
       "id": "80914030-e2ca-11f1-8080-800177f5bd16",
@@ -2416,7 +2441,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:54.295584+00:00"
+      "last_synced": "2026-12-05T11:06:44.753131+00:00"
     },
     {
       "id": "e566fbf0-e287-11f1-8080-80012c2b3c06",
@@ -2435,7 +2460,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:54.751128+00:00"
+      "last_synced": "2026-12-05T11:06:45.236573+00:00"
     },
     {
       "id": "aee1e8f0-e283-11f1-8080-800003f629e9",
@@ -2460,7 +2485,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:55.189317+00:00"
+      "last_synced": "2026-12-05T11:06:45.711291+00:00"
     },
     {
       "id": "e334a4b0-e25d-11f1-8080-8001068cf01c",
@@ -2481,7 +2506,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:55.654564+00:00"
+      "last_synced": "2026-12-05T11:06:46.214364+00:00"
     },
     {
       "id": "e624a940-e21c-11f1-8080-80005765ab7c",
@@ -2503,7 +2528,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:56.110862+00:00"
+      "last_synced": "2026-12-05T11:06:46.700252+00:00"
     },
     {
       "id": "cc206290-e20e-11f1-8080-80010616f1aa",
@@ -2526,7 +2551,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:57.306738+00:00"
+      "last_synced": "2026-12-05T11:06:47.215544+00:00"
     },
     {
       "id": "cc841e50-e1ca-11f1-8080-80017720bf51",
@@ -2549,7 +2574,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:57.763987+00:00"
+      "last_synced": "2026-12-05T11:06:47.710969+00:00"
     },
     {
       "id": "112e2a30-e1be-11f1-8080-80017041a867",
@@ -2568,7 +2593,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:58.208358+00:00"
+      "last_synced": "2026-12-05T11:06:48.195983+00:00"
     },
     {
       "id": "e07724e0-e1b9-11f1-8080-80014adfb1bf",
@@ -2593,7 +2618,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:58.654657+00:00"
+      "last_synced": "2026-12-05T11:06:48.691823+00:00"
     },
     {
       "id": "384fc950-e1b1-11f1-8080-80000b630b40",
@@ -2615,7 +2640,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:59.103154+00:00"
+      "last_synced": "2026-12-05T11:06:49.188702+00:00"
     },
     {
       "id": "7df53f70-e194-11f1-8080-80017938dee3",
@@ -2635,7 +2660,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:59.526554+00:00"
+      "last_synced": "2026-12-05T11:06:49.692005+00:00"
     },
     {
       "id": "120ed9c0-e15c-11f1-8080-80007f79a866",
@@ -2654,7 +2679,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:18:59.971956+00:00"
+      "last_synced": "2026-12-05T11:06:50.184367+00:00"
     },
     {
       "id": "f4090570-e0f4-11f1-8080-800143ff309e",
@@ -2676,7 +2701,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:00.421609+00:00"
+      "last_synced": "2026-12-05T11:06:50.674289+00:00"
     },
     {
       "id": "7662dc10-e04d-11f1-8080-8000483b4a1c",
@@ -2698,7 +2723,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:00.884647+00:00"
+      "last_synced": "2026-12-05T11:06:51.148685+00:00"
     },
     {
       "id": "5062bbb0-e01c-11f1-8080-80007592fb0f",
@@ -2723,7 +2748,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:01.364937+00:00"
+      "last_synced": "2026-12-05T11:06:51.651491+00:00"
     },
     {
       "id": "15697c20-e00c-11f1-8080-800119f4a9a6",
@@ -2745,7 +2770,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:01.794406+00:00"
+      "last_synced": "2026-12-05T11:06:53.353731+00:00"
     },
     {
       "id": "d82fb880-dfa5-11f1-8080-800162cb6a57",
@@ -2768,7 +2793,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:02.239810+00:00"
+      "last_synced": "2026-12-05T11:06:53.853606+00:00"
     },
     {
       "id": "b1a0d260-df84-11f1-8080-800058c50b85",
@@ -2790,7 +2815,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:02.655445+00:00"
+      "last_synced": "2026-12-05T11:06:54.359125+00:00"
     },
     {
       "id": "b6774530-df7a-11f1-8080-80015feb43a5",
@@ -2809,7 +2834,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:03.087751+00:00"
+      "last_synced": "2026-12-05T11:06:54.844112+00:00"
     },
     {
       "id": "fcf737a0-df6f-11f1-8080-80004f019b89",
@@ -2832,7 +2857,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:03.559753+00:00"
+      "last_synced": "2026-12-05T11:06:55.334156+00:00"
     },
     {
       "id": "574fe650-df5e-11f1-8080-8000183858cc",
@@ -2857,7 +2882,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:04.004033+00:00"
+      "last_synced": "2026-12-05T11:06:55.823079+00:00"
     },
     {
       "id": "b6696250-df55-11f1-8080-80002e66eceb",
@@ -2880,7 +2905,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:04.460899+00:00"
+      "last_synced": "2026-12-05T11:06:56.336428+00:00"
     },
     {
       "id": "50148cd0-df39-11f1-8080-8001731d1317",
@@ -2901,7 +2926,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:04.910944+00:00"
+      "last_synced": "2026-12-05T11:06:56.817409+00:00"
     },
     {
       "id": "082674c0-dede-11f1-8080-8001586d2e4d",
@@ -2924,7 +2949,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:05.402229+00:00"
+      "last_synced": "2026-12-05T11:06:57.319828+00:00"
     },
     {
       "id": "d42cdfb0-deba-11f1-8080-80000453b942",
@@ -2946,7 +2971,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:05.869653+00:00"
+      "last_synced": "2026-12-05T11:06:57.809410+00:00"
     },
     {
       "id": "297ab100-dea6-11f1-8080-80010a482b31",
@@ -2969,7 +2994,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:06.340596+00:00"
+      "last_synced": "2026-12-05T11:06:58.314847+00:00"
     },
     {
       "id": "2b5c7910-de95-11f1-8080-8001122fb104",
@@ -2994,7 +3019,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:06.811143+00:00"
+      "last_synced": "2026-12-05T11:06:58.790620+00:00"
     },
     {
       "id": "971c81c0-de6f-11f1-8080-800173a012b9",
@@ -3015,7 +3040,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:07.269696+00:00"
+      "last_synced": "2026-12-05T11:06:59.272039+00:00"
     },
     {
       "id": "139271c0-de15-11f1-8080-80012c6d1473",
@@ -3038,7 +3063,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:07.710414+00:00"
+      "last_synced": "2026-12-05T11:06:59.753792+00:00"
     },
     {
       "id": "a7dbc210-ddf1-11f1-8080-800134000525",
@@ -3060,7 +3085,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:08.137709+00:00"
+      "last_synced": "2026-12-05T11:07:00.247058+00:00"
     },
     {
       "id": "12f05fd0-dddd-11f1-8080-80017a4dc463",
@@ -3083,7 +3108,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:08.596927+00:00"
+      "last_synced": "2026-12-05T11:07:00.728625+00:00"
     },
     {
       "id": "f48013d0-ddcb-11f1-8080-80003b51ebd6",
@@ -3108,7 +3133,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:09.010662+00:00"
+      "last_synced": "2026-12-05T11:07:01.215212+00:00"
     },
     {
       "id": "57662830-ddc3-11f1-8080-80011af0fca8",
@@ -3128,7 +3153,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:09.473191+00:00"
+      "last_synced": "2026-12-05T11:07:01.710136+00:00"
     },
     {
       "id": "a02fc1b0-dda6-11f1-8080-80001d5f00e4",
@@ -3149,7 +3174,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:09.905801+00:00"
+      "last_synced": "2026-12-05T11:07:02.195350+00:00"
     },
     {
       "id": "4e7d29e0-dd4a-11f1-8080-8000264743ab",
@@ -3172,7 +3197,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:10.353631+00:00"
+      "last_synced": "2026-12-05T11:07:02.699284+00:00"
     },
     {
       "id": "df70f550-dd20-11f1-8080-80010b41bb1b",
@@ -3191,7 +3216,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:10.783636+00:00"
+      "last_synced": "2026-12-05T11:07:03.195868+00:00"
     },
     {
       "id": "da86f1f0-dd13-11f1-8080-800154f85ba2",
@@ -3214,7 +3239,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:06:17.165004+00:00"
+      "last_synced": "2026-12-05T11:07:03.693980+00:00"
     },
     {
       "id": "d0663bb0-dd02-11f1-8080-80015b51e54f",
@@ -3239,7 +3264,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:06:17.680744+00:00"
+      "last_synced": "2026-12-05T11:07:04.170927+00:00"
     },
     {
       "id": "8fa11de0-dcdd-11f1-8080-80014fcc5a83",
@@ -3260,7 +3285,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:43.100990+00:00"
+      "last_synced": "2026-12-05T11:07:04.640120+00:00"
     },
     {
       "id": "8c935230-dc9c-11f1-8080-80012e0eea89",
@@ -3282,7 +3307,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:43.577307+00:00"
+      "last_synced": "2026-12-05T11:07:05.163622+00:00"
     },
     {
       "id": "b9f6d7d0-dc81-11f1-8080-80004a32df9b",
@@ -3305,7 +3330,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:44.023988+00:00"
+      "last_synced": "2026-12-05T11:07:05.644394+00:00"
     },
     {
       "id": "6078cf50-dc5f-11f1-8080-80002ccd4b7f",
@@ -3327,7 +3352,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:44.488854+00:00"
+      "last_synced": "2026-12-05T11:07:06.143553+00:00"
     },
     {
       "id": "7e0a7af0-dc4b-11f1-8080-800105263771",
@@ -3350,7 +3375,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:44.968746+00:00"
+      "last_synced": "2026-12-05T11:07:06.628691+00:00"
     },
     {
       "id": "a1196a40-dc39-11f1-8080-80005f6efe17",
@@ -3420,7 +3445,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:46.345650+00:00"
+      "last_synced": "2026-12-05T11:07:39.042363+00:00"
     },
     {
       "id": "2015f000-dbdd-11f1-8080-80013e42f6ce",
@@ -3439,7 +3464,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:46.800453+00:00"
+      "last_synced": "2026-12-05T11:07:39.531126+00:00"
     },
     {
       "id": "b2455340-dbb4-11f1-8080-8000315a43ec",
@@ -3461,7 +3486,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:47.266004+00:00"
+      "last_synced": "2026-12-05T11:07:40.008558+00:00"
     },
     {
       "id": "1b1f1a10-dacd-11f1-8080-80007b692ca2",
@@ -3483,7 +3508,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:47.751326+00:00"
+      "last_synced": "2026-12-05T11:07:40.482157+00:00"
     },
     {
       "id": "bd1eff20-da9a-11f1-8080-80005e670759",
@@ -3508,7 +3533,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:48.215360+00:00"
+      "last_synced": "2026-12-05T11:07:41.660924+00:00"
     },
     {
       "id": "83cabd00-da8a-11f1-8080-80001b9b4013",
@@ -3530,7 +3555,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:48.667788+00:00"
+      "last_synced": "2026-12-05T11:07:42.142364+00:00"
     },
     {
       "id": "ab0f2e60-da25-11f1-8080-800167de91fe",
@@ -3553,7 +3578,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:49.118723+00:00"
+      "last_synced": "2026-12-05T11:07:42.623118+00:00"
     },
     {
       "id": "d4715430-da03-11f1-8080-800109341f23",
@@ -3575,7 +3600,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:49.548865+00:00"
+      "last_synced": "2026-12-05T11:07:43.100425+00:00"
     },
     {
       "id": "74cdd7c0-d9f8-11f1-8080-800031259783",
@@ -3594,7 +3619,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:49.981181+00:00"
+      "last_synced": "2026-12-05T11:07:43.589898+00:00"
     },
     {
       "id": "557f4010-d9ef-11f1-8080-800051f7d8b7",
@@ -3617,7 +3642,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:50.457817+00:00"
+      "last_synced": "2026-12-05T11:07:44.080037+00:00"
     },
     {
       "id": "398bb3e0-d9de-11f1-8080-80014504a7c6",
@@ -3642,7 +3667,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:50.990159+00:00"
+      "last_synced": "2026-12-05T11:07:44.574165+00:00"
     },
     {
       "id": "85c61a10-d9d5-11f1-8080-800115193fb1",
@@ -3665,7 +3690,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:51.475318+00:00"
+      "last_synced": "2026-12-05T11:07:45.072502+00:00"
     },
     {
       "id": "e14d85c0-d9b8-11f1-8080-800177870a11",
@@ -3686,7 +3711,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:51.909663+00:00"
+      "last_synced": "2026-12-05T11:07:45.570012+00:00"
     },
     {
       "id": "799e9290-d95c-11f1-8080-8000343e9622",
@@ -3709,7 +3734,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:52.365520+00:00"
+      "last_synced": "2026-12-05T11:07:46.045145+00:00"
     },
     {
       "id": "ced40cd0-d93a-11f1-8080-80015012b7da",
@@ -3731,7 +3756,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:52.798865+00:00"
+      "last_synced": "2026-12-05T11:07:46.561247+00:00"
     },
     {
       "id": "48222d20-d926-11f1-8080-80010fa5b302",
@@ -3754,7 +3779,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:53.253691+00:00"
+      "last_synced": "2026-12-05T11:07:47.053952+00:00"
     },
     {
       "id": "f7bc1d70-d914-11f1-8080-800115a9777b",
@@ -3779,7 +3804,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:53.689344+00:00"
+      "last_synced": "2026-12-05T11:07:47.534360+00:00"
     },
     {
       "id": "9483e050-d8ef-11f1-8080-80005570e489",
@@ -3800,7 +3825,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:54.133300+00:00"
+      "last_synced": "2026-12-05T11:07:48.030104+00:00"
     },
     {
       "id": "da3dee80-d893-11f1-8080-80014a1c9454",
@@ -3823,7 +3848,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:54.590719+00:00"
+      "last_synced": "2026-12-05T11:07:48.513598+00:00"
     },
     {
       "id": "7eb9dcd0-d871-11f1-8080-8001131e70fe",
@@ -3845,7 +3870,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:55.031909+00:00"
+      "last_synced": "2026-12-05T11:07:49.020083+00:00"
     },
     {
       "id": "0ed8bf80-d85d-11f1-8080-80000e3024ec",
@@ -3868,7 +3893,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:55.497725+00:00"
+      "last_synced": "2026-12-05T11:07:50.628290+00:00"
     },
     {
       "id": "07d575e0-d84c-11f1-8080-80016d0738b8",
@@ -3893,7 +3918,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:55.964901+00:00"
+      "last_synced": "2026-12-05T11:07:51.109598+00:00"
     },
     {
       "id": "265d8e70-d843-11f1-8080-80015ed9a44b",
@@ -3916,7 +3941,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:56.415817+00:00"
+      "last_synced": "2026-12-05T11:07:51.588605+00:00"
     },
     {
       "id": "aa4c25b0-d826-11f1-8080-80014894f846",
@@ -3937,7 +3962,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:56.876566+00:00"
+      "last_synced": "2026-12-05T11:07:52.064839+00:00"
     },
     {
       "id": "4397bf20-d7ca-11f1-8080-800023a1b15d",
@@ -3960,7 +3985,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:57.337764+00:00"
+      "last_synced": "2026-12-05T11:07:52.561032+00:00"
     },
     {
       "id": "5dd4f0f0-d7a8-11f1-8080-80007a3c29aa",
@@ -3982,7 +4007,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:57.792170+00:00"
+      "last_synced": "2026-12-05T11:07:53.040345+00:00"
     },
     {
       "id": "b3281970-d793-11f1-8080-80006e556f9f",
@@ -4005,7 +4030,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:58.251009+00:00"
+      "last_synced": "2026-12-05T11:07:53.535730+00:00"
     },
     {
       "id": "aa930c40-d782-11f1-8080-80015b9c37cd",
@@ -4030,7 +4055,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:58.700948+00:00"
+      "last_synced": "2026-12-05T11:07:54.015208+00:00"
     },
     {
       "id": "0ab9bf10-d765-11f1-8080-80004707df61",
@@ -4049,7 +4074,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:59.144095+00:00"
+      "last_synced": "2026-12-05T11:07:54.503292+00:00"
     },
     {
       "id": "301ccc00-d75d-11f1-8080-80006ff4225b",
@@ -4071,7 +4096,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:19:59.595305+00:00"
+      "last_synced": "2026-12-05T11:07:55.001238+00:00"
     },
     {
       "id": "7677ae10-d701-11f1-8080-800135e846d0",
@@ -4094,7 +4119,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:00.054947+00:00"
+      "last_synced": "2026-12-05T11:07:55.493215+00:00"
     },
     {
       "id": "96aeec20-d6ca-11f1-8080-80003e3f63b7",
@@ -4117,7 +4142,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:00.515910+00:00"
+      "last_synced": "2026-12-05T11:07:55.976221+00:00"
     },
     {
       "id": "d00c8010-d6b9-11f1-8080-80016853b795",
@@ -4142,7 +4167,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:00.998834+00:00"
+      "last_synced": "2026-12-05T11:07:56.489946+00:00"
     },
     {
       "id": "dfc083c0-d6b0-11f1-8080-80004e869fb0",
@@ -4163,7 +4188,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:01.467767+00:00"
+      "last_synced": "2026-12-05T11:07:56.972220+00:00"
     },
     {
       "id": "1029ba30-d694-11f1-8080-8000444e9560",
@@ -4185,7 +4210,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:01.915440+00:00"
+      "last_synced": "2026-12-05T11:07:57.451535+00:00"
     },
     {
       "id": "8fc5fdd0-d5f4-11f1-8080-80007aa83e45",
@@ -4207,7 +4232,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:02.374062+00:00"
+      "last_synced": "2026-12-05T11:07:57.931157+00:00"
     },
     {
       "id": "a9a28ff0-d54c-11f1-8080-800027741ff1",
@@ -4229,7 +4254,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:02.820353+00:00"
+      "last_synced": "2026-12-05T11:07:58.411598+00:00"
     },
     {
       "id": "e3bff4a0-d53f-11f1-8080-80011d6c887e",
@@ -4248,7 +4273,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:03.261637+00:00"
+      "last_synced": "2026-12-05T11:07:58.905792+00:00"
     },
     {
       "id": "fa1aea90-d51a-11f1-8080-80013180ef28",
@@ -4273,7 +4298,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:03.721125+00:00"
+      "last_synced": "2026-12-05T11:07:59.405226+00:00"
     },
     {
       "id": "06333fa0-d4bf-11f1-8080-80017ced30fa",
@@ -4292,7 +4317,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:04.155190+00:00"
+      "last_synced": "2026-12-05T11:07:59.911009+00:00"
     },
     {
       "id": "d93ef990-d4b8-11f1-8080-8000264e149f",
@@ -4315,7 +4340,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:04.582810+00:00"
+      "last_synced": "2026-12-05T11:08:00.416442+00:00"
     },
     {
       "id": "12c01c10-d49d-11f1-8080-800125c67fd5",
@@ -4338,7 +4363,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:05.038690+00:00"
+      "last_synced": "2026-12-05T11:08:00.921044+00:00"
     },
     {
       "id": "303a66c0-d497-11f1-8080-800121156ae3",
@@ -4357,7 +4382,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:05.462005+00:00"
+      "last_synced": "2026-12-05T11:08:01.406269+00:00"
     },
     {
       "id": "b1d31100-d483-11f1-8080-80001f4737ea",
@@ -4379,7 +4404,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:05.911768+00:00"
+      "last_synced": "2026-12-05T11:08:01.900995+00:00"
     },
     {
       "id": "1f204330-d47b-11f1-8080-80016b33af29",
@@ -4398,7 +4423,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:06.383270+00:00"
+      "last_synced": "2026-12-05T11:08:02.387585+00:00"
     },
     {
       "id": "75c84920-d46d-11f1-8080-8001570be35f",
@@ -4417,7 +4442,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:06.848501+00:00"
+      "last_synced": "2026-12-05T11:08:02.857089+00:00"
     },
     {
       "id": "c5931720-d466-11f1-8080-800100809404",
@@ -4440,7 +4465,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:07.340065+00:00"
+      "last_synced": "2026-12-05T11:08:03.351470+00:00"
     },
     {
       "id": "02316b40-d463-11f1-8080-80012182988f",
@@ -4459,7 +4484,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:07.794491+00:00"
+      "last_synced": "2026-12-05T11:08:03.834228+00:00"
     },
     {
       "id": "0cc6c1d0-d45f-11f1-8080-80013eee6d3d",
@@ -4484,7 +4509,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:08.231935+00:00"
+      "last_synced": "2026-12-05T11:08:04.314447+00:00"
     },
     {
       "id": "5dc423c0-d455-11f1-8080-80016c0ba2c7",
@@ -4507,7 +4532,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:08.686621+00:00"
+      "last_synced": "2026-12-05T11:08:04.785015+00:00"
     },
     {
       "id": "bac23040-d440-11f1-8080-80013a2bebec",
@@ -4526,7 +4551,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:09.129704+00:00"
+      "last_synced": "2026-12-05T11:08:05.264921+00:00"
     },
     {
       "id": "a0518ad0-d440-11f1-8080-80015bf32c1a",
@@ -4545,7 +4570,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:09.567392+00:00"
+      "last_synced": "2026-12-05T11:08:05.750772+00:00"
     },
     {
       "id": "b7dc20f0-d438-11f1-8080-8000502c484f",
@@ -4567,7 +4592,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:10.017951+00:00"
+      "last_synced": "2026-12-05T11:08:06.241294+00:00"
     },
     {
       "id": "047fae00-d3d4-11f1-8080-80011e8b8f7e",
@@ -4590,7 +4615,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:07:20.005972+00:00"
+      "last_synced": "2026-12-05T11:08:06.715755+00:00"
     },
     {
       "id": "9c6d42a0-d3ba-11f1-8080-80006e105510",
@@ -4612,7 +4637,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:07:20.495545+00:00"
+      "last_synced": "2026-12-05T11:08:07.235323+00:00"
     },
     {
       "id": "a9d924b0-d3a9-11f1-8080-8000073355d8",
@@ -4631,7 +4656,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:07:21.005820+00:00"
+      "last_synced": "2026-12-05T11:08:07.710041+00:00"
     },
     {
       "id": "7a1d79e0-d3a6-11f1-8080-80005120286b",
@@ -4650,7 +4675,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:48.822021+00:00"
+      "last_synced": "2026-12-05T11:08:08.187133+00:00"
     },
     {
       "id": "6bc1ea00-d39e-11f1-8080-80010d87d018",
@@ -4673,7 +4698,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:49.264018+00:00"
+      "last_synced": "2026-12-05T11:08:08.661671+00:00"
     },
     {
       "id": "d9eae0c0-d396-11f1-8080-800015b879f3",
@@ -4698,7 +4723,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:49.725803+00:00"
+      "last_synced": "2026-12-05T11:08:09.146159+00:00"
     },
     {
       "id": "50959250-d375-11f1-8080-8000617a2e7e",
@@ -4717,7 +4742,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:50.151634+00:00"
+      "last_synced": "2026-12-05T11:08:09.657610+00:00"
     },
     {
       "id": "bc3b8580-d35e-11f1-8080-800072b21533",
@@ -4784,7 +4809,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:53.981946+00:00"
+      "last_synced": "2026-12-05T11:08:42.994087+00:00"
     },
     {
       "id": "d8f35e70-d2f3-11f1-8080-800062a921ec",
@@ -4809,7 +4834,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:54.423868+00:00"
+      "last_synced": "2026-12-05T11:08:43.472980+00:00"
     },
     {
       "id": "d1c787c0-d2ee-11f1-8080-80014443b778",
@@ -4830,7 +4855,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:54.873723+00:00"
+      "last_synced": "2026-12-05T11:08:43.984626+00:00"
     },
     {
       "id": "d07371d0-d2e0-11f1-8080-800000429038",
@@ -4852,7 +4877,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:55.320281+00:00"
+      "last_synced": "2026-12-05T11:08:44.477608+00:00"
     },
     {
       "id": "83cf2c70-d2cc-11f1-8080-800035f45579",
@@ -4875,7 +4900,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:55.766864+00:00"
+      "last_synced": "2026-12-05T11:08:44.976242+00:00"
     },
     {
       "id": "d50f9cc0-d2c0-11f1-8080-80014dd046e2",
@@ -4894,7 +4919,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:56.194860+00:00"
+      "last_synced": "2026-12-05T11:08:46.625857+00:00"
     },
     {
       "id": "bfa24980-d295-11f1-8080-800069b75823",
@@ -4915,7 +4940,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:56.628958+00:00"
+      "last_synced": "2026-12-05T11:08:47.113814+00:00"
     },
     {
       "id": "4b6b0630-d239-11f1-8080-800152ef5dbd",
@@ -4938,7 +4963,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:57.881647+00:00"
+      "last_synced": "2026-12-05T11:08:47.599010+00:00"
     },
     {
       "id": "7c6e58c0-d227-11f1-8080-80010785515e",
@@ -4963,7 +4988,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:58.341481+00:00"
+      "last_synced": "2026-12-05T11:08:48.112284+00:00"
     },
     {
       "id": "32e23690-d218-11f1-8080-80007aefedf7",
@@ -4985,7 +5010,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:58.813551+00:00"
+      "last_synced": "2026-12-05T11:08:48.601110+00:00"
     },
     {
       "id": "d660c630-d202-11f1-8080-80007c8bccc6",
@@ -5008,7 +5033,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:59.269619+00:00"
+      "last_synced": "2026-12-05T11:08:49.103803+00:00"
     },
     {
       "id": "70ca0b60-d1f8-11f1-8080-800013261f68",
@@ -5027,7 +5052,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:20:59.708777+00:00"
+      "last_synced": "2026-12-05T11:08:49.600070+00:00"
     },
     {
       "id": "43907430-d1cc-11f1-8080-80013472359c",
@@ -5048,7 +5073,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:00.773344+00:00"
+      "last_synced": "2026-12-05T11:08:50.095885+00:00"
     },
     {
       "id": "ecc594b0-d170-11f1-8080-800013c86363",
@@ -5071,7 +5096,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:01.215750+00:00"
+      "last_synced": "2026-12-05T11:08:50.595188+00:00"
     },
     {
       "id": "16c46fb0-d14f-11f1-8080-80001b87d494",
@@ -5093,7 +5118,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:01.647263+00:00"
+      "last_synced": "2026-12-05T11:08:51.073634+00:00"
     },
     {
       "id": "2a056120-d13a-11f1-8080-80003aae7a79",
@@ -5116,7 +5141,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:02.133921+00:00"
+      "last_synced": "2026-12-05T11:08:51.555359+00:00"
     },
     {
       "id": "065d7e40-d12d-11f1-8080-80000fbb17a1",
@@ -5135,7 +5160,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:02.558634+00:00"
+      "last_synced": "2026-12-05T11:08:52.052154+00:00"
     },
     {
       "id": "b938cad0-d103-11f1-8080-8000069a4619",
@@ -5156,7 +5181,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:03.016757+00:00"
+      "last_synced": "2026-12-05T11:08:52.580380+00:00"
     },
     {
       "id": "43d1f310-d0a5-11f1-8080-80001594e999",
@@ -5175,7 +5200,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:03.466994+00:00"
+      "last_synced": "2026-12-05T11:08:53.061219+00:00"
     },
     {
       "id": "06a3c560-d085-11f1-8080-80002851a924",
@@ -5197,7 +5222,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:03.914460+00:00"
+      "last_synced": "2026-12-05T11:08:53.566911+00:00"
     },
     {
       "id": "8430b400-cfc4-11f1-8080-800172250f8b",
@@ -5219,7 +5244,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:04.361100+00:00"
+      "last_synced": "2026-12-05T11:08:54.042072+00:00"
     },
     {
       "id": "fbed13f0-cfb3-11f1-8080-80007e53056c",
@@ -5244,7 +5269,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:04.808200+00:00"
+      "last_synced": "2026-12-05T11:08:54.524802+00:00"
     },
     {
       "id": "aa456a10-cf82-11f1-8080-80004a21ebc8",
@@ -5265,7 +5290,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:05.254848+00:00"
+      "last_synced": "2026-12-05T11:08:55.008033+00:00"
     },
     {
       "id": "578aa020-cf1d-11f1-8080-80003cc92a83",
@@ -5287,7 +5312,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:05.709816+00:00"
+      "last_synced": "2026-12-05T11:08:55.508895+00:00"
     },
     {
       "id": "90b62cc0-cefa-11f1-8080-80017ba4f8fd",
@@ -5312,7 +5337,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:06.165598+00:00"
+      "last_synced": "2026-12-05T11:08:55.997018+00:00"
     },
     {
       "id": "923b3630-cee6-11f1-8080-8000364b8845",
@@ -5335,7 +5360,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:06.640380+00:00"
+      "last_synced": "2026-12-05T11:08:56.489573+00:00"
     },
     {
       "id": "69c4bed0-ceda-11f1-8080-80017d1accdf",
@@ -5354,7 +5379,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:07.143342+00:00"
+      "last_synced": "2026-12-05T11:08:56.976919+00:00"
     },
     {
       "id": "3877fe70-ceb0-11f1-8080-800178ea49bc",
@@ -5376,7 +5401,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:07.597152+00:00"
+      "last_synced": "2026-12-05T11:08:57.464278+00:00"
     },
     {
       "id": "0ac54070-ce54-11f1-8080-80004f69f64a",
@@ -5399,7 +5424,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:08.069402+00:00"
+      "last_synced": "2026-12-05T11:08:57.951609+00:00"
     },
     {
       "id": "02951f50-ce32-11f1-8080-800175b4f37a",
@@ -5424,7 +5449,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:08.525201+00:00"
+      "last_synced": "2026-12-05T11:08:58.460021+00:00"
     },
     {
       "id": "7d8dbb50-ce1d-11f1-8080-80005494b9a3",
@@ -5447,7 +5472,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:08.952101+00:00"
+      "last_synced": "2026-12-05T11:08:58.957209+00:00"
     },
     {
       "id": "3f28a430-ce11-11f1-8080-80015788b92c",
@@ -5466,7 +5491,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:09.388728+00:00"
+      "last_synced": "2026-12-05T11:08:59.455747+00:00"
     },
     {
       "id": "c21cb730-cde6-11f1-8080-800165a69b48",
@@ -5488,7 +5513,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:09.844783+00:00"
+      "last_synced": "2026-12-05T11:08:59.959550+00:00"
     },
     {
       "id": "af870b40-cd8a-11f1-8080-800128fe8430",
@@ -5510,7 +5535,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:10.297832+00:00"
+      "last_synced": "2026-12-05T11:09:00.465903+00:00"
     },
     {
       "id": "2c1c2c20-cd69-11f1-8080-800102e16c52",
@@ -5532,7 +5557,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:10.741001+00:00"
+      "last_synced": "2026-12-05T11:09:00.938801+00:00"
     },
     {
       "id": "38ebcb00-cd54-11f1-8080-80010816b0c0",
@@ -5555,7 +5580,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:11.197304+00:00"
+      "last_synced": "2026-12-05T11:09:01.442171+00:00"
     },
     {
       "id": "58f2b830-cd47-11f1-8080-80003f1ffce4",
@@ -5574,7 +5599,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:11.628293+00:00"
+      "last_synced": "2026-12-05T11:09:01.962180+00:00"
     },
     {
       "id": "d3829760-cd1e-11f1-8080-80012e085831",
@@ -5596,7 +5621,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:12.076757+00:00"
+      "last_synced": "2026-12-05T11:09:02.469096+00:00"
     },
     {
       "id": "905f38b0-ccc1-11f1-8080-80004e58b5d0",
@@ -5618,7 +5643,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:12.526913+00:00"
+      "last_synced": "2026-12-05T11:09:02.956952+00:00"
     },
     {
       "id": "3c965420-cc9e-11f1-8080-80010aafa5dd",
@@ -5643,7 +5668,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:12.963646+00:00"
+      "last_synced": "2026-12-05T11:09:03.454255+00:00"
     },
     {
       "id": "edb6a840-cc8a-11f1-8080-80013b8eae63",
@@ -5665,7 +5690,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:13.396384+00:00"
+      "last_synced": "2026-12-05T11:09:03.960982+00:00"
     },
     {
       "id": "aaf2e400-cc54-11f1-8080-80001afd71be",
@@ -5688,7 +5713,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:13.847265+00:00"
+      "last_synced": "2026-12-05T11:09:04.472983+00:00"
     },
     {
       "id": "5d06f120-cbf8-11f1-8080-80015562a494",
@@ -5710,7 +5735,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:14.959769+00:00"
+      "last_synced": "2026-12-05T11:09:04.955439+00:00"
     },
     {
       "id": "bc42ea40-cbe4-11f1-8080-80004a2cc0da",
@@ -5735,7 +5760,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:15.402839+00:00"
+      "last_synced": "2026-12-05T11:09:05.417863+00:00"
     },
     {
       "id": "30b5c7b0-cbd8-11f1-8080-800041e00884",
@@ -5757,7 +5782,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:15.851876+00:00"
+      "last_synced": "2026-12-05T11:09:05.907314+00:00"
     },
     {
       "id": "d4a44ca0-cbc1-11f1-8080-800039030ecc",
@@ -5780,7 +5805,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:16.326260+00:00"
+      "last_synced": "2026-12-05T11:09:06.400960+00:00"
     },
     {
       "id": "fb3eba60-cbb4-11f1-8080-80001217b77c",
@@ -5799,7 +5824,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:16.761802+00:00"
+      "last_synced": "2026-12-05T11:09:07.706500+00:00"
     },
     {
       "id": "4110f8c0-cb8b-11f1-8080-80016db14b90",
@@ -5822,7 +5847,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:17.203155+00:00"
+      "last_synced": "2026-12-05T11:09:08.197536+00:00"
     },
     {
       "id": "79ec4550-cb22-11f1-8080-8001276e0bae",
@@ -5845,7 +5870,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:17.654541+00:00"
+      "last_synced": "2026-12-05T11:09:08.669930+00:00"
     },
     {
       "id": "4a8d3ea0-cb0d-11f1-8080-800147ad2850",
@@ -5867,7 +5892,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:18.098687+00:00"
+      "last_synced": "2026-12-05T11:09:09.177995+00:00"
     },
     {
       "id": "51812100-ca44-11f1-8080-8000504ed8fc",
@@ -5889,7 +5914,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:18.550908+00:00"
+      "last_synced": "2026-12-05T11:09:09.665390+00:00"
     },
     {
       "id": "51724e90-ca31-11f1-8080-8001028b0876",
@@ -5914,7 +5939,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:19.021107+00:00"
+      "last_synced": "2026-12-05T11:09:10.183466+00:00"
     },
     {
       "id": "06e11b70-ca01-11f1-8080-80005558d675",
@@ -5934,7 +5959,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:19.462019+00:00"
+      "last_synced": "2026-12-05T11:09:10.669942+00:00"
     },
     {
       "id": "158fcc70-c99d-11f1-8080-80000d8aca62",
@@ -5957,7 +5982,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:19.918628+00:00"
+      "last_synced": "2026-12-05T11:09:11.161748+00:00"
     },
     {
       "id": "9637e810-c97c-11f1-8080-80001099e0ba",
@@ -5979,7 +6004,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:08:22.131632+00:00"
+      "last_synced": "2026-12-05T11:09:11.674251+00:00"
     },
     {
       "id": "b0bf7fa0-c976-11f1-8080-80012986b79e",
@@ -6004,7 +6029,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:08:22.641916+00:00"
+      "last_synced": "2026-12-05T11:09:12.151588+00:00"
     },
     {
       "id": "59411280-c966-11f1-8080-800148e5b1b4",
@@ -6026,7 +6051,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:52.199252+00:00"
+      "last_synced": "2026-12-05T11:09:12.658919+00:00"
     },
     {
       "id": "c0cde180-c92f-11f1-8080-800109425e0a",
@@ -6049,7 +6074,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:52.662145+00:00"
+      "last_synced": "2026-12-05T11:09:13.157688+00:00"
     },
     {
       "id": "afa692a0-c8d3-11f1-8080-8000680ea572",
@@ -6072,7 +6097,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:53.126178+00:00"
+      "last_synced": "2026-12-05T11:09:13.641907+00:00"
     },
     {
       "id": "53eedbe0-c8b3-11f1-8080-80006f5fb292",
@@ -6094,7 +6119,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:53.617935+00:00"
+      "last_synced": "2026-12-05T11:09:14.181188+00:00"
     },
     {
       "id": "a529fb60-c8af-11f1-8080-80010e6553f3",
@@ -6161,7 +6186,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:55.131625+00:00"
+      "last_synced": "2026-12-05T11:09:46.603216+00:00"
     },
     {
       "id": "9d692890-c866-11f1-8080-8001726a4feb",
@@ -6184,7 +6209,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:55.684268+00:00"
+      "last_synced": "2026-12-05T11:09:47.080411+00:00"
     },
     {
       "id": "675248b0-c80a-11f1-8080-80015e4271ea",
@@ -6207,7 +6232,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:56.172028+00:00"
+      "last_synced": "2026-12-05T11:09:47.568837+00:00"
     },
     {
       "id": "1d7049e0-c7f1-11f1-8080-800144f5f991",
@@ -6229,7 +6254,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:56.728554+00:00"
+      "last_synced": "2026-12-05T11:09:48.058554+00:00"
     },
     {
       "id": "2b1a3040-c7e9-11f1-8080-800125a29060",
@@ -6251,7 +6276,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:57.243187+00:00"
+      "last_synced": "2026-12-05T11:09:48.551503+00:00"
     },
     {
       "id": "10117610-c7d4-11f1-8080-800064f169db",
@@ -6274,7 +6299,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:57.804006+00:00"
+      "last_synced": "2026-12-05T11:09:49.061481+00:00"
     },
     {
       "id": "1c384640-c7c9-11f1-8080-80015a19b600",
@@ -6293,7 +6318,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:58.343912+00:00"
+      "last_synced": "2026-12-05T11:09:49.588698+00:00"
     },
     {
       "id": "4905fce0-c7a0-11f1-8080-800025471c33",
@@ -6316,7 +6341,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:58.897863+00:00"
+      "last_synced": "2026-12-05T11:09:50.065308+00:00"
     },
     {
       "id": "64d09930-c741-11f1-8080-800018604d13",
@@ -6339,7 +6364,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:21:59.427389+00:00"
+      "last_synced": "2026-12-05T11:09:50.547545+00:00"
     },
     {
       "id": "33abcd00-c734-11f1-8080-80003311862f",
@@ -6364,7 +6389,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:00.006239+00:00"
+      "last_synced": "2026-12-05T11:09:51.049276+00:00"
     },
     {
       "id": "0659c270-c721-11f1-8080-80012d3534ff",
@@ -6386,7 +6411,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:00.562245+00:00"
+      "last_synced": "2026-12-05T11:09:51.516387+00:00"
     },
     {
       "id": "d2186310-c70a-11f1-8080-800139f4850e",
@@ -6409,7 +6434,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:01.192811+00:00"
+      "last_synced": "2026-12-05T11:09:52.002102+00:00"
     },
     {
       "id": "46143bc0-c6fe-11f1-8080-80010ba2d8f8",
@@ -6428,7 +6453,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:01.815109+00:00"
+      "last_synced": "2026-12-05T11:09:52.488595+00:00"
     },
     {
       "id": "773849a0-c6d4-11f1-8080-8000353b5559",
@@ -6450,7 +6475,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:02.454924+00:00"
+      "last_synced": "2026-12-05T11:09:53.001691+00:00"
     },
     {
       "id": "41565510-c67b-11f1-8080-800109cf3ee9",
@@ -6475,7 +6500,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:03.036490+00:00"
+      "last_synced": "2026-12-05T11:09:53.512402+00:00"
     },
     {
       "id": "1abbb380-c678-11f1-8080-80012e9ee5d9",
@@ -6498,7 +6523,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:03.625861+00:00"
+      "last_synced": "2026-12-05T11:09:53.973305+00:00"
     },
     {
       "id": "900f3980-c656-11f1-8080-80010bd10646",
@@ -6520,7 +6545,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:04.226744+00:00"
+      "last_synced": "2026-12-05T11:09:54.441322+00:00"
     },
     {
       "id": "fa037980-c649-11f1-8080-800169016c99",
@@ -6542,7 +6567,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:04.820853+00:00"
+      "last_synced": "2026-12-05T11:09:54.938766+00:00"
     },
     {
       "id": "da368080-c634-11f1-8080-80004a8ffcc9",
@@ -6561,7 +6586,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:05.518734+00:00"
+      "last_synced": "2026-12-05T11:09:55.501440+00:00"
     },
     {
       "id": "2fca4100-c60b-11f1-8080-80003446364b",
@@ -6583,7 +6608,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:06.176639+00:00"
+      "last_synced": "2026-12-05T11:09:56.000358+00:00"
     },
     {
       "id": "f88afc00-c5d5-11f1-8080-8000793c9e33",
@@ -6605,7 +6630,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:06.833142+00:00"
+      "last_synced": "2026-12-05T11:09:56.479981+00:00"
     },
     {
       "id": "b2a5fcc0-c5ae-11f1-8080-80001e5aa843",
@@ -6627,7 +6652,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:07.500926+00:00"
+      "last_synced": "2026-12-05T11:09:56.953736+00:00"
     },
     {
       "id": "59b54ab0-c58d-11f1-8080-8001613aaca7",
@@ -6649,7 +6674,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:08.038057+00:00"
+      "last_synced": "2026-12-05T11:09:57.428688+00:00"
     },
     {
       "id": "0a368cd0-c4c3-11f1-8080-80001db0be50",
@@ -6674,7 +6699,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:08.705776+00:00"
+      "last_synced": "2026-12-05T11:09:57.916743+00:00"
     },
     {
       "id": "debafb50-c480-11f1-8080-80012297952e",
@@ -6695,7 +6720,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:09.320808+00:00"
+      "last_synced": "2026-12-05T11:09:58.387324+00:00"
     },
     {
       "id": "14ece080-c41d-11f1-8080-80013e264c24",
@@ -6717,7 +6742,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:09.998726+00:00"
+      "last_synced": "2026-12-05T11:09:58.878313+00:00"
     },
     {
       "id": "b6de6780-c407-11f1-8080-80003cd72dfa",
@@ -6742,7 +6767,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:10.657581+00:00"
+      "last_synced": "2026-12-05T11:09:59.369206+00:00"
     },
     {
       "id": "0b06aaf0-c3fb-11f1-8080-80002adec922",
@@ -6764,7 +6789,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:11.385091+00:00"
+      "last_synced": "2026-12-05T11:09:59.883545+00:00"
     },
     {
       "id": "3a334910-c3e6-11f1-8080-80004093e50f",
@@ -6786,7 +6811,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:12.036662+00:00"
+      "last_synced": "2026-12-05T11:10:00.395899+00:00"
     },
     {
       "id": "598257f0-c3d9-11f1-8080-80002c7c0f7f",
@@ -6805,7 +6830,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:12.619777+00:00"
+      "last_synced": "2026-12-05T11:10:00.890110+00:00"
     },
     {
       "id": "98ece0b0-c3af-11f1-8080-800128aa5fc6",
@@ -6828,7 +6853,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:13.232917+00:00"
+      "last_synced": "2026-12-05T11:10:01.368557+00:00"
     },
     {
       "id": "99059da0-c353-11f1-8080-80010f1ad091",
@@ -6851,7 +6876,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:13.905204+00:00"
+      "last_synced": "2026-12-05T11:10:01.836424+00:00"
     },
     {
       "id": "38485b80-c342-11f1-8080-80000be17736",
@@ -6876,7 +6901,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:14.519569+00:00"
+      "last_synced": "2026-12-05T11:10:02.361328+00:00"
     },
     {
       "id": "461b03c0-c333-11f1-8080-80006982c228",
@@ -6898,7 +6923,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:15.158532+00:00"
+      "last_synced": "2026-12-05T11:10:02.853318+00:00"
     },
     {
       "id": "057a3900-c31d-11f1-8080-8000740d1ba1",
@@ -6921,7 +6946,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:15.776751+00:00"
+      "last_synced": "2026-12-05T11:10:03.331475+00:00"
     },
     {
       "id": "754b2cb0-c310-11f1-8080-80016babceb2",
@@ -6940,7 +6965,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:16.640260+00:00"
+      "last_synced": "2026-12-05T11:10:03.813289+00:00"
     },
     {
       "id": "cea989c0-c2e6-11f1-8080-800144322f96",
@@ -6985,7 +7010,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:17.829448+00:00"
+      "last_synced": "2026-12-05T11:10:04.977506+00:00"
     },
     {
       "id": "1c942480-c27c-11f1-8080-80003bf8cbe2",
@@ -7010,7 +7035,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:18.440421+00:00"
+      "last_synced": "2026-12-05T11:10:05.447369+00:00"
     },
     {
       "id": "f1dea150-c269-11f1-8080-800030df3e1a",
@@ -7032,7 +7057,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:19.003542+00:00"
+      "last_synced": "2026-12-05T11:10:05.922860+00:00"
     },
     {
       "id": "decd8100-c253-11f1-8080-80007bad8039",
@@ -7055,7 +7080,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:19.773383+00:00"
+      "last_synced": "2026-12-05T11:10:06.413126+00:00"
     },
     {
       "id": "21a19ef0-c248-11f1-8080-800050f0ce9a",
@@ -7074,7 +7099,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:20.433873+00:00"
+      "last_synced": "2026-12-05T11:10:06.893233+00:00"
     },
     {
       "id": "46a98170-c21d-11f1-8080-800011de4f63",
@@ -7097,7 +7122,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:21.036185+00:00"
+      "last_synced": "2026-12-05T11:10:07.376222+00:00"
     },
     {
       "id": "2e0c8f60-c1c1-11f1-8080-800151284e6e",
@@ -7120,7 +7145,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:21.712092+00:00"
+      "last_synced": "2026-12-05T11:10:07.882087+00:00"
     },
     {
       "id": "f8fe6a20-c1aa-11f1-8080-80015ef6b556",
@@ -7145,7 +7170,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:22.340719+00:00"
+      "last_synced": "2026-12-05T11:10:08.383045+00:00"
     },
     {
       "id": "a81ed5f0-c19f-11f1-8080-80005b51c5d8",
@@ -7167,7 +7192,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:23.037925+00:00"
+      "last_synced": "2026-12-05T11:10:08.868376+00:00"
     },
     {
       "id": "c12c7580-c18a-11f1-8080-8001593b0e54",
@@ -7189,7 +7214,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:23.589188+00:00"
+      "last_synced": "2026-12-05T11:10:09.359880+00:00"
     },
     {
       "id": "48fa4f80-c17e-11f1-8080-80004d51ffcc",
@@ -7208,7 +7233,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:24.099509+00:00"
+      "last_synced": "2026-12-05T11:10:09.828707+00:00"
     },
     {
       "id": "cde93630-c155-11f1-8080-8001514679ce",
@@ -7251,7 +7276,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:25.485500+00:00"
+      "last_synced": "2026-12-05T11:10:10.809198+00:00"
     },
     {
       "id": "8f626f10-c0c1-11f1-8080-80016e028fdb",
@@ -7273,7 +7298,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:26.186895+00:00"
+      "last_synced": "2026-12-05T11:10:11.295987+00:00"
     },
     {
       "id": "5dae2230-c0b6-11f1-8080-800060648f02",
@@ -7292,7 +7317,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:26.927154+00:00"
+      "last_synced": "2026-12-05T11:10:11.776713+00:00"
     },
     {
       "id": "0137b050-c08b-11f1-8080-8001101d7274",
@@ -7336,7 +7361,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:28.270088+00:00"
+      "last_synced": "2026-12-05T11:10:12.715459+00:00"
     },
     {
       "id": "11a5c360-c00d-11f1-8080-8001368aa68f",
@@ -7358,7 +7383,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:09:27.476988+00:00"
+      "last_synced": "2026-12-05T11:10:13.203824+00:00"
     },
     {
       "id": "d69f1560-bf43-11f1-8080-800057e64626",
@@ -7380,7 +7405,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T09:09:27.971630+00:00"
+      "last_synced": "2026-12-05T11:10:13.674984+00:00"
     },
     {
       "id": "69488f00-bf39-11f1-8080-800174369515",
@@ -7405,7 +7430,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:54.510863+00:00"
+      "last_synced": "2026-12-05T11:10:14.154565+00:00"
     },
     {
       "id": "bca8a470-bf00-11f1-8080-80011c755ca1",
@@ -7425,7 +7450,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:55.371764+00:00"
+      "last_synced": "2026-12-05T11:10:14.644391+00:00"
     },
     {
       "id": "a1252de0-be9c-11f1-8080-80000a7b00a5",
@@ -7448,7 +7473,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:56.260618+00:00"
+      "last_synced": "2026-12-05T11:10:15.120544+00:00"
     },
     {
       "id": "48b005b0-be81-11f1-8080-800121bf1a50",
@@ -7473,7 +7498,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:57.187824+00:00"
+      "last_synced": "2026-12-05T11:10:15.591693+00:00"
     },
     {
       "id": "8dfc19c0-be7b-11f1-8080-800041ae0660",
@@ -7536,7 +7561,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:22:59.312848+00:00"
+      "last_synced": "2026-12-05T11:10:47.984728+00:00"
     },
     {
       "id": "a6292250-be2f-11f1-8080-80015d1cd66d",
@@ -7558,7 +7583,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:00.152344+00:00"
+      "last_synced": "2026-12-05T11:10:48.484465+00:00"
     },
     {
       "id": "6377a2d0-bdd3-11f1-8080-80015d31b0d7",
@@ -7580,7 +7605,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:00.970009+00:00"
+      "last_synced": "2026-12-05T11:10:48.983723+00:00"
     },
     {
       "id": "78b35d60-bdbf-11f1-8080-80014be31826",
@@ -7605,7 +7630,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:01.910821+00:00"
+      "last_synced": "2026-12-05T11:10:49.452730+00:00"
     },
     {
       "id": "afca5550-bdb1-11f1-8080-800145ecb42e",
@@ -7627,7 +7652,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:02.888491+00:00"
+      "last_synced": "2026-12-05T11:10:49.941225+00:00"
     },
     {
       "id": "def48270-bd9c-11f1-8080-8001479860db",
@@ -7649,7 +7674,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:03.890153+00:00"
+      "last_synced": "2026-12-05T11:10:50.455519+00:00"
     },
     {
       "id": "68459320-bd66-11f1-8080-8000133e964f",
@@ -7672,7 +7697,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:04.826168+00:00"
+      "last_synced": "2026-12-05T11:10:50.936252+00:00"
     },
     {
       "id": "f5e20a20-bd24-11f1-8080-8000499f1c18",
@@ -7695,7 +7720,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:05.686410+00:00"
+      "last_synced": "2026-12-05T11:10:51.419597+00:00"
     },
     {
       "id": "fd818d30-bd08-11f1-8080-80005ebebfe3",
@@ -7741,7 +7766,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:07.372787+00:00"
+      "last_synced": "2026-12-05T11:10:52.344083+00:00"
     },
     {
       "id": "242173d0-bce9-11f1-8080-8001072278ef",
@@ -7763,7 +7788,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:08.250074+00:00"
+      "last_synced": "2026-12-05T11:10:52.814112+00:00"
     },
     {
       "id": "7540c990-bcc7-11f1-8080-800128792f95",
@@ -7782,7 +7807,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:09.195503+00:00"
+      "last_synced": "2026-12-05T11:10:53.280015+00:00"
     },
     {
       "id": "95912530-bca1-11f1-8080-80004821da42",
@@ -7803,7 +7828,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:10.134328+00:00"
+      "last_synced": "2026-12-05T11:10:53.758855+00:00"
     },
     {
       "id": "106ef7c0-bc41-11f1-8080-8000028cfe34",
@@ -7826,7 +7851,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:10.800785+00:00"
+      "last_synced": "2026-12-05T11:10:54.284335+00:00"
     },
     {
       "id": "d3065f80-bc28-11f1-8080-800031b5579e",
@@ -7851,7 +7876,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:11.586708+00:00"
+      "last_synced": "2026-12-05T11:10:54.789711+00:00"
     },
     {
       "id": "c22f64d0-bc1f-11f1-8080-80005f7334cd",
@@ -7873,7 +7898,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:12.537756+00:00"
+      "last_synced": "2026-12-05T11:10:55.268769+00:00"
     },
     {
       "id": "9d667b30-bc0a-11f1-8080-8001705b8170",
@@ -7896,7 +7921,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:13.656804+00:00"
+      "last_synced": "2026-12-05T11:10:55.749492+00:00"
     },
     {
       "id": "0e3b9870-bbfe-11f1-8080-80001e9ef507",
@@ -7915,7 +7940,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:14.580979+00:00"
+      "last_synced": "2026-12-05T11:10:56.224801+00:00"
     },
     {
       "id": "7b93ada0-bbd5-11f1-8080-80000bb43f4b",
@@ -7938,7 +7963,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:15.499967+00:00"
+      "last_synced": "2026-12-05T11:10:56.717074+00:00"
     },
     {
       "id": "d214d900-bb77-11f1-8080-80017acd38d4",
@@ -7961,7 +7986,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:16.399918+00:00"
+      "last_synced": "2026-12-05T11:10:57.210430+00:00"
     },
     {
       "id": "bab80440-bb6c-11f1-8080-800143be5d52",
@@ -7986,7 +8011,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:17.388375+00:00"
+      "last_synced": "2026-12-05T11:10:57.714384+00:00"
     },
     {
       "id": "b4dc6e90-bb57-11f1-8080-8000131a60a7",
@@ -8008,7 +8033,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:18.411946+00:00"
+      "last_synced": "2026-12-05T11:10:58.229331+00:00"
     },
     {
       "id": "75c26ae0-bb41-11f1-8080-80005dfd85b3",
@@ -8031,7 +8056,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:19.294028+00:00"
+      "last_synced": "2026-12-05T11:10:58.734805+00:00"
     },
     {
       "id": "dcfecff0-bb0a-11f1-8080-80016b641dca",
@@ -8054,7 +8079,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:20.171240+00:00"
+      "last_synced": "2026-12-05T11:10:59.221402+00:00"
     },
     {
       "id": "8243c750-baab-11f1-8080-8000140a4bfc",
@@ -8077,7 +8102,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:21.074840+00:00"
+      "last_synced": "2026-12-05T11:10:59.703797+00:00"
     },
     {
       "id": "cd224900-ba8c-11f1-8080-8000765c2ecc",
@@ -8099,7 +8124,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:22.049799+00:00"
+      "last_synced": "2026-12-05T11:11:00.193773+00:00"
     },
     {
       "id": "c3e78f90-b9c3-11f1-8080-80014a338419",
@@ -8121,7 +8146,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:22.966869+00:00"
+      "last_synced": "2026-12-05T11:11:00.664582+00:00"
     },
     {
       "id": "cea4f470-b9a7-11f1-8080-80014d46fafc",
@@ -8146,7 +8171,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:23.579301+00:00"
+      "last_synced": "2026-12-05T11:11:01.127180+00:00"
     },
     {
       "id": "7ec4b890-b980-11f1-8080-80007016267f",
@@ -8166,7 +8191,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:24.522282+00:00"
+      "last_synced": "2026-12-05T11:11:01.649438+00:00"
     },
     {
       "id": "7451b250-b91c-11f1-8080-80017ac47340",
@@ -8189,7 +8214,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:25.476096+00:00"
+      "last_synced": "2026-12-05T11:11:02.138264+00:00"
     },
     {
       "id": "29a38e10-b8fc-11f1-8080-800100982561",
@@ -8211,7 +8236,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:26.073450+00:00"
+      "last_synced": "2026-12-05T11:11:02.615341+00:00"
     },
     {
       "id": "d8326940-b8e5-11f1-8080-80015d6d1ae8",
@@ -8234,7 +8259,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:26.990598+00:00"
+      "last_synced": "2026-12-05T11:11:03.112114+00:00"
     },
     {
       "id": "5e61a080-b8af-11f1-8080-800119d4bf4c",
@@ -8256,7 +8281,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:27.990574+00:00"
+      "last_synced": "2026-12-05T11:11:03.579454+00:00"
     },
     {
       "id": "e1bc36c0-b832-11f1-8080-800030df24a9",
@@ -8278,7 +8303,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:28.958481+00:00"
+      "last_synced": "2026-12-05T11:11:04.085813+00:00"
     },
     {
       "id": "b4978520-b81c-11f1-8080-80012daa62d1",
@@ -8300,7 +8325,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:29.845854+00:00"
+      "last_synced": "2026-12-05T11:11:04.567316+00:00"
     },
     {
       "id": "67968ab0-b811-11f1-8080-80004397fd98",
@@ -8319,7 +8344,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:30.775660+00:00"
+      "last_synced": "2026-12-05T11:11:05.052136+00:00"
     },
     {
       "id": "40edbf80-b7e6-11f1-8080-800029efdd81",
@@ -8342,7 +8367,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:31.398299+00:00"
+      "last_synced": "2026-12-05T11:11:05.537714+00:00"
     },
     {
       "id": "3f911a80-b78a-11f1-8080-8000628238ca",
@@ -8364,7 +8389,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:32.388096+00:00"
+      "last_synced": "2026-12-05T11:11:06.032631+00:00"
     },
     {
       "id": "10c66160-b771-11f1-8080-8000513d11b2",
@@ -8386,7 +8411,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:33.305327+00:00"
+      "last_synced": "2026-12-05T11:11:06.536774+00:00"
     },
     {
       "id": "487955c0-b764-11f1-8080-800024ab5e00",
@@ -8411,7 +8436,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:34.096428+00:00"
+      "last_synced": "2026-12-05T11:11:07.040674+00:00"
     },
     {
       "id": "871a4390-b753-11f1-8080-8001415861e0",
@@ -8434,7 +8459,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:35.048127+00:00"
+      "last_synced": "2026-12-05T11:11:07.564081+00:00"
     },
     {
       "id": "832d9680-b747-11f1-8080-800147224b1e",
@@ -8453,7 +8478,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:37.053375+00:00"
+      "last_synced": "2026-12-05T11:11:08.039352+00:00"
     },
     {
       "id": "424bc8f0-b722-11f1-8080-80013f45658c",
@@ -8475,7 +8500,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:38.321908+00:00"
+      "last_synced": "2026-12-05T11:11:08.521453+00:00"
     },
     {
       "id": "14837960-b6c1-11f1-8080-800079df4ae3",
@@ -8498,7 +8523,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:39.262089+00:00"
+      "last_synced": "2026-12-05T11:11:09.008279+00:00"
     },
     {
       "id": "45a0fdf0-b69f-11f1-8080-80001a84cf80",
@@ -8520,7 +8545,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:40.236652+00:00"
+      "last_synced": "2026-12-05T11:11:09.504323+00:00"
     },
     {
       "id": "a1a8dae0-b69b-11f1-8080-8000473fb51e",
@@ -8545,7 +8570,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:40.896330+00:00"
+      "last_synced": "2026-12-05T11:11:09.974480+00:00"
     },
     {
       "id": "204bb3d0-b67f-11f1-8080-800128fe1898",
@@ -8564,7 +8589,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:41.801510+00:00"
+      "last_synced": "2026-12-05T11:11:10.458442+00:00"
     },
     {
       "id": "dd5a75f0-b653-11f1-8080-80014c478af1",
@@ -8586,7 +8611,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:42.745693+00:00"
+      "last_synced": "2026-12-05T11:11:10.967372+00:00"
     },
     {
       "id": "f4415d30-b5f7-11f1-8080-800125a11c2f",
@@ -8609,7 +8634,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:43.660189+00:00"
+      "last_synced": "2026-12-05T11:11:11.438198+00:00"
     },
     {
       "id": "26a9f3d0-b5e0-11f1-8080-80000e8aa82a",
@@ -8634,7 +8659,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:44.596783+00:00"
+      "last_synced": "2026-12-05T11:11:11.951367+00:00"
     },
     {
       "id": "1beafd90-b5d6-11f1-8080-800106b434fa",
@@ -8656,7 +8681,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:45.479092+00:00"
+      "last_synced": "2026-12-05T11:11:12.424332+00:00"
     },
     {
       "id": "541e1810-b5c1-11f1-8080-80006954e3af",
@@ -8679,7 +8704,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:46.428182+00:00"
+      "last_synced": "2026-12-05T11:11:12.916589+00:00"
     },
     {
       "id": "bc9fb540-b5b4-11f1-8080-8000397f8b02",
@@ -8698,7 +8723,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:47.110766+00:00"
+      "last_synced": "2026-12-05T11:11:13.386340+00:00"
     },
     {
       "id": "c33f0ec0-b58a-11f1-8080-800123f1337e",
@@ -8721,7 +8746,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:48.050784+00:00"
+      "last_synced": "2026-12-05T11:11:13.867008+00:00"
     },
     {
       "id": "95c6df30-b522-11f1-8080-80012702bd55",
@@ -8744,7 +8769,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:55.515298+00:00"
+      "last_synced": "2026-12-05T11:11:14.359110+00:00"
     },
     {
       "id": "d68e96e0-b50c-11f1-8080-800104b8e9b8",
@@ -8766,7 +8791,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:56.455721+00:00"
+      "last_synced": "2026-12-05T11:11:14.847065+00:00"
     },
     {
       "id": "8fa4b260-b443-11f1-8080-80011f3704b8",
@@ -8788,7 +8813,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:57.497988+00:00"
+      "last_synced": "2026-12-05T11:11:15.336481+00:00"
     },
     {
       "id": "e1b90e20-b42f-11f1-8080-8000256fe8f6",
@@ -8813,7 +8838,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:58.515486+00:00"
+      "last_synced": "2026-12-05T11:11:15.844673+00:00"
     },
     {
       "id": "6f3ceee0-b400-11f1-8080-800017fa160f",
@@ -8834,7 +8859,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:23:59.551932+00:00"
+      "last_synced": "2026-12-05T11:11:16.334983+00:00"
     },
     {
       "id": "1c03fed0-b39c-11f1-8080-80007b6711d0",
@@ -8857,7 +8882,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:01.313350+00:00"
+      "last_synced": "2026-12-05T11:11:16.838788+00:00"
     },
     {
       "id": "32452800-b373-11f1-8080-8000382b24d3",
@@ -8928,7 +8953,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:04.183728+00:00"
+      "last_synced": "2026-12-05T11:11:49.197484+00:00"
     },
     {
       "id": "134ea200-b2d3-11f1-8080-80011608af67",
@@ -8951,7 +8976,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:05.118452+00:00"
+      "last_synced": "2026-12-05T11:11:49.693271+00:00"
     },
     {
       "id": "ec7e9730-b290-11f1-8080-80006dc7d0ef",
@@ -8970,7 +8995,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:06.037614+00:00"
+      "last_synced": "2026-12-05T11:11:50.172266+00:00"
     },
     {
       "id": "00b9e810-b1d5-11f1-8080-80017cea8a69",
@@ -8993,7 +9018,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:07.849052+00:00"
+      "last_synced": "2026-12-05T11:11:50.664679+00:00"
     },
     {
       "id": "50a755e0-b1a5-11f1-8080-800116965bc9",
@@ -9016,7 +9041,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:08.866384+00:00"
+      "last_synced": "2026-12-05T11:11:51.145258+00:00"
     },
     {
       "id": "c33ca1b0-b140-11f1-8080-80015c59c637",
@@ -9038,7 +9063,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:09.825777+00:00"
+      "last_synced": "2026-12-05T11:11:51.634349+00:00"
     },
     {
       "id": "e9e6dad0-b11b-11f1-8080-800164431b2c",
@@ -9063,7 +9088,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:10.531835+00:00"
+      "last_synced": "2026-12-05T11:11:52.108732+00:00"
     },
     {
       "id": "646de5c0-b106-11f1-8080-800032a74145",
@@ -9082,7 +9107,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:11.203424+00:00"
+      "last_synced": "2026-12-05T11:11:52.626800+00:00"
     },
     {
       "id": "ed65dd20-b0d3-11f1-8080-800063c0eff0",
@@ -9105,7 +9130,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:11.847461+00:00"
+      "last_synced": "2026-12-05T11:11:53.118139+00:00"
     },
     {
       "id": "e6b10f30-abc0-11f1-8080-800047dd5fb5",
@@ -9128,7 +9153,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:12.519655+00:00"
+      "last_synced": "2026-12-05T11:11:53.608335+00:00"
     },
     {
       "id": "1c24a770-ab9f-11f1-8080-800138985af2",
@@ -9150,7 +9175,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:13.546322+00:00"
+      "last_synced": "2026-12-05T11:11:54.091828+00:00"
     },
     {
       "id": "7aab4760-ab98-11f1-8080-800065671a14",
@@ -9175,7 +9200,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:14.363004+00:00"
+      "last_synced": "2026-12-05T11:11:54.583272+00:00"
     },
     {
       "id": "1e5e5050-ab8a-11f1-8080-80013154d32b",
@@ -9198,7 +9223,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:15.132551+00:00"
+      "last_synced": "2026-12-05T11:11:55.075264+00:00"
     },
     {
       "id": "7c3dc9b0-ab55-11f1-8080-8000208db39d",
@@ -9221,7 +9246,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:16.119632+00:00"
+      "last_synced": "2026-12-05T11:11:55.549852+00:00"
     },
     {
       "id": "5743f890-aade-11f1-8080-80016b3d895f",
@@ -9246,7 +9271,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:16.746058+00:00"
+      "last_synced": "2026-12-05T11:11:56.034634+00:00"
     },
     {
       "id": "bda4dbd0-aad5-11f1-8080-800017c02a15",
@@ -9268,7 +9293,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:18.708774+00:00"
+      "last_synced": "2026-12-05T11:11:56.560806+00:00"
     },
     {
       "id": "9cf487b0-aac0-11f1-8080-80001667508e",
@@ -9290,7 +9315,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:19.653089+00:00"
+      "last_synced": "2026-12-05T11:11:57.038571+00:00"
     },
     {
       "id": "2035d4b0-aab4-11f1-8080-80002dccee69",
@@ -9309,7 +9334,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:20.588920+00:00"
+      "last_synced": "2026-12-05T11:11:57.532066+00:00"
     },
     {
       "id": "6ce63130-aa8a-11f1-8080-8001052361ec",
@@ -9332,7 +9357,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:21.569353+00:00"
+      "last_synced": "2026-12-05T11:11:58.032310+00:00"
     },
     {
       "id": "cd3ea100-aa2d-11f1-8080-80007fb2f774",
@@ -9355,7 +9380,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:22.261595+00:00"
+      "last_synced": "2026-12-05T11:11:58.522372+00:00"
     },
     {
       "id": "883f5f20-aa0c-11f1-8080-80006c18afae",
@@ -9377,7 +9402,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:23.187734+00:00"
+      "last_synced": "2026-12-05T11:11:59.013040+00:00"
     },
     {
       "id": "c2a9db30-a977-11f1-8080-800175a4fa89",
@@ -9400,7 +9425,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:24.214328+00:00"
+      "last_synced": "2026-12-05T11:11:59.508904+00:00"
     },
     {
       "id": "f797af40-a871-11f1-8080-800065c9b53d",
@@ -9425,7 +9450,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:25.134065+00:00"
+      "last_synced": "2026-12-05T11:11:59.993879+00:00"
     },
     {
       "id": "4c2480e0-a865-11f1-8080-8001082a8fcb",
@@ -9448,7 +9473,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:26.120476+00:00"
+      "last_synced": "2026-12-05T11:12:00.478237+00:00"
     },
     {
       "id": "b5b40ba0-a858-11f1-8080-80006de8e947",
@@ -9467,7 +9492,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:27.053943+00:00"
+      "last_synced": "2026-12-05T11:12:00.964370+00:00"
     },
     {
       "id": "353442b0-a830-11f1-8080-8000329b514e",
@@ -9490,7 +9515,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:27.999101+00:00"
+      "last_synced": "2026-12-05T11:12:01.454004+00:00"
     },
     {
       "id": "172b6de0-a7d9-11f1-8080-80004aafa515",
@@ -9512,7 +9537,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:28.968969+00:00"
+      "last_synced": "2026-12-05T11:12:01.927330+00:00"
     },
     {
       "id": "a3b64c00-a7d2-11f1-8080-8001546c604e",
@@ -9535,7 +9560,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:29.599876+00:00"
+      "last_synced": "2026-12-05T11:12:02.429981+00:00"
     },
     {
       "id": "37cec0f0-a7b2-11f1-8080-80015cb3af98",
@@ -9557,7 +9582,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:30.542644+00:00"
+      "last_synced": "2026-12-05T11:12:02.899516+00:00"
     },
     {
       "id": "40a87710-a7a9-11f1-8080-80006a7aa468",
@@ -9582,7 +9607,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:31.164548+00:00"
+      "last_synced": "2026-12-05T11:12:03.378175+00:00"
     },
     {
       "id": "27d986a0-a79c-11f1-8080-800111d2c331",
@@ -9605,7 +9630,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:31.749927+00:00"
+      "last_synced": "2026-12-05T11:12:03.866890+00:00"
     },
     {
       "id": "00228b50-a767-11f1-8080-80012adc566c",
@@ -9628,7 +9653,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:32.719158+00:00"
+      "last_synced": "2026-12-05T11:12:04.378362+00:00"
     },
     {
       "id": "6c3b0eb0-a709-11f1-8080-800076261f6b",
@@ -9650,7 +9675,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:33.696366+00:00"
+      "last_synced": "2026-12-05T11:12:04.875453+00:00"
     },
     {
       "id": "33c8fef0-a6e8-11f1-8080-800075212172",
@@ -9672,7 +9697,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:34.607388+00:00"
+      "last_synced": "2026-12-05T11:12:05.789468+00:00"
     },
     {
       "id": "a9af5ad0-a6e1-11f1-8080-80013222abc7",
@@ -9697,7 +9722,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:35.579637+00:00"
+      "last_synced": "2026-12-05T11:12:06.275887+00:00"
     },
     {
       "id": "84ce5120-a6d3-11f1-8080-8000514be128",
@@ -9720,7 +9745,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:36.225427+00:00"
+      "last_synced": "2026-12-05T11:12:07.995674+00:00"
     },
     {
       "id": "7396d5d0-a69c-11f1-8080-800155d0cedc",
@@ -9743,7 +9768,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:37.214917+00:00"
+      "last_synced": "2026-12-05T11:12:08.481562+00:00"
     },
     {
       "id": "49f00320-a640-11f1-8080-80004d81a7b8",
@@ -9765,7 +9790,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:38.015405+00:00"
+      "last_synced": "2026-12-05T11:12:08.978613+00:00"
     },
     {
       "id": "f850adf0-a61f-11f1-8080-800043979cc3",
@@ -9787,7 +9812,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:38.933321+00:00"
+      "last_synced": "2026-12-05T11:12:09.464915+00:00"
     },
     {
       "id": "d340dd00-a61a-11f1-8080-8001068b7626",
@@ -9810,7 +9835,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:39.865870+00:00"
+      "last_synced": "2026-12-05T11:12:09.962560+00:00"
     },
     {
       "id": "508dd930-a61a-11f1-8080-80005eb8f36c",
@@ -9835,7 +9860,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:40.804889+00:00"
+      "last_synced": "2026-12-05T11:12:10.443502+00:00"
     },
     {
       "id": "01af2340-a5fd-11f1-8080-800009a91e3b",
@@ -9854,7 +9879,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:41.696044+00:00"
+      "last_synced": "2026-12-05T11:12:10.919939+00:00"
     },
     {
       "id": "46bcb210-a5d3-11f1-8080-8001755c0f92",
@@ -9877,7 +9902,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:42.595140+00:00"
+      "last_synced": "2026-12-05T11:12:11.404847+00:00"
     },
     {
       "id": "14dc9e10-a577-11f1-8080-80013f5d4dfc",
@@ -9900,7 +9925,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:43.580111+00:00"
+      "last_synced": "2026-12-05T11:12:11.887753+00:00"
     },
     {
       "id": "c4cbbdd0-a566-11f1-8080-80010f7bd214",
@@ -9925,7 +9950,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:44.200726+00:00"
+      "last_synced": "2026-12-05T11:12:12.362190+00:00"
     },
     {
       "id": "a39643e0-a540-11f1-8080-800016bed651",
@@ -9948,7 +9973,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:45.112153+00:00"
+      "last_synced": "2026-12-05T11:12:12.839540+00:00"
     },
     {
       "id": "d4b2e6a0-a535-11f1-8080-800151109e68",
@@ -9967,7 +9992,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:45.750099+00:00"
+      "last_synced": "2026-12-05T11:12:13.345371+00:00"
     },
     {
       "id": "9a2a6910-a50b-11f1-8080-80011a7176dd",
@@ -9990,7 +10015,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:46.330997+00:00"
+      "last_synced": "2026-12-05T11:12:13.849216+00:00"
     },
     {
       "id": "a83e51f0-a4ad-11f1-8080-80005883d5c3",
@@ -10012,7 +10037,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:46.926997+00:00"
+      "last_synced": "2026-12-05T11:12:14.343086+00:00"
     },
     {
       "id": "380a6ca0-a48c-11f1-8080-800060497868",
@@ -10034,7 +10059,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:47.833733+00:00"
+      "last_synced": "2026-12-05T11:12:14.804161+00:00"
     },
     {
       "id": "f6963810-a37f-11f1-8080-800120b038a0",
@@ -10054,7 +10079,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:48.458752+00:00"
+      "last_synced": "2026-12-05T11:12:15.296327+00:00"
     },
     {
       "id": "f2dc94a0-a341-11f1-8080-800020585621",
@@ -10076,7 +10101,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:49.109907+00:00"
+      "last_synced": "2026-12-05T11:12:15.794490+00:00"
     },
     {
       "id": "c2967b90-a327-11f1-8080-800139ddedc3",
@@ -10101,7 +10126,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:56.386098+00:00"
+      "last_synced": "2026-12-05T11:12:16.291415+00:00"
     },
     {
       "id": "ad535480-a31b-11f1-8080-80003e66d23c",
@@ -10123,7 +10148,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:57.197654+00:00"
+      "last_synced": "2026-12-05T11:12:16.793373+00:00"
     },
     {
       "id": "9f680180-a2e5-11f1-8080-80016d37d882",
@@ -10146,7 +10171,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:58.077281+00:00"
+      "last_synced": "2026-12-05T11:12:17.291471+00:00"
     },
     {
       "id": "767b6530-a2d8-11f1-8080-80005c31812c",
@@ -10165,7 +10190,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:58.646992+00:00"
+      "last_synced": "2026-12-05T11:12:17.789593+00:00"
     },
     {
       "id": "6d9776b0-a2b1-11f1-8080-800163c924ed",
@@ -10188,7 +10213,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:24:59.381024+00:00"
+      "last_synced": "2026-12-05T11:12:18.279501+00:00"
     },
     {
       "id": "f8885f40-a27b-11f1-8080-80000a1deffc",
@@ -10210,7 +10235,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:00.213442+00:00"
+      "last_synced": "2026-12-05T11:12:18.773784+00:00"
     },
     {
       "id": "3552d2a0-a25b-11f1-8080-80016168b29e",
@@ -10235,7 +10260,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:01.055737+00:00"
+      "last_synced": "2026-12-05T11:12:19.273311+00:00"
     },
     {
       "id": "7b6ac990-a252-11f1-8080-800100540a28",
@@ -10258,7 +10283,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:01.789329+00:00"
+      "last_synced": "2026-12-05T11:12:19.766089+00:00"
     },
     {
       "id": "71ba5f20-a232-11f1-8080-800038ec50fe",
@@ -10328,7 +10353,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:04.172566+00:00"
+      "last_synced": "2026-12-05T11:12:52.219502+00:00"
     },
     {
       "id": "9080c290-a210-11f1-8080-80005320f67d",
@@ -10347,7 +10372,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:05.079936+00:00"
+      "last_synced": "2026-12-05T11:12:53.476568+00:00"
     },
     {
       "id": "773e9990-a1e5-11f1-8080-800009cb67ac",
@@ -10370,7 +10395,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:05.884003+00:00"
+      "last_synced": "2026-12-05T11:12:53.966720+00:00"
     },
     {
       "id": "3476e810-a18b-11f1-8080-8001549d81da",
@@ -10393,7 +10418,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:06.728529+00:00"
+      "last_synced": "2026-12-05T11:12:54.482781+00:00"
     },
     {
       "id": "3ed8f440-a174-11f1-8080-800041dd5a5a",
@@ -10415,7 +10440,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:07.450866+00:00"
+      "last_synced": "2026-12-05T11:12:54.966883+00:00"
     },
     {
       "id": "ba1fc460-a16c-11f1-8080-80001e6ea2c0",
@@ -10440,7 +10465,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:08.113963+00:00"
+      "last_synced": "2026-12-05T11:12:55.441423+00:00"
     },
     {
       "id": "cac45250-a152-11f1-8080-8000159b6b85",
@@ -10463,7 +10488,7 @@
       "comments": 2,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:08.991108+00:00"
+      "last_synced": "2026-12-05T11:12:55.944438+00:00"
     },
     {
       "id": "6f6b77e0-a147-11f1-8080-80010adf1e1c",
@@ -10482,7 +10507,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:09.873229+00:00"
+      "last_synced": "2026-12-05T11:12:56.430063+00:00"
     },
     {
       "id": "700c36a0-a145-11f1-8080-8001722f2e7b",
@@ -10507,7 +10532,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:10.334749+00:00"
+      "last_synced": "2026-12-05T11:12:57.858352+00:00"
     },
     {
       "id": "b39117b0-a11d-11f1-8080-800001b1794f",
@@ -10530,7 +10555,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:11.060752+00:00"
+      "last_synced": "2026-12-05T11:12:58.332384+00:00"
     },
     {
       "id": "256a3b40-a0c0-11f1-8080-800147ead856",
@@ -10553,7 +10578,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:11.886309+00:00"
+      "last_synced": "2026-12-05T11:12:58.825111+00:00"
     },
     {
       "id": "f412b660-a09e-11f1-8080-80011d5d032a",
@@ -10575,7 +10600,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:12.338736+00:00"
+      "last_synced": "2026-12-05T11:12:59.300203+00:00"
     },
     {
       "id": "a7a0e820-a089-11f1-8080-800054fe8240",
@@ -10598,7 +10623,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:13.084159+00:00"
+      "last_synced": "2026-12-05T11:12:59.799849+00:00"
     },
     {
       "id": "9ade0100-a07e-11f1-8080-80014a7436b4",
@@ -10617,7 +10642,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:13.850790+00:00"
+      "last_synced": "2026-12-05T11:13:00.301626+00:00"
     },
     {
       "id": "63a829b0-a07c-11f1-8080-80017488585b",
@@ -10642,7 +10667,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:14.321092+00:00"
+      "last_synced": "2026-12-05T11:13:00.785582+00:00"
     },
     {
       "id": "37c3bae0-a053-11f1-8080-800002d739e8",
@@ -10665,7 +10690,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:15.102506+00:00"
+      "last_synced": "2026-12-05T11:13:01.303705+00:00"
     },
     {
       "id": "1d999920-9ff7-11f1-8080-800000fbe14b",
@@ -10688,7 +10713,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:15.616727+00:00"
+      "last_synced": "2026-12-05T11:13:01.795525+00:00"
     },
     {
       "id": "2fda4480-9fd5-11f1-8080-800101d9fa4f",
@@ -10710,7 +10735,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:16.132714+00:00"
+      "last_synced": "2026-12-05T11:13:02.282992+00:00"
     },
     {
       "id": "737c28d0-9fc0-11f1-8080-80003df8ae32",
@@ -10733,7 +10758,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:16.851923+00:00"
+      "last_synced": "2026-12-05T11:13:02.766612+00:00"
     },
     {
       "id": "5a27b4b0-9fb3-11f1-8080-80012e201dfe",
@@ -10758,7 +10783,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:17.583714+00:00"
+      "last_synced": "2026-12-05T11:13:03.282238+00:00"
     },
     {
       "id": "0245fb40-9f8a-11f1-8080-8000060a0675",
@@ -10781,7 +10806,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:18.400615+00:00"
+      "last_synced": "2026-12-05T11:13:03.765132+00:00"
     },
     {
       "id": "cfc871f0-9f31-11f1-8080-80015cad8395",
@@ -10804,7 +10829,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:18.853452+00:00"
+      "last_synced": "2026-12-05T11:13:04.246853+00:00"
     },
     {
       "id": "dd1df290-9f30-11f1-8080-800171ab7e2d",
@@ -10872,7 +10897,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:20.958000+00:00"
+      "last_synced": "2026-12-05T11:13:05.661558+00:00"
     },
     {
       "id": "ac85bfc0-9e43-11f1-8080-800156a0c905",
@@ -10894,7 +10919,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:21.625138+00:00"
+      "last_synced": "2026-12-05T11:13:06.138235+00:00"
     },
     {
       "id": "3c859bd0-9dfa-11f1-8080-800174ac1f34",
@@ -10913,7 +10938,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:22.415841+00:00"
+      "last_synced": "2026-12-05T11:13:06.720445+00:00"
     },
     {
       "id": "d23883e0-9dfa-11f1-8080-80016ce1cf05",
@@ -10932,7 +10957,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:23.201616+00:00"
+      "last_synced": "2026-12-05T11:13:07.205091+00:00"
     },
     {
       "id": "52ae5e60-9dfa-11f1-8080-80003592087b",
@@ -10951,7 +10976,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:23.889757+00:00"
+      "last_synced": "2026-12-05T11:13:07.695438+00:00"
     },
     {
       "id": "e71fecd0-9dfa-11f1-8080-80011941e541",
@@ -10970,7 +10995,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:24.583910+00:00"
+      "last_synced": "2026-12-05T11:13:08.197707+00:00"
     },
     {
       "id": "2a31fd20-9dfa-11f1-8080-8000444d3348",
@@ -10989,7 +11014,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:25.308665+00:00"
+      "last_synced": "2026-12-05T11:13:08.700488+00:00"
     },
     {
       "id": "3d9b5190-9dfa-11f1-8080-80002a83f57c",
@@ -11008,7 +11033,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:26.037085+00:00"
+      "last_synced": "2026-12-05T11:13:09.177473+00:00"
     },
     {
       "id": "395877c0-9dfa-11f1-8080-800173c8e64f",
@@ -11027,7 +11052,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:26.714099+00:00"
+      "last_synced": "2026-12-05T11:13:09.666909+00:00"
     },
     {
       "id": "2d3fb250-9dfa-11f1-8080-80014090669a",
@@ -11046,7 +11071,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:27.477740+00:00"
+      "last_synced": "2026-12-05T11:13:10.146102+00:00"
     },
     {
       "id": "e0636070-9dfa-11f1-8080-80003b135995",
@@ -11065,7 +11090,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:28.138738+00:00"
+      "last_synced": "2026-12-05T11:13:10.672104+00:00"
     },
     {
       "id": "fd27fd70-9df9-11f1-8080-800101b6778e",
@@ -11084,7 +11109,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:28.910679+00:00"
+      "last_synced": "2026-12-05T11:13:11.180548+00:00"
     },
     {
       "id": "7e956e10-9d9b-11f1-8080-80014a6d0d9e",
@@ -11108,7 +11133,7 @@
       "comments": 6,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:29.531045+00:00"
+      "last_synced": "2026-12-05T11:13:11.654839+00:00"
     },
     {
       "id": "33f50140-9d82-11f1-8080-800058c4ea47",
@@ -11127,7 +11152,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:30.171321+00:00"
+      "last_synced": "2026-12-05T11:13:12.162731+00:00"
     },
     {
       "id": "dad81e00-9d7f-11f1-8080-800043fa3b90",
@@ -11147,7 +11172,7 @@
       "comments": 1,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:30.835025+00:00"
+      "last_synced": "2026-12-05T11:13:12.675506+00:00"
     },
     {
       "id": "cdf384b0-9cdd-11f1-8080-800173628dcd",
@@ -11173,7 +11198,7 @@
       "comments": 6,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:31.265882+00:00"
+      "last_synced": "2026-12-05T11:13:13.153768+00:00"
     },
     {
       "id": "080ba0c0-9ca6-11f1-8080-800145afd43e",
@@ -11195,7 +11220,7 @@
       "comments": 0,
       "shares": 0,
       "url": "https://www.etoro.com/people/AndreaRavalli",
-      "last_synced": "2026-12-05T10:25:31.933937+00:00"
+      "last_synced": "2026-12-05T11:13:13.632384+00:00"
     }
   ]
 }
