@@ -1,6 +1,24 @@
 {
-  "last_updated": "2026-12-10T08:32:48.432774+00:00",
+  "last_updated": "2026-12-10T09:00:57.334301+00:00",
   "posts": [
+    {
+      "id": "364f3710-f478-11f1-8080-80017bd7daa5",
+      "platform": "etoro",
+      "session": "Earnings Release: $AVGO Q3 2026",
+      "published_at": "2026-12-10T09:00:57Z",
+      "day_of_week": "Thursday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "Broadcom $AVGO ha appena pubblicato i risultati del Q3 2026, confermando ancora...",
+      "tickers": [
+        "AVGO"
+      ],
+      "image_type": "earnings_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "e7c962a0-f472-11f1-8080-80004ebb69e7",
       "platform": "etoro",
