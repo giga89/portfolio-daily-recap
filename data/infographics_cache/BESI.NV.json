@@ -1,0 +1,59 @@
+{
+  "name": "BE SEMICONDUCTOR INDUSTRIES N.V.",
+  "tagline": "Leader Mondiale nell'Hybrid Bonding",
+  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
+  "subtitle": "Pioniere del packaging 3D e hybrid bonding, abilitatore chiave per memorie HBM4 e chip AI di nuova generazione.",
+  "kpis": [
+    {
+      "label": "MARGINE LORDO",
+      "val": "~64-65%",
+      "sub": "Redditività al vertice del settore"
+    },
+    {
+      "label": "ORDER INTAKE AI",
+      "val": "+30% YoY",
+      "sub": "Forte domanda sistemi Hybrid Bonding"
+    },
+    {
+      "label": "PESO IN PORTAFOGLIO",
+      "val": "0.26%",
+      "sub": "Allocazione gestita nel portafoglio"
+    },
+    {
+      "label": "PAYOUT DIVIDENDO",
+      "val": "60-100%",
+      "sub": "Elevato ritorno di cassa agli azionisti"
+    }
+  ],
+  "pillars": [
+    [
+      "Fossato Competitivo:",
+      "Monopolio quasi de facto nella tecnologia di Hybrid Bonding ad altissima precisione (<100nm)."
+    ],
+    [
+      "Catalizzatore di Crescita:",
+      "Adozione di massa dell'Hybrid Bonding nelle architetture HBM4 e chiplet AI entro il 2026."
+    ],
+    [
+      "Solidità e Finanze:",
+      "Modello di business asset-light con elevato free cash flow e dividendi regolari e generosi."
+    ],
+    [
+      "Visione Decennale:",
+      "Infrastruttura indispensabile per superare i limiti fisici della legge di Moore nell'era dell'AI."
+    ]
+  ],
+  "quote": "Senza l'advanced packaging di BESI, la prossima generazione di chip AI non potrà superare il memory wall.",
+  "tags": [
+    "#BESI_NV",
+    "#Semiconductors",
+    "#HybridBonding",
+    "#ArtificialIntelligence",
+    "#HighTech"
+  ],
+  "color": [
+    0,
+    102,
+    204
+  ]
+}
