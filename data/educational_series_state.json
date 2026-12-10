@@ -1,7 +1,7 @@
 {
-  "last_published_episode": 9,
-  "last_published_date": "2026-12-03",
-  "total_published_count": 9,
+  "last_published_episode": 10,
+  "last_published_date": "2026-12-10",
+  "total_published_count": 10,
   "history": [
     {
       "episode": 1,
@@ -56,6 +56,12 @@
       "title": "LA TRAPPOLA DELL'HOME BIAS",
       "date": "2026-12-03T15:11:57.535607",
       "post_id": "e19003e0-ef2b-11f1-8080-8000300481e1"
+    },
+    {
+      "episode": 10,
+      "title": "HOWARD MARKS E I CICLI ECONOMICI",
+      "date": "2026-12-10T03:26:53.656221",
+      "post_id": "8b677840-f449-11f1-8080-8000629eee1c"
     }
   ]
 }
