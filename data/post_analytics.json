@@ -1,6 +1,24 @@
 {
-  "last_updated": "2026-12-10T01:10:33.621287+00:00",
+  "last_updated": "2026-12-10T05:03:38.942769+00:00",
   "posts": [
+    {
+      "id": "0f80d6f0-f457-11f1-8080-8000146392c0",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $MSFT",
+      "published_at": "2026-12-10T05:03:38Z",
+      "day_of_week": "Thursday",
+      "hour_utc": 5,
+      "hour_local": 7,
+      "title": "Ciao a tutti! 💳✨  Oggi è Pay Day per il nostro portafoglio: abbiamo ricevuto l'a...",
+      "tickers": [
+        "MSFT"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "1c1e7f40-f414-11f1-8080-80005a6399d8",
       "platform": "etoro",
