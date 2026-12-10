@@ -203,7 +203,7 @@ def generate_holiday_post_text(holiday_name: str, market: str = "US") -> str:
             f"Oggi i mercati finanziari statunitensi (NYSE e NASDAQ) rimangono chiusi per la festività nazionale del {holiday_name}. "
             "Nessuna sessione di contrattazione sui listini azionari USA.\n\n"
             "I mercati europei ($SX7PEX.DE, $ENI.MI, $WDEF.L) e il comparto crypto proseguono invece regolarmente le negoziazioni.\n\n"
-            "Il nostro portafoglio mantiene la consueta strategia di lungo periodo: Risk Score 3/10 su eToro, zero leva finanziaria "
+            "Il nostro portafoglio mantiene la consueta strategia di lungo periodo: Risk Score contenuto su eToro, zero leva finanziaria "
             "e 100% titoli reali. Nessuna ansia da trading e modalità relax attiva! ☕🌿\n\n"
             "Le regolari sessioni di Wall Street riprenderanno domani alle 15:30 italiane con la riapertura dei mercati.\n\n"
             "Buona festa a tutta la community! 👇\n\n"

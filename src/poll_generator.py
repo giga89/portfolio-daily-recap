@@ -83,7 +83,7 @@ POLL_TEMPLATES = [
             "SX7PEX.DE",
             "PPFB.DE"
         ],
-        "message": "🗳️ SONDAGGIO: GESTIONE DEL RISCHIO E ASSET ALLOCATION\n\nLa nostra strategia mantiene un Risk Score eToro certificato di 3/10 con zero leva finanziaria e oltre +200% di performance cumulata dal 2020, bilanciando leader growth come $PLTR e $LLY con flussi di cassa su $SX7PEX.DE e oro fisico $PPFB.DE.\n\nQual è il vostro approccio attuale al rapporto rischio/rendimento sui mercati?\n\nVotate qui sotto per confrontarvi con la community! 👇"
+        "message": "🗳️ SONDAGGIO: GESTIONE DEL RISCHIO E ASSET ALLOCATION\n\nLa nostra strategia mantiene un Risk Score controllato su eToro con zero leva finanziaria e una solida performance composta dal 2020, bilanciando leader growth come $PLTR e $LLY con flussi di cassa su $SX7PEX.DE e oro fisico $PPFB.DE.\n\nQual è il vostro approccio attuale al rapporto rischio/rendimento sui mercati?\n\nVotate qui sotto per confrontarvi con la community! 👇"
     },
     {
         "id": "pltr_conviction",
@@ -307,7 +307,7 @@ POLL_TEMPLATES = [
             "SX7PEX.DE",
             "2318.HK"
         ],
-        "message": "🗳️ SONDAGGIO BANCHE EUROPEE: REDDITIVITÀ E REMUNERAZIONE DEGLI AZIONISTI\n\nCon tassi BCE stabilizzati in territorio positivo (~2,50%), solidi coefficienti patrimoniali CET1 e piani miliardari di dividendi e buyback, il settore bancario europeo $SX7PEX.DE mantiene multipli ancora contenuti.\n\nQual è la vostra aspettativa sul comparto bancario per i prossimi mesi?\n\nVotate qui sotto! 👇"
+        "message": "🗳️ SONDAGGIO BANCHE EUROPEE: REDDITIVITÀ E REMUNERAZIONE DEGLI AZIONISTI\n\nCon tassi BCE normalizzati in territorio positivo, solidi coefficienti patrimoniali CET1 e piani miliardari di dividendi e buyback, il settore bancario europeo $SX7PEX.DE mantiene multipli ancora contenuti.\n\nQual è la vostra aspettativa sul comparto bancario per i prossimi mesi?\n\nVotate qui sotto! 👇"
     },
     {
         "id": "healthcare_biopharma_defensive",
@@ -331,7 +331,7 @@ POLL_TEMPLATES = [
         "id": "copytrading_portfolio_secrets",
         "title": "Investimenti a lungo termine: Qual è il fattore più determinante? 🏆",
         "options": [
-            "Zero leva, Risk Score 3/10",
+            "Zero leva & Risk Score basso",
             "Diversificazione globale",
             "Pazienza e Buy & Hold",
             "Reinvestimento dividendi"
@@ -342,7 +342,7 @@ POLL_TEMPLATES = [
             "PPFB.DE",
             "SX7PEX.DE"
         ],
-        "message": "🗳️ SONDAGGIO STRATEGIA: I PILASTRI DEL NOSTRO SUCCESSO (+200% DAL 2020)\n\nGenerare rendimento composto costante riducendo i drawdown richiede metodo: niente leva finanziaria, Risk Score controllato 3/10 e diversificazione tra leader AI come $PLTR e $NVDA, flussi di cassa su $SX7PEX.DE e Oro fisico $PPFB.DE.\n\nSecondo la vostra esperienza, qual è l'elemento più cruciale per investire con successo?\n\nVotate e raccontateci il vostro approccio! 👇"
+        "message": "🗳️ SONDAGGIO STRATEGIA: I PILASTRI DEL LUNGO PERIODO\n\nGenerare rendimento composto costante riducendo i drawdown richiede metodo: niente leva finanziaria, Risk Score contenuto e diversificazione tra leader AI come $PLTR e $NVDA, flussi di cassa su $SX7PEX.DE e Oro fisico $PPFB.DE.\n\nSecondo la vostra esperienza, qual è l'elemento più cruciale per investire con successo?\n\nVotate e raccontateci il vostro approccio! 👇"
     },
     {
         "id": "fintech_digital_assets_future",

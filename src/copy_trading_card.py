@@ -180,14 +180,15 @@ def _draw_footer(base: Image.Image, footer_y: int = 612, lang: str = "it"):
 # ══════════════════════════════════════════════════════════════════════════
 
 def generate_copy_dashboard_card(
-    copiers_count: int = 36,
-    risk_score: int = 3,
+    copiers_count: int = 37,
+    risk_score: int = 4,
     win_rate: float = 67.6,
-    historical_return: str = "+200%",
+    historical_return: str = "+168%",
     highlight_badge: Optional[str] = None,
     subtitle: Optional[str] = None,
     output_path: str = "output/copy_trading_card.png",
     lang: str = "it",
+    cagr_str: str = "~15% CAGR",
 ) -> str:
     """Generate Style 1: Dashboard with 2 Hero Stats and 4 Key Pillars."""
     if not PIL_AVAILABLE:
@@ -239,7 +240,7 @@ def generate_copy_dashboard_card(
         r_sub1 = "• 100% real underlying stocks & physical ETFs, no leverage."
         r_sub2 = "• Capital preservation & strict drawdown control."
         kpis = [
-            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": "Cumulative gain since 2020 (~18% CAGR)"},
+            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": f"Cumulative gain since 2020 ({cagr_str})"},
             {"num": f"{win_rate:.1f}%", "num_color": C_CYAN, "title": "WIN RATIO", "desc": "Profitable closed positions ratio"},
             {"num": "100%", "num_color": C_GOLD, "title": "SKIN IN GAME", "desc": "Investing my personal capital in exact parity"},
             {"num": "$200", "num_color": C_WHITE, "title": "MIN COPY", "desc": "$500+ recommended for full parity"},
@@ -257,7 +258,7 @@ def generate_copy_dashboard_card(
         r_sub1 = "• 100% azioni reali ed ETF fisici, zero leva finanziaria."
         r_sub2 = "• Protezione del capitale e controllo rigoroso della volatilità."
         kpis = [
-            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": "Rendimento totale dal 2020 (~18% CAGR annuo)"},
+            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": f"Rendimento totale dal 2020 ({cagr_str} annuo)"},
             {"num": f"{win_rate:.1f}%", "num_color": C_CYAN, "title": "WIN RATIO", "desc": "Percentuale posizioni chiuse in profitto"},
             {"num": "100%", "num_color": C_GOLD, "title": "ALLINEAMENTO", "desc": "Investo il mio capitale nelle stesse quote"},
             {"num": "$200", "num_color": C_WHITE, "title": "MINIMO COPIA", "desc": "Consigliati $500+ per replica completa"},
@@ -360,12 +361,13 @@ def generate_copy_dashboard_card(
 # ══════════════════════════════════════════════════════════════════════════
 
 def generate_copy_profit_focus_card(
-    copiers_count: int = 36,
-    risk_score: int = 3,
+    copiers_count: int = 37,
+    risk_score: int = 4,
     win_rate: float = 67.6,
-    historical_return: str = "+200%",
+    historical_return: str = "+168%",
     output_path: str = "output/copy_trading_card_profit.png",
     lang: str = "it",
+    cagr_str: str = "~15% CAGR",
 ) -> str:
     """Generate Style 2: High impact 100% Copiatori in profitto focus card."""
     """Generate Style 2: High impact disciplined growth and zero leverage card."""
@@ -419,7 +421,7 @@ def generate_copy_profit_focus_card(
         badge_hero = "DISCIPLINED INVESTMENT STRATEGY"
         mega_title = "STEADY GROWTH & ZERO LEVERAGE"
         mega_desc1 = f"• A community of {copiers_count} active investors replicating a globally diversified portfolio."
-        mega_desc2 = "• 100% real stocks and physical ETFs, zero leveraged CFDs, disciplined risk control (Risk 3/10)."
+        mega_desc2 = f"• 100% real stocks and physical ETFs, zero leveraged CFDs, disciplined risk control (Risk {risk_score}/10)."
         cols = [
             {
                 "badge": "COMMUNITY TRUST",
@@ -444,7 +446,7 @@ def generate_copy_profit_focus_card(
                 "val": f"{historical_return} Since 2020",
                 "val_color": C_GOLD,
                 "title": f"Win Rate {win_rate:.1f}%",
-                "d1": "~18% annual compound CAGR.",
+                "d1": f"{cagr_str} annual compound growth.",
                 "d2": "Over 8 years investing on eToro.",
                 "d3": "Personal capital fully aligned.",
             },
@@ -457,7 +459,7 @@ def generate_copy_profit_focus_card(
         badge_hero = "APPROCCIO DISCIPLINATO ETORO"
         mega_title = "CRESCITA COSTANTE & ZERO LEVA"
         mega_desc1 = f"• Una community di {copiers_count} investitori che replicano un portafoglio diversificato globale."
-        mega_desc2 = "• 100% azioni reali ed ETF fisici, zero derivati a leva e controllo rigoroso del rischio (Risk 3/10)."
+        mega_desc2 = f"• 100% azioni reali ed ETF fisici, zero derivati a leva e controllo rigoroso del rischio (Risk {risk_score}/10)."
         cols = [
             {
                 "badge": "FIDUCIA COMMUNITY",
@@ -482,7 +484,7 @@ def generate_copy_profit_focus_card(
                 "val": f"{historical_return} dal 2020",
                 "val_color": C_GOLD,
                 "title": f"Win Rate {win_rate:.1f}%",
-                "d1": "~18% CAGR annuo composto.",
+                "d1": f"{cagr_str} annuo composto.",
                 "d2": "Oltre 8 anni di presenza su eToro.",
                 "d3": "Investo il mio capitale personale.",
             },
@@ -529,10 +531,10 @@ def generate_copy_profit_focus_card(
 # ══════════════════════════════════════════════════════════════════════════
 
 def generate_copy_steps_card(
-    copiers_count: int = 36,
-    risk_score: int = 3,
+    copiers_count: int = 37,
+    risk_score: int = 4,
     win_rate: float = 67.6,
-    historical_return: str = "+200%",
+    historical_return: str = "+168%",
     output_path: str = "output/copy_trading_card_steps.png",
     lang: str = "it",
 ) -> str:

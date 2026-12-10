@@ -34,35 +34,50 @@ from cross_link_scheduler import AI_TECH_PROFILES, DEFENSIVE_VALUE_PROFILES, ETF
 
 
 def get_copier_stats_text() -> str:
-    """Fetch live certified trader rankings and format a transparency snippet."""
+    """Fetch live certified trader rankings and cumulative return and format a transparency snippet."""
+    gain_pct_str = "+168%"
+    cagr_pct_str = "~15% CAGR"
+    risk = 4
+    win_ratio = 67.6
+    copiers = 37
+
     try:
         rankings = etoro_client.fetch_trader_rankings(period="CurrYear")
         if rankings:
-            risk = rankings.get("riskScore", 3)
-            win_ratio = rankings.get("winRatio", 67.6)
-            copiers = rankings.get("copiers", 36)
-            trades = rankings.get("trades", 216)
+            risk = rankings.get("riskScore", risk)
+            win_ratio = rankings.get("winRatio", win_ratio)
+            copiers = rankings.get("copiers", copiers)
+        try:
+            from twitter_sender import compute_copy_strategy_metrics
+            g_str, c_str, r_int = compute_copy_strategy_metrics(rankings_data=rankings)
+            gain_pct_str = g_str or gain_pct_str
+            cagr_pct_str = c_str or cagr_pct_str
+            if not rankings and r_int:
+                risk = r_int
+        except Exception:
+            pass
+        if rankings:
             return (
                 f"📌 <b>TRASPARENZA & GESTIONE DEL RISCHIO (Dati Ufficiali eToro)</b>\n\n"
                 f"Per chi sta valutando di copiare questo portafoglio o di inserirlo come pilastro a medio/lungo termine:\n"
-                f"• <b>Risk Score</b>: {risk}/10 (profilo conservativo/moderato)\n"
+                f"• <b>Risk Score</b>: {risk}/10 (profilo contenuto e disciplinato)\n"
                 f"• <b>Leva finanziaria</b>: 0% (solo azioni reali ed ETF fisici, zero strumenti a leva)\n"
                 f"• <b>Win Ratio posizioni</b>: {win_ratio:.1f}%\n"
-                f"• <b>Performance storica</b>: +200% dal cambio di strategia (2020), ~18% CAGR annuo composto\n"
+                f"• <b>Performance storica</b>: {gain_pct_str} dal cambio di strategia (2020), {cagr_pct_str} annuo composto\n"
                 f"• <b>Copiers attivi</b>: {copiers} investitori\n\n"
                 f"👉 Copia automatica disponibile a partire da $200 (consigliati $500+ per replicare tutte le posizioni in proporzione esatta)."
             )
     except Exception as e:
         print(f"⚠️ Error fetching live trader rankings: {e}")
 
-    # Fallback to verified baseline stats
+    # Fallback to current baseline stats
     return (
         "📌 <b>TRASPARENZA & GESTIONE DEL RISCHIO</b>\n\n"
         "Per chi sta valutando di copiare questo portafoglio o di inserirlo come pilastro a medio/lungo termine:\n"
-        "• <b>Risk Score</b>: 3/10 (profilo conservativo/moderato)\n"
+        f"• <b>Risk Score</b>: {risk}/10 (profilo contenuto e disciplinato)\n"
         "• <b>Leva finanziaria</b>: 0% (solo azioni ed ETF reali, zero leva)\n"
-        "• <b>Win Ratio posizioni</b>: >67%\n"
-        "• <b>Performance storica</b>: +200% dal cambio di strategia (2020), ~18% CAGR annuo composto\n"
+        f"• <b>Win Ratio posizioni</b>: {win_ratio:.1f}%\n"
+        f"• <b>Performance storica</b>: {gain_pct_str} dal cambio di strategia (2020), {cagr_pct_str} annuo composto\n"
         "• <b>Diversificazione</b>: 3 continenti (USA, Europa, Asia) su megatrend AI, Difensivi ed Energia\n\n"
         "👉 Copia automatica attiva da $200 senza alcuna commissione di gestione."
     )
@@ -118,7 +133,7 @@ def build_wave2_followup_comments(
     # Comment 2: Community Question & Open Debate
     c2 = (
         f"💬 <b>DIBATTITO CON LA COMMUNITY</b>\n\n"
-        f"{profile.get('question', f'Qual è la vostra visione su ${primary_ticker} per la seconda metà dell anno?')}\n\n"
+        f"{profile.get('question', f'Qual è la vostra visione su ${primary_ticker} per i prossimi mesi?')}\n\n"
         f"👇 Scrivete la vostra opinione o i vostri target di prezzo nei commenti qui sotto!"
     )
     comments.append({

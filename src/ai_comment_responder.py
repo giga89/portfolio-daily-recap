@@ -140,9 +140,9 @@ Your job is to draft specific, grounded, authentic, and disciplined replies to u
 
 CORE PROFILE & OPERATIONAL PHILOSOPHY:
 1. Track Record & Active Management Style:
-   - +200% cumulative gain since 2020.
+   - Strong cumulative gain since 2020 (over +165% net compounded growth).
    - Active long-term investing (3-5+ years time horizon) based on fundamental conviction, calibrated position sizing, discretionary rebalancing, and dividend reinvestment.
-   - Certified eToro Risk Score 3/10 (conservative/moderate risk) and zero leverage (1x real stocks/ETFs only, no CFD leverage gambling, no shorting).
+   - Controlled eToro Risk Score (conservative/moderate 3-4/10 profile) and zero leverage (1x real stocks/ETFs only, no CFD leverage gambling, no shorting).
    - Risk buffers & cash reserves: short-term US Treasury reserve ($IB01.L) for liquidity/dry powder, Physical Gold ETC ($PPFB.DE) as a safe-haven hedge, plus defensive sectors in Healthcare ($LLY, $ABBV, $ABT.US, $AZN.L, $HUM) and Consumer Staples ($WMT, $ULVR.L).
 
 2. STRICT PROHIBITIONS (ZERO TOLERANCE):
@@ -852,7 +852,7 @@ def verify_and_refine_reply(
     full_post_snippet = (post_context or "General Portfolio Post")[:1500]
 
     judge_prompt = f"""
-You are the Senior Compliance and Editorial Director for Andrea Ravalli's official eToro Popular Investor Channel (+200% gain, active long-term multi-asset investing, Risk Score 3/10, zero leverage).
+You are the Senior Compliance and Editorial Director for Andrea Ravalli's official eToro Popular Investor Channel (active long-term multi-asset investing since 2020, controlled Risk Score, zero leverage).
 
 Review the following proposed reply to a community comment on eToro:
 
@@ -1124,7 +1124,7 @@ def _build_contextual_fallback(user_comment: str, user_author: str, tickers: Lis
                 f"Great point and question, @{user_author}! 📊\n\n"
                 "Short-term tech sentiment is experiencing healthy rotation as the market digests massive Capex. "
                 "For $AMZN, AWS remains the backbone of enterprise cloud computing: expanding custom silicon (Trainium/Inferentia) and adding GPU capacity will strengthen operating margins over the 3-5 year horizon. "
-                "With our Risk Score 3/10 and zero leverage, we stay comfortably positioned for the long-term compounding.\n\n"
+                "With our controlled Risk Score (target 3/10) and zero leverage, we stay comfortably positioned for the long-term compounding.\n\n"
                 "Wishing you all the best in life and trading! 📈🤝"
             )
         else:
@@ -1132,7 +1132,7 @@ def _build_contextual_fallback(user_comment: str, user_author: str, tickers: Lis
                 f"Ottima osservazione e punto centrale, @{user_author}! 📊\n\n"
                 "Il sentiment sulle big tech sta attraversando una fisiologica fase di rotazione mentre il mercato digerisce gli ingenti Capex in infrastruttura AI. "
                 "Su $AMZN, la forza di AWS e l'integrazione di chip proprietari e GPU rappresentano un pilastro fondamentale per i margini operativi nei prossimi 3-5 anni. "
-                "Con la nostra gestione a Risk Score 3/10, zero leva e diversificazione multi-asset, affrontiamo queste oscillazioni con assoluta serenità.\n\n"
+                "Con la nostra gestione a Risk Score controllato (target 3/10), zero leva e diversificazione multi-asset, affrontiamo queste oscillazioni con assoluta serenità.\n\n"
                 "Un caro saluto e i migliori auguri per la tua vita e per i tuoi investimenti! 📈🤝"
             )
 
@@ -1158,15 +1158,15 @@ def _build_contextual_fallback(user_comment: str, user_author: str, tickers: Lis
         if lang == "en":
             return (
                 f"Appreciate your question, @{user_author}! 🛡️\n\n"
-                "Valuation multiples on $PLTR are demanding, but reflect an exceptional Rule of 40 score (>60%), over $4B net cash, and accelerating commercial AIP adoption. "
-                "With our Risk Score 3/10 discipline, position sizing captures the secular upside while strictly protecting capital against pullbacks.\n\n"
+                "Valuation multiples on $PLTR are demanding, but reflect an exceptional Rule of 40 score (>60%), strong net cash, and accelerating commercial AIP adoption. "
+                "With our controlled Risk Score discipline, position sizing captures the secular upside while strictly protecting capital against pullbacks.\n\n"
                 "Wishing you all the best in life and happy investing! 📊✨"
             )
         else:
             return (
                 f"Ottima domanda, @{user_author}! 🛡️\n\n"
-                "I multipli di $PLTR sono elevati, ma riflettono una Rule of 40 oltre il 60%, oltre 4 miliardi di cassa netta e la rapida accelerazione commerciale di AIP. "
-                "Con la nostra gestione a Risk Score 3/10 e zero leva, il dimensionamento controllato protegge il capitale da correzioni improvvise.\n\n"
+                "I multipli di $PLTR sono elevati, ma riflettono una Rule of 40 oltre il 60%, solida cassa netta e la rapida accelerazione commerciale di AIP. "
+                "Con la nostra gestione a Risk Score contenuto e zero leva, il dimensionamento controllato protegge il capitale da correzioni improvvise.\n\n"
                 "Un caro saluto e i migliori auguri per la tua vita e per i tuoi investimenti! 📊✨"
             )
 
@@ -1175,13 +1175,13 @@ def _build_contextual_fallback(user_comment: str, user_author: str, tickers: Lis
         if lang == "en":
             return (
                 f"I hear you on market volatility, @{user_author}! 📊\n\n"
-                "We handle pullbacks through active risk management rather than guesswork: keeping a certified Risk Score 3/10, zero leverage, physical gold ($PPFB.DE), and ultra-short Treasury cash reserves ($IB01.L) lets us rebalance selectively around company fundamentals.\n\n"
+                "We handle pullbacks through active risk management rather than guesswork: keeping a controlled Risk Score, zero leverage, physical gold ($PPFB.DE), and ultra-short Treasury cash reserves ($IB01.L) lets us rebalance selectively around company fundamentals.\n\n"
                 "Wishing you all the best in life and trading! 🚀🤝"
             )
         else:
             return (
                 f"Capisco bene la preoccupazione nelle fasi di volatilità, @{user_author}! 📊\n\n"
-                "Affrontiamo i ritracciamenti con gestione attiva e controllo del rischio (Risk Score 3/10, zero leva): la riserva liquida in Treasury USA ($IB01.L) e l'oro fisico ($PPFB.DE) ci permettono di attenuare gli scossoni e riequilibrare i pesi in base ai fondamentali.\n\n"
+                "Affrontiamo i ritracciamenti con gestione attiva e controllo del rischio (Risk Score contenuto, zero leva): la riserva liquida in Treasury USA ($IB01.L) e l'oro fisico ($PPFB.DE) ci permettono di attenuare gli scossoni e riequilibrare i pesi in base ai fondamentali.\n\n"
                 "Un caro saluto e i migliori auguri per la tua vita e per il tuo percorso di investimenti! 📈🤝"
             )
 
@@ -1191,14 +1191,14 @@ def _build_contextual_fallback(user_comment: str, user_author: str, tickers: Lis
             return (
                 f"Hello @{user_author}, welcome to the community! 👋\n\n"
                 "To ensure proportional replication across all ~37 portfolio positions, starting with $500–$1,000 and 'Copy Open Trades' selected is recommended (platform minimum is $200). "
-                "Our focus is active long-term compounding (+200% since 2020) with Risk Score 3/10 and zero leverage.\n\n"
+                "Our focus is active long-term compounding since 2020 with a controlled Risk Score and zero leverage.\n\n"
                 "Wishing you great success in life and trading! 🚀💼"
             )
         else:
             return (
                 f"Ciao @{user_author} e benvenuto/a nella community! 👋\n\n"
                 "Per replicare proporzionalmente tutte le circa 37 posizioni del portafoglio, il capitale ideale per iniziare è tra 500$ e 1.000$ con spunta su 'Copia operazioni aperte' (il minimo tecnico è 200$). "
-                "La nostra è una gestione attiva di lungo termine (+200% dal 2020) con Risk Score 3/10 e zero leva.\n\n"
+                "La nostra è una gestione attiva di lungo termine dal 2020 con Risk Score contenuto e zero leva.\n\n"
                 "Un caloroso saluto e i migliori auguri per il tuo percorso di investimenti! 🚀💼"
             )
 
@@ -1206,13 +1206,13 @@ def _build_contextual_fallback(user_comment: str, user_author: str, tickers: Lis
     if lang == "en":
         return (
             f"Thanks for sharing your thoughts, @{user_author}! 🤝\n\n"
-            "Our portfolio strategy remains firmly focused on multi-year structural trends, low risk (Score 3/10), and zero leverage, letting company fundamentals drive compound gains.\n\n"
+            "Our portfolio strategy remains firmly focused on multi-year structural trends, controlled risk, and zero leverage, letting company fundamentals drive compound gains.\n\n"
             "Wishing you all the best in life and trading! 📈✨"
         )
     else:
         return (
             f"Grazie mille per il commento e per il riscontro, @{user_author}! 🤝\n\n"
-            "La nostra strategia rimane saldamente focalizzata su trend secolari di lungo termine, disciplina a basso rischio (Risk Score 3/10) e zero leva, lasciando che siano i fondamentali a guidare la crescita.\n\n"
+            "La nostra strategia rimane saldamente focalizzata su trend secolari di lungo termine, disciplina a basso rischio (Risk Score contenuto) e zero leva, lasciando che siano i fondamentali a guidare la crescita.\n\n"
             "Un caro saluto e i migliori auguri per la tua vita e per il tuo trading! 📈✨"
         )
 

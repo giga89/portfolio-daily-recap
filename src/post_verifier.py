@@ -2175,6 +2175,7 @@ def verify_and_clean_post(
     benchmark_daily: Optional[Dict[str, float]] = None,
     stock_data: Optional[Dict[str, Any]] = None,
     preferred_tags: Optional[List[str]] = None,
+    live_news_context: Optional[str] = None,
 ) -> Tuple[bool, str, Dict[str, Any]]:
     """
     Complete pre-publication verification pipeline.
@@ -2246,12 +2247,14 @@ def verify_and_clean_post(
                     portfolio_metadata_summary=meta_str,
                     benchmark_daily_data=benchmark_daily,
                     stock_data=stock_data,
+                    live_news_context=live_news_context,
                 )
             else:
                 ext_audit = run_independent_fact_check(
                     text=cleaned_text,
                     session_name=session_name,
                     portfolio_metadata_summary=meta_str,
+                    live_news_context=live_news_context,
                     benchmark_daily_data=benchmark_daily,
                     stock_data=stock_data,
                 )
@@ -2395,7 +2398,7 @@ def audit_comment_with_ai_reviewer(
     else:
         user_context_info = 'N/A (Commento autonomo su catalyst o notizia)'
 
-    prompt = f"""Sei il Lead Compliance and Fact-Checking Auditor per il canale eToro di Andrea Ravalli (+200%, Risk 3/10, multi-asset, zero leva).
+    prompt = f"""Sei il Lead Compliance and Fact-Checking Auditor per il canale eToro di Andrea Ravalli (portafoglio multi-asset attivo dal 2020, Risk Score contenuto, zero leva).
 Verifica con la massima severità la seguente RISPOSTA / COMMENTO per la community prima della pubblicazione:
 
 CONTESTO UTENTE / DOMANDA ORIGINALE:

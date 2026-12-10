@@ -278,7 +278,7 @@ def compute_copy_strategy_metrics(
     """
     total_return = None
     cagr = None
-    risk_score = 3
+    risk_score = 4
 
     # 1. Try from gain_history (most accurate compound series from 2020)
     if gain_history:
@@ -386,9 +386,9 @@ def compute_copy_strategy_metrics(
 
     # 6. Final safety fallbacks (verified historical baseline)
     if total_return is None:
-        total_return = 195.0
+        total_return = 168.0
     if cagr is None:
-        cagr = 17.0
+        cagr = 15.0
 
     sign = "+" if total_return >= 0 else ""
     gain_pct_str = f"{sign}{total_return:.0f}%"

@@ -1329,6 +1329,7 @@ def run_micro_topic_consensus_fact_check(
     portfolio_metadata_summary: str = "",
     benchmark_daily_data: Optional[Dict[str, float]] = None,
     stock_data: Optional[Dict[str, Any]] = None,
+    live_news_context: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     """
     Modular fact-checking architecture:
@@ -1346,6 +1347,7 @@ def run_micro_topic_consensus_fact_check(
             text=text,
             session_name=session_name,
             portfolio_metadata_summary=portfolio_metadata_summary,
+            live_news_context=live_news_context,
             benchmark_daily_data=benchmark_daily_data,
             stock_data=stock_data,
         )
@@ -1356,20 +1358,24 @@ def run_micro_topic_consensus_fact_check(
     if benchmark_daily_data is None:
         benchmark_daily_data = temporal_ctx.get("benchmark_data_raw")
 
-    # Fetch live ground truth news from Tavily once for all micro-topics
-    live_news_context = ""
-    try:
-        if is_tavily_available and is_tavily_available() and get_live_market_news_context:
-            cashtags = re.findall(r'\$([A-Za-z0-9\-\.]+)', text)
-            live_news_context = get_live_market_news_context(
-                session_name=session_name,
-                tickers=cashtags,
-                max_results=4,
-            )
-            if live_news_context:
-                print(f"   🌐 Tavily: Fonti live certificate caricate per l'audit modulare ({len(live_news_context)} caratteri).")
-    except Exception as t_err:
-        print(f"   ℹ️ Tavily grounding note: {t_err}")
+    # Reuse live_news_context from generator when supplied (cuts Tavily calls in half);
+    # otherwise fetch live ground truth news from Tavily once for all micro-topics.
+    if not live_news_context:
+        live_news_context = ""
+        try:
+            if is_tavily_available and is_tavily_available() and get_live_market_news_context:
+                cashtags = re.findall(r'\$([A-Za-z0-9\-\.]+)', text)
+                live_news_context = get_live_market_news_context(
+                    session_name=session_name,
+                    tickers=cashtags,
+                    max_results=4,
+                )
+                if live_news_context:
+                    print(f"   🌐 Tavily: Fonti live certificate caricate per l'audit modulare ({len(live_news_context)} caratteri).")
+        except Exception as t_err:
+            print(f"   ℹ️ Tavily grounding note: {t_err}")
+    else:
+        print(f"   🌐 Riutilizzo contesto live verificato dal generatore per l'audit modulare ({len(live_news_context)} caratteri).")
 
     # Run consensus audits concurrently across micro-topics (with max_workers=2 to avoid 429 bursts)
     from concurrent.futures import ThreadPoolExecutor

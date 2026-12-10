@@ -194,10 +194,20 @@ def build_bluesky_thread(
 
     date_str = datetime.now().strftime("%d %b %Y")
 
+    # Resolve live cumulative return since 2020 dynamically
+    gain_pct_str = "+168%"
+    try:
+        from twitter_sender import compute_copy_strategy_metrics
+        g_str, _, _ = compute_copy_strategy_metrics()
+        if g_str:
+            gain_pct_str = g_str
+    except Exception:
+        pass
+
     # ── Post 1: Hook & Discussion for FinSky ────────────────────────
     lines = [
         f"🌆 US Market Close · {date_str}",
-        f"{p_emoji} Portfolio: {portfolio_daily:+.2f}% (+200% since 2020)",
+        f"{p_emoji} Portfolio: {portfolio_daily:+.2f}% ({gain_pct_str} since 2020)",
         "",
     ]
     if top_performers:
@@ -208,7 +218,15 @@ def build_bluesky_thread(
         lines.append("📈 Movers: " + " · ".join(movers))
         lines.append("")
 
-    lines.append("💬 What's your highest conviction tech or energy play for 2026?")
+    closing_questions = [
+        "💬 Which sector led your watchlist in today's session?",
+        "💬 Are you adding to AI, semis, or defensives after today's close?",
+        "💬 What's your highest-conviction long-term holding right now?",
+        "💬 How are you balancing growth and defensive assets this week?",
+        "💬 Which mover surprised you most in today's US session?",
+    ]
+    q_idx = datetime.utcnow().timetuple().tm_yday % len(closing_questions)
+    lines.append(closing_questions[q_idx])
     lines.append("#FinSky #Investing #Stocks #AI #Portfolio")
     post1 = "\n".join(lines)[:300]
 

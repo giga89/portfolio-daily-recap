@@ -61,6 +61,14 @@ except ImportError:
 
 
 try:
+    from tavily_search import score_fresh_news_article
+except ImportError:
+    try:
+        from src.tavily_search import score_fresh_news_article
+    except ImportError:
+        score_fresh_news_article = None
+
+try:
     from ai_model_cascade import COMMENT_GEMINI_MODELS, DEFAULT_GEMINI_MODELS, build_http_options, build_thinking_config
 except ImportError:
     try:
@@ -176,6 +184,21 @@ def fetch_recent_stock_news(ticker: str, company_name: str, max_items: int = 5) 
                 if not title:
                     continue
 
+                if score_fresh_news_article is not None:
+                    is_fresh, _, _ = score_fresh_news_article(
+                        clean_ticker,
+                        {
+                            'title': title,
+                            'url': link,
+                            'pub_date': pub_date,
+                            'description': desc_clean,
+                        },
+                        max_age_hours=36.0,
+                        require_fresh=True,
+                    )
+                    if not is_fresh:
+                        continue
+
                 if is_catalyst_headline(title, desc_clean):
                     n_hash = compute_news_hash(clean_ticker, title)
                     news_items.append({
@@ -210,9 +233,8 @@ def generate_catalyst_comment_text(
 
     fallback_text = (
         f"⚡ UPDATE ${ticker} ({company_name}) 📰\n\n"
-        f"• Notizia: {title}\n"
-        f"• Impatto per il nostro portafoglio: Questo catalyst conferma la solidità della tesi di crescita "
-        f"e la capacità dell'azienda di consolidare la propria leadership di mercato nel medio/lungo termine.\n\n"
+        f"• Notizia del giorno: {title}\n"
+        f"• Lettura operativa: seguiamo da vicino l'evoluzione di questo sviluppo e i possibili riflessi sui prossimi trimestri.\n\n"
         f"💬 Come valutate questa novità per ${ticker}? Lasciate un commento qui sotto! 👇"
     )
 

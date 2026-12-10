@@ -255,21 +255,20 @@ def _select_tags_for_rotation(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, al
         return all_tags[:max_tags]
 
 
-def _select_rotation_favorites_and_niche(allowed_tickers, excluded_tags=None, count_favorites=2, count_niche=1):
+def _get_ordered_rotation_pools(allowed_tickers, excluded_tags=None, min_favorites_split=2):
     """
-    Selects `count_favorites` from community favorites (top 50% engagement score)
-    and `count_niche` from niche holdings for a specific regional ticker pool.
-    Takes rotation history into account so all assets cycle through.
+    Returns (ordered_high, ordered_niche) lists sorted by recency & community engagement.
     """
     engagement_scores = _get_ticker_engagement_scores()
-    
+
     if allowed_tickers:
-        all_tags = [t for t in _get_all_portfolio_tags() if t in allowed_tickers or t.replace('.', '') in [a.replace('.', '') for a in allowed_tickers]]
+        allowed_norm = {a.replace('.', '').upper() for a in allowed_tickers}
+        all_tags = [t for t in _get_all_portfolio_tags() if t in allowed_tickers or t.replace('.', '').upper() in allowed_norm]
     else:
         all_tags = _get_all_portfolio_tags()
 
     if excluded_tags:
-        excluded_norm = [t.replace('.', '').upper() for t in excluded_tags]
+        excluded_norm = {t.replace('.', '').upper() for t in excluded_tags}
         all_tags = [t for t in all_tags if t.replace('.', '').upper() not in excluded_norm]
 
     try:
@@ -281,21 +280,35 @@ def _select_rotation_favorites_and_niche(allowed_tickers, excluded_tags=None, co
     sorted_by_engagement = sorted(
         all_tags,
         key=lambda tag: engagement_scores.get(tag.replace('.', '').upper(), 0.0),
-        reverse=True
+        reverse=True,
     )
 
-    split_idx = max(count_favorites, len(sorted_by_engagement) // 2) if len(sorted_by_engagement) >= 4 else len(sorted_by_engagement)
+    split_idx = max(min_favorites_split, len(sorted_by_engagement) // 2) if len(sorted_by_engagement) >= 4 else len(sorted_by_engagement)
     high_pool = sorted_by_engagement[:split_idx]
     niche_pool = sorted_by_engagement[split_idx:] if len(sorted_by_engagement) > split_idx else []
 
     ordered_high = _sort_by_recency_and_engagement(high_pool, used_tags, engagement_scores, prefer_engagement=True)
-    selected_favorites = ordered_high[:count_favorites]
-
-    candidates_niche = [t for t in niche_pool if t not in selected_favorites]
-    if not candidates_niche:
-        candidates_niche = [t for t in all_tags if t not in selected_favorites]
+    candidates_niche = list(niche_pool) if niche_pool else list(all_tags)
     ordered_niche = _sort_by_recency_and_engagement(candidates_niche, used_tags, engagement_scores, prefer_engagement=False)
-    selected_niche = ordered_niche[:count_niche]
+    return ordered_high, ordered_niche
+
+
+def _select_rotation_favorites_and_niche(allowed_tickers, excluded_tags=None, count_favorites=2, count_niche=1):
+    """
+    Selects `count_favorites` from community favorites (top 50% engagement score)
+    and `count_niche` from niche holdings for a specific regional ticker pool.
+    Takes rotation history into account so all assets cycle through.
+    """
+    ordered_high, ordered_niche = _get_ordered_rotation_pools(
+        allowed_tickers,
+        excluded_tags=excluded_tags,
+        min_favorites_split=count_favorites,
+    )
+    selected_favorites = ordered_high[:count_favorites]
+    filtered_niche = [t for t in ordered_niche if t not in selected_favorites]
+    if not filtered_niche:
+        filtered_niche = [t for t in ordered_high if t not in selected_favorites]
+    selected_niche = filtered_niche[:count_niche]
 
     return selected_favorites, selected_niche
 
@@ -378,62 +391,104 @@ def _get_top_gainers_with_news(
         candidates.sort(key=lambda x: x['daily_change'], reverse=True)
 
     verified_gainers = []
-    
+    fallback_48h_gainers = []
+
     try:
-        from tavily_search import search_tavily, TICKER_NAME_MAP, is_tavily_available
+        from tavily_search import (
+            search_tavily,
+            TICKER_NAME_MAP,
+            ETF_SECTOR_NEWS_QUERIES,
+            is_tavily_available,
+            fetch_fresh_google_news_for_ticker,
+            filter_and_rank_news_results,
+        )
         tavily_ok = is_tavily_available()
+        news_helpers_ok = True
     except ImportError:
         tavily_ok = False
+        news_helpers_ok = False
 
     for cand in candidates[:max_check]:
         sym = cand['ticker']
         clean_sym = sym.replace('$', '').strip().split('.')[0].upper()
         comp_name = cand.get('company_name') or sym
-        meta = PORTFOLIO_ASSETS_METADATA.get(sym) or PORTFOLIO_ASSETS_METADATA.get(clean_sym)
-        
-        has_news = False
-        news_snippet = ""
-        
-        if tavily_ok:
-            try:
-                search_term = TICKER_NAME_MAP.get(clean_sym, comp_name)
-                query = f"{search_term} stock latest news catalyst today"
-                results = search_tavily(query=query, topic="news", days=2, max_results=3)
-                if results:
-                    best_r = results[0]
-                    content = best_r.get("content", "").strip().replace("\n", " ")
-                    title = best_r.get("title", "")
-                    pub_date = best_r.get("published_date", "")[:10]  # YYYY-MM-DD
-                    if len(content) > 30:
-                        has_news = True
-                        date_tag = f" [Fonte: {pub_date}]" if pub_date else ""
-                        news_snippet = f"Notizia reale{date_tag}: {title}. Sintesi: {content[:250]}"
-            except Exception as e:
-                print(f"   ⚠️ Tavily check error for {sym}: {e}")
-        
-        if not has_news and meta and meta.get("upside_catalysts"):
-            cats = meta.get("upside_catalysts", [])
-            if cats:
-                has_news = True
-                news_snippet = f"Catalizzatore industriale: {'; '.join(cats[:2])}"
 
-        if has_news:
-            cand['news_snippet'] = news_snippet
+        fresh_articles = []
+        fallback_articles = []
+
+        if news_helpers_ok:
+            # 1. Free fresh screening via Google News RSS (0 Tavily credits)
+            rss_hits = fetch_fresh_google_news_for_ticker(
+                sym,
+                company_name=comp_name,
+                max_age_hours=48.0,
+                max_results=3,
+            )
+            fresh_articles = [a for a in rss_hits if (a.get('age_hours') is not None and a['age_hours'] <= 36.0)]
+            if not fresh_articles and rss_hits:
+                fallback_articles = rss_hits
+
+            # 2. Enrich or check Tavily (strictly filtered for freshness, relevance, anti-noise)
+            if tavily_ok and (not fresh_articles or len(fresh_articles[0].get('content', '')) < 80):
+                try:
+                    if clean_sym in ETF_SECTOR_NEWS_QUERIES:
+                        query = ETF_SECTOR_NEWS_QUERIES[clean_sym]
+                    else:
+                        search_term = TICKER_NAME_MAP.get(clean_sym, comp_name)
+                        query = f"{search_term} stock latest news catalyst today"
+                    raw_res = search_tavily(query=query, topic="news", days=2, max_results=3)
+                    t_fresh_36 = filter_and_rank_news_results(sym, raw_res, max_age_hours=36.0)
+                    t_fresh_48 = filter_and_rank_news_results(sym, raw_res, max_age_hours=48.0) if not t_fresh_36 else t_fresh_36
+                    if t_fresh_36:
+                        fresh_articles = t_fresh_36 + [a for a in fresh_articles if a.get('title') != t_fresh_36[0].get('title')]
+                    elif t_fresh_48 and not fallback_articles:
+                        fallback_articles = t_fresh_48
+                except Exception as e:
+                    print(f"   ⚠️ Tavily check error for {sym}: {e}")
+
+        if fresh_articles:
+            best_r = fresh_articles[0]
+            content = (best_r.get("content") or "").strip().replace("\n", " ")
+            title = best_r.get("title", "")
+            pub_date = str(best_r.get("published_date", ""))[:16]
+            date_tag = f" [Fonte: {pub_date}]" if pub_date else ""
+            cand['news_snippet'] = f"Notizia fresca del giorno{date_tag}: {title}. Sintesi: {content[:260]}"
+            cand['fresh_articles'] = fresh_articles[:3]
             verified_gainers.append(cand)
-            print(f"   ✅ Top Gainer {len(verified_gainers)}/{count}: ${sym} ({cand['daily_change']:+.2f}%) con notizia/catalizzatore verificato.")
+            print(f"   ✅ Top Gainer {len(verified_gainers)}/{count}: ${sym} ({cand['daily_change']:+.2f}%) con notizia FRESCA verificata.")
             if len(verified_gainers) >= count:
                 break
+        elif fallback_articles:
+            best_r = fallback_articles[0]
+            content = (best_r.get("content") or "").strip().replace("\n", " ")
+            title = best_r.get("title", "")
+            pub_date = str(best_r.get("published_date", ""))[:16]
+            date_tag = f" [Fonte: {pub_date}]" if pub_date else ""
+            cand['news_snippet'] = f"Notizia recente{date_tag}: {title}. Sintesi: {content[:260]}"
+            cand['fresh_articles'] = fallback_articles[:3]
+            fallback_48h_gainers.append(cand)
+            print(f"   🕒 Candidato ${sym} ({cand['daily_change']:+.2f}%) con notizia 36-48h, tengo come riserva.")
         else:
-            print(f"   ⏭️ Salto ${sym} ({cand['daily_change']:+.2f}%): nessuna notizia/catalizzatore specifico trovato, passo al successivo...")
+            print(f"   ⏭️ Salto ${sym} ({cand['daily_change']:+.2f}%): nessuna notizia fresca del giorno trovata, passo al successivo...")
 
-    # Fill remaining slots if needed
+    # Promote 36-48h news gainers if < count strict 36h gainers found
+    if len(verified_gainers) < count and fallback_48h_gainers:
+        for cand in fallback_48h_gainers:
+            if cand not in verified_gainers:
+                verified_gainers.append(cand)
+                if len(verified_gainers) >= count:
+                    break
+
+    # Final safety fill if portfolio-wide fresh news is dry: mark explicit no-news fallback
+    # (never inject stale static upside_catalysts disguised as daily news)
     if len(verified_gainers) < count:
         for cand in candidates:
             if cand not in verified_gainers:
-                sym = cand['ticker']
-                meta = PORTFOLIO_ASSETS_METADATA.get(sym) or PORTFOLIO_ASSETS_METADATA.get(sym.split('.')[0])
-                cat_desc = "; ".join(meta.get("upside_catalysts", [])) if meta else "Sviluppi operativi di business e pipeline"
-                cand['news_snippet'] = f"Catalizzatore operativo: {cat_desc}"
+                cand['is_fallback_no_news'] = True
+                cand['news_snippet'] = (
+                    "Nessuna news societaria breaking nelle ultime 36h: spiega il movimento odierno "
+                    "attraverso il contesto di settore, flussi di mercato e variazione % certificata senza inventare notizie."
+                )
                 verified_gainers.append(cand)
                 if len(verified_gainers) >= count:
                     break
@@ -825,9 +880,15 @@ def _format_us_close_stock_microtopic_instruction(rank: int, g: dict) -> str:
         lead = f"{ord_lbl} titolo in evidenza del portafoglio, sostanzialmente stabile/invariato oggi ({chg:+.2f}%)."
         dir_guard = f"Descrivi ${g['ticker']} come sostanzialmente stabile ({chg:+.2f}%), senza inventare forti rialzi o crolli."
 
+    if g.get('is_fallback_no_news'):
+        return (
+            f"{lead} {dir_guard} {snippet} "
+            f"NON inventare contratti, upgrade o trimestrali non presenti nelle fonti."
+        )
+
     return (
-        f"{lead} {dir_guard} Spiega la news del giorno o il catalizzatore reale che lo ha mosso: {snippet}. "
-        f"Privilegia news fresche (accordi, partnership, rating, contratti) ed evita di citare vecchie trimestrali a meno che non siano uscite oggi."
+        f"{lead} {dir_guard} Apri direttamente con la news fresca del giorno riportata qui: {snippet}. "
+        f"Cita dettagli concreti (chi ha promosso il titolo, accordo, prodotto, numeri o target price) e vieta vecchie trimestrali non uscite oggi."
     )
 
 
@@ -842,6 +903,7 @@ def _run_post_verification(
     benchmark_daily: dict = None,
     stock_data: dict = None,
     preferred_tags: list = None,
+    live_news_context: str = None,
 ) -> tuple[bool, str]:
     """Helper to run pre-publication verification and auto-correction on generated content."""
     try:
@@ -855,6 +917,7 @@ def _run_post_verification(
             benchmark_daily=benchmark_daily,
             stock_data=stock_data,
             preferred_tags=preferred_tags,
+            live_news_context=live_news_context,
         )
         if not approved:
             print(f"⚠️ Post rejected by verifier: {audit.get('explanation')}")
@@ -1812,17 +1875,33 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
         post_preferred_tags = None
         selected_tags_str = "None"
         tag_instruction = ""
+        fresh_news_by_ticker: Dict[str, List[Dict[str, Any]]] = {}
         from datetime import datetime as _dt
         
-        # Determine selection and tags based on session
+        # Determine selection and tags based on session (scrolling past silent holdings to fresh daily news)
         if is_eu_open:
-            # Guarantee 2 pure European holdings in slots 1-2, and rotate niche across EU/Asia-EM in slot 3
-            favs, _ = _select_rotation_favorites_and_niche(EU_TICKERS, excluded_tags, count_favorites=2, count_niche=0)
+            ordered_eu_favs, _ = _get_ordered_rotation_pools(EU_TICKERS, excluded_tags=excluded_tags, min_favorites_split=2)
+            try:
+                from tavily_search import select_tickers_with_fresh_news
+                favs, fav_news = select_tickers_with_fresh_news(ordered_eu_favs, count=2, max_scan=12)
+                fresh_news_by_ticker.update(fav_news)
+            except Exception as sel_err:
+                print(f"   ⚠️ Fresh news selection fallback (EU favs): {sel_err}")
+                favs = ordered_eu_favs[:2]
             fav1 = favs[0] if len(favs) > 0 else 'AZN.L'
             fav2 = favs[1] if len(favs) > 1 else 'ENEL.MI'
+
             niche_excluded = list(excluded_tags or []) + [fav1, fav2]
-            _, niche = _select_rotation_favorites_and_niche(EU_ASIA_TICKERS, niche_excluded, count_favorites=0, count_niche=1)
+            _, ordered_eu_asia_niche = _get_ordered_rotation_pools(EU_ASIA_TICKERS, excluded_tags=niche_excluded, min_favorites_split=0)
+            try:
+                from tavily_search import select_tickers_with_fresh_news
+                niche, niche_news = select_tickers_with_fresh_news(ordered_eu_asia_niche, count=1, max_scan=12)
+                fresh_news_by_ticker.update(niche_news)
+            except Exception as sel_err:
+                print(f"   ⚠️ Fresh news selection fallback (EU niche): {sel_err}")
+                niche = ordered_eu_asia_niche[:1]
             niche1 = niche[0] if len(niche) > 0 else 'WDEF.L'
+
             # Use heavy European benchmark GER40 (DAX) or SPX500 instead of illiquid ETF
             macro_tag = 'GER40' if (_dt.utcnow().day % 2 == 0) else 'SPX500'
             selected_tags = [fav1, fav2, niche1]
@@ -1834,20 +1913,48 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             tag_instruction = f"""
 - REGOLA ASSOLUTA SUI TAG: devi usare ESATTAMENTE 4 tag con il simbolo $ nel testo: ${fav1}, ${fav2}, ${niche1}, ${macro_tag}. Non uno di meno, non uno di più.
 - Inserisci ${macro_tag} nel Microtema 1 sul quadro macroeconomico. NON aggiungere il simbolo '$' a nessun altro indice (scrivi S&P 500, Nasdaq 100, DAX o Euro Stoxx 50 come testo semplice senza '$').
-- Inserisci ${fav1}, ${fav2} e ${niche1} nei rispettivi microtemi dedicati con approfondimenti ricchi di cifre e catalizzatori operativi.
+- Inserisci ${fav1}, ${fav2} e ${niche1} nei rispettivi microtemi dedicati aprendo direttamente con le news fresche del giorno (rating, accordi, sviluppi operativi delle ultime 24-36h).
 """
         elif is_us_open:
-            favs, niche = _select_rotation_favorites_and_niche(US_TICKERS, excluded_tags, count_favorites=2, count_niche=1)
+            ordered_us_favs, ordered_us_niche = _get_ordered_rotation_pools(US_TICKERS, excluded_tags=excluded_tags, min_favorites_split=2)
             heavy_us_titans = ['NVDA', 'AMD', 'PLTR', 'MSFT', 'AMZN', 'TSM', 'CCJ', 'LLY']
+            try:
+                from tavily_search import select_tickers_with_fresh_news
+                favs, fav_news = select_tickers_with_fresh_news(ordered_us_favs, count=2, max_scan=10)
+                fresh_news_by_ticker.update(fav_news)
+            except Exception as sel_err:
+                print(f"   ⚠️ Fresh news selection fallback (US favs): {sel_err}")
+                favs = ordered_us_favs[:2]
             fav1 = favs[0] if len(favs) > 0 else 'NVDA'
             fav2 = favs[1] if len(favs) > 1 else 'MSFT'
-            # Guarantee at least one heavy titan in US Open
+
+            # Guarantee at least one heavy titan in US Open (preferring one with fresh daily news)
             if fav1 not in heavy_us_titans and fav2 not in heavy_us_titans:
-                for titan in heavy_us_titans:
-                    if titan in US_TICKERS and titan not in (excluded_tags or []):
-                        fav1 = titan
-                        break
+                titan_pool = [t for t in ordered_us_favs if t in heavy_us_titans and t not in (excluded_tags or [])]
+                if not titan_pool:
+                    titan_pool = [t for t in heavy_us_titans if t in US_TICKERS and t not in (excluded_tags or [])]
+                if titan_pool:
+                    try:
+                        from tavily_search import select_tickers_with_fresh_news
+                        titan_picks, titan_news = select_tickers_with_fresh_news(titan_pool, count=1, max_scan=len(titan_pool))
+                        if titan_picks:
+                            fav1 = titan_picks[0]
+                            fresh_news_by_ticker.update(titan_news)
+                    except Exception:
+                        fav1 = titan_pool[0]
+
+            niche_candidates = [t for t in ordered_us_niche if t not in (fav1, fav2)]
+            if not niche_candidates:
+                niche_candidates = [t for t in US_TICKERS if t not in (fav1, fav2)]
+            try:
+                from tavily_search import select_tickers_with_fresh_news
+                niche, niche_news = select_tickers_with_fresh_news(niche_candidates, count=1, max_scan=10)
+                fresh_news_by_ticker.update(niche_news)
+            except Exception as sel_err:
+                print(f"   ⚠️ Fresh news selection fallback (US niche): {sel_err}")
+                niche = niche_candidates[:1]
             niche1 = niche[0] if len(niche) > 0 else 'CCJ'
+
             macro_tag = 'SPX500' if (_dt.utcnow().day % 2 != 0) else 'NSDQ100'
             selected_tags = [fav1, fav2, niche1]
             post_preferred_tags = [fav1, fav2, niche1, macro_tag]
@@ -1858,7 +1965,7 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             tag_instruction = f"""
 - REGOLA ASSOLUTA SUI TAG: devi usare ESATTAMENTE 4 tag con il simbolo $ nel testo: ${fav1}, ${fav2}, ${niche1}, ${macro_tag}. Non uno di meno, non uno di più.
 - Inserisci ${macro_tag} nel Microtema 1 sul sentiment di Wall Street. NON aggiungere il simbolo '$' a nessun altro indice nel Microtema 1.
-- Inserisci ${fav1}, ${fav2} e ${niche1} nei rispettivi microtemi dedicati con approfondimenti ricchi di cifre e catalizzatori operativi.
+- Inserisci ${fav1}, ${fav2} e ${niche1} nei rispettivi microtemi dedicati aprendo direttamente con le news fresche del giorno (upgrade, accordi, lanci o sviluppi delle ultime 24-36h).
 """
         elif is_us_close:
             top_gainers = _get_top_gainers_with_news(stock_data=stock_data, count=4)
@@ -1872,6 +1979,9 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             g1 = selected_gainers[0] if len(selected_gainers) > 0 else {'ticker': 'NVDA', 'company_name': 'NVIDIA', 'daily_change': 0.0, 'news_snippet': 'NVIDIA guida il sentiment del mercato.'}
             g2 = selected_gainers[1] if len(selected_gainers) > 1 else {'ticker': 'MSFT', 'company_name': 'Microsoft', 'daily_change': 0.0, 'news_snippet': 'Microsoft consolida le posizioni.'}
             g3 = selected_gainers[2] if len(selected_gainers) > 2 else {'ticker': 'PLTR', 'company_name': 'Palantir', 'daily_change': 0.0, 'news_snippet': 'Palantir registra volumi importanti.'}
+            for g_item in (g1, g2, g3):
+                if g_item.get('fresh_articles'):
+                    fresh_news_by_ticker[g_item['ticker']] = g_item['fresh_articles']
             
             emoji_g1 = EMOJI_MAP.get(g1['ticker']) or EMOJI_MAP.get(g1['ticker'].split('.')[0]) or '🔹'
             emoji_g2 = EMOJI_MAP.get(g2['ticker']) or EMOJI_MAP.get(g2['ticker'].split('.')[0]) or '🔹'
@@ -1913,28 +2023,35 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
         from independent_fact_checker import get_current_temporal_context
         temporal_ctx = get_current_temporal_context(session_name=market_session, benchmark_daily_data=benchmark_daily_data)
         
-        # Grounding with live Tavily news
+        # Grounding with live Tavily + pre-screened RSS news
         tavily_grounding_section = ""
+        live_news_for_verifier = None
         try:
             from tavily_search import get_live_market_news_context, is_tavily_available
-            if is_tavily_available():
+            if is_tavily_available() or fresh_news_by_ticker:
                 t_tickers = [t for t in (selected_tags or [])]
-                t_news = get_live_market_news_context(session_name=market_session, tickers=t_tickers, max_results=2)
+                t_news = get_live_market_news_context(
+                    session_name=market_session,
+                    tickers=t_tickers,
+                    max_results=2,
+                    pre_fetched_ticker_news=fresh_news_by_ticker or None,
+                )
                 if t_news:
+                    live_news_for_verifier = t_news
                     tavily_grounding_section = f"""
 =====================================================
-NOTIZIE FINANZIARIE REALI & CATALIZZATORI SOCIETARI (GROUND TRUTH WEB LIVE - TAVILY):
+NOTIZIE FINANZIARIE REALI & CATALIZZATORI DEL GIORNO (GROUND TRUTH WEB LIVE):
 =====================================================
 {t_news}
 =====================================================
-REGOLA D'USO TASSATIVA: Usa queste notizie reali e verificate come base OBBLIGATORIA per la tua analisi.
-Estrai e cita i fatti concreti, le cifre, le percentuali, le novità del giorno (contratti commerciali, partnership, rating analisti, sviluppi industriali) e i catalizzatori societari reali menzionati sopra. NON concentrarti solo su vecchie trimestrali a meno che non siano uscite OGGI.
+REGOLA D'USO TASSATIVA: Usa ESATTAMENTE queste notizie fresche e verificate come apertura OBBLIGATORIA di ogni paragrafo titolo.
+Estrai i fatti concreti del giorno (chi ha promosso il titolo, target price, accordi commerciali, lanci, sviluppi normativi, variazioni di ricavi/stime). NON sostituire la notizia del giorno con descrizioni generiche aziendali!
 """
-                    print(f"   🌐 Tavily Live Grounding: fornite notizie recenti al generatore ({len(t_news)} caratteri).")
+                    print(f"   🌐 Tavily/RSS Live Grounding: fornite notizie fresche al generatore ({len(t_news)} caratteri).")
         except Exception as tavily_err:
             print(f"   ℹ️ Tavily grounding note: {tavily_err}")
 
-        # Build fundamental profile context
+        # Build identity cards (only include static thesis for tickers lacking fresh news)
         holdings_fundamental_section = ""
         try:
             from portfolio_manager import PORTFOLIO_ASSETS_METADATA
@@ -1943,16 +2060,22 @@ Estrai e cita i fatti concreti, le cifre, le percentuali, le novità del giorno 
                 clean_tag = tag.replace("$", "").strip()
                 meta = PORTFOLIO_ASSETS_METADATA.get(clean_tag) or PORTFOLIO_ASSETS_METADATA.get(clean_tag.split('.')[0])
                 if meta:
-                    cat_str = "; ".join(meta.get("upside_catalysts", [])[:2])
-                    fundamental_lines.append(
-                        f"📊 DATI FONDAMENTALI E PROFILO PER ${tag} ({meta.get('name', tag)} - {meta.get('sector', '')}):\n"
-                        f"  • Modello di Business & Moat: {meta.get('thesis', '')}\n"
-                        f"  • Catalizzatori Operativi Chiave: {cat_str}"
-                    )
+                    div_note = "SÌ (distribuisce dividendi)" if meta.get("is_dividend_paying") else "NO (accumulazione, ZERO dividendi)"
+                    has_fresh = bool(fresh_news_by_ticker.get(tag) or fresh_news_by_ticker.get(clean_tag))
+                    if has_fresh:
+                        fundamental_lines.append(
+                            f"• ${tag}: {meta.get('name', tag)} — Settore: {meta.get('sector', '')} | Dividendi: {div_note}"
+                        )
+                    else:
+                        cat_str = "; ".join(meta.get("upside_catalysts", [])[:2])
+                        fundamental_lines.append(
+                            f"• ${tag}: {meta.get('name', tag)} — Settore: {meta.get('sector', '')} | Dividendi: {div_note}\n"
+                            f"  Contesto operativo: {cat_str}"
+                        )
             if fundamental_lines:
                 holdings_fundamental_section = (
                     "=====================================================\n"
-                    "SCHEDE FONDAMENTALI DEI NOSTRI TITOLI IN EVIDENZA:\n"
+                    "SCHEDA IDENTITÀ TITOLI IN EVIDENZA (solo vincoli identità/dividendi):\n"
                     "=====================================================\n" +
                     "\n".join(fundamental_lines) + "\n"
                     "=====================================================\n"
@@ -2087,12 +2210,10 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
             next_timing_phrase = ""
 
         news_of_the_day_rules = (
-            "- REGOLA NOTIZIE TITOLI (NEWS FRESCHE DEL GIORNO VS NOIOSE TRIMESTRALI - TASSATIVO):\n"
-            "  * PRIORITÀ ASSOLUTA ALLE NOTIZIE DEL GIORNO: per ogni titolo del portafoglio, privilegia le notizie vive e fresche della sessione odierna:\n"
-            "    nuovi accordi commerciali o industriali, partnership strategiche, contratti vinti, commesse, investimenti, lanci di prodotti, sviluppi tecnologici o regolatori, giudizi e revisioni di target price degli analisti (upgrade/downgrade), volumi o catalizzatori di settore.\n"
-            "  * STOP ALL'ABUSO DELLE TRIMESTRALI (EARNINGS): È SEVERAMENTE VIETATO concentrarsi sempre e solo sulle trimestrali o riassumere noiosi bilanci già vecchi di giorni o settimane!\n"
-            "    Puoi citare una trimestrale SOLO ED ESCLUSIVAMENTE SE i risultati sono stati comunicati esattamente NELLA GIORNATA DI OGGI. Se non ci sono trimestrali di oggi, parla delle vere novità del giorno, dei contratti o dei driver operativi correnti.\n"
-            "  * Vogliamo post ricchi di attualità viva e catalizzatori di mercato del giorno, NON una monotona ripetizione di numeri contabili già metabolizzati."
+            "- REGOLA NOTIZIE TITOLI (NEWS FRESCHE DEL GIORNO VS DESCRIZIONI GENERICHE - TASSATIVO):\n"
+            "  * APRI CON LA NOTIZIA DEL GIORNO: ogni paragrafo su un singolo titolo DEVE aprirsi con l'evento concreto delle ultime 24-36 ore presente nel Ground Truth sopra (upgrade/downgrade di analisti e nuovo target price, nuovo contratto/commessa, approvazione regolatoria, quotazione/M&A, dati di vendita mensili, flussi di settore odierni).\n"
+            "  * VIETATE LE SCHEDE ENCICLOPEDICHE / EVERGREEN: È SEVERAMENTE VIETATO aprire o riempire il paragrafo con descrizioni generiche valide tutto l'anno come 'resta un pilastro', 'poggia su un portafoglio ordini', 'punta sui 30 Power Brands', 'garantisce accesso ai colossi del private equity', 'punta a 80 miliardi entro il 2030'.\n"
+            "  * STOP ALL'ABUSO DELLE TRIMESTRALI (EARNINGS): cita una trimestrale SOLO SE i risultati sono usciti ESATTAMENTE OGGI (o ieri sera a mercato chiuso). Altrimenti parla esclusivamente delle novità correnti del giorno."
         )
 
         dynamic_greeting = _get_dynamic_greeting(session_upper)
@@ -2415,6 +2536,7 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
                 benchmark_daily=benchmark_daily_data,
                 stock_data=stock_data,
                 preferred_tags=post_preferred_tags,
+                live_news_context=live_news_for_verifier,
             )
             if not approved or not verified_text:
                 return None
@@ -2562,14 +2684,14 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
 
 
 
-def get_why_copy_message(five_year_return=200, avg_yearly_return=18, benchmark_performance=None, market_session=''):
+def get_why_copy_message(five_year_return=168, avg_yearly_return=15, benchmark_performance=None, market_session=''):
     """
     Returns the fixed message explaining why to copy this portfolio.
     Only includes the @AndreaRavalli tag in U.S. market close session to avoid notification spam on other sessions.
     
     Args:
-        five_year_return: Total return since strategy change (default 200%)
-        avg_yearly_return: CAGR - Compound Annual Growth Rate (default 18%)
+        five_year_return: Total return since strategy change (fallback 168%)
+        avg_yearly_return: CAGR - Compound Annual Growth Rate (fallback 15%)
         benchmark_performance: Dict of {etoro_ticker: performance_value}
         market_session: Current market session name
     
@@ -2584,15 +2706,17 @@ def get_why_copy_message(five_year_return=200, avg_yearly_return=18, benchmark_p
         for ticker, perf in benchmark_performance.items():
             # Calculate the difference (delta) between our return and benchmark
             delta = five_year_return - perf
-            perf_label = "(sovraperformance)" if delta >= 0 else "(sottoperformance)"
-            benchmark_lines += f"✓ VS {ticker} : {delta:+.0f}% {perf_label}\n"
+            if delta >= 0:
+                benchmark_lines += f"✅ VS {ticker}: {delta:+.0f}% (sovraperformance)\n"
+            else:
+                benchmark_lines += f"📊 VS {ticker}: {delta:+.0f}%\n"
     else:
         # Fallback if no data
-        benchmark_lines = "✓ Sovraperformance vs S&P500\n✓ Sovraperformance vs MSCI World\n✓ Sovraperformance vs Euro Stoxx 50"
+        benchmark_lines = "✅ Confronto storico attivo vs S&P500, MSCI World ed Euro Stoxx 50"
 
     message = f"""
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 PERCHÈ COPIARE QUESTO PORTAFOGLIO?
+💡 PERCHÉ COPIARE QUESTO PORTAFOGLIO?
 
 📈 STORICO DELLE PERFORMANCE:
 +{five_year_return:.0f}% dal cambio di strategia (2020)
@@ -2600,19 +2724,16 @@ def get_why_copy_message(five_year_return=200, avg_yearly_return=18, benchmark_p
 Raddoppio del capitale stimato in ~{time_to_double:.1f} anni
 
 ✅ PUNTI DI FORZA DELLA STRATEGIA:
-• Diversificazione intelligente su 3 continenti
-• Focus sui megatrend del futuro: AI, Sanità ed Energia
-• Mix bilanciato di ETF e azioni individuali ad alto potenziale
-• Gestione attiva, trasparente e senza commissioni nascoste
+• Zero leva finanziaria: solo azioni reali ed ETF fisici
+• Diversificazione globale su 3 continenti (USA, Europa, Asia)
+• Megatrend strutturali (AI, Semiconduttori, Sanità, Energia & Difesa)
+• Gestione attiva dei pesi e controllo del rischio (Risk Score contenuto)
 
 📊 DIFFERENZIALE RISPETTO AI BENCHMARK (Dal 2020):
 {benchmark_lines.strip()}
 
 🌐 Hub & Analisi Completa Portafoglio (Dividendi, Metriche, Simulatori):
 https://giga89.github.io/portfolio-daily-recap/
-
-🎯 Strategia di lungo termine basata su fondamentali solidi
-🔄 Ribilanciamento periodico per ottimizzare il rapporto rischio/rendimento
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
     return message
@@ -2822,8 +2943,8 @@ COPY_TRADING_ETORO_THEMES = [
         "title": "Alpha Attivo vs S&P 500 Passivo",
         "tickers": ["SPX500", "NVDA", "MSFT"],
         "angle": (
-            "Perché copiare una strategia attiva e diversificata batte la semplice replica passiva dell'indice $SPX500. "
-            "Evidenzia l'Alpha storico (+7.85% annuo) generato sovrappesando campioni strutturali come $NVDA e $MSFT "
+            "Perché copiare una strategia attiva e diversificata rispetto alla semplice replica passiva dell'indice $SPX500. "
+            "Evidenzia l'Alpha storico generato dal 2020 sovrappesando campioni strutturali come $NVDA e $MSFT "
             "e gestendo attivamente il rischio per attutire le correzioni."
         ),
         "fallback_angle": "Confronto attivo con l'indice $SPX500 e selezione disciplinata di leader come $NVDA e $MSFT.",
@@ -2831,7 +2952,7 @@ COPY_TRADING_ETORO_THEMES = [
         "hook": (
             "Molti investitori scelgono la replica passiva dell'indice $SPX500 come base del portafoglio. "
             "Ma nei cicli di mercato complessi, la vera differenza la fa la gestione attiva: "
-            "selezionare campioni con moat insormontabili come $NVDA e $MSFT e gestire la liquidità per attutire i ribassi genera un Alpha concreto."
+            "selezionare campioni con moat insormontabili come $NVDA e $MSFT e gestire la liquidità per attutire i ribassi genera valore nel tempo."
         ),
         "body": (
             "Attraverso il Copy Trading su eToro puoi replicare in tempo reale e in proporzione ogni nostra operazione. "
@@ -2863,17 +2984,17 @@ COPY_TRADING_ETORO_THEMES = [
     },
     {
         "id": "risk_management_score3",
-        "title": "Gestione del Rischio & Zero Leva (Risk Score 3)",
+        "title": "Gestione del Rischio & Zero Leva",
         "tickers": ["SPX500", "MSFT", "AMZN"],
         "angle": (
             "La vera chiave del rendimento composto: proteggere il capitale nei momenti di turbolenza. "
-            "Risk Score 3/10 su eToro, Beta difensivo 0.84 vs $SPX500, zero leva speculativa, e colossi dai flussi di cassa enormi come $MSFT e $AMZN."
+            "Risk Score contenuto e controllato su eToro rispetto a $SPX500, 100% posizioni senza leva speculativa, e colossi dai flussi di cassa enormi come $MSFT e $AMZN."
         ),
-        "fallback_angle": "Protezione del capitale, Risk Score 3/10 e 100% zero leva con campioni dai bilanci solidi come $MSFT e $AMZN rispetto a $SPX500.",
+        "fallback_angle": "Protezione del capitale, Risk Score contenuto e 100% zero leva con campioni dai bilanci solidi come $MSFT e $AMZN rispetto a $SPX500.",
         "header_prefix": "🛡️ GESTIONE DEL RISCHIO SU eToro:",
         "hook": (
             "La prima regola per far correre l'interesse composto non è cercare il colpo a breve termine, ma evitare perdite rovinose nei momenti di turbolenza. "
-            "Con un Risk Score certificato di 3/10 su eToro, un Beta difensivo (~0.84 vs $SPX500) e il 100% di posizioni senza leva finanziaria, la priorità è la conservazione del capitale."
+            "Con un Risk Score contenuto e controllato su eToro, diversificazione rispetto a $SPX500 e il 100% di posizioni senza leva finanziaria, la priorità è la conservazione del capitale."
         ),
         "body": (
             "Ancoriamo il portafoglio a fortezze con flussi di cassa solidissimi come $MSFT e $AMZN. "
@@ -2883,21 +3004,21 @@ COPY_TRADING_ETORO_THEMES = [
     },
     {
         "id": "real_track_record_consistency",
-        "title": "Trasparenza Totale & Oltre 8 Anni di Storico Certificato",
+        "title": "Trasparenza Totale & Storico Certificato dal 2020",
         "tickers": ["SPX500", "PLTR", "CCJ"],
         "angle": (
-            "Su eToro parlano i numeri pubblici e verificati: oltre 8 anni continuativi, win rate oltre il 75% e drawdown sempre recuperati "
-            "in anticipo rispetto alla media dell'indice $SPX500. Metodo, disciplina e trasparenza totale con posizioni di convinzione come $PLTR e $CCJ."
+            "Su eToro parlano i numeri pubblici e verificati: storico mensile aperto dal 2020, win ratio solido e drawdown gestiti "
+            "con disciplina rispetto all'indice $SPX500. Metodo e trasparenza totale su posizioni di convinzione come $PLTR e $CCJ."
         ),
-        "fallback_angle": "Oltre 8 anni di storico reale su eToro, win rate solido e recupero rapido dei drawdown rispetto a $SPX500 con $PLTR e $CCJ.",
+        "fallback_angle": "Storico reale pubblico su eToro, win ratio solido e gestione disciplinata rispetto a $SPX500 con $PLTR e $CCJ.",
         "header_prefix": "🎯 TRASPARENZA & STORICO REALE SU eToro:",
         "hook": (
             "Sui mercati finanziari le promesse non contano: contano solo i dati pubblici, verificabili e testati nel tempo. "
-            "Da oltre 8 anni opero come Popular Investor su eToro con la massima trasparenza: storico mensile aperto, "
-            "win rate solido e una comprovata capacità di superare le fasi orso e recuperare con forza rispetto all'indice $SPX500."
+            "Su eToro ogni dato della strategia è pubblico e verificabile: storico mensile trasparente, "
+            "win ratio solido e gestione disciplinata dei cicli di mercato rispetto all'indice $SPX500."
         ),
         "body": (
-            "Le posizioni di convinzione su driver strategici come $PLTR e l'energia di $CCJ sono frutto di anni di disciplina e analisi approfondita. "
+            "Le posizioni di convinzione su driver strategici come $PLTR e l'energia di $CCJ sono frutto di disciplina e analisi fondamentale continua. "
             "Con il Copy Trading su eToro puoi replicare con un semplice clic una gestione rodata sul campo nel lungo termine."
         ),
         "cta": "Cosa guardi per prima cosa quando analizzi un portafoglio: la performance degli ultimi 30 giorni o la solidità dello storico pluriennale? 👇",
@@ -2989,24 +3110,24 @@ COPY_TRADING_ETORO_THEMES = [
     },
     {
         "id": "crypto_asymmetric_allocation",
-        "title": "Allocazione Crypto Asimmetrica & Prudente a Leva Zero",
-        "tickers": ["BTC", "ETH", "SPX500"],
+        "title": "Allocazione Blockchain & Fintech Asimmetrica a Leva Zero",
+        "tickers": ["TRX", "ETOR", "SPX500"],
         "angle": (
-            "Perché il portafoglio include una quota attentamente dosata di crypto ($BTC, $ETH): "
-            "zero leva finanziaria, decorrelazione e asimmetria positiva a lungo termine senza rischiare la stabilità complessiva rispetto a $SPX500."
+            "Perché il portafoglio include una quota attentamente dosata nell'infrastruttura blockchain e fintech con $TRX ed $ETOR: "
+            "zero leva finanziaria, regolamenti stablecoin reali e asimmetria positiva a lungo termine senza rischiare la stabilità complessiva rispetto a $SPX500."
         ),
-        "fallback_angle": "Presenza mirata e prudente di $BTC ed $ETH a leva zero come motore asimmetrico integrato al benchmark $SPX500.",
-        "header_prefix": "🪙 ALLOCAZIONE ASIMMETRICA CRYPTO SU eToro:",
+        "fallback_angle": "Presenza mirata e prudente di $TRX ed $ETOR a leva zero come esposizione blockchain e fintech integrata rispetto al benchmark $SPX500.",
+        "header_prefix": "🪙 ALLOCAZIONE ASIMMETRICA BLOCKCHAIN & FINTECH SU eToro:",
         "hook": (
-            "Integrare asset digitali in una strategia patrimoniale non deve mai trasformarsi in azzardo o trading frenetico. "
-            "La nostra allocazione prevede una quota dosata di $BTC ed $ETH gestita con logica asimmetrica: "
-            "100% a leva zero, con un peso calibrato per catturare la crescita dell'ecosistema digitale senza mettere a repentaglio la stabilità rispetto a $SPX500 e il nostro Risk Score 3/10."
+            "Integrare asset digitali ed ecosistemi fintech in una strategia patrimoniale non deve mai trasformarsi in azzardo o trading frenetico. "
+            "La nostra allocazione prevede una quota dosata su $TRX ed $ETOR gestita con logica asimmetrica: "
+            "100% a leva zero, con un peso calibrato per catturare la crescita dei regolamenti su blockchain e del social investing senza compromettere la stabilità complessiva rispetto a $SPX500."
         ),
         "body": (
-            "Questo approccio permette di beneficiare dell'asimmetria positiva mantenendo un profilo prudente e disciplinato. "
+            "Questo approccio permette di beneficiare dell'adozione on-chain mantenendo un profilo prudente e disciplinato. "
             "Tramite il Copy Trading su eToro replichi esattamente questa ponderazione senza dover gestire chiavi private o complessità tecniche."
         ),
-        "cta": "Che percentuale del portafoglio consideri equilibrata per un'allocazione in asset digitali senza alterare il profilo di rischio complessivo? Scrivilo sotto 👇",
+        "cta": "Che percentuale del portafoglio consideri equilibrata per un'allocazione in asset digitali e fintech senza alterare il profilo di rischio complessivo? Scrivilo sotto 👇",
     },
     {
         "id": "active_allocation_conviction",
@@ -3232,13 +3353,13 @@ def _copy_trading_fallback(
     copier_line = ""
     if rankings_data:
         copiers = rankings_data.get("copiers", 0)
-        risk = rankings_data.get("riskScore", 3)
+        risk = rankings_data.get("riskScore", 4)
         if copiers > 0:
             copier_line = f"\n👥 {copiers} copiatori attivi | 🛡️ Risk Score {risk}/10 (basso rischio)"
         else:
             copier_line = f"\n🛡️ Risk Score {risk}/10 (basso rischio)"
     else:
-        copier_line = "\n🛡️ Risk Score 3/10 (basso rischio)"
+        copier_line = "\n🛡️ Risk Score contenuto (zero leva finanziaria)"
 
     win_line = ""
     if rankings_data and rankings_data.get("winRatio"):

@@ -40,23 +40,23 @@ AI_TECH_PROFILES = {
         "name": "Palantir Technologies",
         "emoji": "🛡️",
         "role": "Piattaforma AIP & Software Difesa Governativo",
-        "thesis": "Monopolio nei contratti governativi e di intelligence USA, con accelerazione record nell'adozione commerciale della piattaforma AIP per le aziende Fortune 500.",
-        "driver": "Margini operativi da Rule of 40 (>60%), cassa netta oltre $4B e Net Retention superiore al 115%.",
+        "thesis": "Forte presenza nei contratti governativi e di intelligence USA, con accelerazione nell'adozione commerciale della piattaforma AIP per le aziende.",
+        "driver": "Margini operativi da Rule of 40 (>60%), bilancio privo di debito, forte cassa netta e Net Retention solida.",
         "question": "Come valutate la capacità di monetizzazione dell'AIP nel settore privato? Avete $PLTR in portafoglio?"
     },
     "NVDA": {
         "name": "NVIDIA Corporation",
         "emoji": "🤖",
-        "role": "Chip GPU Data Center & Architettura Blackwell",
-        "thesis": "Monopolio de facto delle GPU per il training e l'inferenza AI con oltre 15 anni di fossato software creato dall'ecosistema CUDA.",
-        "driver": "Margini lordi superiori al 75% e domanda multi-annuale garantita dagli investimenti dei principali hyperscaler mondiali.",
+        "role": "Chip GPU Data Center & Architetture AI",
+        "thesis": "Leadership de facto delle GPU per il training e l'inferenza AI (Blackwell e roadmap Vera Rubin) con un profondo fossato software creato dall'ecosistema CUDA.",
+        "driver": "Margini lordi superiori al 70% e domanda multi-annuale sostenuta dagli investimenti dei principali hyperscaler mondiali.",
         "question": "Ritenete che gli investimenti in compute e infrastrutture AI continueranno a battere le stime anche nei prossimi trimestri?"
     },
     "AMD": {
         "name": "Advanced Micro Devices",
         "emoji": "💻",
         "role": "Acceleratori Instinct AI & Processori Server EPYC",
-        "thesis": "Principale sfidante credibile di NVIDIA nel calcolo accelerato con gli acceleratori Instinct MI300X/MI325X e leadership crescente nei server EPYC.",
+        "thesis": "Principale sfidante credibile di NVIDIA nel calcolo accelerato con gli acceleratori Instinct di nuova generazione (serie MI350/MI400) e leadership nei server EPYC.",
         "driver": "Adozione cloud da parte di Microsoft, Meta e Oracle e maturazione della piattaforma open source ROCm.",
         "question": "Credete che AMD riuscirà a erodere quote significative a NVIDIA nel mercato dei chip per l'inferenza AI?"
     },
@@ -107,6 +107,22 @@ AI_TECH_PROFILES = {
         "thesis": "Dominio di AWS come spina dorsale di internet e dell'infrastruttura AI, combinato con margini in rapida espansione dal segmento pubblicitario ad alta redditività.",
         "driver": "Massiccia generazione di Free Cash Flow e continuo incremento dell'efficienza grazie all'automazione e alla robotica.",
         "question": "Credete che AWS manterrà la sua leadership nel cloud computing rispetto alla concorrenza?"
+    },
+    "BESI.NV": {
+        "name": "BE Semiconductor Industries",
+        "emoji": "🔬",
+        "role": "Macchinari Hybrid Bonding & Packaging Avanzato",
+        "thesis": "Posizione quasi monopolistica nel packaging die-to-wafer (hybrid bonding) indispensabile per chiplet AI e memorie HBM di prossima generazione.",
+        "driver": "Margini operativi eccellenti e collaborazione strategica con TSMC e le principali fonderie globali.",
+        "question": "Seguite BESI tra i fornitori chiave di macchinari per l'evoluzione dei semiconduttori AI?"
+    },
+    "ETOR": {
+        "name": "eToro Group Ltd",
+        "emoji": "🏛️",
+        "role": "Piattaforma Globale di Social & Copy Investing",
+        "thesis": "Modello fintech scalabile su azioni, ETF, crypto e Copy Trading con forte effetto rete globale e crescita degli asset in gestione.",
+        "driver": "Espansione dei volumi operativi, nuovi mercati regolamentati e fidelizzazione della community retail.",
+        "question": "Quali funzionalità ritenete più decisive per il futuro delle piattaforme di social investing?"
     }
 }
 
@@ -139,16 +155,16 @@ DEFENSIVE_VALUE_PROFILES = {
         "name": "Prysmian S.p.A.",
         "emoji": "🔌",
         "role": "Cavi per Elettrificazione, Grid & Data Center",
-        "thesis": "Leader mondiale assoluto nei cavi ad alta tensione per interconnessioni sottomarine, parchi eolici offshore e cablaggio ad alta densità per data center.",
-        "driver": "Portafoglio ordini record (>€18B), barriere all'entrata elevate ed espansione sul mercato USA con l'acquisizione di Encore Wire.",
+        "thesis": "Leader mondiale nei cavi ad alta tensione per interconnessioni sottomarine, parchi eolici offshore e cablaggio ad alta densità per data center.",
+        "driver": "Portafoglio ordini record nell'alta tensione, barriere all'entrata elevate e presenza nordamericana consolidata dopo l'integrazione di Encore Wire.",
         "question": "Avete titoli infrastrutturali nel vostro portafoglio per beneficiare del megatrend decennale dell'elettrificazione?"
     },
     "ULVR.L": {
         "name": "Unilever PLC",
         "emoji": "🧴",
         "role": "Beni di Largo Consumo & Power Brands Globali",
-        "thesis": "Portafoglio di 30 Power Brands presenti nelle case di 3,4 miliardi di consumatori ogni giorno, con forte pricing power ed esposizione ai mercati emergenti.",
-        "driver": "Flussi di cassa difensivi e prevedibili, dividendo trimestrale affidabile (~3.6%) e rifocalizzazione sui marchi a più alto margine.",
+        "thesis": "Portafoglio di 30 Power Brands presenti nelle case di miliardi di consumatori ogni giorno, con forte pricing power ed esposizione ai mercati emergenti.",
+        "driver": "Flussi di cassa difensivi e prevedibili, dividendo trimestrale affidabile e disciplina sui margini operativi.",
         "question": "Ritenete che i colossi dei beni di prima necessità come Unilever siano essenziali per stabilizzare il portafoglio?"
     },
     "ENEL.MI": {
@@ -164,8 +180,40 @@ DEFENSIVE_VALUE_PROFILES = {
         "emoji": "🚗",
         "role": "Leader Automotive Globale & Mobilità Elettrica",
         "thesis": "Presenza globale capillare con marchi iconici (Porsche, Audi, VW), transizione verso architetture unificate e forte scala produttiva.",
-        "driver": "Valutazioni a forte sconto, cassa netta industriale solida e dividend yield superiore al 7%.",
+        "driver": "Valutazioni a forte sconto, piano di efficientamento industriale, disciplina sui costi e remunerazione sostenibile degli azionisti.",
         "question": "Come valutate il piano di efficientamento e la transizione elettrica del gruppo Volkswagen?"
+    },
+    "ABBV": {
+        "name": "AbbVie Inc",
+        "emoji": "💉",
+        "role": "Immunologia, Oncologia & Dividendi",
+        "thesis": "Leader farmaceutico globale che ha completato con successo la transizione post-Humira grazie alla crescita rapida di Skyrizi e Rinvoq.",
+        "driver": "Flussi di cassa liberi robusti e lunga storia di dividendi crescenti (Dividend King).",
+        "question": "Preferite titoli pharma orientati ai dividendi come AbbVie o più growth come Eli Lilly?"
+    },
+    "AZN.L": {
+        "name": "AstraZeneca PLC",
+        "emoji": "🧬",
+        "role": "Oncologia di Precisione & Malattie Rare",
+        "thesis": "Pipeline oncologica tra le più ricche del settore (ADC e Tagrisso), combinata con la divisione Alexion e forte presenza nei mercati emergenti.",
+        "driver": "Catalizzatori regolatori continui e solida crescita dei ricavi a lungo termine.",
+        "question": "Come valutate il peso dell'oncologia nei portafogli healthcare di lungo periodo?"
+    },
+    "GLEN.L": {
+        "name": "Glencore PLC",
+        "emoji": "⛏️",
+        "role": "Rame, Metalli Critici & Commodity Trading",
+        "thesis": "Esposizione diretta al rame e ai metalli indispensabili per reti elettriche, EV e data center, affiancata da una divisione trading anticiclica.",
+        "driver": "Deficit strutturale di offerta globale di rame e disciplina nella remunerazione del capitale.",
+        "question": "Ritenete il rame una delle materie prime più strategiche per i prossimi dieci anni?"
+    },
+    "WMT": {
+        "name": "Walmart Inc.",
+        "emoji": "🛒",
+        "role": "Retail Difensivo, E-Commerce & Automazione",
+        "thesis": "Scala distributiva senza rivali negli USA, forte potere contrattuale con i fornitori e crescita dei ricavi digitali/advertising ad alto margine.",
+        "driver": "Resilienza anticiclica dei consumi essenziali e miglioramento dei margini grazie all'automazione logistica.",
+        "question": "Considerate Walmart un titolo difensivo efficace anche nelle fasi di pressione sui consumi?"
     }
 }
 
@@ -174,8 +222,8 @@ ETF_MACRO_PROFILES = {
         "name": "iShares STOXX Europe 600 Banks ETF",
         "emoji": "🏛️",
         "role": "Settore Bancario Europeo ad Alto Rendimento",
-        "thesis": "Esposizione ai maggiori istituti bancari europei con bilanci solidi, coefficienti patrimoniali (CET1 >15.5%) ai massimi storici e crediti deteriorati ai minimi.",
-        "driver": "Dividend yield superiore al 7% accompagnato da consistenti programmi di buyback che incrementano il valore per azione.",
+        "thesis": "Esposizione ai maggiori istituti bancari europei con bilanci solidi, coefficienti patrimoniali elevati (CET1 >15%) e crediti deteriorati contenuti.",
+        "driver": "Generosi dividendi e programmi di buyback ricorrenti che sostengono il rendimento totale per gli azionisti.",
         "question": "Preferite esporvi al settore bancario tramite ETF diversificato o tramite la selezione di singoli titoli?"
     },
     "WDEF.L": {
@@ -201,6 +249,30 @@ ETF_MACRO_PROFILES = {
         "thesis": "Esposizione completa e bilanciata alle principali multinazionali europee su tutti i settori economici, a valutazioni storicamente attraenti.",
         "driver": "Ampia diversificazione geografica e settoriale con costi di gestione minimi per un'ottica di lunghissimo periodo.",
         "question": "Ritenete che le valutazioni più contenute dell'azionario europeo offrano un buon margine di sicurezza rispetto a Wall Street?"
+    },
+    "PPFB.DE": {
+        "name": "iShares Physical Gold ETC",
+        "emoji": "🥇",
+        "role": "Bene Rifugio & Scudo Inflazione / Geopolitica",
+        "thesis": "Esposizione fisica al 100% su lingotti d'oro allocati per decorrelare il portafoglio nei momenti di stress valutario o geopolitico.",
+        "driver": "Acquisti strutturali delle banche centrali e protezione contro l'espansione dei debiti sovrani.",
+        "question": "Che peso ideale assegnate all'oro fisico in un portafoglio bilanciato multi-asset?"
+    },
+    "IQQL.DE": {
+        "name": "iShares Listed Private Equity ETF",
+        "emoji": "🔥",
+        "role": "Private Equity & Gestori Alternativi Quotati",
+        "thesis": "Accesso liquido ai maggiori gestori alternativi globali (Blackstone, KKR, Apollo, 3i Group) con esposizione a mercati privati e M&A.",
+        "driver": "Commissioni ricorrenti su asset in gestione e ripresa del ciclo IPO/M&A.",
+        "question": "Utilizzate ETF quotati per esporvi ai mercati privati e al private equity?"
+    },
+    "VOF.L": {
+        "name": "VinaCapital Vietnam Opportunity Fund",
+        "emoji": "🌏",
+        "role": "Crescita Manifatturiera & Mercati di Frontiera",
+        "thesis": "Esposizione selettiva alle aziende leader del Vietnam, principale hub manifatturiero della diversificazione delle filiere in Asia.",
+        "driver": "Afflussi di investimenti diretti esteri (FDI), crescita del PIL e sviluppo della classe media locale.",
+        "question": "Vedete il Sud-Est Asiatico e il Vietnam come aree ad alto potenziale per i prossimi 5 anni?"
     }
 }
 
