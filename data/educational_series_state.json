@@ -1,7 +1,7 @@
 {
-  "last_published_episode": 10,
-  "last_published_date": "2026-12-10",
-  "total_published_count": 10,
+  "last_published_episode": 11,
+  "last_published_date": "2026-12-16",
+  "total_published_count": 11,
   "history": [
     {
       "episode": 1,
@@ -62,6 +62,12 @@
       "title": "HOWARD MARKS E I CICLI ECONOMICI",
       "date": "2026-12-10T03:26:53.656221",
       "post_id": "8b677840-f449-11f1-8080-8000629eee1c"
+    },
+    {
+      "episode": 11,
+      "title": "IL DILEMMA DEI DIVIDENDI: RENDITA O ILLUSIONE?",
+      "date": "2026-12-16T21:17:40.266395",
+      "post_id": "1fc74640-f996-11f1-8080-800038c3199b"
     }
   ]
 }
