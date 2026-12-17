@@ -1,6 +1,60 @@
 {
-  "last_updated": "2026-12-17T08:35:03.850996+00:00",
+  "last_updated": "2026-12-17T09:05:00.195464+00:00",
   "posts": [
+    {
+      "id": "effd3330-f9f8-11f1-8080-800005a64472",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $TSM",
+      "published_at": "2026-12-17T09:05:00Z",
+      "day_of_week": "Thursday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "Buongiorno a tutti. Oggi è il \"Pay Day\" per una delle eccellenze tecnologiche ne...",
+      "tickers": [
+        "TSM"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
+    {
+      "id": "c06fe400-f9f8-11f1-8080-800131dc5338",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $GOOG",
+      "published_at": "2026-12-17T09:03:40Z",
+      "day_of_week": "Thursday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "Giorno di dividendo nel nostro portafoglio! Oggi, 14 dicembre 2026, Alphabet Inc...",
+      "tickers": [
+        "GOOG"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
+    {
+      "id": "764f2520-f9f8-11f1-8080-80010bd69094",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $ENI.MI",
+      "published_at": "2026-12-17T09:01:36Z",
+      "day_of_week": "Thursday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "Ciao a tutti! Oggi, 14 dicembre 2026, è un giorno sempre gradito per la nostra c...",
+      "tickers": [
+        "ENI.MI"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "4c174a80-f9f3-11f1-8080-8001628edf83",
       "platform": "etoro",
