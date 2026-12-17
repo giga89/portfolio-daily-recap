@@ -29,14 +29,16 @@ import os
 import json
 import time
 import shutil
-from datetime import datetime, timezone
-from typing import Dict, Any, List, Optional
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, datetime, timedelta, timezone
+from typing import Dict, Any, List, Optional, Tuple
 import etoro_client
 import gist_storage
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANALYTICS_FILE = os.path.join(ROOT_DIR, "data", "post_analytics.json")
 ANSWERED_COMMENTS_FILE = os.path.join(ROOT_DIR, "data", "answered_comments.json")
+DIVIDENDS_CACHE_FILE = os.path.join(ROOT_DIR, "data", "dividends_cache.json")
 DOCS_DIR = os.path.join(ROOT_DIR, "docs")
 DOCS_INDEX_HTML = os.path.join(DOCS_DIR, "index.html")
 ASSETS_DIR = os.path.join(ROOT_DIR, "assets")
@@ -270,30 +272,45 @@ GAUGE_METRICS = [
 ]
 
 DIVIDEND_BREAKDOWN = [
-    {"ticker": "TRIG.L", "name": "Renewables Infrastructure", "port_yield": "0.19%", "comp_yield": "9.83%", "dps": "$0.07"},
-    {"ticker": "1919.HK", "name": "COSCO SHIPPING Holdings", "port_yield": "0.14%", "comp_yield": "6.23%", "dps": "$0.21"},
-    {"ticker": "ENEL.MI", "name": "Enel S.p.A.", "port_yield": "0.14%", "comp_yield": "6.10%", "dps": "$0.43"},
-    {"ticker": "ENI.MI", "name": "Eni S.p.A.", "port_yield": "0.11%", "comp_yield": "4.54%", "dps": "$0.94"},
-    {"ticker": "ULVR.L", "name": "Unilever PLC", "port_yield": "0.09%", "comp_yield": "3.62%", "dps": "$1.47"},
-    {"ticker": "SX7PEX.DE", "name": "iShares European Banks", "port_yield": "0.07%", "comp_yield": "4.10%", "dps": "$1.15"},
-    {"ticker": "GLEN.L", "name": "Glencore PLC", "port_yield": "0.07%", "comp_yield": "3.15%", "dps": "$0.09"},
-    {"ticker": "ABBV", "name": "AbbVie Inc", "port_yield": "0.08%", "comp_yield": "2.58%", "dps": "$6.06"},
-    {"ticker": "WMT", "name": "Walmart Inc", "port_yield": "0.05%", "comp_yield": "1.28%", "dps": "$0.25"},
-    {"ticker": "AVGO", "name": "Broadcom Inc", "port_yield": "0.05%", "comp_yield": "1.10%", "dps": "$0.53"},
-    {"ticker": "MSFT", "name": "Microsoft Corporation", "port_yield": "0.04%", "comp_yield": "0.75%", "dps": "$0.75"},
+    {"ticker": "TRIG.L", "name": "Renewables Infrastructure", "port_yield": "0.22%", "comp_yield": "9.65%", "dps": "£0.08"},
+    {"ticker": "ENI.MI", "name": "Eni S.p.A.", "port_yield": "0.15%", "comp_yield": "6.70%", "dps": "€1.53"},
+    {"ticker": "1919.HK", "name": "COSCO SHIPPING Holdings", "port_yield": "0.14%", "comp_yield": "5.99%", "dps": "HK$1.00"},
+    {"ticker": "IEUR", "name": "iShares Core MSCI Europe ETF", "port_yield": "0.13%", "comp_yield": "2.88%", "dps": "$2.00"},
+    {"ticker": "SX7PEX.DE", "name": "iShares STOXX Europe 600 Banks", "port_yield": "0.13%", "comp_yield": "4.20%", "dps": "€1.51"},
+    {"ticker": "ABBV", "name": "AbbVie Inc", "port_yield": "0.09%", "comp_yield": "2.43%", "dps": "$6.92"},
+    {"ticker": "ULVR.L", "name": "Unilever PLC", "port_yield": "0.09%", "comp_yield": "3.20%", "dps": "£1.60"},
+    {"ticker": "ENEL.MI", "name": "Enel S.p.A.", "port_yield": "0.07%", "comp_yield": "4.92%", "dps": "€0.49"},
+    {"ticker": "2318.HK", "name": "Ping An Insurance Group", "port_yield": "0.07%", "comp_yield": "6.35%", "dps": "HK$3.14"},
+    {"ticker": "VOW3.DE", "name": "Volkswagen AG", "port_yield": "0.06%", "comp_yield": "8.16%", "dps": "€5.26"},
+    {"ticker": "ABT.US", "name": "Abbott Laboratories", "port_yield": "0.06%", "comp_yield": "2.40%", "dps": "$2.52"},
+    {"ticker": "IQQL.DE", "name": "iShares Listed Private Equity", "port_yield": "0.06%", "comp_yield": "4.16%", "dps": "€1.11"},
+    {"ticker": "AZN.L", "name": "AstraZeneca PLC", "port_yield": "0.05%", "comp_yield": "1.77%", "dps": "£2.39"},
+    {"ticker": "VOF.L", "name": "VinaCapital Vietnam Fund", "port_yield": "0.03%", "comp_yield": "2.68%", "dps": "£0.11"},
+    {"ticker": "HUM", "name": "Humana Inc", "port_yield": "0.03%", "comp_yield": "0.83%", "dps": "$3.54"},
+    {"ticker": "AVGO", "name": "Broadcom Inc", "port_yield": "0.03%", "comp_yield": "0.72%", "dps": "$2.60"},
+    {"ticker": "GLEN.L", "name": "Glencore PLC", "port_yield": "0.03%", "comp_yield": "2.72%", "dps": "£0.13"},
+    {"ticker": "MSFT", "name": "Microsoft Corporation", "port_yield": "0.03%", "comp_yield": "0.88%", "dps": "$3.71"},
+    {"ticker": "PRY.MI", "name": "Prysmian S.p.A.", "port_yield": "0.02%", "comp_yield": "0.86%", "dps": "€0.90"},
+    {"ticker": "TSM", "name": "Taiwan Semiconductor", "port_yield": "0.02%", "comp_yield": "1.22%", "dps": "$4.08"},
+    {"ticker": "LLY", "name": "Eli Lilly and Co", "port_yield": "0.02%", "comp_yield": "0.52%", "dps": "$6.92"},
+    {"ticker": "NVDA", "name": "NVIDIA Corporation", "port_yield": "0.02%", "comp_yield": "0.62%", "dps": "$0.76"},
+    {"ticker": "WMT", "name": "Walmart Inc", "port_yield": "0.02%", "comp_yield": "0.83%", "dps": "$0.99"},
+    {"ticker": "GOOG", "name": "Alphabet Inc (Google)", "port_yield": "0.02%", "comp_yield": "0.33%", "dps": "$0.87"},
+    {"ticker": "CCJ", "name": "Cameco Corporation", "port_yield": "0.01%", "comp_yield": "0.26%", "dps": "$0.17"},
+    {"ticker": "01211.HK", "name": "BYD Co Ltd", "port_yield": "0.01%", "comp_yield": "0.74%", "dps": "HK$0.41"},
+    {"ticker": "BESI.NV", "name": "BE Semiconductor Industries", "port_yield": "0.00%", "comp_yield": "1.11%", "dps": "€1.58"},
+    {"ticker": "MRVL", "name": "Marvell Technology", "port_yield": "0.00%", "comp_yield": "0.15%", "dps": "$0.24"},
 ]
 
 NEXT_DIVIDENDS = [
-    {"ticker": "GLEN.L", "type": "Pay Day", "date": "Sep 18, 2026", "pay": "$0.09"},
-    {"ticker": "ENI.MI", "type": "Pay Day", "date": "Sep 23, 2026", "pay": "$0.24"},
-    {"ticker": "TRIG.L", "type": "Pay Day", "date": "Sep 30, 2026", "pay": "$0.07"},
-    {"ticker": "ABBV", "type": "Ex-Dividend", "date": "Oct 15, 2026", "pay": "$1.55"},
-    {"ticker": "ENEL.MI", "type": "Ex-Dividend", "date": "Oct 19, 2026", "pay": "$0.22"},
-    {"ticker": "ENEL.MI", "type": "Pay Day", "date": "Oct 21, 2026", "pay": "$0.22"},
-    {"ticker": "1919.HK", "type": "Pay Day", "date": "Nov 18, 2026", "pay": "$0.21"},
-    {"ticker": "MSFT", "type": "Pay Day", "date": "Dec 10, 2026", "pay": "$0.75"},
-    {"ticker": "WMT", "type": "Ex-Dividend", "date": "Dec 04, 2026", "pay": "$0.25"},
+    {"ticker": "IEUR", "type": "Pay Day", "date": "Dec 21, 2026", "pay": "$0.46"},
     {"ticker": "WMT", "type": "Pay Day", "date": "Jan 04, 2027", "pay": "$0.25"},
+    {"ticker": "ABBV", "type": "Ex-Dividend", "date": "Jan 15, 2027", "pay": "$1.73"},
+    {"ticker": "ABT.US", "type": "Ex-Dividend", "date": "Jan 15, 2027", "pay": "$0.63"},
+    {"ticker": "SX7PEX.DE", "type": "Ex-Dividend", "date": "Jan 15, 2027", "pay": "€0.21"},
+    {"ticker": "ENEL.MI", "type": "Ex-Dividend", "date": "Jan 18, 2027", "pay": "€0.26"},
+    {"ticker": "ABBV", "type": "Pay Day", "date": "Feb 16, 2027", "pay": "$1.73"},
+    {"ticker": "ABT.US", "type": "Pay Day", "date": "Feb 16, 2027", "pay": "$0.63"},
 ]
 
 HISTORICAL_DRAWDOWNS = [
@@ -583,6 +600,443 @@ def compute_allocation_distributions(holdings_with_weights: List[Dict[str, Any]]
     }
 
 
+def _format_currency_amount(amount: float, currency: str) -> str:
+    """Format a dividend-per-share amount in its native currency, normalizing GBp/GBX pence to £."""
+    curr = (currency or "USD").strip()
+    val = float(amount or 0.0)
+    if curr in ("GBp", "GBX"):
+        val /= 100.0
+        curr = "GBP"
+    sym = {"USD": "$", "EUR": "€", "GBP": "£", "HKD": "HK$"}.get(curr, f"{curr} ")
+    return f"{sym}{val:.2f}"
+
+
+def _shift_weekend_to_monday(d: date) -> date:
+    """Shift Saturday or Sunday dates forward to the following Monday."""
+    if d.weekday() == 5:
+        return d + timedelta(days=2)
+    if d.weekday() == 6:
+        return d + timedelta(days=1)
+    return d
+
+
+def _coerce_calendar_date(val: Any) -> Optional[date]:
+    """Convert yfinance calendar date values (date, datetime, or ISO string) to date."""
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+    if isinstance(val, str):
+        try:
+            return date.fromisoformat(val[:10])
+        except ValueError:
+            return None
+    return None
+
+
+def _fetch_single_holding_dividends(
+    ticker: str,
+    yahoo_sym: str,
+    asset_class: str,
+    fallback_curr: str,
+    today_date: date,
+) -> Optional[Dict[str, Any]]:
+    """
+    Fetch trailing-12-month dividend yield, DPS, and upcoming calendar dates
+    for a single portfolio holding from Yahoo Finance Chart API (and yfinance for Stocks).
+    """
+    import urllib.request
+
+    try:
+        from dividend_tracker import _filter_ttm_dividend_events
+    except ImportError:
+        def _filter_ttm_dividend_events(events_list, now_ts=None):
+            ref_ts = now_ts if now_ts is not None else datetime.now(timezone.utc).timestamp()
+            window_start = ref_ts - 365 * 86400
+            ordered = sorted(
+                (e for e in events_list if e and e.get("date") is not None),
+                key=lambda e: float(e["date"]),
+            )
+            ttm = [e for e in ordered if window_start <= float(e["date"]) <= ref_ts]
+            while len(ttm) >= 2 and (float(ttm[-1]["date"]) - float(ttm[0]["date"])) >= 350 * 86400:
+                ttm.pop(0)
+            return ttm
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{yahoo_sym}?events=div&interval=1d&range=2y"
+
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        result = payload.get("chart", {}).get("result", [])
+        if not result:
+            return None
+        res = result[0]
+        meta = res.get("meta", {})
+        events_dict = res.get("events", {}).get("dividends", {}) or {}
+        price = float(meta.get("regularMarketPrice") or meta.get("previousClose") or 0.0)
+        raw_currency = meta.get("currency") or fallback_curr or "USD"
+
+        now_ts = datetime.combine(today_date, datetime.max.time(), tzinfo=timezone.utc).timestamp()
+        ttm_events = _filter_ttm_dividend_events(list(events_dict.values()), now_ts=now_ts)
+        raw_div_sum = sum(float(e.get("amount", 0.0)) for e in ttm_events)
+        comp_yield_pct = round((raw_div_sum / price) * 100.0, 2) if (price > 0 and raw_div_sum > 0) else 0.0
+
+        is_pence = raw_currency in ("GBp", "GBX")
+        scale = 100.0 if is_pence else 1.0
+        display_curr = "GBP" if is_pence else raw_currency
+
+        annual_dps = round(raw_div_sum / scale, 4)
+        all_sorted = sorted(
+            (e for e in events_dict.values() if e and e.get("date") is not None),
+            key=lambda e: float(e["date"]),
+        )
+        last_event = ttm_events[-1] if ttm_events else (all_sorted[-1] if all_sorted else {})
+        last_tranche_dps = round(float(last_event.get("amount", 0.0)) / scale, 4) if last_event else 0.0
+        last_ex_date = (
+            datetime.fromtimestamp(float(last_event["date"]), tz=timezone.utc).date().isoformat()
+            if last_event and last_event.get("date") is not None
+            else None
+        )
+        recent_ex_dates = [
+            datetime.fromtimestamp(float(e["date"]), tz=timezone.utc).date().isoformat()
+            for e in ttm_events
+            if e.get("date") is not None
+        ]
+
+        confirmed_ex_date: Optional[str] = None
+        confirmed_pay_date: Optional[str] = None
+        if asset_class == "Stock":
+            try:
+                import yfinance as yf
+                cal = yf.Ticker(yahoo_sym).calendar
+                if isinstance(cal, dict):
+                    ex_d = _coerce_calendar_date(cal.get("Ex-Dividend Date"))
+                    if ex_d and ex_d >= today_date:
+                        confirmed_ex_date = ex_d.isoformat()
+                    pay_d = _coerce_calendar_date(cal.get("Dividend Date"))
+                    if pay_d and pay_d >= today_date:
+                        confirmed_pay_date = pay_d.isoformat()
+            except Exception:
+                pass
+
+        return {
+            "yahoo_ticker": yahoo_sym,
+            "comp_yield_pct": comp_yield_pct,
+            "annual_dps": annual_dps,
+            "last_tranche_dps": last_tranche_dps,
+            "currency": display_curr,
+            "last_ex_date": last_ex_date,
+            "recent_ex_dates": recent_ex_dates,
+            "confirmed_ex_date": confirmed_ex_date,
+            "confirmed_pay_date": confirmed_pay_date,
+        }
+    except Exception as e:
+        print(f"ℹ️ Live dividend fetch skipped for {ticker} ({yahoo_sym}): {e}")
+        return None
+
+
+def _project_upcoming_events(
+    ticker: str,
+    entry: Dict[str, Any],
+    min_date: date,
+    today_date: date,
+) -> List[Dict[str, Any]]:
+    """
+    Build confirmed and projected Ex-Dividend / Pay Day items (formatted as '%b %d, %Y')
+    for a dividend-paying holding starting at `min_date`.
+    """
+    curr = entry.get("currency", "USD")
+    tranche_val = float(entry.get("last_tranche_dps") or entry.get("annual_dps") or 0.0)
+    if tranche_val <= 0:
+        return []
+    pay_str = _format_currency_amount(tranche_val, curr)
+
+    events: List[Dict[str, Any]] = []
+    confirmed_ex = _coerce_calendar_date(entry.get("confirmed_ex_date"))
+    confirmed_pay = _coerce_calendar_date(entry.get("confirmed_pay_date"))
+
+    if confirmed_ex and confirmed_ex >= min_date:
+        events.append({
+            "ticker": ticker,
+            "type": "Ex-Dividend",
+            "date": confirmed_ex.strftime("%b %d, %Y"),
+            "pay": pay_str,
+        })
+
+    if confirmed_pay and confirmed_pay >= min_date:
+        events.append({
+            "ticker": ticker,
+            "type": "Pay Day",
+            "date": confirmed_pay.strftime("%b %d, %Y"),
+            "pay": pay_str,
+        })
+
+    last_ex = _coerce_calendar_date(entry.get("last_ex_date"))
+    if last_ex and 0 <= (today_date - last_ex).days <= 10:
+        est_pay = _shift_weekend_to_monday(last_ex + timedelta(days=6))
+        has_recent_pay = confirmed_pay is not None and 0 <= (confirmed_pay - last_ex).days <= 45
+        if est_pay >= min_date and not has_recent_pay:
+            events.append({
+                "ticker": ticker,
+                "type": "Pay Day",
+                "date": est_pay.strftime("%b %d, %Y"),
+                "pay": pay_str,
+            })
+
+    if not (confirmed_ex and confirmed_ex >= min_date):
+        projected_candidates: List[date] = []
+        for raw_dt in entry.get("recent_ex_dates") or []:
+            hist_dt = _coerce_calendar_date(raw_dt)
+            if not hist_dt:
+                continue
+            try:
+                nxt = hist_dt.replace(year=hist_dt.year + 1)
+            except ValueError:
+                nxt = hist_dt.replace(year=hist_dt.year + 1, day=28)
+            nxt = _shift_weekend_to_monday(nxt)
+            if nxt >= min_date:
+                projected_candidates.append(nxt)
+
+        if not projected_candidates:
+            try:
+                from dividend_tracker import DIVIDEND_CALENDAR
+                for month, day, _ in DIVIDEND_CALENDAR.get(ticker, []):
+                    for yr in (today_date.year, today_date.year + 1):
+                        try:
+                            cand = _shift_weekend_to_monday(date(yr, month, day))
+                        except ValueError:
+                            continue
+                        if cand >= min_date:
+                            projected_candidates.append(cand)
+                            break
+            except Exception:
+                pass
+
+        if projected_candidates:
+            next_ex = min(projected_candidates)
+            events.append({
+                "ticker": ticker,
+                "type": "Ex-Dividend",
+                "date": next_ex.strftime("%b %d, %Y"),
+                "pay": pay_str,
+            })
+
+    return events
+
+
+def build_dynamic_dividend_suite(
+    holdings_with_weights: List[Dict[str, Any]],
+    use_live_fetch: bool = True,
+    cache_ttl_hours: float = 12.0,
+    upcoming_lookback_days: int = 0,
+) -> Dict[str, Any]:
+    """
+    Build the complete dynamic Dividends Suite (KPI summary, all dividend-paying
+    holdings breakdown, and rolling upcoming Ex-Dividend / Pay Day schedule),
+    backed by `data/dividends_cache.json` and live Yahoo Finance data.
+    """
+    from portfolio_manager import get_asset_metadata
+
+    now_utc = datetime.now(timezone.utc)
+    today_date = now_utc.date()
+    min_event_date = today_date - timedelta(days=max(0, upcoming_lookback_days))
+
+    dividend_holdings: List[Tuple[Dict[str, Any], Dict[str, Any]]] = []
+    for h in holdings_with_weights:
+        meta = get_asset_metadata(h["ticker"])
+        if meta.get("is_dividend_paying", False):
+            dividend_holdings.append((h, meta))
+
+    cache_payload: Dict[str, Any] = {}
+    if os.path.exists(DIVIDENDS_CACHE_FILE):
+        try:
+            with open(DIVIDENDS_CACHE_FILE, "r", encoding="utf-8") as f:
+                cache_payload = json.load(f) or {}
+        except Exception as e:
+            print(f"⚠️ Could not read {DIVIDENDS_CACHE_FILE}: {e}")
+
+    cached_tickers: Dict[str, Dict[str, Any]] = dict(cache_payload.get("tickers", {}))
+    cache_is_fresh = False
+    updated_at_raw = cache_payload.get("updated_at")
+    if updated_at_raw:
+        try:
+            updated_dt = datetime.fromisoformat(updated_at_raw.replace("Z", "+00:00"))
+            age_hours = (now_utc - updated_dt).total_seconds() / 3600.0
+            cache_is_fresh = age_hours <= cache_ttl_hours
+        except Exception:
+            cache_is_fresh = False
+
+    tickers_to_fetch = [
+        (h, meta)
+        for h, meta in dividend_holdings
+        if not cache_is_fresh or h["ticker"] not in cached_tickers
+    ]
+
+    if use_live_fetch and tickers_to_fetch:
+        fetched_any = False
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            future_map = {
+                pool.submit(
+                    _fetch_single_holding_dividends,
+                    h["ticker"],
+                    meta.get("yahoo_ticker") or h["ticker"],
+                    h.get("asset_class", "Stock"),
+                    h.get("curr", "USD"),
+                    today_date,
+                ): h["ticker"]
+                for h, meta in tickers_to_fetch
+            }
+            for fut in as_completed(future_map):
+                t_key = future_map[fut]
+                try:
+                    res = fut.result()
+                    if res:
+                        cached_tickers[t_key] = res
+                        fetched_any = True
+                except Exception as exc:
+                    print(f"⚠️ Dividend worker failed for {t_key}: {exc}")
+
+        if fetched_any:
+            try:
+                os.makedirs(os.path.dirname(DIVIDENDS_CACHE_FILE), exist_ok=True)
+                with open(DIVIDENDS_CACHE_FILE, "w", encoding="utf-8") as f:
+                    json.dump(
+                        {"updated_at": now_utc.isoformat(), "tickers": cached_tickers},
+                        f,
+                        indent=2,
+                        ensure_ascii=False,
+                    )
+            except Exception as e:
+                print(f"⚠️ Could not write {DIVIDENDS_CACHE_FILE}: {e}")
+
+    static_bd_map = {item["ticker"]: item for item in DIVIDEND_BREAKDOWN}
+    rows_with_nums: List[Tuple[float, float, Dict[str, Any]]] = []
+    upcoming_raw: List[Dict[str, Any]] = []
+
+    for h, meta in dividend_holdings:
+        ticker = h["ticker"]
+        weight = float(h.get("weight", 0.0))
+        entry = cached_tickers.get(ticker)
+
+        if entry and float(entry.get("comp_yield_pct", 0.0)) > 0:
+            comp_yield_pct = float(entry["comp_yield_pct"])
+            curr = entry.get("currency") or h.get("curr", "USD")
+            annual_dps = float(entry.get("annual_dps") or 0.0)
+            dps_str = _format_currency_amount(annual_dps, curr) if annual_dps > 0 else "N/A"
+        else:
+            fallback_bd = static_bd_map.get(ticker, {})
+            comp_yield_pct = float(meta.get("annual_yield_pct") or 0.0)
+            dps_str = fallback_bd.get("dps", "N/A")
+            entry = {
+                "currency": h.get("curr", "USD"),
+                "annual_dps": 0.0,
+                "last_tranche_dps": 0.0,
+                "recent_ex_dates": [],
+            }
+
+        port_yield_pct = (weight / 100.0) * comp_yield_pct
+        row = {
+            "ticker": ticker,
+            "name": h.get("name", ticker),
+            "port_yield": f"{port_yield_pct:.2f}%",
+            "comp_yield": f"{comp_yield_pct:.2f}%",
+            "dps": dps_str,
+        }
+        rows_with_nums.append((port_yield_pct, comp_yield_pct, row))
+        upcoming_raw.extend(_project_upcoming_events(ticker, entry, min_event_date, today_date))
+
+    rows_with_nums.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    breakdown = [item[2] for item in rows_with_nums]
+
+    # Deduplicate and sort upcoming dividends chronologically
+    seen_events = set()
+    deduped_events: List[Tuple[date, Dict[str, Any]]] = []
+    for ev in upcoming_raw:
+        key = (ev["ticker"], ev["type"], ev["date"])
+        if key in seen_events:
+            continue
+        seen_events.add(key)
+        try:
+            ev_dt = datetime.strptime(ev["date"], "%b %d, %Y").date()
+        except ValueError:
+            continue
+        if ev_dt >= min_event_date:
+            deduped_events.append((ev_dt, ev))
+
+    deduped_events.sort(key=lambda x: (x[0], x[1]["ticker"], x[1]["type"]))
+    horizon_90 = today_date + timedelta(days=90)
+    horizon_180 = today_date + timedelta(days=180)
+    in_90 = [ev for dt, ev in deduped_events if dt <= horizon_90]
+    if len(in_90) >= 8:
+        upcoming = in_90
+    else:
+        upcoming = [ev for dt, ev in deduped_events if dt <= horizon_180][:12]
+
+    # Fallback if completely uncached & offline
+    if not upcoming:
+        for ev in NEXT_DIVIDENDS:
+            try:
+                ev_dt = datetime.strptime(ev["date"], "%b %d, %Y").date()
+            except ValueError:
+                continue
+            if ev_dt >= min_event_date:
+                upcoming.append(ev)
+
+    total_port_yield = sum(item[0] for item in rows_with_nums)
+    horizon_30 = today_date + timedelta(days=30)
+    next_30d_count = 0
+    for ev in upcoming:
+        try:
+            ev_dt = datetime.strptime(ev["date"], "%b %d, %Y").date()
+            if today_date <= ev_dt <= horizon_30:
+                next_30d_count += 1
+        except ValueError:
+            pass
+
+    top_by_comp = sorted(rows_with_nums, key=lambda item: item[1], reverse=True)[:3]
+    top_yields_html = ", ".join(
+        f"<strong>${item[2]['ticker']} ({item[2]['comp_yield']})</strong>"
+        for item in top_by_comp
+    )
+
+    return {
+        "breakdown": breakdown,
+        "upcoming": upcoming,
+        "portfolio_yield_str": f"{total_port_yield:.2f}%",
+        "payers_count": len(breakdown),
+        "total_holdings": len(holdings_with_weights),
+        "next_30d_count": next_30d_count,
+        "top_yields_html": top_yields_html,
+    }
+
+
+def get_cached_dividends_data(include_recent_days: int = 7) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """
+    Return `(breakdown, upcoming_and_recent)` derived from `data/dividends_cache.json`
+    without performing blocking live HTTP fetches (safe fallback to static constants).
+    """
+    try:
+        weights_map = load_portfolio_weights()
+        holdings_with_weights = [
+            dict(h, weight=weights_map.get(h["ticker"], 1.0))
+            for h in HOLDINGS_DATA
+        ]
+        suite = build_dynamic_dividend_suite(
+            holdings_with_weights,
+            use_live_fetch=False,
+            upcoming_lookback_days=include_recent_days,
+        )
+        return suite["breakdown"], suite["upcoming"]
+    except Exception:
+        return list(DIVIDEND_BREAKDOWN), list(NEXT_DIVIDENDS)
+
+
 def load_local_analytics() -> Dict[str, Any]:
     """Load analytics database from local disk or initialize default structure."""
     if os.path.exists(ANALYTICS_FILE):
@@ -868,17 +1322,13 @@ def generate_html_dashboard(output_path: str = DOCS_INDEX_HTML) -> str:
     monthly_data = fetch_monthly_returns_matrix()
     monthly_json = json.dumps(monthly_data, ensure_ascii=False)
     gauge_json = json.dumps(GAUGE_METRICS, ensure_ascii=False)
-    div_breakdown_json = json.dumps(DIVIDEND_BREAKDOWN, ensure_ascii=False)
-    today_date = datetime.now(timezone.utc).date()
-    def _parse_div_date(item):
-        try:
-            return datetime.strptime(item.get("date", ""), "%b %d, %Y").date()
-        except Exception:
-            return datetime.max.date()
-
-    upcoming_divs = [d for d in NEXT_DIVIDENDS if _parse_div_date(d) >= today_date]
-    upcoming_divs.sort(key=_parse_div_date)
-    next_divs_json = json.dumps(upcoming_divs, ensure_ascii=False)
+    div_suite = build_dynamic_dividend_suite(holdings_with_weights)
+    div_breakdown_json = json.dumps(div_suite["breakdown"], ensure_ascii=False)
+    next_divs_json = json.dumps(div_suite["upcoming"], ensure_ascii=False)
+    div_portfolio_yield_str = div_suite["portfolio_yield_str"]
+    div_payers_count = div_suite["payers_count"]
+    div_next_30d_count = div_suite["next_30d_count"]
+    div_top_yields_html = div_suite["top_yields_html"]
     drawdowns_json = json.dumps(HISTORICAL_DRAWDOWNS, ensure_ascii=False)
     correlation_json = json.dumps(CORRELATION_CLUSTERS, ensure_ascii=False)
     seasonality_data = compute_seasonality(monthly_data)
@@ -1250,7 +1700,7 @@ def generate_html_dashboard(output_path: str = DOCS_INDEX_HTML) -> str:
     .div-table-card h4 {{ font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; color: #FFF; }}
     .div-scroll-box {{ max-height: 280px; overflow-y: auto; }}
     .mini-div-table {{ width: 100%; border-collapse: collapse; font-size: 0.82rem; }}
-    .mini-div-table th {{ padding: 8px 10px; color: var(--muted); font-size: 0.72rem; font-weight: 800; border-bottom: 1px solid var(--surface-border); text-align: left; }}
+    .mini-div-table th {{ padding: 8px 10px; color: var(--muted); font-size: 0.72rem; font-weight: 800; border-bottom: 1px solid var(--surface-border); text-align: left; position: sticky; top: 0; background: var(--surface); z-index: 1; }}
     .mini-div-table td {{ padding: 8px 10px; border-bottom: 1px solid var(--surface-border); }}
 
     .div-next-card {{
@@ -1856,11 +2306,11 @@ def generate_html_dashboard(output_path: str = DOCS_INDEX_HTML) -> str:
           <!-- Panel 1: Yield Overview -->
           <div class="div-kpi-card">
             <div class="div-kpi-label">Annualized Dividend Yield</div>
-            <div class="div-kpi-big">1.24%</div>
+            <div class="div-kpi-big">{div_portfolio_yield_str}</div>
             <div class="div-kpi-subtext">
-              <strong>29 out of 41</strong> instruments pay regular dividends.<br>
-              <strong>4 payments</strong> estimated in the next 30 days.<br><br>
-              Highest yield: <strong>$TRIG.L (9.83%)</strong>, <strong>$1919.HK (6.23%)</strong>, <strong>$ENEL.MI (6.10%)</strong>.<br>
+              <strong>{div_payers_count} out of {holdings_count}</strong> instruments pay regular dividends.<br>
+              <strong>{div_next_30d_count} events</strong> scheduled in the next 30 days.<br><br>
+              Highest yield: {div_top_yields_html}.<br>
               <span style="font-size:0.75rem; color:var(--muted); margin-top:8px; display:block;">100% of dividends are automatically reinvested to accelerate compounding.</span>
             </div>
           </div>
@@ -1875,7 +2325,7 @@ def generate_html_dashboard(output_path: str = DOCS_INDEX_HTML) -> str:
                     <th>Instrument</th>
                     <th>Port. Yield</th>
                     <th>Company Yield</th>
-                    <th>Per Share</th>
+                    <th>Annual DPS</th>
                   </tr>
                 </thead>
                 <tbody id="divBreakdownBody">

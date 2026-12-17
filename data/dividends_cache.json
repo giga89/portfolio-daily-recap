@@ -1,0 +1,423 @@
+{
+  "updated_at": "2026-12-17T08:47:17.979254+00:00",
+  "tickers": {
+    "IEUR": {
+      "yahoo_ticker": "IEUR",
+      "comp_yield_pct": 2.88,
+      "annual_dps": 1.999,
+      "last_tranche_dps": 0.457,
+      "currency": "USD",
+      "last_ex_date": "2026-12-15",
+      "recent_ex_dates": [
+        "2026-06-15",
+        "2026-12-15"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "ABBV": {
+      "yahoo_ticker": "ABBV",
+      "comp_yield_pct": 2.43,
+      "annual_dps": 6.92,
+      "last_tranche_dps": 1.73,
+      "currency": "USD",
+      "last_ex_date": "2026-10-15",
+      "recent_ex_dates": [
+        "2026-01-16",
+        "2026-04-15",
+        "2026-07-15",
+        "2026-10-15"
+      ],
+      "confirmed_ex_date": "2027-01-15",
+      "confirmed_pay_date": "2027-02-16"
+    },
+    "NVDA": {
+      "yahoo_ticker": "NVDA",
+      "comp_yield_pct": 0.62,
+      "annual_dps": 0.76,
+      "last_tranche_dps": 0.25,
+      "currency": "USD",
+      "last_ex_date": "2026-12-02",
+      "recent_ex_dates": [
+        "2026-03-11",
+        "2026-06-04",
+        "2026-09-10",
+        "2026-12-02"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": "2026-12-23"
+    },
+    "LLY": {
+      "yahoo_ticker": "LLY",
+      "comp_yield_pct": 0.52,
+      "annual_dps": 6.92,
+      "last_tranche_dps": 1.73,
+      "currency": "USD",
+      "last_ex_date": "2026-11-13",
+      "recent_ex_dates": [
+        "2026-02-13",
+        "2026-05-15",
+        "2026-08-14",
+        "2026-11-13"
+      ],
+      "confirmed_ex_date": "2027-02-12",
+      "confirmed_pay_date": "2027-03-10"
+    },
+    "AVGO": {
+      "yahoo_ticker": "AVGO",
+      "comp_yield_pct": 0.72,
+      "annual_dps": 2.6,
+      "last_tranche_dps": 0.65,
+      "currency": "USD",
+      "last_ex_date": "2026-09-21",
+      "recent_ex_dates": [
+        "2025-12-22",
+        "2026-03-23",
+        "2026-06-22",
+        "2026-09-21"
+      ],
+      "confirmed_ex_date": "2026-12-21",
+      "confirmed_pay_date": "2026-12-31"
+    },
+    "HUM": {
+      "yahoo_ticker": "HUM",
+      "comp_yield_pct": 0.83,
+      "annual_dps": 3.54,
+      "last_tranche_dps": 0.885,
+      "currency": "USD",
+      "last_ex_date": "2026-10-30",
+      "recent_ex_dates": [
+        "2025-12-26",
+        "2026-03-27",
+        "2026-06-26",
+        "2026-10-30"
+      ],
+      "confirmed_ex_date": "2026-12-24",
+      "confirmed_pay_date": "2027-01-29"
+    },
+    "SX7PEX.DE": {
+      "yahoo_ticker": "EXV1.DE",
+      "comp_yield_pct": 4.2,
+      "annual_dps": 1.5104,
+      "last_tranche_dps": 0.2112,
+      "currency": "EUR",
+      "last_ex_date": "2026-10-15",
+      "recent_ex_dates": [
+        "2026-01-15",
+        "2026-04-15",
+        "2026-07-15",
+        "2026-10-15"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "CCJ": {
+      "yahoo_ticker": "CCJ",
+      "comp_yield_pct": 0.26,
+      "annual_dps": 0.168,
+      "last_tranche_dps": 0.168,
+      "currency": "USD",
+      "last_ex_date": "2026-11-30",
+      "recent_ex_dates": [
+        "2026-11-30"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "ULVR.L": {
+      "yahoo_ticker": "ULVR.L",
+      "comp_yield_pct": 3.21,
+      "annual_dps": 1.5987,
+      "last_tranche_dps": 0.3907,
+      "currency": "GBP",
+      "last_ex_date": "2026-11-12",
+      "recent_ex_dates": [
+        "2026-02-26",
+        "2026-05-14",
+        "2026-08-06",
+        "2026-11-12"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "MSFT": {
+      "yahoo_ticker": "MSFT",
+      "comp_yield_pct": 0.88,
+      "annual_dps": 3.71,
+      "last_tranche_dps": 0.98,
+      "currency": "USD",
+      "last_ex_date": "2026-11-19",
+      "recent_ex_dates": [
+        "2026-02-19",
+        "2026-05-21",
+        "2026-08-20",
+        "2026-11-19"
+      ],
+      "confirmed_ex_date": "2027-02-18",
+      "confirmed_pay_date": "2027-03-11"
+    },
+    "AZN.L": {
+      "yahoo_ticker": "AZN.L",
+      "comp_yield_pct": 1.77,
+      "annual_dps": 2.39,
+      "last_tranche_dps": 0.795,
+      "currency": "GBP",
+      "last_ex_date": "2026-08-06",
+      "recent_ex_dates": [
+        "2026-02-19",
+        "2026-08-06"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "GOOG": {
+      "yahoo_ticker": "GOOGL",
+      "comp_yield_pct": 0.33,
+      "annual_dps": 0.87,
+      "last_tranche_dps": 0.22,
+      "currency": "USD",
+      "last_ex_date": "2026-12-07",
+      "recent_ex_dates": [
+        "2026-03-09",
+        "2026-06-08",
+        "2026-09-04",
+        "2026-12-07"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "PRY.MI": {
+      "yahoo_ticker": "PRY.MI",
+      "comp_yield_pct": 0.86,
+      "annual_dps": 0.9,
+      "last_tranche_dps": 0.9,
+      "currency": "EUR",
+      "last_ex_date": "2026-04-20",
+      "recent_ex_dates": [
+        "2026-04-20"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "TRIG.L": {
+      "yahoo_ticker": "TRIG.L",
+      "comp_yield_pct": 9.64,
+      "annual_dps": 0.0755,
+      "last_tranche_dps": 0.0189,
+      "currency": "GBP",
+      "last_ex_date": "2026-11-12",
+      "recent_ex_dates": [
+        "2026-02-12",
+        "2026-05-21",
+        "2026-08-13",
+        "2026-11-12"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "ENI.MI": {
+      "yahoo_ticker": "ENI.MI",
+      "comp_yield_pct": 6.7,
+      "annual_dps": 1.53,
+      "last_tranche_dps": 0.46,
+      "currency": "EUR",
+      "last_ex_date": "2026-12-07",
+      "recent_ex_dates": [
+        "2026-03-23",
+        "2026-05-18",
+        "2026-09-21",
+        "2026-11-23",
+        "2026-12-07"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "1919.HK": {
+      "yahoo_ticker": "1919.HK",
+      "comp_yield_pct": 5.99,
+      "annual_dps": 1.001,
+      "last_tranche_dps": 0.4969,
+      "currency": "HKD",
+      "last_ex_date": "2026-09-23",
+      "recent_ex_dates": [
+        "2026-05-28",
+        "2026-09-23"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "ABT.US": {
+      "yahoo_ticker": "ABT",
+      "comp_yield_pct": 2.4,
+      "annual_dps": 2.52,
+      "last_tranche_dps": 0.63,
+      "currency": "USD",
+      "last_ex_date": "2026-10-15",
+      "recent_ex_dates": [
+        "2026-01-15",
+        "2026-04-15",
+        "2026-07-15",
+        "2026-10-15"
+      ],
+      "confirmed_ex_date": "2027-01-15",
+      "confirmed_pay_date": "2027-02-16"
+    },
+    "WMT": {
+      "yahoo_ticker": "WMT",
+      "comp_yield_pct": 0.83,
+      "annual_dps": 0.992,
+      "last_tranche_dps": 0.248,
+      "currency": "USD",
+      "last_ex_date": "2026-12-11",
+      "recent_ex_dates": [
+        "2026-03-20",
+        "2026-05-08",
+        "2026-08-21",
+        "2026-12-11"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": "2027-01-04"
+    },
+    "TSM": {
+      "yahoo_ticker": "TSM",
+      "comp_yield_pct": 1.22,
+      "annual_dps": 4.078,
+      "last_tranche_dps": 1.06,
+      "currency": "USD",
+      "last_ex_date": "2026-12-10",
+      "recent_ex_dates": [
+        "2026-03-17",
+        "2026-06-11",
+        "2026-09-16",
+        "2026-12-10"
+      ],
+      "confirmed_ex_date": "2027-03-11",
+      "confirmed_pay_date": "2027-04-08"
+    },
+    "VOF.L": {
+      "yahoo_ticker": "VOF.L",
+      "comp_yield_pct": 2.68,
+      "annual_dps": 0.1089,
+      "last_tranche_dps": 0.0553,
+      "currency": "GBP",
+      "last_ex_date": "2026-11-05",
+      "recent_ex_dates": [
+        "2026-03-19",
+        "2026-11-05"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "IQQL.DE": {
+      "yahoo_ticker": "IQQL.DE",
+      "comp_yield_pct": 4.16,
+      "annual_dps": 1.1068,
+      "last_tranche_dps": 0.5974,
+      "currency": "EUR",
+      "last_ex_date": "2026-11-19",
+      "recent_ex_dates": [
+        "2026-05-21",
+        "2026-11-19"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "ENEL.MI": {
+      "yahoo_ticker": "ENEL.MI",
+      "comp_yield_pct": 4.92,
+      "annual_dps": 0.49,
+      "last_tranche_dps": 0.26,
+      "currency": "EUR",
+      "last_ex_date": "2026-07-20",
+      "recent_ex_dates": [
+        "2026-01-19",
+        "2026-07-20"
+      ],
+      "confirmed_ex_date": "2027-01-18",
+      "confirmed_pay_date": null
+    },
+    "MRVL": {
+      "yahoo_ticker": "MRVL",
+      "comp_yield_pct": 0.15,
+      "annual_dps": 0.24,
+      "last_tranche_dps": 0.06,
+      "currency": "USD",
+      "last_ex_date": "2026-10-09",
+      "recent_ex_dates": [
+        "2026-01-09",
+        "2026-04-10",
+        "2026-07-10",
+        "2026-10-09"
+      ],
+      "confirmed_ex_date": "2027-01-08",
+      "confirmed_pay_date": "2027-01-28"
+    },
+    "GLEN.L": {
+      "yahoo_ticker": "GLEN.L",
+      "comp_yield_pct": 2.73,
+      "annual_dps": 0.1256,
+      "last_tranche_dps": 0.0628,
+      "currency": "GBP",
+      "last_ex_date": "2026-08-27",
+      "recent_ex_dates": [
+        "2026-05-07",
+        "2026-08-27"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "01211.HK": {
+      "yahoo_ticker": "1211.HK",
+      "comp_yield_pct": 0.74,
+      "annual_dps": 0.4114,
+      "last_tranche_dps": 0.4114,
+      "currency": "HKD",
+      "last_ex_date": "2026-06-11",
+      "recent_ex_dates": [
+        "2026-06-11"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "VOW3.DE": {
+      "yahoo_ticker": "VOW3.DE",
+      "comp_yield_pct": 8.18,
+      "annual_dps": 5.26,
+      "last_tranche_dps": 5.26,
+      "currency": "EUR",
+      "last_ex_date": "2026-06-19",
+      "recent_ex_dates": [
+        "2026-06-19"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "2318.HK": {
+      "yahoo_ticker": "2318.HK",
+      "comp_yield_pct": 6.35,
+      "annual_dps": 3.1448,
+      "last_tranche_dps": 1.1335,
+      "currency": "HKD",
+      "last_ex_date": "2026-09-02",
+      "recent_ex_dates": [
+        "2026-06-02",
+        "2026-09-02"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    },
+    "BESI.NV": {
+      "yahoo_ticker": "BESI.AS",
+      "comp_yield_pct": 1.12,
+      "annual_dps": 1.58,
+      "last_tranche_dps": 1.58,
+      "currency": "EUR",
+      "last_ex_date": "2026-04-27",
+      "recent_ex_dates": [
+        "2026-04-27"
+      ],
+      "confirmed_ex_date": null,
+      "confirmed_pay_date": null
+    }
+  }
+}

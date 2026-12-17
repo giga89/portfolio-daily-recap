@@ -92,12 +92,23 @@ def check_and_publish_dividends(dry_run: bool = False, lookback_days: int = 4) -
 
     results = []
 
-    # 1. Check curated NEXT_DIVIDENDS from analytics_tracker
-    from analytics_tracker import NEXT_DIVIDENDS, DIVIDEND_BREAKDOWN
-    
-    div_breakdown_map = {d["ticker"].upper(): d for d in DIVIDEND_BREAKDOWN}
+    # 1. Check dynamic cached dividends + curated NEXT_DIVIDENDS from analytics_tracker
+    from analytics_tracker import NEXT_DIVIDENDS, DIVIDEND_BREAKDOWN, get_cached_dividends_data
 
+    cached_breakdown, cached_upcoming = get_cached_dividends_data(include_recent_days=lookback_days)
+    div_breakdown_map = {d["ticker"].upper(): d for d in DIVIDEND_BREAKDOWN}
+    for d in cached_breakdown:
+        div_breakdown_map[d["ticker"].upper()] = d
+
+    merged_schedule = list(cached_upcoming)
+    seen_sched = {(i.get("ticker", "").upper(), i.get("type", ""), i.get("date", "")) for i in merged_schedule}
     for item in NEXT_DIVIDENDS:
+        k = (item.get("ticker", "").upper(), item.get("type", ""), item.get("date", ""))
+        if k not in seen_sched:
+            merged_schedule.append(item)
+            seen_sched.add(k)
+
+    for item in merged_schedule:
         if item.get("type") != "Pay Day":
             continue
 
@@ -162,10 +173,11 @@ def publish_dividend_for_ticker(
     # Fetch live yield & DPS if missing via analytics_tracker or yfinance
     div_yield = "Sostenibile"
     
-    # 1. Try curated DIVIDEND_BREAKDOWN first
+    # 1. Try cached dynamic dividend breakdown first, then curated DIVIDEND_BREAKDOWN
     try:
-        from analytics_tracker import DIVIDEND_BREAKDOWN
-        for item in DIVIDEND_BREAKDOWN:
+        from analytics_tracker import DIVIDEND_BREAKDOWN, get_cached_dividends_data
+        cached_breakdown, _ = get_cached_dividends_data(include_recent_days=0)
+        for item in list(cached_breakdown) + list(DIVIDEND_BREAKDOWN):
             if item.get("ticker", "").upper() == clean_sym:
                 if not dps_amount:
                     dps_amount = f"{item.get('dps', '')} / azione"

@@ -363,6 +363,26 @@ def find_next_dividend_candidate(days_ahead: int = 25) -> Optional[Tuple[str, st
     return top["ticker"], top["cycle_key"], top
 
 
+def _filter_ttm_dividend_events(
+    events_list: List[Dict[str, Any]],
+    now_ts: Optional[float] = None,
+) -> List[Dict[str, Any]]:
+    """
+    Filter dividend events to trailing 12 months and strip boundary duplicates
+    when an anniversary payment falls inside the 365-day window.
+    """
+    ref_ts = now_ts if now_ts is not None else datetime.now(timezone.utc).timestamp()
+    window_start = ref_ts - 365 * 86400
+    ordered = sorted(
+        (e for e in events_list if e and e.get("date") is not None),
+        key=lambda e: float(e["date"]),
+    )
+    ttm = [e for e in ordered if window_start <= float(e["date"]) <= ref_ts]
+    while len(ttm) >= 2 and (float(ttm[-1]["date"]) - float(ttm[0]["date"])) >= 350 * 86400:
+        ttm.pop(0)
+    return ttm
+
+
 def fetch_dynamic_dividend_metrics(ticker: str) -> Dict[str, Any]:
     """
     Fetch real-time dynamic dividend metrics (live price, exact 12m dividend sum,
@@ -370,47 +390,54 @@ def fetch_dynamic_dividend_metrics(ticker: str) -> Dict[str, Any]:
     """
     import urllib.request
     import json
-    from datetime import datetime, timezone
 
     clean_sym = ticker.replace('$', '').strip()
+    yahoo_sym = get_asset_metadata(clean_sym).get("yahoo_ticker") or clean_sym
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
     }
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{clean_sym}?events=div&interval=1mo&range=1y"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{yahoo_sym}?events=div&interval=1d&range=2y"
 
     try:
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=4) as resp:
+        with urllib.request.urlopen(req, timeout=6) as resp:
             data = json.loads(resp.read().decode('utf-8'))
             result = data.get('chart', {}).get('result', [])
             if result:
                 res = result[0]
                 meta = res.get('meta', {})
                 events = res.get('events', {}).get('dividends', {})
-                price = meta.get('regularMarketPrice') or meta.get('previousClose') or 0.0
-                currency = meta.get('currency', 'USD')
-                
-                div_sum = sum(float(v.get('amount', 0.0)) for v in events.values())
-                yield_pct = (div_sum / price * 100.0) if (price and price > 0 and div_sum > 0) else None
+                price = float(meta.get('regularMarketPrice') or meta.get('previousClose') or 0.0)
+                raw_currency = meta.get('currency', 'USD')
 
-                last_event = list(events.values())[-1] if events else {}
-                last_amt = float(last_event.get('amount', 0.0)) if last_event else 0.0
+                ttm_events = _filter_ttm_dividend_events(list(events.values()))
+                raw_div_sum = sum(float(v.get('amount', 0.0)) for v in ttm_events)
+                yield_pct = (raw_div_sum / price * 100.0) if (price > 0 and raw_div_sum > 0) else None
+
+                last_event = ttm_events[-1] if ttm_events else (
+                    sorted(events.values(), key=lambda v: float(v.get('date', 0)))[-1] if events else {}
+                )
+                raw_last_amt = float(last_event.get('amount', 0.0)) if last_event else 0.0
                 last_ts = last_event.get('date')
                 last_dt_str = datetime.fromtimestamp(last_ts, tz=timezone.utc).strftime('%d %B %Y') if last_ts else None
-                last_tranche_pct = (last_amt / price * 100.0) if (price and price > 0 and last_amt > 0) else None
+                last_tranche_pct = (raw_last_amt / price * 100.0) if (price > 0 and raw_last_amt > 0) else None
+
+                is_pence = raw_currency in ("GBp", "GBX")
+                scale = 100.0 if is_pence else 1.0
+                currency = "GBP" if is_pence else raw_currency
 
                 return {
-                    "live_price": price,
+                    "live_price": price / scale if is_pence else price,
                     "currency": currency,
-                    "live_annual_dividend_sum": div_sum,
+                    "live_annual_dividend_sum": raw_div_sum / scale,
                     "live_yield_pct": yield_pct,
-                    "last_dividend_amount": last_amt,
+                    "last_dividend_amount": raw_last_amt / scale,
                     "last_dividend_date": last_dt_str,
                     "last_tranche_pct": last_tranche_pct,
-                    "dividends_count_1y": len(events),
+                    "dividends_count_1y": len(ttm_events),
                 }
     except Exception as e:
-        print(f"ℹ️ Dynamic dividend fetch fallback for {clean_sym} ({e})")
+        print(f"ℹ️ Dynamic dividend fetch fallback for {clean_sym} ({yahoo_sym}: {e})")
 
     return {}
 
@@ -447,7 +474,7 @@ def calculate_copier_dividend_impact(
             profile["tranche_pct"] = round(live_data["last_tranche_pct"], 2)
         if live_data.get("last_dividend_amount") and live_data["last_dividend_amount"] > 0:
             curr = live_data.get("currency", "USD")
-            curr_sym = "€" if curr == "EUR" else "$" if curr == "USD" else curr
+            curr_sym = {"EUR": "€", "USD": "$", "GBP": "£", "HKD": "HK$"}.get(curr, f"{curr} ")
             profile["approx_dps"] = f"{curr_sym}{live_data['last_dividend_amount']:.2f} per azione"
         if live_data.get("last_dividend_date"):
             profile["last_dividend_date"] = live_data["last_dividend_date"]

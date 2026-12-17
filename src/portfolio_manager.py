@@ -541,7 +541,7 @@ PORTFOLIO_ASSETS_METADATA = {
     "NVDA": {
         "ticker": "NVDA", "yahoo_ticker": "NVDA", "name": "NVIDIA Corporation", "emoji": "🤖",
         "asset_class": "Stock", "sector": "AI & Semiconduttori", "geo": "USA", "tier": "Core Growth",
-        "is_dividend_paying": False, "dividend_policy": "Dividendo simbolico trimestrale (~0.03%), focus prioritario su reinvestimento in R&D e crescita AI", "annual_yield_pct": 0.03, "frequency": "Trimestrale",
+        "is_dividend_paying": True, "dividend_policy": "Dividendo trimestrale in crescita (~0.6% yield), affiancato da forte reinvestimento in R&D e infrastruttura AI", "annual_yield_pct": 0.6, "frequency": "Trimestrale (Mar/Giu/Set/Dic)",
         "domain": "nvidia.com", "color": (118, 185, 0),
         "desc": "Undisputed global leader in accelerated computing GPUs and full-stack AI enterprise infrastructure.",
         "thesis": "Monopolio di fatto nell'accelerazione hardware per l'AI generativa, ecosistema software CUDA insostituibile e leadership tecnologica con architetture Blackwell e Vera Rubin.",
