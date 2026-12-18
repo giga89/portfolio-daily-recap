@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:25:53.278803+00:00",
+  "updated_at": "2026-12-18T22:29:18.787285+00:00",
   "tickers": {
     "IEUR": {
       "yahoo_ticker": "IEUR",
@@ -33,7 +33,7 @@
     },
     "NVDA": {
       "yahoo_ticker": "NVDA",
-      "comp_yield_pct": 0.55,
+      "comp_yield_pct": 0.54,
       "annual_dps": 0.76,
       "last_tranche_dps": 0.25,
       "currency": "USD",
@@ -49,7 +49,7 @@
     },
     "LLY": {
       "yahoo_ticker": "LLY",
-      "comp_yield_pct": 0.52,
+      "comp_yield_pct": 0.53,
       "annual_dps": 6.92,
       "last_tranche_dps": 1.73,
       "currency": "USD",
@@ -65,7 +65,7 @@
     },
     "AVGO": {
       "yahoo_ticker": "AVGO",
-      "comp_yield_pct": 0.67,
+      "comp_yield_pct": 0.66,
       "annual_dps": 2.6,
       "last_tranche_dps": 0.65,
       "currency": "USD",
@@ -97,7 +97,7 @@
     },
     "SX7PEX.DE": {
       "yahoo_ticker": "EXV1.DE",
-      "comp_yield_pct": 4.14,
+      "comp_yield_pct": 4.12,
       "annual_dps": 1.5104,
       "last_tranche_dps": 0.2112,
       "currency": "EUR",
@@ -126,7 +126,7 @@
     },
     "ULVR.L": {
       "yahoo_ticker": "ULVR.L",
-      "comp_yield_pct": 3.21,
+      "comp_yield_pct": 3.19,
       "annual_dps": 1.5987,
       "last_tranche_dps": 0.3907,
       "currency": "GBP",
@@ -142,7 +142,7 @@
     },
     "MSFT": {
       "yahoo_ticker": "MSFT",
-      "comp_yield_pct": 0.84,
+      "comp_yield_pct": 0.82,
       "annual_dps": 3.71,
       "last_tranche_dps": 0.98,
       "currency": "USD",
@@ -158,7 +158,7 @@
     },
     "AZN.L": {
       "yahoo_ticker": "AZN.L",
-      "comp_yield_pct": 1.74,
+      "comp_yield_pct": 1.75,
       "annual_dps": 2.39,
       "last_tranche_dps": 0.795,
       "currency": "GBP",
@@ -201,7 +201,7 @@
     },
     "TRIG.L": {
       "yahoo_ticker": "TRIG.L",
-      "comp_yield_pct": 9.47,
+      "comp_yield_pct": 9.37,
       "annual_dps": 0.0755,
       "last_tranche_dps": 0.0189,
       "currency": "GBP",
@@ -217,7 +217,7 @@
     },
     "ENI.MI": {
       "yahoo_ticker": "ENI.MI",
-      "comp_yield_pct": 6.51,
+      "comp_yield_pct": 6.47,
       "annual_dps": 1.53,
       "last_tranche_dps": 0.46,
       "currency": "EUR",
@@ -248,7 +248,7 @@
     },
     "ABT.US": {
       "yahoo_ticker": "ABT",
-      "comp_yield_pct": 2.43,
+      "comp_yield_pct": 2.4,
       "annual_dps": 2.52,
       "last_tranche_dps": 0.63,
       "currency": "USD",
@@ -264,7 +264,7 @@
     },
     "WMT": {
       "yahoo_ticker": "WMT",
-      "comp_yield_pct": 0.83,
+      "comp_yield_pct": 0.81,
       "annual_dps": 0.992,
       "last_tranche_dps": 0.248,
       "currency": "USD",
@@ -280,7 +280,7 @@
     },
     "TSM": {
       "yahoo_ticker": "TSM",
-      "comp_yield_pct": 1.14,
+      "comp_yield_pct": 1.15,
       "annual_dps": 4.078,
       "last_tranche_dps": 1.06,
       "currency": "USD",
@@ -296,7 +296,7 @@
     },
     "VOF.L": {
       "yahoo_ticker": "VOF.L",
-      "comp_yield_pct": 2.68,
+      "comp_yield_pct": 2.7,
       "annual_dps": 0.1089,
       "last_tranche_dps": 0.0553,
       "currency": "GBP",
@@ -310,7 +310,7 @@
     },
     "IQQL.DE": {
       "yahoo_ticker": "IQQL.DE",
-      "comp_yield_pct": 4.09,
+      "comp_yield_pct": 4.02,
       "annual_dps": 1.1068,
       "last_tranche_dps": 0.5974,
       "currency": "EUR",
@@ -324,7 +324,7 @@
     },
     "ENEL.MI": {
       "yahoo_ticker": "ENEL.MI",
-      "comp_yield_pct": 4.99,
+      "comp_yield_pct": 4.98,
       "annual_dps": 0.49,
       "last_tranche_dps": 0.26,
       "currency": "EUR",
@@ -354,7 +354,7 @@
     },
     "GLEN.L": {
       "yahoo_ticker": "GLEN.L",
-      "comp_yield_pct": 2.69,
+      "comp_yield_pct": 2.66,
       "annual_dps": 0.1256,
       "last_tranche_dps": 0.0628,
       "currency": "GBP",
@@ -381,7 +381,7 @@
     },
     "VOW3.DE": {
       "yahoo_ticker": "VOW3.DE",
-      "comp_yield_pct": 8.17,
+      "comp_yield_pct": 8.07,
       "annual_dps": 5.26,
       "last_tranche_dps": 5.26,
       "currency": "EUR",
@@ -408,7 +408,7 @@
     },
     "BESI.NV": {
       "yahoo_ticker": "BESI.AS",
-      "comp_yield_pct": 1.09,
+      "comp_yield_pct": 1.08,
       "annual_dps": 1.58,
       "last_tranche_dps": 1.58,
       "currency": "EUR",
