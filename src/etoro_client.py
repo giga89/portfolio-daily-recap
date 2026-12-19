@@ -514,6 +514,12 @@ def get_post_metrics(
                         print(f"⚠️ Error fetching comments for post {post_id}: {ce}")
 
                 shares = summary.get("sharedCount") or summary.get("sharesCount") or 0
+                poll_meta = (
+                    data.get("post", {}).get("metadata", {}).get("poll")
+                    or data.get("metadata", {}).get("poll")
+                    or {}
+                )
+                poll_votes = int(poll_meta.get("totalVotes") or 0) if isinstance(poll_meta, dict) and poll_meta else None
 
                 return {
                     "id": data.get("id") or post_id,
@@ -521,6 +527,7 @@ def get_post_metrics(
                     "likes": int(likes),
                     "comments": comments,
                     "shares": int(shares),
+                    "poll_votes": poll_votes,
                     "word_count": data.get("wordCount", 0),
                     "reading_time": data.get("readingTimeMinutes", 0),
                     "raw": data,

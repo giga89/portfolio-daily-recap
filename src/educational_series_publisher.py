@@ -185,6 +185,7 @@ def publish_episode(
     )
 
     if success:
+        post_id = etoro_sender.LAST_PUBLISHED_POST_ID
         # Update state
         state["last_published_episode"] = target_ep_num
         state["last_published_date"] = today_str
@@ -193,9 +194,32 @@ def publish_episode(
             "episode": target_ep_num,
             "title": title,
             "date": datetime.now().isoformat(),
-            "post_id": etoro_sender.LAST_PUBLISHED_POST_ID,
+            "post_id": post_id,
         })
         save_series_state(state)
+
+        # Record in analytics so the series stops flying blind
+        if post_id:
+            try:
+                import gist_storage
+                import analytics_tracker
+                gist_storage.save_last_etoro_post(
+                    post_id=post_id,
+                    session_name="Educational Series",
+                    tickers=tickers,
+                )
+                analytics_tracker.record_post(
+                    platform="etoro",
+                    post_id=post_id,
+                    session_name="Educational Series",
+                    text=f"{title}\n\n{content}",
+                    image_type="educational_card",
+                    tickers=tickers,
+                )
+                analytics_tracker.update_and_build_dashboard()
+            except Exception as e:
+                print(f"⚠️ Analytics/Gist recording warning for educational series: {e}")
+
         print(f"🎉 Episode {target_ep_num} published and recorded in series rotation!")
         return True
     else:

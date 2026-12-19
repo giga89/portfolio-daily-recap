@@ -638,24 +638,27 @@ def sanitize_etoro_cashtags(text: str) -> str:
     """
     if not text:
         return text
+    # Only match real cashtags (letter-initial or 4-5 digit exchange tickers like $01211.HK), never currency ($66,756)
+    ct = r'\$(?:[A-Za-z][A-Za-z0-9.\-_]*|\d{4,5}\.[A-Za-z]{2})'
+
     # 1. Ensure space before '$' if attached to a letter/number
-    text = re.sub(r'([A-Za-z0-9_])(\$[A-Za-z0-9])', r'\1 \2', text)
+    text = re.sub(rf'([A-Za-z0-9_])({ct})', r'\1 \2', text)
     
     # 2. Remove markdown asterisks around cashtags: **$TICKER** -> $TICKER
-    text = re.sub(r'\*\*\s*(\$[A-Za-z0-9.\-_]+)\s*\*\*', r' \1 ', text)
-    text = re.sub(r'\*\s*(\$[A-Za-z0-9.\-_]+)\s*\* ', r' \1 ', text)
+    text = re.sub(rf'\*\*\s*({ct})\s*\*\*', r' \1 ', text)
+    text = re.sub(rf'\*\s*({ct})\s*\* ', r' \1 ', text)
 
     # 3. Remove enclosing parentheses or brackets around cashtags: ($TICKER) -> $TICKER
-    text = re.sub(r'\(\s*(\$[A-Za-z0-9.\-_]+)\s*\)', r' \1 ', text)
-    text = re.sub(r'\[\s*(\$[A-Za-z0-9.\-_]+)\s*\]', r' \1 ', text)
-    text = re.sub(r'\(\s*(\$[A-Za-z0-9.\-_]+)', r'( \1', text)
-    text = re.sub(r'(\$[A-Za-z0-9.\-_]+)\s*\)', r'\1 )', text)
+    text = re.sub(rf'\(\s*({ct})\s*\)', r' \1 ', text)
+    text = re.sub(rf'\[\s*({ct})\s*\]', r' \1 ', text)
+    text = re.sub(rf'\(\s*({ct})', r'( \1', text)
+    text = re.sub(rf'({ct})\s*\)', r'\1 )', text)
     
     # 4. Separate punctuation immediately glued to the end of a cashtag (?, !, ,, :, ;)
-    text = re.sub(r'(\$[A-Za-z0-9.\-_]+)([?!,:;])', r'\1 \2', text)
+    text = re.sub(rf'({ct})([?!,:;])', r'\1 \2', text)
     
     # 5. Handle trailing period at end of cashtag (e.g. '$ENEL.MI.' or '$NVDA.')
-    text = re.sub(r'(\$[A-Za-z0-9\-_]+(?:\.[A-Za-z0-9\-_]+)*)\.(\s|$)', r'\1 .\2', text)
+    text = re.sub(r'(\$(?:[A-Za-z][A-Za-z0-9\-_]*|\d{4,5}\.[A-Za-z]{2})(?:\.[A-Za-z0-9\-_]+)*)\.(\s|$)', r'\1 .\2', text)
     
     # 6. Clean up any excess spaces while preserving newlines
     lines = [re.sub(r'[ \t]+', ' ', line).strip() for line in text.split('\n')]
@@ -2964,17 +2967,18 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "ai_secular_megatrend",
         "title": "Megatrend Intelligenza Artificiale & Cloud",
-        "tickers": ["SPX500", "NVDA", "PLTR", "TSM"],
+        "tickers": ["NVDA", "PLTR", "TSM"],
         "angle": (
-            "Come il nostro portafoglio cavalca la rivoluzione dell'AI attraverso l'infrastruttura reale: hardware di computing ($NVDA), "
-            "fonderie avanzate ($TSM) e software enterprise ($PLTR), mantenendo equilibrio e diversificazione rispetto a $SPX500."
+            "Perché investire nell'infrastruttura reale dell'AI invece di inseguire mode passeggere: "
+            "computing ($NVDA), fonderie avanzate ($TSM) e software enterprise ($PLTR). "
+            "Chiedi quale anello della filiera ha il vantaggio competitivo più duraturo."
         ),
-        "fallback_angle": "Esposizione strategica ai leader dell'infrastruttura AI ($NVDA, $PLTR, $TSM) bilanciata rispetto all'indice $SPX500.",
+        "fallback_angle": "Esposizione strategica ai leader dell'infrastruttura AI ($NVDA, $PLTR, $TSM).",
         "header_prefix": "🌐 MEGATREND & INNOVAZIONE SU eToro:",
         "hook": (
             "L'Intelligenza Artificiale non è una moda passeggera, ma una rivoluzione infrastrutturale che trasformerà l'economia per i prossimi decenni. "
             "Invece di rincorrere speculazioni effimere, la nostra allocazione punta sui veri nodi della filiera: "
-            "il computing di $NVDA, le fonderie avanzate di $TSM e le soluzioni enterprise di $PLTR, mantenendo un sano equilibrio rispetto a $SPX500."
+            "il computing di $NVDA, le fonderie avanzate di $TSM e le soluzioni enterprise di $PLTR."
         ),
         "body": (
             "Grazie al Copy Trading su eToro puoi esporti a questo megatrend tecnologico in modo ponderato e professionale a leva zero. "
@@ -2985,16 +2989,16 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "risk_management_score3",
         "title": "Gestione del Rischio & Zero Leva",
-        "tickers": ["SPX500", "MSFT", "AMZN"],
+        "tickers": ["MSFT", "AMZN", "IB01.L"],
         "angle": (
-            "La vera chiave del rendimento composto: proteggere il capitale nei momenti di turbolenza. "
-            "Risk Score contenuto e controllato su eToro rispetto a $SPX500, 100% posizioni senza leva speculativa, e colossi dai flussi di cassa enormi come $MSFT e $AMZN."
+            "Affronta l'obiezione reale di chi ha copiato trader troppo aggressivi: perché perdere il 50% richiede un +100% per tornare in pari. "
+            "100% posizioni senza leva speculativa e bilanci solidi come $MSFT e $AMZN per reggere i ribassi."
         ),
-        "fallback_angle": "Protezione del capitale, Risk Score contenuto e 100% zero leva con campioni dai bilanci solidi come $MSFT e $AMZN rispetto a $SPX500.",
+        "fallback_angle": "Protezione del capitale, Risk Score contenuto e 100% zero leva con campioni dai bilanci solidi come $MSFT e $AMZN.",
         "header_prefix": "🛡️ GESTIONE DEL RISCHIO SU eToro:",
         "hook": (
             "La prima regola per far correre l'interesse composto non è cercare il colpo a breve termine, ma evitare perdite rovinose nei momenti di turbolenza. "
-            "Con un Risk Score contenuto e controllato su eToro, diversificazione rispetto a $SPX500 e il 100% di posizioni senza leva finanziaria, la priorità è la conservazione del capitale."
+            "Con un Risk Score contenuto e controllato su eToro e il 100% di posizioni senza leva finanziaria, la priorità è la conservazione del capitale."
         ),
         "body": (
             "Ancoriamo il portafoglio a fortezze con flussi di cassa solidissimi come $MSFT e $AMZN. "
@@ -3048,16 +3052,16 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "how_copy_trading_works",
         "title": "Come Funziona il Copy Trading: Frazioni, Zero Fee & Liquidità",
-        "tickers": ["SPX500", "AMZN", "MSFT"],
+        "tickers": ["AMZN", "MSFT", "ETOR"],
         "angle": (
-            "Guida trasparente: con un clic su 'Copia', il capitale replica proporzionalmente tutte le operazioni su asset come $AMZN e $MSFT. "
-            "Zero commissioni di gestione, azioni frazionate a partire da cifre contenute, e libertà assoluta di fermare o prelevare in qualunque istante rispetto a fondi o $SPX500."
+            "Sfata il falso mito che per copiare servano grandi capitali o vincoli di uscita: replica proporzionale su asset come $AMZN e $MSFT, "
+            "zero commissioni di gestione e libertà totale di fermare la copia quando vuoi."
         ),
         "fallback_angle": "Funzionamento pratico del Copy Trading: zero costi di gestione, piena liquidità e replica automatica su $AMZN e $MSFT.",
         "header_prefix": "🚀 GUIDA PRATICA AL COPY TRADING SU eToro:",
         "hook": (
             "Come funziona davvero il Copy Trading su eToro? Molti credono servano grandi cifre o competenze avanzate, ma il principio è semplice e intuitivo: "
-            "con un clic sul profilo puoi replicare automaticamente ogni ordine aperto e futuro su asset come $AMZN, $MSFT e la componente difensiva legata a $SPX500."
+            "con un clic sul profilo puoi replicare automaticamente ogni ordine aperto e futuro su asset come $AMZN e $MSFT."
         ),
         "body": (
             "Le operazioni vengono ripartite in proporzione esatta al tuo budget grazie alle azioni frazionate. "
@@ -3068,18 +3072,16 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "multi_ai_quant_edge",
         "title": "Metodo Scientifico Multi-AI & Decisioni Grounded sui Dati",
-        "tickers": ["SPX500", "NVDA", "PLTR"],
+        "tickers": ["NVDA", "PLTR", "MSFT"],
         "angle": (
-            "Come filtriamo il rumore dei mercati: approccio quantitativo basato su Multi-AI Consensus "
-            "(doppio audit indipendente su fonti certificate live Tavily) per eliminare il bias emotivo e il FOMO su titoli caldi come $PLTR e $NVDA "
-            "e battere la volatilità di $SPX500."
+            "Come tagliare fuori FOMO ed emotività su titoli volatili come $PLTR e $NVDA: "
+            "verifica delle fonti live, controllo dei fondamentali e regole predefinite prima di ogni ribilanciamento."
         ),
         "fallback_angle": "Approccio razionale Multi-AI e notizie verificate live per gestire titoli volatili come $PLTR e $NVDA battendo l'emotività.",
         "header_prefix": "🔬 METODO QUANTITATIVO MULTI-AI SU eToro:",
         "hook": (
             "L'emotività e il rumore mediatico sono i peggiori nemici degli investitori. Nel nostro portafoglio le decisioni non nascono da opinioni estemporanee, "
-            "ma da un metodo Multi-AI quantitativo: verifica delle notizie in tempo reale alla fonte (Tavily), monitoraggio dei catalizzatori societari su $PLTR e $NVDA, "
-            "e gestione del rischio orientata a superare la volatilità di $SPX500."
+            "ma da un metodo Multi-AI quantitativo: verifica delle notizie in tempo reale alla fonte (Tavily) e monitoraggio dei catalizzatori societari su $PLTR e $NVDA."
         ),
         "body": (
             "Eliminare bias cognitivi e FOMO consente di prendere decisioni razionali e basate sui fatti. "
@@ -3090,17 +3092,16 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "digital_backbone_cashflow",
         "title": "L'Infrastruttura Digitale Globale & Flussi di Cassa",
-        "tickers": ["SPX500", "MSFT", "AMZN", "TSM"],
+        "tickers": ["MSFT", "AMZN", "TSM"],
         "angle": (
-            "I veri pilastri dell'economia moderna sono il cloud e i semiconduttori: $MSFT, $AMZN e $TSM. "
-            "Investire in aziende con moat inscalfibili genera flussi di cassa stabili che battono l'inflazione e sovraperformano $SPX500."
+            "Cloud e semiconduttori come veri caselli autostradali dell'economia digitale: $MSFT, $AMZN e $TSM. "
+            "Focus su margini operativi, potere di prezzo e resilienza della cassa."
         ),
-        "fallback_angle": "Infrastruttura del cloud e semiconduttori con $MSFT, $AMZN e $TSM per una crescita composta superiore a $SPX500.",
+        "fallback_angle": "Infrastruttura del cloud e semiconduttori con $MSFT, $AMZN e $TSM per una crescita composta sostenibile.",
         "header_prefix": "🏢 INFRASTRUTTURA & CASH FLOW SU eToro:",
         "hook": (
             "I migliori investimenti sono quelli in aziende con moat competitivi quasi impossibili da scalfire e flussi di cassa operativi imponenti. "
-            "La spina dorsale del nostro portafoglio poggia su campioni come $MSFT e $AMZN per il cloud computing globale e $TSM per la produzione avanzata di semiconduttori, "
-            "fornendo una qualità di bilancio superiore alla media di $SPX500."
+            "La spina dorsale del nostro portafoglio poggia su campioni come $MSFT e $AMZN per il cloud computing globale e $TSM per la produzione avanzata di semiconduttori."
         ),
         "body": (
             "Investire in leader con elevato potere di prezzo è la miglior difesa contro l'inflazione. "
@@ -3111,17 +3112,17 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "crypto_asymmetric_allocation",
         "title": "Allocazione Blockchain & Fintech Asimmetrica a Leva Zero",
-        "tickers": ["TRX", "ETOR", "SPX500"],
+        "tickers": ["TRX", "ETOR", "MSFT"],
         "angle": (
-            "Perché il portafoglio include una quota attentamente dosata nell'infrastruttura blockchain e fintech con $TRX ed $ETOR: "
-            "zero leva finanziaria, regolamenti stablecoin reali e asimmetria positiva a lungo termine senza rischiare la stabilità complessiva rispetto a $SPX500."
+            "Come dosare una quota in blockchain e fintech con $TRX ed $ETOR senza trasformare il portafoglio in una scommessa: "
+            "zero leva, peso controllato e regolamenti stablecoin reali."
         ),
-        "fallback_angle": "Presenza mirata e prudente di $TRX ed $ETOR a leva zero come esposizione blockchain e fintech integrata rispetto al benchmark $SPX500.",
+        "fallback_angle": "Presenza mirata e prudente di $TRX ed $ETOR a leva zero come esposizione blockchain e fintech integrata.",
         "header_prefix": "🪙 ALLOCAZIONE ASIMMETRICA BLOCKCHAIN & FINTECH SU eToro:",
         "hook": (
             "Integrare asset digitali ed ecosistemi fintech in una strategia patrimoniale non deve mai trasformarsi in azzardo o trading frenetico. "
             "La nostra allocazione prevede una quota dosata su $TRX ed $ETOR gestita con logica asimmetrica: "
-            "100% a leva zero, con un peso calibrato per catturare la crescita dei regolamenti su blockchain e del social investing senza compromettere la stabilità complessiva rispetto a $SPX500."
+            "100% a leva zero, con un peso calibrato per catturare la crescita dei regolamenti su blockchain e del social investing senza compromettere la stabilità complessiva."
         ),
         "body": (
             "Questo approccio permette di beneficiare dell'adozione on-chain mantenendo un profilo prudente e disciplinato. "
@@ -3132,16 +3133,16 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "active_allocation_conviction",
         "title": "Allocazione Attiva, Selezione Fondamentale & Gestione del Rischio",
-        "tickers": ["SPX500", "AMZN", "MSFT"],
+        "tickers": ["AMZN", "MSFT", "GOOG"],
         "angle": (
-            "Come la gestione attiva su eToro combina convinzione fondamentale su leader come $AMZN e $MSFT, "
-            "dimensionamento disciplinato dei pesi, zero leva e riserve tattiche di liquidità per sovraperformare nel lungo periodo rispetto a $SPX500."
+            "Come si decide davvero quanto pesa un titolo in portafoglio: convinzione fondamentale su leader come $AMZN e $MSFT, "
+            "limiti di concentrazione e riserve tattiche di liquidità."
         ),
-        "fallback_angle": "Gestione attiva basata su selezione fondamentale di leader come $AMZN e $MSFT, pesi calibrati e controllo del rischio rispetto a $SPX500.",
+        "fallback_angle": "Gestione attiva basata su selezione fondamentale di leader come $AMZN e $MSFT, pesi calibrati e controllo del rischio.",
         "header_prefix": "📈 ALLOCAZIONE ATTIVA & GESTIONE DEL RISCHIO SU eToro:",
         "hook": (
-            "Battere gli indici passivi nel lungo periodo richiede selezione attiva e gestione rigorosa del capitale, non automatismi ciechi. "
-            "Concentrare la ricerca sui fondamentali di leader ad alta generazione di cassa come $AMZN e $MSFT, calibrandone il peso nel portafoglio, permette di puntare a extra-rendimenti rispetto a $SPX500."
+            "La differenza nel lungo periodo la fa il dimensionamento dei pesi, non la singola scommessa. "
+            "Concentrare la ricerca sui fondamentali di leader ad alta generazione di cassa come $AMZN e $MSFT, calibrandone il peso nel portafoglio, permette di contenere gli scossoni."
         ),
         "body": (
             "Con il Copy Trading su eToro ogni movimento, ribilanciamento tattico e gestione delle coperture difensive viene replicato automaticamente in proporzione, "
@@ -3152,16 +3153,16 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "dividends_cash_compound",
         "title": "Dividendi Crescenti & Flusso di Cassa Reinvestito",
-        "tickers": ["SPX500", "MSFT", "ENEL.MI"],
+        "tickers": ["MSFT", "ENEL.MI", "ABBV"],
         "angle": (
-            "L'importanza dei dividendi solidi e del flusso di cassa reale nel nostro portafoglio. "
-            "Come il reinvestimento composto di distribuzioni stabili come $ENEL.MI e colossi con dividendi in crescita come $MSFT rafforza il rendimento rispetto a $SPX500."
+            "Il dibattito eterno: cedole costanti come $ENEL.MI oppure bassa cedola e crescita composta come $MSFT? "
+            "Come combinare entrambi nel portafoglio reinvestendo ogni accredito."
         ),
-        "fallback_angle": "Flussi di cassa solidi da dividendi e reinvestimento automatico con $MSFT ed $ENEL.MI a supporto della crescita rispetto a $SPX500.",
+        "fallback_angle": "Flussi di cassa solidi da dividendi e reinvestimento automatico con $MSFT ed $ENEL.MI.",
         "header_prefix": "💰 DIVIDENDI & CRESCITA COMPOSTA SU eToro:",
         "hook": (
             "Un portafoglio equilibrato non vive solo di aspettative di crescita, ma anche di rendimenti tangibili e flussi di cassa regolari. "
-            "La combinazione tra utility difensive ad alto dividendo come $ENEL.MI, colossi con dividendi in crescita costante come $MSFT e il benchmark $SPX500 "
+            "La combinazione tra utility difensive ad alto dividendo come $ENEL.MI e colossi con dividendi in crescita costante come $MSFT "
             "crea un motore di cassa continuo che sostiene la performance in ogni fase di mercato."
         ),
         "body": (
@@ -3173,15 +3174,15 @@ COPY_TRADING_ETORO_THEMES = [
     {
         "id": "european_global_moats",
         "title": "Campioni Globali & Moat Difensivi Europei",
-        "tickers": ["SPX500", "SX7PEX.DE", "NVDA"],
+        "tickers": ["SX7PEX.DE", "NVDA", "PRY.MI"],
         "angle": (
-            "Perché una vera diversificazione non può limitarsi agli indici USA come $SPX500 o solo al tech di $NVDA: "
-            "il ruolo strategico dei campioni bancari e industriali europei come $SX7PEX.DE per bilanciare la crescita con dividendi elevati e valutazioni a sconto."
+            "Stati Uniti vs Europa: è davvero saggio restare sbilanciati solo sul tech USA ($NVDA)? "
+            "Il ruolo di banche e industriali europei come $SX7PEX.DE tra valutazioni a sconto, buyback e dividendi."
         ),
-        "fallback_angle": "Integrazione strategica di campioni bancari europei ($SX7PEX.DE) e colossi USA ($NVDA) per una diversificazione globale bilanciata rispetto a $SPX500.",
+        "fallback_angle": "Integrazione strategica di campioni bancari europei ($SX7PEX.DE) e colossi USA ($NVDA) per una diversificazione globale bilanciata.",
         "header_prefix": "🌍 DIVERSIFICAZIONE GLOBALE SU eToro:",
         "hook": (
-            "Una reale diversificazione internazionale non può limitarsi al solo mercato statunitense come $SPX500 o ai campioni del silicio come $NVDA. "
+            "Una reale diversificazione internazionale non può limitarsi ai soli campioni statunitensi del silicio come $NVDA. "
             "Integrare leader bancari e industriali europei solidi come $SX7PEX.DE offre valutazioni attraenti, ottimi flussi di dividendi e una preziosa decorrelazione geografica e valutaria."
         ),
         "body": (
@@ -3220,26 +3221,32 @@ def generate_copy_trading_post(
     models_to_try = list(DEFAULT_GEMINI_MODELS)
 
     # Build rankings and copier context if available from live eToro API
+    today_dt = _dt.utcnow()
+    today_str = today_dt.strftime("%d/%m/%Y")
+    curr_year = today_dt.year
     rankings_context = ""
     if rankings_data:
         copiers = rankings_data.get("copiers", 0)
+        copiers_gain = rankings_data.get("copiersGain")
         aum = rankings_data.get("aumValue", 0)
-        risk = rankings_data.get("riskScore", 3)
+        risk = rankings_data.get("riskScore", 4)
         win_ratio = rankings_data.get("winRatio", 0.0)
         ytd_gain = rankings_data.get("gain", 0.0) * 100
         five_y_gain = rankings_data.get("fiveYearGain", 0.0) * 100
         weeks = rankings_data.get("weeksSinceRegistration", 0)
         years = round(weeks / 52, 1) if weeks else 0
+        cg_line = f"- Rendimento medio copiatori: {copiers_gain * 100:+.1f}%\n" if copiers_gain is not None else ""
         rankings_context = (
-            f"STATISTICHE UFFICIALI eToro (da API):\n"
+            f"STATISTICHE UFFICIALI eToro (da API al {today_str}):\n"
             f"- Copiatori attivi: {copiers}\n"
+            f"{cg_line}"
             f"- Asset in gestione (AUM): ~${aum:,.0f}\n"
             f"- Status: Popular Investor Elite\n"
-            f"- Punteggio di Rischio: {risk}/10 (Basso rischio, profilo prudente e disciplinato)\n"
+            f"- Punteggio di Rischio: {risk}/10\n"
             f"- Win Ratio: {win_ratio:.1f}%\n"
-            f"- Rendimento YTD 2026: +{ytd_gain:.2f}%\n"
-            f"- Rendimento 5 Anni: +{five_y_gain:.1f}%\n"
-            f"- Anni di esperienza e presenza su eToro: ~{years} anni\n"
+            f"- Rendimento YTD {curr_year}: {ytd_gain:+.2f}%\n"
+            f"- Rendimento 5 Anni: {five_y_gain:+.1f}%\n"
+            f"- Anni di presenza su eToro: ~{years} anni\n"
             f"- Profilo Leva: 100% posizioni a zero/bassa leva (no trading con leva speculativa)\n"
         )
 
@@ -3262,35 +3269,34 @@ def generate_copy_trading_post(
 
     tickers_str = ", ".join([f"${t}" for t in theme["tickers"]])
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro con un portfolio reale, trasparente e prudente.
-Il tuo obiettivo oggi è scrivere un post educativo e persuasivo sul Copy Trading su eToro ("Perché copiarmi") per la tua community.
+    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro. Data odierna: {today_str}.
+Scrivi un post BREVE, diretto e stimolante sul Copy Trading per generare confronto reale nei commenti (NON uno spot promozionale).
 
-TEMA CENTRALE DEL POST: "{theme['title']}"
-ANGOLO SPECIFICO DA SVILUPPARE:
+TEMA: "{theme['title']}"
+ANGOLO:
 {theme['angle']}
 
-CASHTAG OBBLIGATORI (TAG PESANTI DA INCLUDERE E CONTESTUALIZZARE NEL TESTO):
+CASHTAG OBBLIGATORI (tutti presenti e isolati con spazi, senza parentesi):
 {tickers_str}
-Regola tassativa sui tag: devi citare e discutere ESATTAMENTE questi cashtag nel testo per collegarli al ragionamento del post. Non ometterli!
 
-DATI REALI DEL PORTAFOGLIO & TRACK RECORD (usali per dare massima credibilità):
+DATI REALI VERIFICATI AL {today_str} (scegli SOLO 2-3 numeri pertinenti al tema, NON elencarli tutti):
 {rankings_context if rankings_context else ''}
-{history_stats_text if history_stats_text else 'Portafoglio attivo su eToro da molti anni con risultati costanti.'}
+{history_stats_text if history_stats_text else 'Portafoglio attivo su eToro con storico pubblico e trasparente.'}
 {perf_context}
 {gain_context}
 
-LINEE GUIDA E REGOLE OBBLIGATORIE:
-- Scrivi in ITALIANO, tono caldo, accogliente, professionale e autorevole ma mai arrogante
-- MAX 1400 caratteri (deve essere perfettamente compatibile con i limiti di post eToro)
-- NO markdown per grassetto (no **testo** o asterischi), solo testo pulito
-- NO promesse di rendimento futuro ("i rendimenti passati non garantiscono risultati futuri")
-- Usa 2-4 emoji in modo armonioso all'inizio dei punti o paragrafi
-- Testo discorsivo suddiviso in 3-4 brevi paragrafi separati da riga vuota
-- VARIETÀ STILISTICA ED ATTACCO (CRUCIALE): Evita tassativamente formule di apertura stereotipate o banali (NON iniziare mai con "Cari amici della community", "Oggi parliamo di...", "Nel mondo degli investimenti..."). Inizia in modo diretto e accattivante: una domanda stimolante, un paradosso di mercato, un dato concreto o un confronto tra replica passiva e gestione attiva.
-- NON usare titoli prefissati o rigidi come "Perché copiare il mio portafoglio": il testo deve essere un racconto fluido e naturale dove la proposta di valore del Copy Trading emerge dai numeri, dalla gestione del rischio e dal metodo.
-- Concludi con una domanda aperta stimolante per invitare i lettori a commentare
+REGOLE TASSATIVE:
+- Italiano naturale, concreto e onesto (mai auto-celebrativo)
+- MAX 1000 caratteri, suddiviso in 2-3 brevi paragrafi leggibili
+- Zero markdown (**asterischi**), zero hashtag '#'
+- Coerenza temporale: oggi è il {today_str} (NON scrivere mai "inizio {curr_year}" se siamo negli ultimi mesi dell'anno!)
+- Se menzioni i copiatori, rispetta il dato reale sopra (MAI dire "100% in profitto" se non esplicitamente confermato dai dati!)
+- Nessuna promessa futura (aggiungi un accenno sintetico che i rendimenti passati non garantiscono risultati futuri)
+- Attacco forte: apri con una tesi opinabile, un'obiezione reale dei copiatori o un numero secco (VIETATO iniziare con "Cari amici", "Molti investitori credono...", o con l'emoji 🌆)
+- Al max 2-3 emoji funzionali
+- Chiusura OBBLIGATORIA con una domanda secca A/B facile da rispondere in 1 riga (es. "Voi state su X o su Y? Perché?")
 
-Output format (ONLY return the plain Italian post text, no greetings to the system or markdown fences):
+Restituisci SOLO il testo del post in italiano:
 """
 
     try:
@@ -3498,8 +3504,17 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
         else f"POLITICA DIVIDENDI CERTIFICATA: {dividend_policy_str}. Se citi i dividendi, attieniti scrupolosamente a questi dati senza esagerare."
     )
 
+    focus_openings = [
+        f"Il punto che il mercato sottovaluta su {company_name} {primary_tags[0]}",
+        f"Pro e contro reali di tenere {company_name} {primary_tags[0]} in portafoglio",
+        f"Perché tengo {company_name} {primary_tags[0]} (e cosa potrebbe farmi cambiare idea)",
+        f"🔍 FOCUS ASSET: Perché ho in portafoglio {company_name} {primary_tags[0]}",
+    ]
+    import datetime as _dt_sf
+    opening_line = focus_openings[_dt_sf.date.today().toordinal() % len(focus_openings)]
+
     prompt = f"""Sei un investitore privato esperto su eToro.
-Scrivi un post di approfondimento e analisi fondamentale su un singolo strumento presente nel nostro portafoglio.
+Scrivi un post di approfondimento sintetico e stimolante su un singolo strumento del tuo portafoglio, pensato per aprire un dibattito reale (Bull vs Bear) nei commenti.
 
 DATI VERIFICATI E CERTIFICATI DELLO STRUMENTO IN FOCUS:
 - Strumento: {company_name}
@@ -3516,19 +3531,20 @@ DATI VERIFICATI E CERTIFICATI DELLO STRUMENTO IN FOCUS:
 - Tag di titoli correlati/competitor da includere nel testo: {related_tags_str}
 
 REGOLE MANDATARIE PER IL TESTO (in ITALIANO):
-1. Titolo iniziale accattivante: "🔍 FOCUS ASSET: Perché ho in portafoglio {company_name} {primary_tags[0]}" (SENZA parentesi tonde attorno al tag!)
-2. Spiega con precisione LA TESI DI INVESTIMENTO ("Perché ho questo strumento in portafoglio"). Se indicato il peso, citalo con precisione ({weight_str.strip() if weight_str else ''}).
-3. IMPORTANTE: Parla in prima persona in modo naturale ("Nel mio portafoglio...", "Punto su questo asset perché..."). È SEVERAMENTE VIETATO usare formule come "Come Andrea Ravalli..." o presentarti per nome!
-4. Sezione "🚀 POSSIBILI UPSIDE": 2-3 catalizzatori principali basati rigorosamente sui punti forniti sopra.
-5. Sezione "⚠️ POSSIBILI DOWNSIDE": 2-3 rischi principali basati rigorosamente sui rischi forniti sopra.
+1. Apertura esatta: "{opening_line}" (SENZA parentesi tonde attorno al tag!)
+2. Spiega in 2-3 righe concrete perché hai questo strumento in portafoglio. Se indicato il peso, citalo ({weight_str.strip() if weight_str else ''}).
+3. Parla in prima persona naturale ("Nel mio portafoglio...", "La scommessa qui è..."). VIETATO scrivere "Come Andrea Ravalli..." o presentarti per nome.
+4. Sezione "🚀 A FAVORE (UPSIDE)": 2 punti secchi basati rigorosamente sui catalizzatori forniti sopra.
+5. Sezione "⚠️ CONTRO (DOWNSIDE)": 2 punti secchi basati rigorosamente sui rischi forniti sopra.
 6. GUARDRAIL ANTI-ALLUCINAZIONE DIVIDENDI:
    {dividend_constraint}
 7. GUARDRAIL ANTI-ALLUCINAZIONE SETTORE & IDENTITÀ:
-   È SEVERAMENTE VIETATO alterare il settore dell'asset o confonderlo con altri strumenti. Parla solo ed esclusivamente del business/settore certificato ({sector_str}). Se l'asset è $WDEF.L, si tratta di WisdomTree Europe Defence UCITS ETF (difesa e aerospazio UE ad accumulazione, ZERO dividendi), MAI Equity Income o 'Windows Europe'.
-8. Inserisci in modo fluido ed organico i tag principali ({primary_tags_str}) e i tag dei titoli correlati ({related_tags_str}) nel testo.
-9. Mantieni un tono trasparente, professionale ed esaustivo ma facile da leggere (massimo 1400 caratteri).
-10. Usa solo emoji standard universalmente supportate (🔍, 🚀, ⚠️, 📊, 👇, 👤, 🎁).
-11. REGOLE CASHTAG ETORO: Ogni cashtag (es. {primary_tags_str}) DEVE avere sempre uno spazio prima e dopo per essere cliccabile su eToro. NON racchiudere MAI i cashtag tra parentesi tonde (scrivi ad es. "...competitor come $IBE.MC e $RWE.DE" invece di "($IBE.MC)") e NON incollare punteggiatura al tag (scrivi "$EDP.LS ?" invece di "$EDP.LS?").
+   Parla solo del business/settore certificato ({sector_str}). Se l'asset è $WDEF.L, è WisdomTree Europe Defence UCITS ETF (difesa e aerospazio UE ad accumulazione, ZERO dividendi).
+8. Inserisci in modo fluido i tag principali ({primary_tags_str}) e correlati ({related_tags_str}).
+9. Lunghezza compatta e leggibile: 900-1150 caratteri max, zero hashtag '#'.
+10. Usa solo emoji standard (🔍, 🚀, ⚠️, 📊, 👇).
+11. REGOLE CASHTAG ETORO: ogni cashtag DEVE avere spazio prima e dopo, MAI tra parentesi tonde e MAI attaccato alla punteggiatura.
+12. CHIUSURA OBBLIGATORIA BULL VS BEAR (A/B): chiudi con una sola domanda secca che metta a confronto il principale upside con il principale rischio sopra (es. "Per voi pesa di più [upside] o [rischio]? Oggi comprate, tenete o restate fuori? 👇").
 
 Output ONLY the post text in Italian, no extra conversational preamble."""
 
@@ -3888,6 +3904,19 @@ Output ONLY the post text in Italian."""
 # DIVIDEND PAY DAY & CORPORATE EARNINGS EVENT GENERATORS
 # ══════════════════════════════════════════════════════════════════════════
 
+def _format_dividend_date_phrase(pay_date: str) -> str:
+    """Return 'oggi ({pay_date})' only when pay_date matches today UTC, else 'con valuta {pay_date}'."""
+    from datetime import datetime as _dt_div, timezone as _tz_div
+    today_utc = _dt_div.now(_tz_div.utc).date()
+    for fmt in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            if _dt_div.strptime(pay_date.strip(), fmt).date() == today_utc:
+                return f"oggi ({pay_date})"
+        except ValueError:
+            continue
+    return f"con valuta {pay_date}"
+
+
 def _dividend_post_fallback(
     ticker: str,
     company_name: str,
@@ -3895,24 +3924,25 @@ def _dividend_post_fallback(
     dps_amount: Optional[str] = None,
     div_yield: Optional[str] = None,
     weight_pct: Optional[float] = None,
+    risk_score: Optional[int] = None,
 ) -> str:
     clean_ticker = ticker.replace("$", "").strip().upper()
     cashtag = f"${clean_ticker}"
     weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategico"
     dps_str = f" ({dps_amount})" if dps_amount else ""
-    yield_str = f" Il rendimento cedolare stimato si attesta al {div_yield}." if div_yield and div_yield != "Sostenibile" else ""
+    yield_str = f" (yield ~{div_yield})" if div_yield and div_yield != "Sostenibile" else ""
+    date_phrase = _format_dividend_date_phrase(pay_date)
+    risk_phrase = f"Risk Score {risk_score}/10" if risk_score is not None else "profilo prudente"
+    q_yield = f"un rendimento intorno al {div_yield}" if div_yield and div_yield != "Sostenibile" else "questa cedola"
 
     text = (
-        f"💰 ACCREDITO DIVIDENDO: CASH FLOW REALE IN PORTAFOGLIO\n\n"
-        f"Oggi registriamo l'accredito effettivo del dividendo di {company_name} ({cashtag}){dps_str} con valuta {pay_date}!\n\n"
-        f"Perché questo passaggio è fondamentale per la nostra strategia?\n"
-        f"1. Liquidità Immediata: i dividendi generano cassa liquida spendibile o reinvestibile direttamente sul conto, senza dover vendere alcuna azione.\n"
-        f"2. Interesse Composto: per chi copia il portafoglio su eToro, questo flusso incrementa costantemente il saldo di cassa disponibile per cogliere nuove opportunità a sconto.\n"
-        f"3. Profilo Difensivo & Zero Leva: con un peso del {weight_str} e Risk Score 3/10, puntiamo su aziende solide con flussi di cassa operativi reali.{yield_str}\n\n"
-        f"Il vero motore dell'investimento a lungo termine non è rincorrere la speculazione, ma incassare flussi di cassa costanti e far lavorare l'interesse composto a nostro favore.\n\n"
-        f"Voi preferite reinvestire subito i dividendi o accumulare liquidità tattica?\n\n"
+        f"💰 ACCREDITO DIVIDENDO: {cashtag}{yield_str}\n\n"
+        f"Accredito registrato per {company_name} ({cashtag}){dps_str} {date_phrase}.\n\n"
+        f"• Cassa reale sul conto, senza vendere nemmeno un'azione (peso in portafoglio: {weight_str}).\n"
+        f"• Liquidità pronta per essere reinvestita o usata sui ribassi ({risk_phrase}, zero leva).\n\n"
+        f"Con {q_yield}, preferite incassare subito la cedola di {cashtag} o puntare su titoli senza dividendo che reinvestono tutto in crescita?\n\n"
         f"📌 {cashtag}\n\n"
-        f"👤 Segui e copia la strategia: https://www.etoro.com/people/andrearavalli"
+        f"👤 Portafoglio completo: https://www.etoro.com/people/andrearavalli"
     )
     return sanitize_etoro_cashtags(text)
 
@@ -3924,14 +3954,15 @@ def generate_dividend_post(
     dps_amount: Optional[str] = None,
     div_yield: Optional[str] = None,
     weight_pct: Optional[float] = None,
+    risk_score: Optional[int] = None,
 ) -> str:
     """
-    Generate an educational & transparent Italian post for eToro celebrating a Dividend Pay Day.
-    Highlights actual cash flow credited, compounding effect, risk score 3/10, and zero leverage.
+    Generate a concise, real-data Italian post for eToro celebrating a Dividend Pay Day.
+    Uses live risk_score when provided instead of hardcoding a stale value.
     """
     clean_ticker = ticker.replace("$", "").strip().upper()
     cashtag = f"${clean_ticker}"
-    fallback = _dividend_post_fallback(ticker, company_name, pay_date, dps_amount, div_yield, weight_pct)
+    fallback = _dividend_post_fallback(ticker, company_name, pay_date, dps_amount, div_yield, weight_pct, risk_score=risk_score)
 
     if not GENAI_AVAILABLE:
         return fallback
@@ -3943,27 +3974,24 @@ def generate_dividend_post(
     weight_str = f"{weight_pct:.2f}%" if weight_pct else "rilevante"
     dps_info = f"Tranche/DPS: {dps_amount}" if dps_amount else "Dividendo confermato"
     yield_info = f"Rendimento: {div_yield}" if div_yield else ""
+    date_phrase = _format_dividend_date_phrase(pay_date)
+    risk_info = f"Risk Score live {risk_score}/10" if risk_score is not None else "profilo prudente"
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro con portfolio trasparente, prudente (Risk Score 3/10) e 100% senza leva finanziaria.
-Oggi è il GIORNO DI ACCREDITO (Pay Day) del dividendo per una delle aziende del nostro portafoglio:
+    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro ({risk_info}, zero leva).
+Scrivi un post BREVE e stimolante per un dividendo accreditato (Pay Day):
 - Titolo: {company_name} ({cashtag})
-- Data accredito / valuta: {pay_date}
+- Timing esatto: {date_phrase} (NON dire mai "oggi" se la frase sopra non contiene "oggi"!)
 - Dettaglio cedola: {dps_info}
 - {yield_info}
 - Peso in portafoglio: {weight_str}
 
-OBIETTIVO DEL POST:
-Scrivi un post trasparente ed educativo per i tuoi copiatori e per la community di eToro, spiegando perché l'accredito dei dividendi è la linfa vitale della strategia:
-1. Accreditamento reale: la cassa liquida arriva direttamente sul conto senza vendere azioni (cash flow passivo).
-2. Per chi copia il portafoglio: la liquidità disponibile sul conto eToro aumenta in proporzione, pronta per reinvestimenti con interesse composto (compounding) o per fungere da cuscinetto di sicurezza.
-3. Filosofia a basso rischio: zero leva, Risk Score 3/10, pazienza e qualità dei flussi di cassa invece di trading frenetico.
-4. Chiusura con una domanda aperta e stimolante per la community.
-
 REGOLE TASSATIVE:
-- Lingua: ITALIANO, tono caloroso, professionale, trasparente, autorevole ma mai arrogante.
-- Massimo 1400 caratteri (limite feed eToro).
-- ZERO hashtag '#' (eToro non li usa nel feed social). Usa solo cashtag col dollaro (es. {cashtag}).
-- Includi sempre alla fine:
+- Italiano diretto, concreto, zero cliché tipo "linfa vitale della nostra strategia" o "giorno di festa"
+- 650-950 caratteri max, zero markdown (**), zero hashtag '#'
+- Metti subito i numeri (cedola, yield, peso, data esatta) in 2-3 righe pulite
+- Spiega in 1-2 righe il valore pratico per chi copia (cassa reale sul conto senza vendere quote)
+- Chiusura con una domanda secca A/B per far commentare (es. "Con {div_yield or 'questa cedola'}, preferite incassare subito o puntare su titoli che reinvestono tutto in crescita/buyback? 👇")
+- Chiudi sempre con:
 📌 {cashtag}
 
 👤 Segui e copia la strategia: https://www.etoro.com/people/andrearavalli

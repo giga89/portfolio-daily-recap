@@ -102,18 +102,19 @@ POLL_TEMPLATES = [
     },
     {
         "id": "gold_safe_haven",
-        "title": "Oro fisico $PPFB.DE: Quale ruolo deve avere in portafoglio? 🥇",
+        "title": "Scudo difensivo: Oro $PPFB.DE, Treasury $IB01.L o azionario? 🥇",
         "options": [
-            "Copertura chiave (5-10%)",
-            "Ottimo trend rialzista",
-            "Preferisco i dividendi",
-            "Meglio bond e liquidità"
+            "Oro fisico $PPFB.DE",
+            "Treasury $IB01.L",
+            "Azioni difensive $LLY",
+            "Solo liquidità"
         ],
         "tickers": [
             "PPFB.DE",
-            "IB01.L"
+            "IB01.L",
+            "LLY"
         ],
-        "message": "🗳️ SONDAGGIO: ORO FISICO E BENI RIFUGIO $PPFB.DE\n\nManteniamo in portafoglio una quota strutturale di Oro fisico tramite l'ETC $PPFB.DE, sostenuto dagli acquisti record delle Banche Centrali e fondamentale come scudo contro debito sovrano, svalutazione monetaria e tensioni geopolitiche.\n\nCome considerate l'oro nella vostra asset allocation strategica?\n\nVotate l'opzione che rispecchia la vostra strategia! 👇"
+        "message": "🗳️ SFIDA DIFENSIVA: DOVE METTERE LO SCUDO DEL PORTAFOGLIO?\n\nQuando sale la volatilità, meglio la copertura fisica dell'oro $PPFB.DE, il rendimento dei Treasury USA 0-1 anno $IB01.L o la qualità difensiva di $LLY?\n\nVoi dove parcheggiate la quota prudenziale: oro, bond brevi o liquidità?\n\nVotate con 1 tap e dite il peso ideale nei commenti! 👇"
     },
     {
         "id": "glp1_pharma_battle",
@@ -426,7 +427,9 @@ def generate_wednesday_thematic_poll(specific_id: Optional[str] = None) -> Dict[
                 break
 
     if not selected:
-        selected = random.choice(POLL_TEMPLATES)
+        # Rotate deterministically by ISO week so consecutive Wednesdays never repeat a template
+        iso_week = datetime.now(timezone.utc).isocalendar()[1]
+        selected = POLL_TEMPLATES[iso_week % len(POLL_TEMPLATES)]
 
     return {
         "title": selected["title"],
@@ -489,18 +492,23 @@ def generate_friday_performers_poll() -> Dict[str, Any]:
 
     options = [opt1[:28].strip(), opt2[:28].strip(), opt3[:28].strip(), opt4]
 
-    title = "Top Performer della settimana: quale avete in portafoglio? 🚀"[:200]
+    iso_week = datetime.now(timezone.utc).isocalendar()[1]
+    title_variants = [
+        f"${top1[0]} {top1[2]:+.1f}% in 5 giorni: chi continua a correre? 🔥",
+        "Sfida della settimana: su quale dei Top 3 restereste dentro? 🚀",
+        f"Rally settimanale: ${top1[0]}, ${top2[0]} o ${top3[0]}? 📊",
+        "Top 3 della settimana: continuazione o prese di beneficio? ⚖️",
+    ]
+    title = _unwrap_cashtag_parens(title_variants[iso_week % len(title_variants)])[:200]
 
     message = (
-        "🗳️ SONDAGGIO COMMUNITY: I TOP PERFORMER DELLA SETTIMANA 🚀\n\n"
-        "Si chiude un'altra intensa settimana sui mercati globali su $SPX500 e $NSDQ100.\n\n"
-        "Tra i titoli del nostro portafoglio a lungo termine, le 3 migliori performance degli ultimi 5 giorni sono state:\n"
-        f"🥇 ${top1[0]} ({top1[1]}): {top1[2]:+.1f}%\n"
-        f"🥈 ${top2[0]} ({top2[1]}): {top2[2]:+.1f}%\n"
-        f"🥉 ${top3[0]} ({top3[1]}): {top3[2]:+.1f}%\n\n"
-        "Quali di questi titoli avete in portafoglio? Cosa ne pensate del rally: "
-        "continuerà la prossima settimana o è tempo di prese di beneficio?\n\n"
-        "Votate con 1 tap l'opzione che possedete e scrivete la vostra nei commenti! 👇"
+        "🗳️ SFIDA SETTIMANALE: TOP 3 DEL PORTAFOGLIO 🚀\n\n"
+        "Si chiude la settimana su $SPX500 e $NSDQ100. Le 3 migliori performance degli ultimi 5 giorni in portafoglio:\n"
+        f"🥇 ${top1[0]} {top1[1]}: {top1[2]:+.1f}%\n"
+        f"🥈 ${top2[0]} {top2[1]}: {top2[2]:+.1f}%\n"
+        f"🥉 ${top3[0]} {top3[1]}: {top3[2]:+.1f}%\n\n"
+        "Quale di questi continua a correre settimana prossima — e su quale invece prendereste profitto?\n\n"
+        "Votate con 1 tap e scrivete la vostra nei commenti! 👇"
     )
 
     tickers = [top1[0], top2[0], top3[0], "SPX500", "NSDQ100"]

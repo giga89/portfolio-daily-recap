@@ -108,6 +108,7 @@ def check_and_publish_dividends(dry_run: bool = False, lookback_days: int = 4) -
             merged_schedule.append(item)
             seen_sched.add(k)
 
+    pending: List[Dict[str, Any]] = []
     for item in merged_schedule:
         if item.get("type") != "Pay Day":
             continue
@@ -132,23 +133,116 @@ def check_and_publish_dividends(dry_run: bool = False, lookback_days: int = 4) -
 
         print(f"🎯 Found Pay Day for ${ticker}: {item_date_str} (DPS: {pay_amount}, {days_diff} days ago)")
 
-
         if gist_storage.is_dividend_posted(ticker, item_date_str):
             print(f"   ℹ️ Dividend post for ${ticker} on {item_date_str} already published. Skipping.")
             continue
 
-        res = publish_dividend_for_ticker(
-            ticker=ticker,
-            pay_date=item_date_str,
-            dps_amount=pay_amount,
-            dry_run=dry_run,
-        )
-        results.append(res)
+        pending.append({"ticker": ticker, "pay_date": item_date_str, "dps_amount": pay_amount})
 
-    if not results:
+    if not pending:
         print("ℹ️ No new dividend Pay Days detected.")
+        return results
 
-    return results
+    # Consolidate 2+ simultaneous pay days into one digest post instead of flooding the feed
+    if len(pending) >= 2:
+        res = publish_dividend_digest(pending, dry_run=dry_run)
+        return [res]
+
+    p = pending[0]
+    res = publish_dividend_for_ticker(
+        ticker=p["ticker"],
+        pay_date=p["pay_date"],
+        dps_amount=p["dps_amount"],
+        dry_run=dry_run,
+    )
+    return [res]
+
+
+def publish_dividend_digest(
+    items: List[Dict[str, Any]],
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """Publish one consolidated post when multiple Dividend Pay Days fall in the same run."""
+    from portfolio_manager import PORTFOLIO_ASSETS_METADATA
+    valid = [it for it in items if it["ticker"] in PORTFOLIO_ASSETS_METADATA]
+    if not valid:
+        return {"success": False, "error": "No valid portfolio tickers in digest"}
+
+    lines = []
+    tickers = []
+    for it in valid:
+        sym = it["ticker"]
+        w = _get_current_weight(sym)
+        w_str = f"peso {w:.2f}%" if w else "in portafoglio"
+        dps_str = f" ({it['dps_amount']})" if it.get("dps_amount") else ""
+        lines.append(f"• ${sym}{dps_str} — valuta {it['pay_date']}, {w_str}")
+        tickers.append(sym)
+
+    cashtags_line = " ".join(f"${t}" for t in tickers)
+    post_text = ai_news_generator.sanitize_etoro_cashtags(
+        f"💰 RIEPILOGO DIVIDENDI ACCREDITATI ({len(valid)} POSIZIONI)\n\n"
+        f"Negli ultimi giorni abbiamo incassato cassa reale in portafoglio senza vendere azioni:\n"
+        + "\n".join(lines)
+        + "\n\nPer chi copia la strategia, questi accrediti finiscono in automatico nel saldo disponibile per essere reinvestiti o usati sui ribassi.\n\n"
+        "Preferite titoli ad alto dividendo costante o aziende growth che reinvestono tutti gli utili?\n\n"
+        f"📌 {cashtags_line}\n\n"
+        "👤 Portafoglio completo: https://www.etoro.com/people/andrearavalli"
+    )
+
+    print(f"\n📝 Generated Consolidated Dividend Digest ({len(valid)} tickers):\n" + "-" * 50)
+    print(post_text + "\n" + "-" * 50)
+
+    if dry_run:
+        return {"success": True, "dry_run": True, "tickers": tickers, "text": post_text}
+
+    # Attach the highest-weight ticker's dividend card for visual continuity
+    lead_item = max(valid, key=lambda it: _get_current_weight(it["ticker"]) or 0.0)
+    lead_sym = lead_item["ticker"]
+    lead_info = TICKER_THEMES.get(lead_sym, {})
+    out_card = f"output/dividend_card_{lead_sym.lower()}.png"
+    card_path = dividend_card.generate_dividend_card(
+        ticker=lead_sym,
+        company_name=lead_info.get("company_name", lead_sym),
+        pay_date=lead_item["pay_date"],
+        dps_amount=lead_item.get("dps_amount"),
+        weight_pct=_get_current_weight(lead_sym),
+        output_path=out_card,
+        lang="it",
+    )
+
+    post_id = None
+    ok_etoro = False
+    if etoro_sender.etoro_client.is_configured():
+        ok_etoro = etoro_sender.send_etoro_post(text=post_text, image_path=card_path)
+        post_id = etoro_sender.LAST_PUBLISHED_POST_ID
+        if ok_etoro and post_id:
+            try:
+                analytics_tracker.record_post(
+                    platform="etoro",
+                    post_id=post_id,
+                    session_name=f"Dividend Pay Day Digest ({len(valid)})",
+                    text=post_text,
+                    image_type="dividend_card",
+                    tickers=tickers,
+                )
+            except Exception as e:
+                print(f"⚠️ Warning recording dividend digest analytics: {e}")
+
+    try:
+        telegram_sender.send_telegram_photo(image_path=card_path, caption=post_text[:1024])
+    except Exception as e:
+        print(f"⚠️ Telegram send error: {e}")
+
+    for it in valid:
+        gist_storage.mark_dividend_posted(it["ticker"], it["pay_date"], post_id=post_id)
+
+    _send_event_alert_telegram(
+        event_type="DIVIDEND PAY DAY DIGEST",
+        ticker=", ".join(tickers),
+        headline=f"{len(valid)} dividendi consolidati in un unico post",
+        post_id=post_id,
+    )
+    return {"success": ok_etoro, "post_id": post_id, "tickers": tickers, "etoro": ok_etoro, "card": card_path}
 
 
 
@@ -218,6 +312,15 @@ def publish_dividend_for_ticker(
         lang="it",
     )
 
+    # Fetch live risk score from eToro rankings when available
+    live_risk_score = None
+    try:
+        rankings = etoro_sender.etoro_client.fetch_trader_rankings(period="CurrYear")
+        if rankings and rankings.get("riskScore") is not None:
+            live_risk_score = int(rankings["riskScore"])
+    except Exception:
+        pass
+
     # Generate Italian post
     post_text = ai_news_generator.generate_dividend_post(
         ticker=clean_sym,
@@ -226,6 +329,7 @@ def publish_dividend_for_ticker(
         dps_amount=dps_amount,
         div_yield=div_yield,
         weight_pct=weight_pct,
+        risk_score=live_risk_score,
     )
 
     print(f"\n📝 Generated Dividend Post for ${clean_sym}:\n" + "-" * 50)

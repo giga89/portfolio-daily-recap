@@ -165,7 +165,7 @@ def _draw_footer(base: Image.Image, footer_y: int = 612, lang: str = "it"):
     f_footer = _font(16)
     f_url    = _reg_font(15)
 
-    sub_footer = "Verified eToro Profile · Global Multi-Asset Strategy" if lang == "en" else "Profilo Verificato eToro · Strategia Multi-Asset Globale"
+    sub_footer = "Questions on copy or risk? Ask in the comments" if lang == "en" else "Domande su replica o rischi? Chiedi nei commenti"
     draw.text((146, footer_y + 22), AUTHOR_TEXT, fill=C_WHITE, font=f_footer)
     draw.text((146, footer_y + 46), sub_footer, fill=C_MUTED, font=f_url)
 
@@ -180,15 +180,15 @@ def _draw_footer(base: Image.Image, footer_y: int = 612, lang: str = "it"):
 # ══════════════════════════════════════════════════════════════════════════
 
 def generate_copy_dashboard_card(
-    copiers_count: int = 37,
+    copiers_count: int = 0,
     risk_score: int = 4,
-    win_rate: float = 67.6,
-    historical_return: str = "+168%",
+    win_rate: Optional[float] = None,
+    historical_return: str = "Live su eToro",
     highlight_badge: Optional[str] = None,
     subtitle: Optional[str] = None,
     output_path: str = "output/copy_trading_card.png",
     lang: str = "it",
-    cagr_str: str = "~15% CAGR",
+    cagr_str: str = "",
 ) -> str:
     """Generate Style 1: Dashboard with 2 Hero Stats and 4 Key Pillars."""
     if not PIL_AVAILABLE:
@@ -227,39 +227,42 @@ def generate_copy_dashboard_card(
     draw = ImageDraw.Draw(base)
     draw.text((tag_x + 28, header_y + 6), tag_text, fill=C_GREEN, font=f_header_tag)
 
+    track_desc_en = f"Cumulative gain since 2020 ({cagr_str})" if cagr_str else "Verified track record since 2020"
+    track_desc_it = f"Rendimento totale dal 2020 ({cagr_str})" if cagr_str else "Storico verificato dal 2020"
+    win_str = f"{win_rate:.1f}%" if (win_rate is not None and win_rate > 0) else "N/D"
+    copiers_display = f"{copiers_count}" if copiers_count > 0 else "Live"
+
     if lang == "en":
         main_title = "TRANSPARENCY & COMMUNITY PERFORMANCE"
         subtitle = subtitle or "AUTOMATIC REPLICATION · ZERO MANAGEMENT FEES · FULL CONTROL"
-        highlight_badge = highlight_badge or "100% PROFITABLE COPIERS"
         highlight_badge = highlight_badge or "AUTOMATIC 1:1 REPLICATION"
         left_lbl = "ACTIVE COPIERS"
         left_sub1 = "• Real investors copying every trade in real-time."
         left_sub2 = "• 1:1 proportional automatic copy with zero fees."
         r_badge_txt = "DISCIPLINED RISK MANAGEMENT"
-        r_lbl = "RISK SCORE (LOW)"
+        r_lbl = "RISK SCORE"
         r_sub1 = "• 100% real underlying stocks & physical ETFs, no leverage."
         r_sub2 = "• Capital preservation & strict drawdown control."
         kpis = [
-            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": f"Cumulative gain since 2020 ({cagr_str})"},
-            {"num": f"{win_rate:.1f}%", "num_color": C_CYAN, "title": "WIN RATIO", "desc": "Profitable closed positions ratio"},
+            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": track_desc_en},
+            {"num": win_str, "num_color": C_CYAN, "title": "WIN RATIO", "desc": "Profitable closed positions ratio"},
             {"num": "100%", "num_color": C_GOLD, "title": "SKIN IN GAME", "desc": "Investing my personal capital in exact parity"},
             {"num": "$200", "num_color": C_WHITE, "title": "MIN COPY", "desc": "$500+ recommended for full parity"},
         ]
     else:
         main_title = "TRASPARENZA & NUMERI DELLA COMMUNITY"
         subtitle = subtitle or "REPLICA AUTOMATICA · ZERO COMMISSIONI · PIENO CONTROLLO"
-        highlight_badge = highlight_badge or "100% COPIATORI IN PROFITTO"
         highlight_badge = highlight_badge or "REPLICA AUTOMATICA 1:1"
         left_lbl = "COPIATORI ATTIVI"
         left_sub1 = "• Investitori reali che replicano ogni operazione in tempo reale."
         left_sub2 = "• Replicazione proporzionale automatica 1:1 con zero commissioni."
         r_badge_txt = "GESTIONE DEL RISCHIO DISCIPLINATA"
-        r_lbl = "RISK SCORE (BASSO)"
+        r_lbl = "RISK SCORE"
         r_sub1 = "• 100% azioni reali ed ETF fisici, zero leva finanziaria."
         r_sub2 = "• Protezione del capitale e controllo rigoroso della volatilità."
         kpis = [
-            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": f"Rendimento totale dal 2020 ({cagr_str} annuo)"},
-            {"num": f"{win_rate:.1f}%", "num_color": C_CYAN, "title": "WIN RATIO", "desc": "Percentuale posizioni chiuse in profitto"},
+            {"num": historical_return, "num_color": C_GREEN, "title": "TRACK RECORD", "desc": track_desc_it},
+            {"num": win_str, "num_color": C_CYAN, "title": "WIN RATIO", "desc": "Percentuale posizioni chiuse in profitto"},
             {"num": "100%", "num_color": C_GOLD, "title": "ALLINEAMENTO", "desc": "Investo il mio capitale nelle stesse quote"},
             {"num": "$200", "num_color": C_WHITE, "title": "MINIMO COPIA", "desc": "Consigliati $500+ per replica completa"},
         ]
@@ -301,8 +304,8 @@ def generate_copy_dashboard_card(
     draw = ImageDraw.Draw(base)
     draw.text((left_x + 36, hero_y + 26), badge_txt, fill=C_GREEN, font=f_badge)
 
-    draw.text((left_x + 24, hero_y + 58), f"{copiers_count}", fill=C_WHITE, font=f_hero_num)
-    draw.text((left_x + 24 + draw.textbbox((0, 0), f"{copiers_count}", font=f_hero_num)[2] + 16, hero_y + 76), left_lbl, fill=C_GREEN, font=f_hero_lbl)
+    draw.text((left_x + 24, hero_y + 58), copiers_display, fill=C_WHITE, font=f_hero_num)
+    draw.text((left_x + 24 + draw.textbbox((0, 0), copiers_display, font=f_hero_num)[2] + 16, hero_y + 76), left_lbl, fill=C_GREEN, font=f_hero_lbl)
     draw.text((left_x + 24, hero_y + 138), left_sub1, fill=C_MUTED, font=f_hero_sub)
     draw.text((left_x + 24, hero_y + 164), left_sub2, fill=C_MUTED, font=f_hero_sub)
 
@@ -361,15 +364,15 @@ def generate_copy_dashboard_card(
 # ══════════════════════════════════════════════════════════════════════════
 
 def generate_copy_profit_focus_card(
-    copiers_count: int = 37,
+    copiers_count: int = 0,
     risk_score: int = 4,
-    win_rate: float = 67.6,
-    historical_return: str = "+168%",
+    win_rate: Optional[float] = None,
+    historical_return: str = "Live su eToro",
     output_path: str = "output/copy_trading_card_profit.png",
     lang: str = "it",
-    cagr_str: str = "~15% CAGR",
+    cagr_str: str = "",
+    years_on_etoro: Optional[float] = None,
 ) -> str:
-    """Generate Style 2: High impact 100% Copiatori in profitto focus card."""
     """Generate Style 2: High impact disciplined growth and zero leverage card."""
     if not PIL_AVAILABLE:
         return ""
@@ -413,19 +416,25 @@ def generate_copy_profit_focus_card(
     base = Image.alpha_composite(base, mega_layer)
     draw = ImageDraw.Draw(base)
 
+    win_title = f"Win Rate {win_rate:.1f}%" if (win_rate is not None and win_rate > 0) else "Live Win Rate"
+    yrs_en = f"Over {int(years_on_etoro)} years on eToro." if (years_on_etoro and years_on_etoro >= 1) else "Public track record since 2020."
+    yrs_it = f"Oltre {int(years_on_etoro)} anni su eToro." if (years_on_etoro and years_on_etoro >= 1) else "Track record pubblico dal 2020."
+    cagr_en = f"{cagr_str} annual compound growth." if cagr_str else "Disciplined long-term compounding."
+    cagr_it = f"{cagr_str} annuo composto." if cagr_str else "Crescita composta di lungo periodo."
+    copiers_lbl_en = f"{copiers_count} Active Copiers" if copiers_count > 0 else "Active Community"
+    copiers_lbl_it = f"{copiers_count} Investitori" if copiers_count > 0 else "Community Attiva"
+    copiers_desc_en = f"• A community of {copiers_count} active investors replicating a globally diversified portfolio." if copiers_count > 0 else "• Investors replicating a globally diversified multi-asset portfolio."
+    copiers_desc_it = f"• Una community di {copiers_count} investitori che replicano un portafoglio diversificato globale." if copiers_count > 0 else "• Investitori che replicano un portafoglio diversificato globale."
+
     if lang == "en":
-        badge_hero = "ETORO COMMUNITY MILESTONE"
-        mega_title = "100% OF COPIERS IN PROFIT"
-        mega_desc1 = f"• All {copiers_count} active copiers currently replicating the portfolio are in positive territory."
-        mega_desc2 = "• Achieved through long-term discipline, zero leverage, and high-conviction quality stocks."
         badge_hero = "DISCIPLINED INVESTMENT STRATEGY"
         mega_title = "STEADY GROWTH & ZERO LEVERAGE"
-        mega_desc1 = f"• A community of {copiers_count} active investors replicating a globally diversified portfolio."
+        mega_desc1 = copiers_desc_en
         mega_desc2 = f"• 100% real stocks and physical ETFs, zero leveraged CFDs, disciplined risk control (Risk {risk_score}/10)."
         cols = [
             {
                 "badge": "COMMUNITY TRUST",
-                "val": f"{copiers_count} Active Copiers",
+                "val": copiers_lbl_en,
                 "val_color": C_GREEN,
                 "title": "Instant 1:1 Mirroring",
                 "d1": "Real-time automated trade replication.",
@@ -443,27 +452,23 @@ def generate_copy_profit_focus_card(
             },
             {
                 "badge": "PROVEN TRACK RECORD",
-                "val": f"{historical_return} Since 2020",
+                "val": historical_return if historical_return == "Live on eToro" else f"{historical_return} Since 2020",
                 "val_color": C_GOLD,
-                "title": f"Win Rate {win_rate:.1f}%",
-                "d1": f"{cagr_str} annual compound growth.",
-                "d2": "Over 8 years investing on eToro.",
+                "title": win_title,
+                "d1": cagr_en,
+                "d2": yrs_en,
                 "d3": "Personal capital fully aligned.",
             },
         ]
     else:
-        badge_hero = "TRAGUARDO COMMUNITY ETORO"
-        mega_title = "100% DEI COPIATORI IN PROFITTO"
-        mega_desc1 = f"• Tutti i {copiers_count} investitori che copiano attualmente il portafoglio registrano un saldo positivo."
-        mega_desc2 = "• Risultato ottenuto grazie a un approccio disciplinato, zero leva e selezione di aziende di qualità globale."
         badge_hero = "APPROCCIO DISCIPLINATO ETORO"
         mega_title = "CRESCITA COSTANTE & ZERO LEVA"
-        mega_desc1 = f"• Una community di {copiers_count} investitori che replicano un portafoglio diversificato globale."
+        mega_desc1 = copiers_desc_it
         mega_desc2 = f"• 100% azioni reali ed ETF fisici, zero derivati a leva e controllo rigoroso del rischio (Risk {risk_score}/10)."
         cols = [
             {
                 "badge": "FIDUCIA COMMUNITY",
-                "val": f"{copiers_count} Investitori",
+                "val": copiers_lbl_it,
                 "val_color": C_GREEN,
                 "title": "Copia Istantanea 1:1",
                 "d1": "Replicazione automatica in tempo reale.",
@@ -481,11 +486,11 @@ def generate_copy_profit_focus_card(
             },
             {
                 "badge": "STORICO COMPROVATO",
-                "val": f"{historical_return} dal 2020",
+                "val": historical_return if "Live" in historical_return else f"{historical_return} dal 2020",
                 "val_color": C_GOLD,
-                "title": f"Win Rate {win_rate:.1f}%",
-                "d1": f"{cagr_str} annuo composto.",
-                "d2": "Oltre 8 anni di presenza su eToro.",
+                "title": win_title,
+                "d1": cagr_it,
+                "d2": yrs_it,
                 "d3": "Investo il mio capitale personale.",
             },
         ]
@@ -531,10 +536,10 @@ def generate_copy_profit_focus_card(
 # ══════════════════════════════════════════════════════════════════════════
 
 def generate_copy_steps_card(
-    copiers_count: int = 37,
+    copiers_count: int = 0,
     risk_score: int = 4,
-    win_rate: float = 67.6,
-    historical_return: str = "+168%",
+    win_rate: Optional[float] = None,
+    historical_return: str = "Live su eToro",
     output_path: str = "output/copy_trading_card_steps.png",
     lang: str = "it",
 ) -> str:
@@ -567,10 +572,12 @@ def generate_copy_steps_card(
     draw = ImageDraw.Draw(base)
     draw.text((tag_x + 28, header_y + 6), tag_text, fill=C_GREEN, font=f_top_tag)
 
+    win_seg = f"Win Rate {win_rate:.1f}%" if (win_rate is not None and win_rate > 0) else "100% No Leva"
     if lang == "en":
         tag_text = "QUICK GUIDE · HOW COPY TRADING WORKS"
         main_title = "START COPYING THE PORTFOLIO IN 3 STEPS"
-        sub_txt = f"{copiers_count} Active Copiers  ·  Risk Score {risk_score}/10  ·  {historical_return} Since 2020  ·  Win Rate {win_rate:.1f}%"
+        parts = [f"{copiers_count} Active Copiers" if copiers_count > 0 else "Active Copy Trading", f"Risk Score {risk_score}/10", historical_return, win_seg]
+        sub_txt = "  ·  ".join(parts)
         steps = [
             {
                 "step": "STEP 1",
@@ -603,7 +610,8 @@ def generate_copy_steps_card(
     else:
         tag_text = "GUIDA RAPIDA · COME FUNZIONA IL COPY TRADING"
         main_title = "COPIA IL PORTAFOGLIO IN 3 SEMPLICI PASSI"
-        sub_txt = f"{copiers_count} Copiatori Attivi  ·  Risk Score {risk_score}/10  ·  {historical_return} dal 2020  ·  Win Rate {win_rate:.1f}%"
+        parts = [f"{copiers_count} Copiatori Attivi" if copiers_count > 0 else "Copy Trading Attivo", f"Risk Score {risk_score}/10", historical_return, win_seg]
+        sub_txt = "  ·  ".join(parts)
         steps = [
             {
                 "step": "PASSO 1",
@@ -718,16 +726,21 @@ def generate_copy_card_auto(
         except Exception as e:
             print(f"⚠️ Could not fetch live rankings for copy trading card: {e}")
 
-    copiers = 36
-    risk = 3
-    win_rate = 67.6
-    
-    if rankings_data:
-        copiers = rankings_data.get("copiers", copiers)
-        risk = rankings_data.get("riskScore", risk)
-        win_rate = rankings_data.get("winRatio", win_rate)
+    copiers = 0
+    risk = 4
+    win_rate: Optional[float] = None
+    years_on_etoro: Optional[float] = None
 
-    hist_return = "+200%"
+    if rankings_data:
+        copiers = rankings_data.get("copiers", 0) or 0
+        risk = rankings_data.get("riskScore", risk)
+        wr = rankings_data.get("winRatio")
+        win_rate = float(wr) if wr else None
+        weeks = rankings_data.get("weeksSinceRegistration") or 0
+        if weeks > 0:
+            years_on_etoro = weeks / 52.0
+
+    hist_return = "Live on eToro" if lang == "en" else "Live su eToro"
     if portfolio_perf is not None:
         sign = "+" if portfolio_perf >= 0 else ""
         hist_return = f"{sign}{portfolio_perf:.1f}%"
@@ -746,7 +759,8 @@ def generate_copy_card_auto(
             elif weekday in (1, 5): style = "profit"
             else: style = "steps"
 
-    print(f"🔄 Generating Copy Trading Card [Style: {style}] | Copiers: {copiers} | Risk: {risk} | Win Rate: {win_rate:.1f}% | Return: {hist_return}")
+    wr_log = f"{win_rate:.1f}%" if win_rate is not None else "N/D"
+    print(f"🔄 Generating Copy Trading Card [Style: {style}] | Copiers: {copiers} | Risk: {risk} | Win Rate: {wr_log} | Return: {hist_return}")
 
     if style == "profit":
         return generate_copy_profit_focus_card(
@@ -756,6 +770,7 @@ def generate_copy_card_auto(
             historical_return=hist_return,
             output_path=output_path,
             lang=lang,
+            years_on_etoro=years_on_etoro,
         )
     elif style == "steps":
         return generate_copy_steps_card(

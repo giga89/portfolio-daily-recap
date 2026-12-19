@@ -44,8 +44,8 @@ FALLBACK_MACRO_TEMPLATES = [
             "▪️ Mercoledì: Scorte energetiche e discorsi banchieri centrali\n"
             "▪️ Giovedì: Decisioni tassi d'interesse & PPI prezzi produzione\n"
             "▪️ Venerdì: Inflazione (CPI) & report occupazione USA\n\n"
-            "Quale tra questi catalizzatori peserà di più sui mercati?\n"
-            "Votate con 1 tap qui sotto e condividete la vostra visione nei commenti! 👇"
+            "Quale tra questi catalizzatori peserà di più — e vi aspettate un rialzo o un ribasso dopo il dato?\n"
+            "Votate con 1 tap e scrivete la vostra direzione nei commenti! 👇"
         ),
     },
     {
@@ -214,7 +214,7 @@ REGOLE TASSATIVE DI FORMATTAZIONE:
    ▪️ Giovedì: [sintesi evento, es. Tassi BCE & PPI USA]
    ▪️ Venerdì: [sintesi evento, es. Inflazione CPI USA]
 
-   Quale tra questi appuntamenti guiderà maggiormente i mercati?
+   Quale tra questi appuntamenti guiderà maggiormente i mercati — e la reazione sarà al rialzo o al ribasso?
    Votate nel sondaggio qui sotto con 1 tap! 👇
 
    VINCOLO DI LUNGHEZZA FONDAMENTALE: Il testo del 'message' deve essere tra 400 e 600 caratteri massimi (CONCISO, frasi complete, NESSUNA interruzione o troncamento a metà).

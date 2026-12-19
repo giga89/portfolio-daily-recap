@@ -1,9 +1,12 @@
 name: Publish Educational Series to eToro
 
 on:
-  # ── Weekly automated schedule: Wednesday 12:30 UTC (= 14:30 CET / Italian Time) ──
+  # ── Primary trigger: Orange Pi 5 local scheduler (Wed 11:00 ITA) ────────────
+  repository_dispatch:
+    types: [educational_series]
+  # ── Fallback: GitHub Actions cron (Wednesday 10:30 UTC = 11:30 CET / 12:30 CEST) ──
   schedule:
-    - cron: '30 12 * * 3'
+    - cron: '30 10 * * 3'
   workflow_dispatch:
     inputs:
       episode:

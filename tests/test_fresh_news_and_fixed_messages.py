@@ -338,6 +338,137 @@ class TestEngagementBotAndFixedMessagesModernization(unittest.TestCase):
         holiday_msg = market_calendar.generate_holiday_post_text("Thanksgiving", market="US")
         self.assertNotIn("Risk Score 3/10", holiday_msg)
 
+    def test_sanitize_etoro_cashtags_preserves_currency_amounts(self):
+        sample = "Gestisco circa $66,756 (base $10,000.) su $01211.HK, ($ENEL.MI) e $NVDA."
+        cleaned = ai_news_generator.sanitize_etoro_cashtags(sample)
+        self.assertIn("$66,756", cleaned)
+        self.assertNotIn("$66 ,756", cleaned)
+        self.assertIn("$10,000.", cleaned)
+        self.assertIn("$01211.HK ,", cleaned)
+        self.assertIn("$ENEL.MI", cleaned)
+        self.assertNotIn("($ENEL.MI)", cleaned)
+        self.assertIn("$NVDA .", cleaned)
+
+    def test_poll_rotation_and_gold_reframe(self):
+        from datetime import datetime, timezone
+        with patch("poll_generator.datetime") as mock_dt:
+            mock_dt.now.return_value = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+            p1 = poll_generator.generate_wednesday_thematic_poll()
+            mock_dt.now.return_value = datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc)
+            p2 = poll_generator.generate_wednesday_thematic_poll()
+        self.assertNotEqual(p1["title"], p2["title"])
+
+        gold = poll_generator.generate_wednesday_thematic_poll(specific_id="gold_safe_haven")
+        self.assertIn("$IB01.L", gold["title"])
+        for opt in gold["options"]:
+            self.assertLessEqual(len(opt), 28)
+            self.assertNotIn("#", opt)
+
+        with patch("finance_fetcher.fetch_stock_data", return_value={
+            "AMD": {"company_name": "AMD", "weekly_change": 22.0},
+            "MRVL": {"company_name": "Marvell", "weekly_change": 17.7},
+            "AVGO": {"company_name": "Broadcom", "weekly_change": 11.5},
+        }):
+            with patch("poll_generator.datetime") as mock_dt:
+                mock_dt.now.return_value = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+                f1 = poll_generator.generate_friday_performers_poll()
+                mock_dt.now.return_value = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
+                f2 = poll_generator.generate_friday_performers_poll()
+        self.assertNotEqual(f1["title"], f2["title"])
+
+    def test_dividend_post_no_hashtags_and_digest_consolidation(self):
+        import dividend_tracker
+        import event_monitor
+        from datetime import datetime, timezone
+
+        with patch("dividend_tracker.etoro_client.fetch_trader_rankings", return_value={"riskScore": 4}):
+            _, txt = dividend_tracker.generate_dividend_post_text(
+                {
+                    "ticker": "ENI.MI",
+                    "profile": dividend_tracker.DIVIDEND_PROFILES["ENI.MI"],
+                    "holding_weight_pct": 2.17,
+                    "position_usd": 217.0,
+                    "tranche_dividend_usd": 3.69,
+                    "portfolio_annual_dividends_usd": 300.0,
+                },
+                api_key=None,
+            )
+        self.assertNotIn("#", txt)
+        self.assertIn("Risk Score 4/10", txt)
+
+        fb_past = ai_news_generator._dividend_post_fallback(
+            ticker="GOOG", company_name="Alphabet Inc", pay_date="Dec 14, 2026",
+            dps_amount="$0.21", div_yield="0.33%", weight_pct=5.02, risk_score=4,
+        )
+        self.assertNotIn("oggi", fb_past.lower())
+        self.assertIn("con valuta Dec 14, 2026", fb_past)
+        self.assertIn("Risk Score 4/10", fb_past)
+
+        today_str = datetime.now(timezone.utc).strftime("%b %d, %Y")
+        with patch("analytics_tracker.get_cached_dividends_data", return_value=([], [
+            {"ticker": "TSM", "type": "Pay Day", "date": today_str, "pay": "$1.06"},
+            {"ticker": "GOOG", "type": "Pay Day", "date": today_str, "pay": "$0.21"},
+        ])):
+            with patch("gist_storage.is_dividend_posted", return_value=False):
+                with patch.object(event_monitor, "publish_dividend_digest", return_value={"success": True, "tickers": ["TSM", "GOOG"]}) as mock_digest:
+                    with patch.object(event_monitor, "publish_dividend_for_ticker") as mock_single:
+                        res = event_monitor.check_and_publish_dividends(dry_run=True)
+        mock_digest.assert_called_once()
+        mock_single.assert_not_called()
+        self.assertEqual(len(res), 1)
+
+    def test_etoro_get_post_metrics_extracts_poll_votes(self):
+        import etoro_client
+        fake_resp = unittest.mock.MagicMock()
+        fake_resp.status_code = 200
+        fake_resp.json.return_value = {
+            "id": "poll-1",
+            "post": {
+                "owner": {"username": "AndreaRavalli", "id": "8029424"},
+                "metadata": {"poll": {"totalVotes": 8}},
+            },
+            "summary": {"likeCount": 1, "commentCount": 0, "sharedCount": 0},
+            "emotionsData": {"like": {"emotions": [], "paging": {"totalCount": 1}}},
+            "requesterContext": {"hasLiked": False},
+        }
+        with patch("etoro_client.get_headers", return_value={"x-api-key": "k"}):
+            with patch("etoro_client.requests.get", return_value=fake_resp):
+                m = etoro_client.get_post_metrics("poll-1")
+        self.assertEqual(m["poll_votes"], 8)
+
+    def test_copy_card_no_false_100pct_profit_default(self):
+        import copy_trading_card
+        import tempfile
+        with tempfile.NamedTemporaryFile(suffix=".png") as tmp:
+            out = copy_trading_card.generate_copy_card_auto(
+                rankings_data={"copiers": 36, "riskScore": 4, "winRatio": 60.25, "weeksSinceRegistration": 472},
+                portfolio_perf=167.0,
+                style="dashboard",
+                output_path=tmp.name,
+            )
+            self.assertTrue(os.path.exists(out))
+        import inspect
+        src = inspect.getsource(copy_trading_card.generate_copy_dashboard_card)
+        self.assertNotIn("100% COPIATORI IN PROFITTO", src)
+        self.assertNotIn("100% PROFITABLE COPIERS", src)
+
+    def test_educational_series_records_analytics(self):
+        import educational_series_publisher
+        fake_eps = [{"episode": 12, "title": "Test Ep", "tickers": ["MSFT"], "post_content": "Contenuto di test " * 10}]
+        with patch.object(educational_series_publisher, "load_series_episodes", return_value=fake_eps):
+            with patch.object(educational_series_publisher, "get_series_state", return_value={"last_published_episode": 11, "history": []}):
+                with patch.object(educational_series_publisher, "ensure_card_image", return_value="/tmp/fake.png"):
+                    with patch.object(educational_series_publisher, "save_series_state"):
+                        with patch("etoro_sender.send_etoro_post", return_value=True):
+                            with patch("etoro_sender.LAST_PUBLISHED_POST_ID", "edu-123"):
+                                with patch("analytics_tracker.record_post") as mock_rec:
+                                    with patch("analytics_tracker.update_and_build_dashboard"):
+                                        with patch("gist_storage.save_last_etoro_post"):
+                                            ok = educational_series_publisher.publish_episode(episode_num=12, force=True)
+        self.assertTrue(ok)
+        mock_rec.assert_called_once()
+        self.assertEqual(mock_rec.call_args.kwargs["session_name"], "Educational Series")
+
 
 if __name__ == "__main__":
     unittest.main()

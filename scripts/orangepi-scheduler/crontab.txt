@@ -29,6 +29,10 @@ CRON_TZ=Europe/Rome
 #   dispatch.sh verifies New York time >= 10:00 ET and auto-deduplicates.
 15 15,16 * * 1-5  /opt/portfolio-dispatch/dispatch.sh event_monitor >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
+# ── Educational Series "Investing Mastery" (Wed 11:00 ITA) ────────────────────
+# Spaced 1.5h before Community Poll (12:30) and 2.5h before Copy Trading (13:30)
+0 11 * * 3        /opt/portfolio-dispatch/dispatch.sh educational_series >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+
 # ── Stock News & Catalyst Follow-up Check - Morning (Daily 11:30 ITA) ─────────
 30 11 * * *       /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 

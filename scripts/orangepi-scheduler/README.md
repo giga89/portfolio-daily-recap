@@ -23,6 +23,7 @@ All cron entries are scheduled directly in Italian local time (`Europe/Rome` - C
 | **Weekly (Sat)** | Sat 10:00 | — | Saturday weekly portfolio recap |
 | **Stock News** | Daily 11:30, 17:00, 23:30 | — | Catalyst follow-ups (3x daily) |
 | **Copy Trading** | Mon–Fri 13:30 / Sat 12:00 | — | Educational copy trading post |
+| **Educational Series** | Wed 11:00 | — | Weekly "Investing Mastery" episode (1.5h before poll) |
 | **Community Poll** | Mon, Wed, Fri 12:30 | — | Interactive community sentiment poll |
 | **Stock Focus** | Mon–Fri 14:00 | — | Midday stock deep-dive & infographic |
 | **US Open** | Mon–Fri 14:32 / 15:32 | 09:32 New York | Wall Street opening moves (guarded by ET) |

@@ -1158,6 +1158,8 @@ def sync_etoro_metrics(max_comment_sync_days: int = 14) -> Dict[str, Any]:
                 p["shares"] = metrics.get("shares", p.get("shares", 0))
                 if metrics.get("comments") is not None:
                     p["comments"] = metrics["comments"]
+                if metrics.get("poll_votes") is not None:
+                    p["poll_votes"] = metrics["poll_votes"]
                 p["last_synced"] = datetime.now(timezone.utc).isoformat()
                 updated_count += 1
 
