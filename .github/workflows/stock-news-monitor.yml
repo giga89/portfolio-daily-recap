@@ -4,11 +4,10 @@ on:
   # ── Primary trigger: Orange Pi 5 local scheduler ────────────────────────────
   repository_dispatch:
     types: [stock_news, stock_news_monitor, catalyst_monitor]
-  # ── Fallback: GitHub Actions cron (3x daily, Mon-Sun) ──────────────────────
+  # ── Fallback: GitHub Actions cron (2x daily, Mon-Fri) ──────────────────────
   schedule:
-    - cron: '30 9 * * *'   # 09:30 UTC (11:30 ITA) - Morning check
-    - cron: '0 15 * * *'   # 15:00 UTC (17:00 ITA) - US session check
-    - cron: '30 21 * * *'  # 21:30 UTC (23:30 ITA) - US close & post-market check
+    - cron: '30 10 * * 1-5'  # 10:30 UTC (11:30 CET / 12:30 CEST) - Morning check
+    - cron: '30 18 * * 1-5'  # 18:30 UTC (19:30 CET / 20:30 CEST) - Evening check
   workflow_dispatch:
     inputs:
       ticker:

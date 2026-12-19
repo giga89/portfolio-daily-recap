@@ -18,19 +18,18 @@ All cron entries are scheduled directly in Italian local time (`Europe/Rome` - C
 | Session | Cron Trigger (ITA) | Real Market Time | Description |
 |---|---|---|---|
 | **EU Open** | Mon–Fri 09:20 | 09:00 Milan/Frankfurt, 08:00 London (+20m feed delay) | European market open recap |
-| **Dividend Post** | Mon, Thu 09:45 | — | Dividend announcements check |
-| **Event Monitor** | Mon–Fri 10:00 & 15:15/16:15 | — / 10:15 New York | Corporate earnings (prior-day AMC morning & BMO post-US open) + dividend pay days |
-| **Weekly (Sat)** | Sat 10:00 | — | Saturday weekly portfolio recap |
-| **Stock News** | Daily 11:30, 17:00, 23:30 | — | Catalyst follow-ups (3x daily) |
-| **Copy Trading** | Mon–Fri 13:30 / Sat 12:00 | — | Educational copy trading post |
+| **Dividend Post** | Thu 09:45 | — | Dividend announcements check (1x/week) |
+| **Event Monitor** | Mon–Fri 10:00 & 15:15/16:15 | — / 10:15 New York | Corporate earnings (prior-day AMC morning & BMO post-US open) + consolidated dividend pay days |
 | **Educational Series** | Wed 11:00 | — | Weekly "Investing Mastery" episode (1.5h before poll) |
-| **Community Poll** | Mon, Wed, Fri 12:30 | — | Interactive community sentiment poll |
-| **Stock Focus** | Mon–Fri 14:00 | — | Midday stock deep-dive & infographic |
+| **Stock News** | Mon–Fri 11:30, 19:30 | — | Catalyst follow-ups under single-stock focus posts (2x/day, dedup + 24h cooldown) |
+| **Community Poll** | Mon, Fri 12:30 | — | Interactive community sentiment poll (Mon Macro, Fri Top 3) |
+| **Copy Trading** | Thu 13:00 / Sat 12:00 | — | Educational copy trading post (2x/week, top historical days) |
+| **Stock Focus** | Tue, Fri 14:00 | — | Single-equity deep-dive anchored on fresh news (ETFs excluded) |
 | **US Open** | Mon–Fri 14:32 / 15:32 | 09:32 New York | Wall Street opening moves (guarded by ET) |
-| **Crypto Recap** | Mon–Sat 18:00 / Sun 14:00 | — | Crypto card, fear & greed, altcoins |
+| **Crypto Recap** | Wed, Sat 18:00 | — | Crypto card, fear & greed, altcoins (2x/week) |
 | **US Close** | Mon–Fri 21:02 / 22:02 | 16:02 New York | Daily wrap-up & benchmark charts (guarded by ET) |
 | **Monthly Recap** | Month end 21:02 / 22:02 | 16:02 New York | Full month recap (replaces US close on final day; last-day check is in `dispatch.sh`, since `%` is not allowed in crontab) |
-| **Weekly (Sun)** | Sun 22:00 | — | Sunday macro & week ahead preview |
+| **Weekly (Sun)** | Sun 20:00 | — | Consolidated weekly recap & week-ahead preview (replaces Sat+Sun split) |
 | **Dashboard Sync** | Daily 02:00 | — | Nightly metrics & track record sync |
 | **Comment Responder** | Daily 08:15, 11:15, 14:15, 17:15, 20:15, 23:15 | — | AI community comment & sub-thread replies |
 

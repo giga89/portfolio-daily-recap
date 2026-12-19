@@ -7,16 +7,14 @@ on:
   # ── Fallback: GitHub Actions cron (1 per session, Orange Pi is primary) ─────
   schedule:
     - cron: '55 7 * * 1-5'    # EU open fallback:    07:55 UTC (08:55 ITA winter -> waits for 09:20 ITA / 08:20 UTC after 15m Yahoo EU feed delay)
-    - cron: '30 12 * * 1-5'   # Stock focus:         12:30 UTC (13:30 ITA winter)
+    - cron: '30 12 * * 2,5'   # Stock focus:         Tue & Fri 12:30 UTC (13:30 CET / 14:30 CEST) — equities with news only
     - cron: '15 14 * * 1-5'   # US open fallback:    14:15 UTC (15:15 ITA winter -> waits for 14:35 UTC / 15:35 ITA)
-    - cron: '20 16 * * *'     # Daily crypto recap:  16:20 UTC (17:20 ITA winter)
+    - cron: '20 16 * * 3,6'   # Crypto recap:        Wed & Sat 16:20 UTC (reduced from daily to curb feed fatigue)
     - cron: '45 20 * * 1-5'   # US close fallback:   20:45 UTC (21:45 ITA winter -> waits for 21:05 UTC / 22:05 ITA)
     - cron: '50 20 28-31 * *' # Monthly recap fallback: 20:50 UTC (15:50 EST winter -> waits for 16:05 EST; 16:50 EDT summer)
-    - cron: '30 9 * * 6'      # Weekly recap (Sat):  09:30 UTC (10:30 ITA winter)
-    - cron: '30 21 * * 0'     # Weekly recap (Sun):  21:30 UTC (22:30 ITA winter)
-    - cron: '15 10 * * 6'     # Saturday Copy Trading: 10:15 UTC (11:15 ITA winter)
-    - cron: '0 16 * * 0'      # Weekly recap / Sunday Outlook: 16:00 UTC (17:00 ITA winter)
-    - cron: '30 11 * * 1-5'   # Copy trading post (Mon-Fri): 11:30 UTC (12:30 ITA winter)
+    - cron: '0 19 * * 0'      # Weekly recap (Sun):  Sun 19:00 UTC (20:00 CET / 21:00 CEST) — replaces Sat+Sun split
+    - cron: '15 10 * * 6'     # Saturday Copy Trading: 10:15 UTC (11:15 CET / 12:15 CEST)
+    - cron: '0 12 * * 4'      # Thursday Copy Trading: 12:00 UTC (13:00 CET / 14:00 CEST)
   workflow_dispatch:  # Allows manual trigger
     inputs:
       force_session:
@@ -108,11 +106,11 @@ jobs:
             case "$SCHEDULE" in
               "55 7 * * 1-5")
                 SESSION_NAME="European market open" ;;
-              "30 12 * * 1-5")
+              "30 12 * * 2,5"|"30 12 * * 1-5")
                 SESSION_NAME="Stock focus" ;;
               "15 14 * * 1-5")
                 SESSION_NAME="U.S. market open" ;;
-              "20 16 * * *")
+              "20 16 * * 3,6"|"20 16 * * *")
                 SESSION_NAME="Daily crypto recap" ;;
               "50 20 28-31 * *")
                 TOMORROW=$(TZ=America/New_York date -d "+1 day" +%d)
@@ -136,11 +134,11 @@ jobs:
                 ;;
               "30 9 * * 6")
                 SESSION_NAME="Weekly recap (Sat)" ;;
-              "30 21 * * 0")
+              "0 19 * * 0"|"30 21 * * 0")
                 SESSION_NAME="Weekly recap (Sun)" ;;
               "15 10 * * 6"|"0 10 * * 6")
                 SESSION_NAME="Copy trading post" ;;
-              "30 11 * * 1-5")
+              "0 12 * * 4"|"30 11 * * 1-5")
                 SESSION_NAME="Copy trading post" ;;
               "0 16 * * 0")
                 SESSION_NAME="Weekly recap (Sun)" ;;

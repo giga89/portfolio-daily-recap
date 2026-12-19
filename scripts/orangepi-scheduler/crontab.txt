@@ -14,8 +14,8 @@ CRON_TZ=Europe/Rome
 # Trigger at 09:20 ITA to clear the 15-minute Yahoo Finance intraday/quote delay.
 20 9 * * 1-5      /opt/portfolio-dispatch/dispatch.sh eu_open >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Dividend Announcement Check (Mon & Thu 09:45 ITA) ─────────────────────────
-45 9 * * 1,4      /opt/portfolio-dispatch/dispatch.sh dividend_post >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Dividend Announcement Check (Thu 09:45 ITA) ───────────────────────────────
+45 9 * * 4        /opt/portfolio-dispatch/dispatch.sh dividend_post >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
 # ── Event Monitor (Earnings & Dividend Pay Days) ──────────────────────────────
 # Window 1 (Mattina Europea - Mon-Fri 10:00 ITA):
@@ -33,20 +33,20 @@ CRON_TZ=Europe/Rome
 # Spaced 1.5h before Community Poll (12:30) and 2.5h before Copy Trading (13:30)
 0 11 * * 3        /opt/portfolio-dispatch/dispatch.sh educational_series >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Stock News & Catalyst Follow-up Check - Morning (Daily 11:30 ITA) ─────────
-30 11 * * *       /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Stock News & Catalyst Follow-up Check - Morning (Mon-Fri 11:30 ITA) ───────
+30 11 * * 1-5     /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Interactive Community Poll (Mon, Wed, Fri 12:30 ITA) ──────────────────────
-# Mon: Macro Calendar | Wed: Thematic Strategy | Fri: Weekly Top Performers
-30 12 * * 1,3,5   /opt/portfolio-dispatch/dispatch.sh community_poll >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Interactive Community Poll (Mon & Fri 12:30 ITA) ──────────────────────────
+# Mon: Macro Calendar | Fri: Weekly Top Performers
+30 12 * * 1,5     /opt/portfolio-dispatch/dispatch.sh community_poll >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Copy Trading Education & Megatrend Deep-Dive ──────────────────────────────
-# Mon-Fri: 13:30 ITA | Saturday: 12:00 ITA
-30 13 * * 1-5     /opt/portfolio-dispatch/dispatch.sh copy_trading >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Copy Trading Education & Megatrend Deep-Dive (Thu & Sat) ──────────────────
+# Thu: 13:00 ITA | Saturday: 12:00 ITA
+0 13 * * 4        /opt/portfolio-dispatch/dispatch.sh copy_trading >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 0 12 * * 6        /opt/portfolio-dispatch/dispatch.sh copy_trading >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Stock Focus (Mon-Fri 14:00 ITA) ───────────────────────────────────────────
-0 14 * * 1-5      /opt/portfolio-dispatch/dispatch.sh stock_focus >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Stock Focus — Equity News Anchors Only (Tue & Fri 14:00 ITA) ──────────────
+0 14 * * 2,5      /opt/portfolio-dispatch/dispatch.sh stock_focus >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
 # ── U.S. Market Open (Mon-Fri) ────────────────────────────────────────────────
 # Wall Street opens at 09:30 America/New_York:
@@ -55,13 +55,11 @@ CRON_TZ=Europe/Rome
 # dispatch.sh verifies New York time >= 09:30 ET and auto-deduplicates.
 32 14,15 * * 1-5  /opt/portfolio-dispatch/dispatch.sh us_open >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Stock News & Catalyst Follow-up Check - Afternoon (Daily 17:00 ITA) ───────
-0 17 * * *        /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Stock News & Catalyst Follow-up Check - Evening (Mon-Fri 19:30 ITA) ───────
+30 19 * * 1-5     /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Daily Crypto Pulse & Sentiment Recap ──────────────────────────────────────
-# Mon-Sat: 18:00 ITA | Sunday: 14:00 ITA
-0 18 * * 1-6      /opt/portfolio-dispatch/dispatch.sh crypto_recap >> /opt/portfolio-dispatch/logs/cron.log 2>&1
-0 14 * * 0        /opt/portfolio-dispatch/dispatch.sh crypto_recap >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Crypto Pulse & Sentiment Recap (Wed & Sat 18:00 ITA) ──────────────────────
+0 18 * * 3,6      /opt/portfolio-dispatch/dispatch.sh crypto_recap >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
 # ── U.S. Market Close (Mon-Fri) ───────────────────────────────────────────────
 # Wall Street closes at 16:00 America/New_York:
@@ -76,14 +74,8 @@ CRON_TZ=Europe/Rome
 # The "last day of month" check lives in dispatch.sh (monthly guard).
 2 21,22 28-31 * * /opt/portfolio-dispatch/dispatch.sh monthly >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
-# ── Stock News & Catalyst Follow-up Check - Evening (Daily 23:30 ITA) ─────────
-30 23 * * *       /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
-
-# ── Weekly Recap (Saturday 10:00 ITA) ─────────────────────────────────────────
-0 10 * * 6        /opt/portfolio-dispatch/dispatch.sh weekly_sat >> /opt/portfolio-dispatch/logs/cron.log 2>&1
-
-# ── Sunday: Weekly Macro & Portfolio Outlook (Sunday 22:00 ITA) ───────────────
-0 22 * * 0        /opt/portfolio-dispatch/dispatch.sh weekly_sun >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+# ── Weekly Recap & Outlook (Sunday 20:00 ITA — replaces Sat+Sun split) ────────
+0 20 * * 0        /opt/portfolio-dispatch/dispatch.sh weekly_sun >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
 # ── Nightly Dashboard & Metrics Sync (Daily 02:00 ITA) ────────────────────────
 0 2 * * *         /opt/portfolio-dispatch/dispatch.sh dashboard_sync >> /opt/portfolio-dispatch/logs/cron.log 2>&1

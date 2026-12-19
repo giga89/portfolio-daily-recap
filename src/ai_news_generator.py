@@ -3434,26 +3434,50 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
     # Case-insensitive ticker lookup dictionary for robustness
     ticker_map = {t.upper(): t for t in tickers.keys()}
 
-    # Exclude money market ETFs, physical metal ETFs, frozen Russian assets, and purged assets from stock focus candidates
-    excluded_focus = {'IB01.L', 'XEON.DE', 'PPFB.DE', 'MNODL.L', 'NVTKL.L', 'MAU.PA', 'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD'}
+    # Exclude ETFs/ETCs/closed-end funds, money market, frozen/purged assets from auto-rotation
+    # so Stock Focus posts anchor real single companies that generate breaking corporate news.
+    excluded_focus = {
+        'IB01.L', 'XEON.DE', 'PPFB.DE', 'WDEF.L', 'IEUR', 'INDO.PA',
+        'SX7PEX.DE', 'IQQL.DE', 'VOF.L', 'MNODL.L', 'NVTKL.L', 'MAU.PA',
+        'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD',
+    }
     stock_candidates = sorted([t for t in tickers.keys() if t not in excluded_focus])
     if not stock_candidates:
         stock_candidates = sorted(list(tickers.keys()))
 
+    fresh_news_items = []
     if ticker and ticker.upper() in ticker_map:
         ticker = ticker_map[ticker.upper()]
     else:
         used_tickers = get_used_stock_focus_tickers()
         unused = [t for t in stock_candidates if t not in used_tickers]
         if unused:
-            seed_idx = int(time.time_ns()) % len(unused)
-            ticker = unused[seed_idx]
+            pool = unused
         else:
-            # All have been used at least once; pick from the ones least recently used
             least_recent = [t for t in stock_candidates if t not in used_tickers[-len(stock_candidates)//2:]]
             pool = least_recent if least_recent else stock_candidates
-            seed_idx = int(time.time_ns()) % len(pool)
-            ticker = pool[seed_idx]
+
+        # Prefer an equity candidate that actually has a fresh breaking news catalyst today
+        chosen = None
+        try:
+            import stock_news_commenter
+            start_idx = int(time.time_ns()) % len(pool)
+            rotated = pool[start_idx:] + pool[:start_idx]
+            for cand in rotated[:5]:
+                cand_name = get_asset_metadata(cand).get("name", tickers.get(cand, [cand, cand])[1])
+                items = stock_news_commenter.fetch_recent_stock_news(cand, cand_name, max_items=2)
+                if items:
+                    chosen = cand
+                    fresh_news_items = items
+                    print(f"   📰 Stock Focus anchored on fresh catalyst for {cand}: {items[0]['title'][:70]}")
+                    break
+        except Exception as _news_err:
+            print(f"   ℹ️ Fresh news pre-check skipped for Stock Focus: {_news_err}")
+
+        if chosen:
+            ticker = chosen
+        else:
+            ticker = pool[int(time.time_ns()) % len(pool)]
 
     save_used_stock_focus_ticker(ticker)
     meta = get_asset_metadata(ticker)
@@ -3504,6 +3528,23 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
         else f"POLITICA DIVIDENDI CERTIFICATA: {dividend_policy_str}. Se citi i dividendi, attieniti scrupolosamente a questi dati senza esagerare."
     )
 
+    if not fresh_news_items and ticker not in excluded_focus:
+        try:
+            import stock_news_commenter
+            fresh_news_items = stock_news_commenter.fetch_recent_stock_news(ticker, company_name, max_items=2)
+        except Exception:
+            fresh_news_items = []
+
+    news_context_block = ""
+    if fresh_news_items:
+        top_n = fresh_news_items[0]
+        news_context_block = (
+            f"\n- NOTIZIA FRESCA DEL GIORNO (APRI IL POST PARTENDO DA QUESTO FATTO CONCRETO):\n"
+            f"  Titolo: {top_n['title']}\n"
+            f"  Data: {top_n.get('pub_date', '')}\n"
+            f"  Dettagli: {top_n.get('description', '')[:250]}\n"
+        )
+
     focus_openings = [
         f"Il punto che il mercato sottovaluta su {company_name} {primary_tags[0]}",
         f"Pro e contro reali di tenere {company_name} {primary_tags[0]} in portafoglio",
@@ -3511,10 +3552,14 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
         f"🔍 FOCUS ASSET: Perché ho in portafoglio {company_name} {primary_tags[0]}",
     ]
     import datetime as _dt_sf
-    opening_line = focus_openings[_dt_sf.date.today().toordinal() % len(focus_openings)]
+    opening_line = (
+        f"📰 {company_name} {primary_tags[0]}: ecco perché la notizia di oggi conta davvero"
+        if fresh_news_items
+        else focus_openings[_dt_sf.date.today().toordinal() % len(focus_openings)]
+    )
 
     prompt = f"""Sei un investitore privato esperto su eToro.
-Scrivi un post di approfondimento sintetico e stimolante su un singolo strumento del tuo portafoglio, pensato per aprire un dibattito reale (Bull vs Bear) nei commenti.
+Scrivi un post di approfondimento sintetico e stimolante su un singolo strumento del tuo portafoglio, pensato per aprire un dibattito reale (Bull vs Bear) nei commenti e fare da punto di appoggio ai futuri aggiornamenti sul titolo.
 
 DATI VERIFICATI E CERTIFICATI DELLO STRUMENTO IN FOCUS:
 - Strumento: {company_name}
@@ -3528,11 +3573,11 @@ DATI VERIFICATI E CERTIFICATI DELLO STRUMENTO IN FOCUS:
 - Rischi di Mercato Certificati (Downside):
 {downsides_formatted}
 - Tag principali da includere nel testo: {primary_tags_str}
-- Tag di titoli correlati/competitor da includere nel testo: {related_tags_str}
+- Tag di titoli correlati/competitor da includere nel testo: {related_tags_str}{news_context_block}
 
 REGOLE MANDATARIE PER IL TESTO (in ITALIANO):
 1. Apertura esatta: "{opening_line}" (SENZA parentesi tonde attorno al tag!)
-2. Spiega in 2-3 righe concrete perché hai questo strumento in portafoglio. Se indicato il peso, citalo ({weight_str.strip() if weight_str else ''}).
+2. Se presente una NOTIZIA FRESCA sopra, riassumila subito in 1-2 righe concrete e collegala al motivo per cui hai il titolo in portafoglio ({weight_str.strip() if weight_str else ''}). Altrimenti spiega in 2-3 righe concrete perché lo detieni.
 3. Parla in prima persona naturale ("Nel mio portafoglio...", "La scommessa qui è..."). VIETATO scrivere "Come Andrea Ravalli..." o presentarti per nome.
 4. Sezione "🚀 A FAVORE (UPSIDE)": 2 punti secchi basati rigorosamente sui catalizzatori forniti sopra.
 5. Sezione "⚠️ CONTRO (DOWNSIDE)": 2 punti secchi basati rigorosamente sui rischi forniti sopra.

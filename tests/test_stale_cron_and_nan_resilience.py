@@ -84,21 +84,22 @@ class TestScheduleGuard(unittest.TestCase):
             # European market open: CET & CEST
             ("European market open", datetime(2026, 11, 18, 8, 20, tzinfo=timezone.utc)),
             ("European market open", datetime(2026, 7, 15, 7, 20, tzinfo=timezone.utc)),
-            # Daily crypto recap: CET & CEST
+            # Crypto recap: Wed & Sat
             ("Daily crypto recap", datetime(2026, 11, 18, 16, 20, tzinfo=timezone.utc)),
-            ("Daily crypto recap", datetime(2026, 7, 15, 16, 20, tzinfo=timezone.utc)),
-            # Stock focus (including parameterized form)
-            ("Stock focus", datetime(2026, 11, 18, 12, 30, tzinfo=timezone.utc)),
-            ("Stock focus:NVDA", datetime(2026, 7, 15, 12, 30, tzinfo=timezone.utc)),
-            # Copy trading post: weekday & Saturday
-            ("Copy trading post", datetime(2026, 11, 18, 11, 30, tzinfo=timezone.utc)),
+            ("Daily crypto recap", datetime(2026, 7, 18, 16, 20, tzinfo=timezone.utc)),
+            # Stock focus: Tue & Fri (including parameterized form)
+            ("Stock focus", datetime(2026, 11, 17, 12, 30, tzinfo=timezone.utc)),
+            ("Stock focus:NVDA", datetime(2026, 7, 17, 12, 30, tzinfo=timezone.utc)),
+            # Copy trading post: Thu & Sat
+            ("Copy trading post", datetime(2026, 11, 19, 12, 0, tzinfo=timezone.utc)),
             ("Copy trading post", datetime(2026, 11, 21, 10, 15, tzinfo=timezone.utc)),
-            # Community Poll: Mon/Wed/Fri
-            ("Community Poll", datetime(2026, 11, 18, 10, 30, tzinfo=timezone.utc)),
+            # Community Poll: Mon & Fri
+            ("Community Poll", datetime(2026, 11, 16, 10, 30, tzinfo=timezone.utc)),
+            ("Community Poll", datetime(2026, 11, 20, 10, 30, tzinfo=timezone.utc)),
             # Weekly recap (Sat & Sun)
             ("Weekly recap (Sat)", datetime(2026, 11, 21, 9, 30, tzinfo=timezone.utc)),
             ("Weekly recap (Sun)", datetime(2026, 11, 22, 16, 0, tzinfo=timezone.utc)),
-            ("Weekly recap (Sun)", datetime(2026, 11, 22, 21, 30, tzinfo=timezone.utc)),
+            ("Weekly recap (Sun)", datetime(2026, 11, 22, 19, 0, tzinfo=timezone.utc)),
         ]
         for session, dt in valid_cases:
             ok, reason = schedule_guard.is_schedule_within_window(session, "schedule", now_utc=dt)
@@ -109,10 +110,18 @@ class TestScheduleGuard(unittest.TestCase):
             "Copy trading post", "schedule", now_utc=datetime(2026, 11, 22, 11, 30, tzinfo=timezone.utc)
         )
         self.assertFalse(ok_sun_copy)
-        ok_tue_poll, _ = schedule_guard.is_schedule_within_window(
-            "Community Poll", "schedule", now_utc=datetime(2026, 11, 17, 10, 30, tzinfo=timezone.utc)
+        ok_wed_poll, _ = schedule_guard.is_schedule_within_window(
+            "Community Poll", "schedule", now_utc=datetime(2026, 11, 18, 10, 30, tzinfo=timezone.utc)
         )
-        self.assertFalse(ok_tue_poll)
+        self.assertFalse(ok_wed_poll)
+        ok_thu_crypto, _ = schedule_guard.is_schedule_within_window(
+            "Daily crypto recap", "schedule", now_utc=datetime(2026, 11, 19, 16, 20, tzinfo=timezone.utc)
+        )
+        self.assertFalse(ok_thu_crypto)
+        ok_wed_focus, _ = schedule_guard.is_schedule_within_window(
+            "Stock focus", "schedule", now_utc=datetime(2026, 11, 18, 12, 30, tzinfo=timezone.utc)
+        )
+        self.assertFalse(ok_wed_focus)
 
     def test_monthly_recap_window_and_bypass_triggers(self):
         # Last day of month (Nov 30) 21:05 UTC = 16:05 EST -> valid

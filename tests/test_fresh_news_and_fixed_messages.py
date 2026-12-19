@@ -469,6 +469,49 @@ class TestEngagementBotAndFixedMessagesModernization(unittest.TestCase):
         mock_rec.assert_called_once()
         self.assertEqual(mock_rec.call_args.kwargs["session_name"], "Educational Series")
 
+    def test_stock_news_commenter_dedup_etf_skip_and_newest_first(self):
+        import stock_news_commenter as snc
+        from datetime import datetime, timezone, timedelta
+
+        self.assertEqual(snc._clean_company_query_name("Prysmian S.p.A."), "Prysmian")
+        self.assertEqual(snc._clean_company_query_name("COSCO SHIPPING Holdings Co Ltd"), "COSCO SHIPPING")
+        self.assertFalse(snc.is_catalyst_headline("If You Had Invested $10,000 in Nvidia Stock 20 Years Ago"))
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        old_iso = (datetime.now(timezone.utc) - timedelta(hours=36)).isoformat()
+        commented = {
+            "h1": {
+                "ticker": "ENEL.MI",
+                "headline": "Enel completes acquisition wind park portfolio Spain",
+                "commented_at": now_iso,
+            }
+        }
+        self.assertTrue(snc._is_duplicate_story("ENEL.MI", "Enel completes acquisition of wind park portfolio in Spain today", commented))
+        self.assertFalse(snc._is_duplicate_story("ENEL.MI", "Italian Antitrust opens probe on Enel billing", commented))
+        self.assertFalse(snc._is_duplicate_story("PRY.MI", "Enel completes acquisition wind park portfolio Spain", commented))
+        self.assertTrue(snc._ticker_was_commented_recently("ENEL.MI", commented, cooldown_hours=24.0))
+        self.assertFalse(snc._ticker_was_commented_recently("PRY.MI", commented, cooldown_hours=24.0))
+
+        tracked = {
+            "ENEL.MI": {"post_id": "p-enel", "published_at": old_iso},
+            "WDEF.L": {"post_id": "p-wdef", "published_at": now_iso},
+            "PRY.MI": {"post_id": "p-pry", "published_at": now_iso},
+        }
+        checked = []
+        def fake_fetch(sym, name, max_items=4):
+            checked.append(sym)
+            return [{"title": f"{sym} wins contract", "hash": f"hash-{sym}", "pub_date": "", "description": ""}]
+
+        with patch("stock_news_commenter.gist_storage.get_all_stock_focus_posts", return_value=tracked):
+            with patch("stock_news_commenter.gist_storage.load_data", return_value={"commented_news_hashes": commented}):
+                with patch("stock_news_commenter.gist_storage.is_news_commented", return_value=False):
+                    with patch("stock_news_commenter.fetch_recent_stock_news", side_effect=fake_fetch):
+                        with patch("stock_news_commenter.generate_catalyst_comment_text", return_value="Update test"):
+                            res = snc.run_stock_news_commenter(dry_run=True, max_comments=2)
+
+        self.assertEqual(checked, ["PRY.MI"])
+        self.assertEqual(res["comments_published"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

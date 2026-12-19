@@ -30,13 +30,13 @@ _SESSION_WINDOWS = {
     "European market open": (((1, 2, 3, 4, 5), 845, 1130),),
     "U.S. market open": (((1, 2, 3, 4, 5), 900, 1130),),
     "U.S. market close": (((1, 2, 3, 4, 5), 1530, 1830),),
-    "Daily crypto recap": (((1, 2, 3, 4, 5, 6, 7), 1500, 2130),),
-    "Stock focus": (((1, 2, 3, 4, 5), 1230, 1700),),
+    "Daily crypto recap": (((3, 6), 1500, 2130),),
+    "Stock focus": (((2, 5), 1230, 1700),),
     "Copy trading post": (
-        ((1, 2, 3, 4, 5), 1130, 1630),
+        ((4,), 1130, 1630),
         ((6,), 1030, 1500),
     ),
-    "Community Poll": (((1, 3, 5), 1100, 1630),),
+    "Community Poll": (((1, 5), 1100, 1630),),
     "Weekly recap (Sat)": (((6,), 930, 1500),),
     "Weekly recap (Sun)": (((7,), 1630, 2345),),
 }

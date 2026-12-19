@@ -105,8 +105,101 @@ CATALYST_KEYWORDS = [
 EXCLUDED_HEADLINE_TERMS = [
     'zacks rank', 'should you buy', 'is it time to sell', 'motley fool',
     'why is it falling', 'why is it rising', 'stock price prediction',
-    'technical analysis', 'meme stock'
+    'technical analysis', 'meme stock', 'if you had invested', 'years ago',
+    'how much would', 'top stocks to buy', 'stocks to watch', 'best stocks',
 ]
+
+# ETFs, ETCs, money-market funds, and closed-end funds have no corporate news catalysts
+NON_EQUITY_ANCHORS = {
+    'IB01.L', 'XEON.DE', 'PPFB.DE', 'WDEF.L', 'IEUR', 'INDO.PA',
+    'SX7PEX.DE', 'IQQL.DE', 'VOF.L', 'MNODL.L', 'NVTKL.L', 'MAU.PA',
+    'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD',
+}
+
+_STOPWORDS = {
+    'with', 'from', 'that', 'this', 'have', 'will', 'after', 'over', 'into',
+    'about', 'amid', 'more', 'than', 'says', 'said', 'news', 'stock', 'shares',
+    'company', 'corp', 'group', 'holding', 'holdings', 'report', 'update',
+    'dopo', 'della', 'dello', 'degli', 'delle', 'nella', 'sulla', 'sono', 'come',
+    'anche', 'perche', 'alla', 'alle', 'titolo', 'azioni',
+}
+
+
+def _story_tokens(text: str) -> set:
+    words = re.findall(r'[a-zA-Z0-9]{4,}', (text or '').lower())
+    return {w for w in words if w not in _STOPWORDS}
+
+
+def _is_duplicate_story(
+    ticker: str,
+    title: str,
+    commented_entries: Dict[str, Any],
+    lookback_hours: float = 72.0,
+    threshold: float = 0.45,
+) -> bool:
+    """Return True if a paraphrased version of the same story was already commented for ticker."""
+    new_toks = _story_tokens(title)
+    if len(new_toks) < 2:
+        return False
+    sym = ticker.replace('$', '').upper().strip()
+    now_utc = datetime.now(timezone.utc)
+    for info in commented_entries.values():
+        if not isinstance(info, dict) or (info.get('ticker') or '').upper() != sym:
+            continue
+        ts_raw = info.get('commented_at')
+        if ts_raw:
+            try:
+                ts = datetime.fromisoformat(str(ts_raw).replace('Z', '+00:00'))
+                if ts.tzinfo is None:
+                    ts = ts.replace(tzinfo=timezone.utc)
+                if (now_utc - ts).total_seconds() / 3600.0 > lookback_hours:
+                    continue
+            except ValueError:
+                pass
+        old_toks = _story_tokens(info.get('headline', ''))
+        if not old_toks:
+            continue
+        overlap = len(new_toks & old_toks) / len(new_toks | old_toks)
+        if overlap >= threshold:
+            return True
+    return False
+
+
+def _clean_company_query_name(company_name: str) -> str:
+    """Strip legal suffixes so Google News / Tavily queries match real headlines."""
+    name = company_name or ''
+    name = re.sub(
+        r'\b(?:Inc\.?|Corp\.?|Corporation|Co\.?\s*Ltd\.?|Ltd\.?|PLC|N\.V\.|S\.p\.A\.|AG|Group|Holdings?|UCITS|ETF|Acc)(?=\s|$|,)',
+        ' ',
+        name,
+        flags=re.IGNORECASE,
+    )
+    name = re.sub(r'[,\s]+', ' ', name).strip()
+    return name
+
+
+def _ticker_was_commented_recently(
+    ticker: str,
+    commented_entries: Dict[str, Any],
+    cooldown_hours: float = 24.0,
+) -> bool:
+    sym = ticker.replace('$', '').upper().strip()
+    now_utc = datetime.now(timezone.utc)
+    for info in commented_entries.values():
+        if not isinstance(info, dict) or (info.get('ticker') or '').upper() != sym:
+            continue
+        ts_raw = info.get('commented_at')
+        if not ts_raw:
+            continue
+        try:
+            ts = datetime.fromisoformat(str(ts_raw).replace('Z', '+00:00'))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=timezone.utc)
+            if (now_utc - ts).total_seconds() / 3600.0 < cooldown_hours:
+                return True
+        except ValueError:
+            continue
+    return False
 
 
 def _load_portfolio_config() -> Tuple[Dict[str, str], Dict[str, str]]:
@@ -151,69 +244,132 @@ def is_catalyst_headline(title: str, description: str = "") -> bool:
 
 def fetch_recent_stock_news(ticker: str, company_name: str, max_items: int = 5) -> List[Dict[str, Any]]:
     """
-    Fetch recent news headlines from Google News RSS for a specific company.
+    Fetch recent fresh news catalysts for a single company via Google News RSS
+    (localized for Italian tickers) with legal-suffix stripping, falling back to
+    Tavily live search when RSS returns nothing for a real equity.
     """
     clean_ticker = ticker.replace('$', '').strip()
-    # Build clean query: e.g. "NVDA" OR "NVIDIA" stock
-    query_parts = [f'"{clean_ticker}"']
-    if company_name and company_name != clean_ticker:
-        short_name = company_name.split(' Inc')[0].split(' Corp')[0].split(' Co')[0].split(' Ltd')[0].strip()
+    upper_ticker = clean_ticker.upper()
+    if upper_ticker in NON_EQUITY_ANCHORS:
+        return []
+
+    short_name = _clean_company_query_name(company_name) if (company_name and company_name != clean_ticker) else ''
+    is_non_us = '.' in upper_ticker and not upper_ticker.endswith('.US')
+    base_sym = upper_ticker.split('.')[0]
+
+    query_parts = []
+    if short_name:
         query_parts.append(f'"{short_name}"')
-    
-    query = f"({' OR '.join(query_parts)}) stock when:2d"
+    if not is_non_us or len(base_sym) >= 3:
+        query_parts.append(f'"{base_sym}"' if upper_ticker.endswith('.US') else f'"{clean_ticker}"')
+    if not query_parts:
+        query_parts.append(f'"{clean_ticker}"')
+
+    suffix = "when:2d" if is_non_us else "stock when:2d"
+    query = f"({' OR '.join(query_parts)}) {suffix}"
     encoded_query = urllib.parse.quote(query)
-    url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-US&gl=US&ceid=US:en"
+
+    rss_urls = [f"https://news.google.com/rss/search?q={encoded_query}&hl=en-US&gl=US&ceid=US:en"]
+    if upper_ticker.endswith('.MI'):
+        rss_urls.insert(0, f"https://news.google.com/rss/search?q={encoded_query}&hl=it&gl=IT&ceid=IT:it")
 
     news_items = []
-    try:
-        req = urllib.request.Request(
-            url,
-            headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            items = root.findall('.//item')
-            for it in items[:max_items * 2]:
-                title = (it.findtext('title') or '').strip()
-                link = (it.findtext('link') or '').strip()
-                pub_date = (it.findtext('pubDate') or '').strip()
-                desc = (it.findtext('description') or '').strip()
-                desc_clean = _strip_html(desc)
+    seen_hashes = set()
+    for url in rss_urls:
+        if len(news_items) >= max_items:
+            break
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                xml_data = resp.read()
+                root = ET.fromstring(xml_data)
+                items = root.findall('.//item')
+                for it in items[:max_items * 3]:
+                    title = (it.findtext('title') or '').strip()
+                    link = (it.findtext('link') or '').strip()
+                    pub_date = (it.findtext('pubDate') or '').strip()
+                    desc = (it.findtext('description') or '').strip()
+                    desc_clean = _strip_html(desc)
 
-                if not title:
+                    if not title:
+                        continue
+
+                    if score_fresh_news_article is not None:
+                        is_fresh, _, _ = score_fresh_news_article(
+                            clean_ticker,
+                            {
+                                'title': title,
+                                'url': link,
+                                'pub_date': pub_date,
+                                'description': desc_clean,
+                            },
+                            max_age_hours=36.0,
+                            require_fresh=True,
+                        )
+                        if not is_fresh:
+                            continue
+
+                    if is_catalyst_headline(title, desc_clean):
+                        n_hash = compute_news_hash(clean_ticker, title)
+                        if n_hash in seen_hashes:
+                            continue
+                        seen_hashes.add(n_hash)
+                        news_items.append({
+                            'ticker': clean_ticker,
+                            'company_name': company_name,
+                            'title': title,
+                            'link': link,
+                            'pub_date': pub_date,
+                            'description': desc_clean,
+                            'hash': n_hash,
+                        })
+                        if len(news_items) >= max_items:
+                            break
+        except Exception as e:
+            print(f"⚠️ Error fetching Google News RSS for {clean_ticker}: {e}")
+
+    # Fallback to Tavily live news search for real companies when RSS finds nothing
+    if not news_items and os.environ.get("TAVILY_API_KEY"):
+        try:
+            import tavily_search
+            t_query = f"{short_name or base_sym} {base_sym} news catalyst"
+            results = tavily_search.search_tavily(t_query, max_results=4, days=2) or []
+            for r in results:
+                title = (r.get('title') or '').strip()
+                link = (r.get('url') or '').strip()
+                pub_date = (r.get('published_date') or '').strip()
+                desc_clean = (r.get('content') or '')[:300].strip()
+                if not title or not is_catalyst_headline(title, desc_clean):
                     continue
-
                 if score_fresh_news_article is not None:
                     is_fresh, _, _ = score_fresh_news_article(
                         clean_ticker,
-                        {
-                            'title': title,
-                            'url': link,
-                            'pub_date': pub_date,
-                            'description': desc_clean,
-                        },
+                        {'title': title, 'url': link, 'published_date': pub_date, 'content': desc_clean},
                         max_age_hours=36.0,
                         require_fresh=True,
                     )
                     if not is_fresh:
                         continue
-
-                if is_catalyst_headline(title, desc_clean):
-                    n_hash = compute_news_hash(clean_ticker, title)
-                    news_items.append({
-                        'ticker': clean_ticker,
-                        'company_name': company_name,
-                        'title': title,
-                        'link': link,
-                        'pub_date': pub_date,
-                        'description': desc_clean,
-                        'hash': n_hash,
-                    })
-                    if len(news_items) >= max_items:
-                        break
-    except Exception as e:
-        print(f"⚠️ Error fetching Google News RSS for {clean_ticker}: {e}")
+                n_hash = compute_news_hash(clean_ticker, title)
+                if n_hash in seen_hashes:
+                    continue
+                seen_hashes.add(n_hash)
+                news_items.append({
+                    'ticker': clean_ticker,
+                    'company_name': company_name,
+                    'title': title,
+                    'link': link,
+                    'pub_date': pub_date,
+                    'description': desc_clean,
+                    'hash': n_hash,
+                })
+                if len(news_items) >= max_items:
+                    break
+        except Exception as e:
+            print(f"⚠️ Tavily fallback error for {clean_ticker}: {e}")
 
     return news_items
 
@@ -355,8 +511,24 @@ def run_stock_news_commenter(
         else:
             return {"success": True, "comments_published": 0, "reason": "no_tracked_posts"}
 
-    tickers_to_check = [specific_ticker.upper()] if specific_ticker else list(tracked_posts.keys())
-    print(f"📋 Checking {len(tickers_to_check)} asset(s) with historical Stock Focus posts: {tickers_to_check}")
+    commented_entries = {}
+    try:
+        commented_entries = gist_storage.load_data().get('commented_news_hashes', {}) or {}
+    except Exception:
+        pass
+
+    if specific_ticker:
+        tickers_to_check = [specific_ticker.upper()]
+    else:
+        # Filter out ETFs/funds and sort newest Stock Focus posts first so they don't starve
+        eligible = [
+            (sym, info) for sym, info in tracked_posts.items()
+            if sym.upper() not in NON_EQUITY_ANCHORS
+        ]
+        eligible.sort(key=lambda kv: str((kv[1] or {}).get('published_at', '')), reverse=True)
+        tickers_to_check = [sym for sym, _ in eligible]
+
+    print(f"📋 Checking {len(tickers_to_check)} equity asset(s) with historical Stock Focus posts: {tickers_to_check}")
 
     published_count = 0
     results = []
@@ -373,6 +545,10 @@ def run_stock_news_commenter(
         if not post_id:
             continue
 
+        if not specific_ticker and _ticker_was_commented_recently(sym, commented_entries, cooldown_hours=24.0):
+            print(f"   ⏭️  Skipping ${sym}: already received a news update in the last 24h.")
+            continue
+
         print(f"\n📰 Checking fresh news for ${sym} ({company_name}) [eToro Post ID: {post_id}]...")
         news_items = fetch_recent_stock_news(sym, company_name, max_items=4)
         print(f"   Found {len(news_items)} potential catalyst article(s).")
@@ -381,6 +557,9 @@ def run_stock_news_commenter(
             n_hash = item['hash']
             if gist_storage.is_news_commented(n_hash):
                 print(f"   ⏭️  News already commented (hash: {n_hash}): {item['title'][:60]}...")
+                continue
+            if _is_duplicate_story(sym, item['title'], commented_entries, lookback_hours=72.0):
+                print(f"   ⏭️  Skipping paraphrased duplicate story for ${sym}: {item['title'][:60]}...")
                 continue
 
             print(f"\n   🔥 NEW CATALYST DETECTED for ${sym}!")
@@ -438,6 +617,12 @@ def run_stock_news_commenter(
                     c_id = res.get("id")
                     print(f"   ✅ Successfully posted catalyst comment! Comment ID: {c_id}")
                     gist_storage.mark_news_commented(n_hash, sym, post_id, item['title'])
+                    commented_entries[str(n_hash)] = {
+                        'ticker': sym.upper(),
+                        'post_id': str(post_id),
+                        'headline': item['title'],
+                        'commented_at': datetime.now(timezone.utc).isoformat(),
+                    }
                     published_count += 1
                     results.append({
                         'ticker': sym,
