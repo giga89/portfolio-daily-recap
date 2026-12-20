@@ -109,11 +109,11 @@ EXCLUDED_HEADLINE_TERMS = [
     'how much would', 'top stocks to buy', 'stocks to watch', 'best stocks',
 ]
 
-# ETFs, ETCs, money-market funds, and closed-end funds have no corporate news catalysts
+# ETFs, ETCs, crypto, money-market funds, and closed-end/renewable trusts have no regular corporate news catalysts
 NON_EQUITY_ANCHORS = {
     'IB01.L', 'XEON.DE', 'PPFB.DE', 'WDEF.L', 'IEUR', 'INDO.PA',
-    'SX7PEX.DE', 'IQQL.DE', 'VOF.L', 'MNODL.L', 'NVTKL.L', 'MAU.PA',
-    'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD',
+    'SX7PEX.DE', 'IQQL.DE', 'VOF.L', 'TRIG.L', 'TRX', 'MNODL.L',
+    'NVTKL.L', 'MAU.PA', 'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD',
 }
 
 _STOPWORDS = {

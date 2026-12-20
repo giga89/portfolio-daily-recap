@@ -552,27 +552,6 @@ def publish_all(
                     )
                 except Exception as g_err:
                     print(f"⚠️ Failed to save last eToro post to Gist: {g_err}")
-
-            # Execute 3-comment cross-linking sequence in immediate succession (5s interval) to save runner minutes
-            if etoro_sender.LAST_PUBLISHED_POST_ID and market_session in ["U.S. market open", "European market open", "U.S. market close", "Monthly recap"]:
-                try:
-                    import cross_link_scheduler
-                    target_pid = etoro_sender.LAST_PUBLISHED_POST_ID
-                    print(f"🚀 Publishing 3 cross-linking comments on eToro post {target_pid} in immediate sequence (5s interval)...")
-                    cross_link_scheduler.run_comments_sequence(
-                        post_id=target_pid,
-                        interval_seconds=5,
-                        session_name=market_session,
-                        market_data=stock_data
-                    )
-                except Exception as c_err:
-                    print(f"⚠️ Failed to execute cross_link_scheduler: {c_err}")
-                    import traceback
-                    traceback.print_exc()
-            elif not etoro_sender.LAST_PUBLISHED_POST_ID:
-                print("ℹ️ No eToro post ID captured, skipping automatic cross-link comments.")
-            else:
-                print(f"ℹ️ Session '{market_session}' does not trigger cross-link comments.")
     else:
         print("   ⏭️  Not configured (ETORO_USER_KEY missing).")
         results["etoro"] = False

@@ -3434,12 +3434,12 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
     # Case-insensitive ticker lookup dictionary for robustness
     ticker_map = {t.upper(): t for t in tickers.keys()}
 
-    # Exclude ETFs/ETCs/closed-end funds, money market, frozen/purged assets from auto-rotation
+    # Exclude ETFs/ETCs/closed-end & renewable trusts, crypto, money market, frozen/purged assets from auto-rotation
     # so Stock Focus posts anchor real single companies that generate breaking corporate news.
     excluded_focus = {
         'IB01.L', 'XEON.DE', 'PPFB.DE', 'WDEF.L', 'IEUR', 'INDO.PA',
-        'SX7PEX.DE', 'IQQL.DE', 'VOF.L', 'MNODL.L', 'NVTKL.L', 'MAU.PA',
-        'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD',
+        'SX7PEX.DE', 'IQQL.DE', 'VOF.L', 'TRIG.L', 'TRX', 'MNODL.L',
+        'NVTKL.L', 'MAU.PA', 'SPCX.RTH', 'SPCX', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD',
     }
     stock_candidates = sorted([t for t in tickers.keys() if t not in excluded_focus])
     if not stock_candidates:
