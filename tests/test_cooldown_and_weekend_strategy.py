@@ -116,25 +116,29 @@ class TestCooldownAndWeekendStrategy(unittest.TestCase):
         self.assertTrue(found_forward_looking, "WEEKLY_SUN greetings should contain forward-looking preview phrasing.")
 
     def test_dashboard_contains_cache_busting_and_live_badge(self):
-        """Verify generated dashboard HTML contains Cache-Control and Live status pill, and excludes XEON.DE from holdings."""
+        """Verify generated dashboard HTML contains cache-busting, live status badge, and clean holdings."""
+        import json
+        import re
         html_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "index.html")
         self.assertTrue(os.path.exists(html_path))
         with open(html_path, "r", encoding="utf-8") as f:
             content = f.read()
 
         self.assertIn("no-cache", content)
-        self.assertIn("live-status-pill", content)
-        self.assertIn("pulse-indicator", content)
+        self.assertIn("?v=", content)
+        self.assertIn("nav-sync-label", content)
+        self.assertIn("animate-pulse", content)
 
-        idx_holdings = content.find("const holdingsData =")
-        self.assertNotEqual(idx_holdings, -1)
-        end_holdings = content.find(";", idx_holdings)
-        holdings_sub = content[idx_holdings:end_holdings]
-        self.assertNotIn("XEON", holdings_sub, "XEON.DE must not be present in active holdingsData.")
-        self.assertNotIn("SPCX", holdings_sub, "SPCX must not be present in active holdingsData.")
-        self.assertNotIn("MAU.PA", holdings_sub, "MAU.PA must not be present in active holdingsData.")
-        self.assertIn("BESI.NV", holdings_sub, "BESI.NV must be present in active holdingsData.")
-        self.assertIn("AMD", holdings_sub, "AMD must be present in active holdingsData.")
+        match = re.search(r'<script id="portfolio-data" type="application/json">(.*?)</script>', content, re.S)
+        self.assertIsNotNone(match, "portfolio-data JSON must be present in docs/index.html")
+        payload = json.loads(match.group(1).replace("<\\/", "</"))
+        tickers = {h["ticker"] for h in payload["holdings"]}
+        self.assertNotIn("XEON", tickers, "XEON must not be present in active holdings.")
+        self.assertNotIn("XEON.DE", tickers, "XEON.DE must not be present in active holdings.")
+        self.assertNotIn("SPCX", tickers, "SPCX must not be present in active holdings.")
+        self.assertNotIn("MAU.PA", tickers, "MAU.PA must not be present in active holdings.")
+        self.assertIn("BESI.NV", tickers, "BESI.NV must be present in active holdings.")
+        self.assertIn("AMD", tickers, "AMD must be present in active holdings.")
 
     def test_dynamic_portfolio_weights_and_allocations(self):
         """Verify that weights normalize to 100% and dynamic allocation distributions sum to 100%."""
@@ -154,18 +158,33 @@ class TestCooldownAndWeekendStrategy(unittest.TestCase):
             self.assertAlmostEqual(cat_sum, 100.0, delta=0.1, msg=f"Allocation '{category}' must sum to 100%")
 
     def test_nomadz_referral_integration(self):
-        """Verify Nomadz referral link, code y453MHFA, Solana mention, and modal popup are present in docs/index.html."""
-        html_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "index.html")
-        self.assertTrue(os.path.exists(html_path))
+        """Verify Nomadz & Pulsar Money referrals, codes, modals, and CSP-safe assets are present in docs/."""
+        docs_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
+        html_path = os.path.join(docs_dir, "index.html")
+        js_path = os.path.join(docs_dir, "static", "js", "app.js")
+        css_path = os.path.join(docs_dir, "static", "css", "site.css")
+        chart_path = os.path.join(docs_dir, "static", "vendor", "chart.umd.js")
+        for p in (html_path, js_path, css_path, chart_path):
+            self.assertTrue(os.path.exists(p), f"Missing asset: {p}")
+
         with open(html_path, "r", encoding="utf-8") as f:
             content = f.read()
+        with open(js_path, "r", encoding="utf-8") as f:
+            js_content = f.read()
 
         self.assertIn("https://nomadz.xyz/sign-up?referralCode=y453MHFA", content)
         self.assertIn("y453MHFA", content)
-        self.assertIn("nomadzModal", content)
-        self.assertIn("openNomadzModal", content)
-        self.assertIn("sol-pill", content)
+        self.assertIn("nomadz-modal", content)
         self.assertIn("Solana", content)
+        self.assertIn("https://pulsar.money/i/EDMSX?s=tg", content)
+        self.assertIn("EDMSX", content)
+        self.assertIn("pulsar-modal", content)
+        self.assertIn("4,000", content)
+        self.assertIn("Fall", content)
+        self.assertIn("Underwater", content)
+        self.assertIn("whitespace-nowrap shrink-0", js_content)
+        self.assertNotIn("DEFAULT_PIN", js_content)
+        self.assertNotIn("cdn.jsdelivr.net", content)
 
     def test_github_workflows_syntax_and_bash_validity(self):
         """Ensure all GitHub Actions workflow YAML files are valid and all embedded bash run steps pass syntax check."""

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../static/js";
+@plugin "daisyui" {
+  themes: night --default, abyss, dim, corporate;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-mesh {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 15% 10%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 88% 20%, color-mix(in oklab, var(--color-secondary) 14%, transparent), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 95%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 70%);
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  height: 340px;
+  width: 100%;
+}
+
+.chart-canvas-wrap-sm {
+  position: relative;
+  height: 260px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .chart-canvas-wrap {
+    height: 270px;
+  }
+}
+
+.heatmap-cell {
+  display: inline-block;
+  min-width: 52px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.4rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.heatmap-pos {
+  background-color: color-mix(in oklab, var(--color-success) 16%, transparent);
+  color: var(--color-success);
+}
+
+.heatmap-neg {
+  background-color: color-mix(in oklab, var(--color-error) 16%, transparent);
+  color: var(--color-error);
+}
+
+.corr-chip {
+  display: inline-block;
+  min-width: 48px;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.35rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.corr-diag {
+  background-color: color-mix(in oklab, var(--color-info) 22%, transparent);
+  color: var(--color-info);
+}
+
+.corr-med {
+  background-color: color-mix(in oklab, var(--color-warning) 20%, transparent);
+  color: var(--color-warning);
+}
+
+.corr-low {
+  background-color: color-mix(in oklab, var(--color-success) 20%, transparent);
+  color: var(--color-success);
+}
+
+.corr-neg {
+  background-color: color-mix(in oklab, var(--color-secondary) 22%, transparent);
+  color: var(--color-secondary);
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.active {
+  display: block;
+}
+
+.holding-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  object-fit: contain;
+  padding: 2px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  flex-shrink: 0;
+}
+
+.mini-logo {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  object-fit: contain;
+  padding: 1px;
+  flex-shrink: 0;
+}
+
+.gauge-track {
+  position: relative;
+  height: 10px;
+  border-radius: 9999px;
+  overflow: visible;
+  background: linear-gradient(90deg, var(--color-error) 0%, var(--color-warning) 45%, var(--color-success) 100%);
+}
+
+.gauge-track-inverse {
+  background: linear-gradient(90deg, var(--color-success) 0%, var(--color-warning) 45%, var(--color-error) 100%);
+}
+
+.gauge-pin {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 3px solid var(--color-base-100);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+}

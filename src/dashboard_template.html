@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <!-- TODO(security): 'unsafe-inline' is restricted to style-src only for Chart.js responsive canvas sizing and dynamic gauge pin positions; script-src stays strictly 'self'. HTTP headers (X-Frame-Options, frame-ancestors) must be configured at the host/CDN level. -->
+  <title>Andrea Ravalli · Portfolio Hub &amp; Popular Investor Analytics</title>
+  <meta name="description" content="__META_DESC__">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/site.css?v=__ASSET_VER__">
+  <script src="./static/vendor/chart.umd.js?v=__ASSET_VER__" defer></script>
+  <script src="./static/js/app.js?v=__ASSET_VER__" defer></script>
+</head>
+<body class="min-h-screen bg-base-100 text-base-content antialiased selection:bg-primary selection:text-primary-content">
+
+  <!-- Sticky Glass Navbar (matching hyperliquid_bot design system) -->
+  <header class="sticky top-0 z-50 border-b border-base-content/10 bg-base-100/80 backdrop-blur-md">
+    <div class="navbar mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Mobile menu -->
+        <div class="dropdown lg:hidden">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm btn-square" aria-label="Navigation menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-200 rounded-box z-50 mt-3 w-56 p-2 shadow-xl border border-base-content/10">
+            <li><a href="#metrics" data-jump-view="investor">Risk &amp; Metrics</a></li>
+            <li><a href="#track-record" data-jump-view="investor">Track Record</a></li>
+            <li><a href="#dividends" data-jump-view="investor">Dividends</a></li>
+            <li><a href="#allocation" data-jump-view="investor">Allocation</a></li>
+            <li><a href="#holdings" data-jump-view="investor">Holdings</a></li>
+            <li><a href="#referrals" data-jump-view="investor">Referrals &amp; Perks</a></li>
+            <li><a href="#faq" data-jump-view="investor">FAQ</a></li>
+            <li><button type="button" data-switch-view="analytics">Creator Analytics</button></li>
+          </ul>
+        </div>
+
+        <a href="#top" data-jump-view="investor" class="flex items-center gap-2.5 tracking-tight whitespace-nowrap">
+          <div class="relative h-10 w-10 shrink-0">
+            <img src="./assets/profile_photo.jpg" alt="Andrea Ravalli" class="h-10 w-10 rounded-full object-cover border-2 border-success shadow-md">
+            <span class="status status-success absolute bottom-0 right-0 ring-2 ring-base-100" title="Active Portfolio"></span>
+          </div>
+          <span class="flex flex-col leading-tight">
+            <span class="flex items-center gap-1.5">
+              <span class="text-sm sm:text-base font-extrabold">Andrea Ravalli</span>
+              <span class="badge badge-warning badge-xs font-bold uppercase hidden sm:inline-flex">Popular Investor</span>
+            </span>
+            <span class="text-[11px] font-medium text-base-content/60">Global Multi-Asset Portfolio</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center shrink-0" aria-label="Primary navigation">
+        <ul class="menu menu-horizontal flex-nowrap px-0 gap-0.5 text-sm font-medium whitespace-nowrap">
+          <li><a href="#track-record" data-jump-view="investor" class="rounded-lg px-2.5">Track Record</a></li>
+          <li><a href="#dividends" data-jump-view="investor" class="rounded-lg px-2.5">Dividends</a></li>
+          <li><a href="#allocation" data-jump-view="investor" class="rounded-lg px-2.5">Allocation</a></li>
+          <li><a href="#holdings" data-jump-view="investor" class="rounded-lg px-2.5">Holdings</a></li>
+          <li><a href="#referrals" data-jump-view="investor" class="rounded-lg px-2.5 font-semibold text-info">Referrals</a></li>
+          <li><a href="#faq" data-jump-view="investor" class="rounded-lg px-2.5">FAQ</a></li>
+          <li><button type="button" id="nav-analytics-btn" data-switch-view="analytics" class="rounded-lg px-2.5">Analytics</button></li>
+        </ul>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="badge badge-outline badge-sm gap-1.5 hidden xl:inline-flex font-mono-num whitespace-nowrap">
+          <span class="status status-success animate-pulse"></span>
+          <span id="nav-sync-label">Verified Live</span>
+        </div>
+
+        <div class="dropdown dropdown-end shrink-0">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1.5 whitespace-nowrap" aria-label="Select theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span class="hidden sm:inline text-xs">Theme</span>
+          </div>
+          <ul tabindex="0" id="theme-menu" class="dropdown-content menu bg-base-200 rounded-box z-50 w-44 p-2 shadow-xl border border-base-content/10">
+            <li><button type="button" data-set-theme="night">Night (Default)</button></li>
+            <li><button type="button" data-set-theme="abyss">Abyss</button></li>
+            <li><button type="button" data-set-theme="dim">Dim</button></li>
+            <li><button type="button" data-set-theme="corporate">Corporate Light</button></li>
+          </ul>
+        </div>
+
+        <a href="https://www.etoro.com/people/AndreaRavalli" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm shadow-md whitespace-nowrap shrink-0">
+          Copy on eToro
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 1: INVESTOR HUB (DEFAULT)                                     -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="view-investor" class="view-panel active">
+
+      <!-- Hero Section (2-column mesh + telemetry mockup window) -->
+      <section class="hero hero-mesh border-b border-base-content/10 py-12 lg:py-20">
+        <div class="hero-content mx-auto max-w-7xl w-full flex-col lg:flex-row items-stretch gap-10 px-4 sm:px-6">
+          <!-- Left Copy -->
+          <div class="flex-1 flex flex-col justify-center">
+            <div class="mb-4 flex flex-wrap items-center gap-2">
+              <span class="badge badge-success badge-soft gap-2 py-3 px-3 font-medium">
+                <span class="status status-success animate-ping"></span>
+                eToro Popular Investor · Verified Since 2020
+              </span>
+              <span class="badge badge-outline badge-sm font-mono-num">1x Long-Only · Audited Feed</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.08]">
+              Long-Term Multi-Asset
+              <span class="bg-gradient-to-r from-primary via-info to-secondary bg-clip-text text-transparent">
+                Compound Growth
+              </span>
+              Portfolio
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-base-content/75 leading-relaxed max-w-2xl">
+              High-conviction global strategy focused on <strong class="text-base-content">Artificial Intelligence, Metabolic Healthcare (GLP-1), and Clean Energy Infrastructure</strong>. Disciplined allocation across 3 continents, zero leverage, and 100% skin in the game.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://med.etoro.com/B10215_A132099_TClick.aspx" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg gap-2 shadow-lg">
+                Start Copying on eToro
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#referrals" class="btn btn-outline btn-info btn-lg gap-2">
+                Referrals &amp; Perks ↓
+              </a>
+            </div>
+
+            <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-base-content/10 text-xs">
+              <div class="flex items-center gap-2 text-base-content/80">
+                <span class="badge badge-success badge-xs"></span>
+                <span>1x Zero Leverage</span>
+              </div>
+              <div class="flex items-center gap-2 text-base-content/80">
+                <span class="badge badge-primary badge-xs"></span>
+                <span>100% Long-Only</span>
+              </div>
+              <div class="flex items-center gap-2 text-base-content/80">
+                <span class="badge badge-warning badge-xs"></span>
+                <span id="hero-chip-risk">Risk Score 4/10</span>
+              </div>
+              <div class="flex items-center gap-2 text-base-content/80">
+                <span class="badge badge-secondary badge-xs"></span>
+                <span>0% Mgmt Fees</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Portfolio Telemetry Mockup Window -->
+          <div class="lg:w-[460px] xl:w-[500px] shrink-0 flex flex-col justify-center">
+            <div class="mockup-window border border-base-content/15 bg-base-200/90 shadow-2xl">
+              <div class="border-t border-base-content/10 p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="status status-success"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-base-content/70">Portfolio Telemetry</span>
+                  </div>
+                  <span class="badge badge-success badge-soft badge-sm font-mono-num">eToro Verified</span>
+                </div>
+
+                <div class="rounded-xl bg-base-300/70 p-4 border border-base-content/10">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs text-base-content/60">Total Return (Since Jan 2020)</div>
+                      <div id="hero-total-return" class="mt-1 font-mono-num text-3xl font-extrabold text-success">--%</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-xs text-base-content/60">Active Holdings</div>
+                      <div id="hero-holdings-count" class="font-mono-num text-lg font-bold">-- Assets</div>
+                      <div id="hero-copiers-sub" class="text-[11px] text-base-content/60 font-mono-num">-- Copiers</div>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-base-content/65">Profitable Months (Since 2020)</span>
+                      <span id="hero-prof-months" class="font-mono-num font-semibold">--%</span>
+                    </div>
+                    <progress id="hero-prof-progress" class="progress progress-success w-full" value="60" max="100"></progress>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-xl bg-base-300/60 p-3.5 border border-base-content/10">
+                    <div class="text-[11px] uppercase tracking-wider text-base-content/60">CAGR (Since 2020)</div>
+                    <div id="hero-cagr" class="font-mono-num text-2xl font-extrabold text-warning mt-1">--%</div>
+                    <div class="text-xs text-base-content/70 mt-0.5">Annualized rate</div>
+                  </div>
+                  <div class="rounded-xl bg-base-300/60 p-3.5 border border-base-content/10">
+                    <div class="text-[11px] uppercase tracking-wider text-base-content/60">Capital Doubling</div>
+                    <div id="hero-doubling" class="font-mono-num text-2xl font-extrabold text-info mt-1">--</div>
+                    <div class="text-xs text-base-content/70 mt-0.5">Rule of 72 est.</div>
+                  </div>
+                  <div class="rounded-xl bg-base-300/60 p-3.5 border border-base-content/10">
+                    <div id="hero-ytd-label" class="text-[11px] uppercase tracking-wider text-base-content/60">YTD Return</div>
+                    <div id="hero-ytd" class="font-mono-num text-2xl font-extrabold text-primary mt-1">--%</div>
+                    <div class="text-xs text-base-content/70 mt-0.5">Live eToro feed</div>
+                  </div>
+                  <div class="rounded-xl bg-base-300/60 p-3.5 border border-base-content/10">
+                    <div class="text-[11px] uppercase tracking-wider text-base-content/60">Dividend Yield</div>
+                    <div id="hero-div-yield" class="font-mono-num text-2xl font-extrabold text-secondary mt-1">--%</div>
+                    <div id="hero-div-sub" class="text-xs text-base-content/70 mt-0.5">-- payers</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-base-content/60 pt-1">
+                  <span>Synced: <strong id="hero-synced-at" class="font-mono-num text-base-content/85">--</strong></span>
+                  <a href="#track-record" class="link link-primary no-underline hover:underline font-medium">View track record →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Verified Quantitative Risk & Profile Metrics -->
+      <section id="metrics" class="mx-auto max-w-7xl px-4 sm:px-6 py-14 lg:py-20 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary">Audited vs eToro Rankings &amp; S&amp;P 500 TR</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Quantitative Risk &amp; Profile Metrics</h2>
+            <p id="gauge-window-subtitle" class="mt-2 text-base-content/70 max-w-2xl">
+              Computed directly from monthly returns against S&amp;P 500 Total Return (^SP500TR) with a 4.0% annualized risk-free rate.
+            </p>
+          </div>
+          <div id="gauge-period-controls" class="join shrink-0">
+            <button type="button" class="btn btn-sm join-item btn-primary" data-gauge-period="3Y">3Y Rolling</button>
+            <button type="button" class="btn btn-sm join-item btn-outline" data-gauge-period="ALL">Full (Since 2020)</button>
+          </div>
+        </div>
+
+        <!-- Strategy Profile Badges -->
+        <div id="profile-badges-row" class="flex flex-wrap gap-2"></div>
+
+        <!-- 8 Computed Gauge Cards -->
+        <div id="gauge-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- Section 2: Monthly Heatmap Matrix + Benchmarks -->
+      <section id="track-record" class="border-y border-base-content/10 bg-base-200/40 py-14 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-success">Official Verified History</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Monthly &amp; Annual Track Record</h2>
+              <p class="mt-2 text-base-content/70 max-w-2xl">
+                Official monthly percentage gains since January 2020, pulled directly from eToro public user stats.
+              </p>
+            </div>
+            <span id="matrix-range-badge" class="badge badge-outline badge-md font-mono-num">2020 – 2026</span>
+          </div>
+
+          <div class="card bg-base-100 border border-base-content/10 shadow-xl">
+            <div class="card-body p-4 sm:p-6">
+              <div class="overflow-x-auto">
+                <table class="table table-sm table-zebra text-center">
+                  <thead>
+                    <tr>
+                      <th class="text-left">Year</th>
+                      <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+                      <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+                      <th class="text-right border-l border-base-content/10">Full Year</th>
+                    </tr>
+                  </thead>
+                  <tbody id="matrix-table-body" class="font-mono-num"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verified Benchmark Comparison Cards -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-xl font-extrabold">Cumulative Alpha vs Major Benchmarks (Since 2020)</h3>
+              <span class="badge badge-ghost badge-sm font-mono-num">Source: yfinance total-return adjusted</span>
+            </div>
+            <div id="benchmark-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+
+          <!-- Interactive Annual vs Compound Performance Chart -->
+          <div class="card bg-base-100 border border-base-content/10 shadow-xl">
+            <div class="card-body p-4 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="card-title text-lg sm:text-xl">Portfolio vs Benchmarks Chart</h3>
+                  <p class="text-xs text-base-content/60">Compare calendar-year returns or cumulative growth of $10,000 invested at start of 2020.</p>
+                </div>
+                <div id="perf-chart-controls" class="join">
+                  <button type="button" class="btn btn-sm join-item btn-primary" data-perf-mode="annual">Annual Returns (%)</button>
+                  <button type="button" class="btn btn-sm join-item btn-outline" data-perf-mode="compound">Compound ($10K)</button>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="perf-chart" aria-label="Portfolio vs Benchmarks chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Dividends Suite -->
+      <section id="dividends" class="mx-auto max-w-7xl px-4 sm:px-6 py-14 lg:py-20 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-warning">Compounding Cashflow Engine</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Dividend Cashflow &amp; Yield Suite</h2>
+            <p class="mt-2 text-base-content/70 max-w-2xl">
+              Portfolio-weighted dividend yields and upcoming payout calendar derived from live holdings weights and TTM dividend cache.
+            </p>
+          </div>
+          <span class="badge badge-warning badge-soft badge-md font-mono-num">100% Reinvested</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- KPI Summary -->
+          <div class="lg:col-span-3 card bg-base-200/80 border border-base-content/10 shadow-lg">
+            <div class="card-body p-6 justify-center text-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-base-content/60">Annualized Portfolio Yield</div>
+              <div id="div-kpi-yield" class="font-mono-num text-5xl font-extrabold text-success my-2">--%</div>
+              <p id="div-kpi-meta" class="text-sm text-base-content/75 leading-relaxed"></p>
+              <div class="mt-4 pt-3 border-t border-base-content/10 text-xs text-base-content/60">
+                Dividends are automatically reinvested to accelerate compounding.
+              </div>
+            </div>
+          </div>
+
+          <!-- Breakdown Table -->
+          <div class="lg:col-span-5 card bg-base-200/70 border border-base-content/10 shadow-lg">
+            <div class="card-body p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="card-title text-base">Yield Breakdown by Holding</h3>
+                <span id="div-payers-badge" class="badge badge-outline badge-sm font-mono-num">-- payers</span>
+              </div>
+              <div class="overflow-y-auto max-h-72">
+                <table class="table table-xs table-zebra table-pin-rows">
+                  <thead>
+                    <tr>
+                      <th>Instrument</th>
+                      <th class="text-right">Port. Yield</th>
+                      <th class="text-right">Co. Yield</th>
+                      <th class="text-right">Annual DPS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="div-breakdown-body" class="font-mono-num"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Dividends -->
+          <div class="lg:col-span-4 card bg-base-200/70 border border-base-content/10 shadow-lg">
+            <div class="card-body p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="card-title text-base">Next Scheduled Dividends</h3>
+                <span id="div-upcoming-badge" class="badge badge-info badge-soft badge-sm font-mono-num">-- events</span>
+              </div>
+              <div id="next-divs-list" class="space-y-2 overflow-y-auto max-h-72 pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Resilience, Drawdowns, Correlation & Stress Tests -->
+      <section class="border-y border-base-content/10 bg-base-200/40 py-14 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-error">Capital Preservation &amp; Diversification</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Drawdowns, Correlation &amp; Stress Tests</h2>
+              <p class="mt-2 text-base-content/70 max-w-2xl">
+                Peak-to-trough drawdowns computed directly from monthly returns since Jan 2020 (intra-month drops may differ; eToro 1Y Peak-to-Valley is shown separately).
+              </p>
+            </div>
+            <span id="dd-etoro-1y-badge" class="badge badge-warning badge-soft badge-md font-mono-num">eToro 1Y P2V: --%</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Real Peak-to-Trough Drawdowns -->
+            <div class="card bg-base-100 border border-base-content/10 shadow-lg">
+              <div class="card-body p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="card-title text-lg">Worst Monthly Drawdowns (Since 2020)</h3>
+                  <span class="badge badge-error badge-soft badge-sm font-mono-num">Peak-to-Trough</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="table table-sm table-zebra">
+                    <thead>
+                      <tr>
+                        <th>Depth</th>
+                        <th>Peak</th>
+                        <th>Trough</th>
+                        <th>Recovered</th>
+                        <th class="text-right">Fall</th>
+                        <th class="text-right">Underwater</th>
+                      </tr>
+                    </thead>
+                    <tbody id="drawdowns-table-body"></tbody>
+                  </table>
+                </div>
+                <p class="text-[11px] text-base-content/60 mt-2">
+                  <strong>Fall</strong> = Peak to Trough · <strong>Underwater</strong> = total months until prior peak was reclaimed (e.g., Apr 2021 → Sep 2022 = 17 mo falling + 24 mo recovering = 41 mo total).
+                </p>
+              </div>
+            </div>
+
+            <!-- Cross-Asset Correlation Matrix -->
+            <div class="card bg-base-100 border border-base-content/10 shadow-lg">
+              <div class="card-body p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="card-title text-lg">Cluster Correlation Estimates</h3>
+                  <span id="corr-avg-badge" class="badge badge-info badge-soft badge-sm font-mono-num">Avg: --</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="table table-xs table-zebra text-center">
+                    <thead>
+                      <tr>
+                        <th class="text-left">Pillar</th>
+                        <th>Tech</th><th>Pharma</th><th>Energy</th><th>Cons.</th><th>Hedge</th>
+                      </tr>
+                    </thead>
+                    <tbody id="correlation-table-body" class="font-mono-num"></tbody>
+                  </table>
+                </div>
+                <p class="text-xs text-base-content/60 mt-3">
+                  Note: Strategic target correlation estimates across portfolio pillars (illustrative, not live daily tick correlation). Negative hedge correlation buffers tech drawdowns.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stress Tests -->
+          <div id="stress-tests-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- Section 5: Compound Growth Simulator & Seasonality -->
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 py-14 lg:py-20 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Compound Growth Simulator -->
+          <div class="lg:col-span-7 card bg-base-200/70 border border-primary/20 shadow-xl">
+            <div class="card-body p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="card-title text-xl">Compound Growth Simulator</h3>
+                  <p class="text-xs text-base-content/60">Illustrative projection only — not a guarantee of future returns.</p>
+                </div>
+                <span class="badge badge-primary badge-soft badge-sm font-mono-num">Interactive</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <label class="form-control w-full">
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-base-content/70">Initial Capital</span>
+                    <span id="lbl-sim-init" class="font-mono-num text-info">$1,000</span>
+                  </div>
+                  <input type="range" id="sim-init" class="range range-info range-xs" min="200" max="20000" step="100" value="1000">
+                </label>
+
+                <label class="form-control w-full">
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-base-content/70">Horizon</span>
+                    <span id="lbl-sim-years" class="font-mono-num text-primary">5 Years</span>
+                  </div>
+                  <input type="range" id="sim-years" class="range range-primary range-xs" min="1" max="20" step="1" value="5">
+                </label>
+
+                <label class="form-control w-full">
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-base-content/70">Annual Rate</span>
+                    <span id="lbl-sim-rate" class="font-mono-num text-success">15.3%</span>
+                  </div>
+                  <input type="range" id="sim-rate" class="range range-success range-xs" min="3" max="25" step="0.1" value="15.3">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="rounded-xl bg-base-100/80 p-3 border border-base-content/10 text-center">
+                  <div class="text-[11px] text-base-content/60 uppercase font-semibold">Invested</div>
+                  <div id="sim-invested" class="font-mono-num text-base sm:text-lg font-extrabold mt-0.5">$1,000</div>
+                </div>
+                <div class="rounded-xl bg-base-100/80 p-3 border border-base-content/10 text-center">
+                  <div class="text-[11px] text-base-content/60 uppercase font-semibold">Projected</div>
+                  <div id="sim-final" class="font-mono-num text-base sm:text-lg font-extrabold text-success mt-0.5">--</div>
+                </div>
+                <div class="rounded-xl bg-base-100/80 p-3 border border-base-content/10 text-center">
+                  <div class="text-[11px] text-base-content/60 uppercase font-semibold">Gain</div>
+                  <div id="sim-gain" class="font-mono-num text-base sm:text-lg font-extrabold text-warning mt-0.5">--</div>
+                </div>
+              </div>
+
+              <div class="chart-canvas-wrap-sm">
+                <canvas id="sim-chart" aria-label="Compound growth projection chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seasonality Chart -->
+          <div class="lg:col-span-5 card bg-base-200/70 border border-base-content/10 shadow-xl">
+            <div class="card-body p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="card-title text-xl">Monthly Seasonality</h3>
+                  <p class="text-xs text-base-content/60">Average monthly return since 2020.</p>
+                </div>
+                <span id="seasonality-months-badge" class="badge badge-outline badge-sm font-mono-num">84 Months</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="seasonality-chart" aria-label="Monthly seasonality chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Multi-Dimensional Asset Allocation -->
+      <section id="allocation" class="border-y border-base-content/10 bg-base-200/40 py-14 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary">Balanced Risk Matrix</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Multi-Dimensional Asset Allocation</h2>
+            <p class="mt-2 text-base-content/70 max-w-2xl">
+              Live normalized weights summing to 100.00% across geography, sector, asset class, and currency.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="card bg-base-100 border border-base-content/10 shadow-lg">
+              <div class="card-body p-5">
+                <h3 class="card-title text-base mb-2">Geographic Exposure</h3>
+                <div class="chart-canvas-wrap-sm"><canvas id="geo-chart"></canvas></div>
+              </div>
+            </div>
+            <div class="card bg-base-100 border border-base-content/10 shadow-lg">
+              <div class="card-body p-5">
+                <h3 class="card-title text-base mb-2">Sector &amp; Thematic Breakdown</h3>
+                <div class="chart-canvas-wrap-sm"><canvas id="sector-chart"></canvas></div>
+              </div>
+            </div>
+            <div class="card bg-base-100 border border-base-content/10 shadow-lg">
+              <div class="card-body p-5">
+                <h3 class="card-title text-base mb-2">Asset Class Allocation</h3>
+                <div class="chart-canvas-wrap-sm"><canvas id="asset-class-chart"></canvas></div>
+              </div>
+            </div>
+            <div class="card bg-base-100 border border-base-content/10 shadow-lg">
+              <div class="card-body p-5">
+                <h3 class="card-title text-base mb-2">Currency Exposure</h3>
+                <div class="chart-canvas-wrap-sm"><canvas id="currency-chart"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Portfolio Holdings Explorer -->
+      <section id="holdings" class="mx-auto max-w-7xl px-4 sm:px-6 py-14 lg:py-20 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary">Full Transparency</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Portfolio Holdings Explorer</h2>
+            <p class="mt-2 text-base-content/70 max-w-2xl">
+              Search and filter every active position by ticker, sector, region, or currency.
+            </p>
+          </div>
+          <span id="holdings-count-badge" class="badge badge-primary badge-soft badge-md font-mono-num">-- Active Positions</span>
+        </div>
+
+        <div class="card bg-base-200/60 border border-base-content/10 shadow-xl">
+          <div class="card-body p-4 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+              <input type="text" id="holding-search" class="input input-bordered input-sm sm:input-md w-full sm:max-w-sm" placeholder="Search ticker, company, sector, currency...">
+              <div id="holdings-view-controls" class="join shrink-0">
+                <button type="button" class="btn btn-sm join-item btn-primary" data-h-view="cards">Card View</button>
+                <button type="button" class="btn btn-sm join-item btn-outline" data-h-view="table">Detailed Table</button>
+              </div>
+            </div>
+
+            <div id="holdings-filter-pills" class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-xs sm:btn-sm btn-primary" data-h-filter="ALL">All</button>
+              <button type="button" class="btn btn-xs sm:btn-sm btn-outline" data-h-filter="AI &amp; Tech">AI &amp; Tech</button>
+              <button type="button" class="btn btn-xs sm:btn-sm btn-outline" data-h-filter="Healthcare">Healthcare</button>
+              <button type="button" class="btn btn-xs sm:btn-sm btn-outline" data-h-filter="Energy">Energy</button>
+              <button type="button" class="btn btn-xs sm:btn-sm btn-outline" data-h-filter="Europe">Europe</button>
+              <button type="button" class="btn btn-xs sm:btn-sm btn-outline" data-h-filter="Asia">Asia</button>
+              <button type="button" class="btn btn-xs sm:btn-sm btn-outline" data-h-filter="ETF">ETFs &amp; Gold</button>
+            </div>
+
+            <div id="holdings-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+            <div id="holdings-table-wrap" class="hidden overflow-x-auto">
+              <table class="table table-sm table-zebra">
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Company</th>
+                    <th class="text-right">Weight</th>
+                    <th>Class</th>
+                    <th>Curr</th>
+                    <th>Sector</th>
+                    <th>Region</th>
+                    <th>Tier</th>
+                    <th>Thesis</th>
+                  </tr>
+                </thead>
+                <tbody id="holdings-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Strategy Pillars (4-step pipeline style) -->
+      <section class="border-y border-base-content/10 bg-base-200/40 py-14 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary">Operational Discipline</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">The 4 Core Strategy Pillars</h2>
+            <p class="mt-2 text-base-content/70">A repeatable, transparent framework built for multi-year compounding.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card bg-base-100 border border-base-content/10 shadow-md">
+              <div class="card-body p-5">
+                <span class="badge badge-primary badge-soft font-mono-num">01 · Megatrends</span>
+                <h3 class="card-title text-base mt-2">Secular Moats</h3>
+                <p class="text-sm text-base-content/70">Focused selection of global leaders in AI compute, GLP-1 healthcare, and clean electrification.</p>
+              </div>
+            </div>
+            <div class="card bg-base-100 border border-base-content/10 shadow-md">
+              <div class="card-body p-5">
+                <span class="badge badge-info badge-soft font-mono-num">02 · Hedging</span>
+                <h3 class="card-title text-base mt-2">Active Risk Control</h3>
+                <p class="text-sm text-base-content/70">Cross-continental diversification balanced with physical gold (PPFB.DE) and short-duration Treasuries (IB01.L).</p>
+              </div>
+            </div>
+            <div class="card bg-base-100 border border-base-content/10 shadow-md">
+              <div class="card-body p-5">
+                <span class="badge badge-warning badge-soft font-mono-num">03 · Yield</span>
+                <h3 class="card-title text-base mt-2">Dividend Reinvestment</h3>
+                <p class="text-sm text-base-content/70">100% organic reinvestment of dividend cashflows and gains to compound over multi-year cycles.</p>
+              </div>
+            </div>
+            <div class="card bg-base-100 border border-base-content/10 shadow-md">
+              <div class="card-body p-5">
+                <span class="badge badge-success badge-soft font-mono-num">04 · Alignment</span>
+                <h3 class="card-title text-base mt-2">Skin in the Game</h3>
+                <p class="text-sm text-base-content/70">Personal capital invested in the exact same proportions with zero management fees and 1:1 replication.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: Dedicated Community Referrals & Perks (eToro + Pulsar Money + Nomadz) -->
+      <section id="referrals" class="mx-auto max-w-7xl px-4 sm:px-6 py-14 lg:py-20 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-info">Curated Tools &amp; Partner Perks</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Referrals &amp; Community Perks</h2>
+          <p class="mt-2 text-base-content/70">
+            Platforms and apps I personally share with the community — organized in one place, with one-click invite code copy and zero intrusive popups.
+          </p>
+        </div>
+
+        <div id="referrals-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+
+        <div role="note" class="alert bg-base-200/70 border border-base-content/10 text-xs text-base-content/70">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>
+            <strong>Disclosure:</strong> Links in this section include referral or partner codes. Using them supports the community at no extra cost to you. Always do your own research (DYOR) before depositing funds or using any fintech, travel, or investing platform.
+          </span>
+        </div>
+      </section>
+
+      <!-- Section 10: Copier Guide & FAQ -->
+      <section id="faq" class="border-t border-base-content/10 bg-base-200/40 py-14 lg:py-20">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 space-y-8">
+          <div class="text-center">
+            <h2 class="text-3xl font-extrabold tracking-tight">Copier Guide &amp; FAQ</h2>
+            <p class="mt-2 text-base-content/70">Clear answers on replication, sizing, risk controls, and investing horizon.</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="collapse collapse-arrow bg-base-100 border border-base-content/10">
+              <input type="radio" name="faq-accordion" checked="checked" />
+              <div class="collapse-title font-semibold">How do I start copying the portfolio?</div>
+              <div class="collapse-content text-sm text-base-content/75">
+                Visit my eToro profile (<strong>@AndreaRavalli</strong>), click <strong>"Copy"</strong>, select your allocation amount, and confirm. Existing and future positions are replicated proportionally in real time.
+              </div>
+            </div>
+
+            <div class="collapse collapse-arrow bg-base-100 border border-base-content/10">
+              <input type="radio" name="faq-accordion" />
+              <div class="collapse-title font-semibold">Why is checking "Copy Open Trades" essential?</div>
+              <div class="collapse-content text-sm text-base-content/75">
+                Checking <strong>"Copy Open Trades"</strong> immediately mirrors the full portfolio of <span class="faq-holdings-count">37</span> active positions at current market prices instead of waiting for future individual orders.
+              </div>
+            </div>
+
+            <div class="collapse collapse-arrow bg-base-100 border border-base-content/10">
+              <input type="radio" name="faq-accordion" />
+              <div class="collapse-title font-semibold">What is the recommended minimum investment?</div>
+              <div class="collapse-content text-sm text-base-content/75">
+                While eToro's platform minimum is $200, starting with <strong>at least $500 – $1,000</strong> helps achieve accurate fractional replication across all <span class="faq-holdings-count">37</span> diversified holdings.
+              </div>
+            </div>
+
+            <div class="collapse collapse-arrow bg-base-100 border border-base-content/10">
+              <input type="radio" name="faq-accordion" />
+              <div class="collapse-title font-semibold">What is the ideal investment horizon?</div>
+              <div class="collapse-content text-sm text-base-content/75">
+                The strategy targets the <strong>medium-to-long term (3 to 5+ years)</strong> so secular compounding can unfold while smoothing short-term volatility cycles.
+              </div>
+            </div>
+
+            <div class="collapse collapse-arrow bg-base-100 border border-base-content/10">
+              <input type="radio" name="faq-accordion" />
+              <div class="collapse-title font-semibold">How is portfolio risk managed during market pullbacks?</div>
+              <div class="collapse-content text-sm text-base-content/75">
+                The portfolio uses zero leverage (1x only, 100% long-only), balanced position sizing across uncorrelated pillars, physical gold (<code>PPFB.DE</code>), and ultra-short US Treasuries (<code>IB01.L</code>) for discretionary rebalancing.
+              </div>
+            </div>
+          </div>
+
+          <!-- Final CTA Banner -->
+          <div class="card bg-gradient-to-br from-primary/20 via-base-100 to-secondary/20 border border-primary/30 shadow-xl">
+            <div class="card-body p-6 sm:p-8 flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 class="text-2xl font-extrabold">Explore the portfolio &amp; community perks</h3>
+                <p class="text-sm text-base-content/75 mt-1">Copy the strategy on eToro or check out Pulsar Money &amp; Nomadz referral perks.</p>
+              </div>
+              <div class="flex flex-wrap gap-3 shrink-0">
+                <a href="#referrals" class="btn btn-outline">View Referrals</a>
+                <a href="https://med.etoro.com/B10215_A132099_TClick.aspx" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Copy on eToro →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 2: CREATOR ANALYTICS (PUBLIC SYNCED POSTS — NO FAKE PIN)      -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="view-analytics" class="view-panel">
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-secondary">Synced eToro Feed Engagement</span>
+            <h2 class="text-3xl font-extrabold tracking-tight mt-1">Creator Post Analytics</h2>
+            <p class="mt-1 text-sm text-base-content/70">Synced eToro feed engagement metrics from <code>data/post_analytics.json</code>.</p>
+          </div>
+          <button type="button" data-switch-view="investor" class="btn btn-outline btn-sm shrink-0">← Back to Investor Hub</button>
+        </div>
+
+        <div role="alert" class="alert alert-info alert-soft border border-info/30 text-xs sm:text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0-6v2m8 0a8 8 0 11-16 0 8 8 0 0116 0z" />
+          </svg>
+          <span>
+            <strong>Public Static View:</strong> Because GitHub Pages serves static HTML/JSON, all embedded post metrics are public (no fake client-side PIN). For real inbound click analytics, connect a privacy-friendly server-side tool (e.g., Plausible, Umami, or Cloudflare Web Analytics).
+          </span>
+        </div>
+
+        <div class="stats stats-vertical lg:stats-horizontal shadow-xl bg-base-200/70 border border-base-content/10 w-full">
+          <div class="stat">
+            <div class="stat-title">Total Tracked Posts</div>
+            <div id="adm-total-posts" class="stat-value font-mono-num text-info">--</div>
+            <div class="stat-desc">Synced from eToro API</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title">Total Likes</div>
+            <div id="adm-total-likes" class="stat-value font-mono-num text-success">--</div>
+            <div id="adm-avg-likes" class="stat-desc font-mono-num">Avg: -- / post</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title">Total Comments</div>
+            <div id="adm-total-comments" class="stat-value font-mono-num text-warning">--</div>
+            <div id="adm-avg-comments" class="stat-desc font-mono-num">Avg: -- / post</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title">Best Slot (CET)</div>
+            <div id="adm-best-hour" class="stat-value font-mono-num text-primary text-2xl sm:text-3xl">--</div>
+            <div id="adm-best-day" class="stat-desc font-medium">Top day: --</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card bg-base-200/70 border border-base-content/10 shadow-lg">
+            <div class="card-body p-5">
+              <h3 class="card-title text-base mb-2">Avg Engagement by Hour (CET)</h3>
+              <div class="chart-canvas-wrap-sm"><canvas id="adm-hourly-chart"></canvas></div>
+            </div>
+          </div>
+          <div class="card bg-base-200/70 border border-base-content/10 shadow-lg">
+            <div class="card-body p-5">
+              <h3 class="card-title text-base mb-2">Avg Engagement by Weekday</h3>
+              <div class="chart-canvas-wrap-sm"><canvas id="adm-weekday-chart"></canvas></div>
+            </div>
+          </div>
+          <div class="card bg-base-200/70 border border-base-content/10 shadow-lg">
+            <div class="card-body p-5">
+              <h3 class="card-title text-base mb-2">Top Cashtags by Engagement</h3>
+              <div class="chart-canvas-wrap-sm"><canvas id="adm-tag-chart"></canvas></div>
+            </div>
+          </div>
+          <div class="card bg-base-200/70 border border-base-content/10 shadow-lg">
+            <div class="card-body p-5">
+              <h3 class="card-title text-base mb-2">Posts by Card Asset Type</h3>
+              <div class="chart-canvas-wrap-sm"><canvas id="adm-image-chart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top 10 Posts Leaderboard -->
+        <div class="card bg-base-200/70 border border-base-content/10 shadow-xl">
+          <div class="card-body p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="card-title text-lg">Top 10 Performing Posts</h3>
+              <span class="badge badge-warning badge-soft badge-sm font-mono-num">Score = L×1.5 + C×3 + S×4</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="table table-sm table-zebra">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Date</th>
+                    <th>Session</th>
+                    <th>Preview</th>
+                    <th>Format</th>
+                    <th class="text-right">Likes</th>
+                    <th class="text-right">Comments</th>
+                    <th class="text-right">Score</th>
+                    <th>Link</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-top-posts-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable Posts Log -->
+        <div class="card bg-base-200/70 border border-base-content/10 shadow-xl">
+          <div class="card-body p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="card-title text-lg">Published Posts Log</h3>
+              <input type="text" id="adm-post-search" class="input input-bordered input-sm w-full sm:max-w-xs" placeholder="Search title, session, ticker...">
+            </div>
+            <div class="overflow-x-auto max-h-96">
+              <table class="table table-xs table-zebra table-pin-rows">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Session</th>
+                    <th>Title</th>
+                    <th>Tags</th>
+                    <th>Type</th>
+                    <th class="text-right">Likes</th>
+                    <th class="text-right">Comments</th>
+                    <th>Link</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-posts-body"></tbody>
+              </table>
+            </div>
+            <p id="adm-posts-footnote" class="text-xs text-base-content/60"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Non-intrusive Pulsar Money Cashback Details Modal (opens on click only) -->
+  <dialog id="pulsar-modal" class="modal">
+    <div class="modal-box bg-base-200 border border-info/30 max-w-2xl">
+      <form method="dialog">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" aria-label="Close">✕</button>
+      </form>
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="badge badge-info badge-soft font-bold">Pulsar PRO · Cashback Breakdown</span>
+        <span class="badge badge-warning badge-soft font-mono-num text-xs">Verified Dec 2026 Terms</span>
+      </div>
+      <h3 class="font-extrabold text-2xl">Pulsar Money Cashback &amp; Annual PRO Math</h3>
+      <p class="text-sm text-base-content/75 mt-2">
+        Annual PRO costs <strong>$120/year</strong> ($9.99/mo). Through <strong>Jan 1, 2027 (00:00 UTC)</strong>, Annual PRO grants <strong>4,000 Pulsar Points</strong> back — worth up to <strong>$40 in USDC</strong> when redeemed at 25% or 50% purchase cashback (100 pts = $1).
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-center">
+        <div class="rounded-xl bg-base-300/75 p-3 border border-base-content/10">
+          <div class="text-[10px] uppercase font-bold text-base-content/60">Net Annual Cost</div>
+          <div class="font-mono-num text-xl font-extrabold text-success">$80 / yr</div>
+          <div class="text-[11px] text-base-content/60">~$6.67/mo after 4k pts</div>
+        </div>
+        <div class="rounded-xl bg-base-300/75 p-3 border border-base-content/10">
+          <div class="text-[10px] uppercase font-bold text-base-content/60">Break-Even (vs $0)</div>
+          <div class="font-mono-num text-xl font-extrabold text-info">~$167 / mo</div>
+          <div class="text-[11px] text-base-content/60">$2,000/yr at 4% base</div>
+        </div>
+        <div class="rounded-xl bg-base-300/75 p-3 border border-base-content/10">
+          <div class="text-[10px] uppercase font-bold text-base-content/60">Break-Even (vs Free)</div>
+          <div class="font-mono-num text-xl font-extrabold text-warning">~$190 / mo</div>
+          <div class="text-[11px] text-base-content/60">+3.5% net edge (4% vs 0.5%)</div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto mt-4">
+        <table class="table table-xs table-zebra font-mono-num">
+          <thead>
+            <tr>
+              <th>Monthly Card Spend</th>
+              <th class="text-right">Free</th>
+              <th class="text-right text-info">PRO</th>
+              <th class="text-right">ULTRA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>First $1,000</td><td class="text-right">0.5%</td><td class="text-right text-info font-bold">4%</td><td class="text-right">5%</td></tr>
+            <tr><td>$1,000 – $1,500</td><td class="text-right">1%</td><td class="text-right text-info font-bold">5%</td><td class="text-right">5%</td></tr>
+            <tr><td>$1,500 – $2,000</td><td class="text-right">1%</td><td class="text-right">1%</td><td class="text-right">5%</td></tr>
+            <tr><td>$2,000 – $3,000</td><td class="text-right">2%</td><td class="text-right">1%</td><td class="text-right">5%</td></tr>
+            <tr><td>$3,000 – $5,000</td><td class="text-right">0.25%</td><td class="text-right">1%</td><td class="text-right">5%</td></tr>
+            <tr><td>$5,000 – $10,000</td><td class="text-right">0.25%</td><td class="text-right">1%</td><td class="text-right">2%</td></tr>
+            <tr><td>Above $10,000</td><td class="text-right">0.25%</td><td class="text-right">0.25%</td><td class="text-right">0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 space-y-1.5 text-xs text-base-content/75 leading-relaxed">
+        <p><strong>Redemption value (in USDC):</strong> 100 pts = $1 at <strong>25% / 50%</strong> cashback (4,000 pts = <strong>$40.00</strong>), 112 pts = $1 at 75% (~$35.71), 125 pts = $1 at 100% ($32.00).</p>
+        <p><strong>Boosted Cashback (+2%):</strong> Unlocked with 10 card purchases &amp; $500 spend (current or prior month), capped at <strong>$25/mo on PRO</strong> (selected merchants: ChatGPT, Claude, Grok, Netflix, YouTube Premium, HBO Max, Lidl, Aldi, Glovo, Uber, Bolt, TradingView, Oura, WHOOP, etc.).</p>
+        <p><strong>Important caveats:</strong> Points expire in <strong>60 days on PRO</strong> (30d Free / 120d Ultra), credited Thursdays. Same-currency spending has <strong>0% FX fee</strong>; cross-currency up to <strong>1% FX fee</strong>. Campaign rates &amp; the 4,000-pt promo may change after Jan 1, 2027.</p>
+      </div>
+
+      <div class="mt-4 rounded-xl bg-base-300/80 border border-dashed border-info/50 p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-base-content/60 font-bold">Invite Code</div>
+          <div class="font-mono-num text-lg font-extrabold text-info">EDMSX</div>
+        </div>
+        <button type="button" class="btn btn-info btn-sm" data-copy-code="EDMSX">Copy Code</button>
+      </div>
+
+      <div class="modal-action flex-col sm:flex-row gap-2">
+        <a href="https://pulsar.money/i/EDMSX?s=tg" target="_blank" rel="noopener noreferrer" class="btn btn-info flex-1">Open Pulsar Money ↗</a>
+        <form method="dialog" class="sm:w-auto w-full">
+          <button class="btn btn-ghost w-full">Close</button>
+        </form>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>close</button></form>
+  </dialog>
+
+  <!-- Non-intrusive Nomadz Details Modal (opens on click only, NEVER auto-opens) -->
+  <dialog id="nomadz-modal" class="modal">
+    <div class="modal-box bg-base-200 border border-secondary/30 max-w-lg">
+      <form method="dialog">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" aria-label="Close">✕</button>
+      </form>
+      <div class="badge badge-secondary badge-soft mb-3 font-bold">Travel Partner · Extra $SOL Discount</div>
+      <h3 class="font-extrabold text-2xl">Nomadz × Andrea Ravalli</h3>
+      <p class="text-sm text-base-content/75 mt-2">
+        Curated stays, boutique hotels, and coliving hubs worldwide. Pay on-chain with Solana ($SOL) at checkout to unlock an additional exclusive discount.
+      </p>
+      <div class="mt-5 rounded-xl bg-base-300/80 border border-dashed border-secondary/50 p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-base-content/60 font-bold">Referral Code</div>
+          <div class="font-mono-num text-xl font-extrabold text-info">y453MHFA</div>
+        </div>
+        <button type="button" class="btn btn-info btn-sm" data-copy-code="y453MHFA">Copy Code</button>
+      </div>
+      <div class="modal-action flex-col sm:flex-row gap-2">
+        <a href="https://nomadz.xyz/sign-up?referralCode=y453MHFA" target="_blank" rel="noopener noreferrer" class="btn btn-secondary flex-1">Open Nomadz.xyz ↗</a>
+        <form method="dialog" class="sm:w-auto w-full">
+          <button class="btn btn-ghost w-full">Close</button>
+        </form>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>close</button></form>
+  </dialog>
+
+  <footer class="footer footer-horizontal bg-base-300 text-base-content/75 border-t border-base-content/10 px-6 py-10">
+    <div class="mx-auto max-w-7xl w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-bold text-base-content text-base">© 2020–__CURRENT_YEAR__ Andrea Ravalli · eToro Popular Investor</div>
+        <p class="text-xs mt-1 max-w-xl">
+          Copy trading does not amount to investment advice. Past performance is not an indication of future results. Your capital is at risk.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs font-medium">
+        <a href="#track-record" data-jump-view="investor" class="link link-hover">Track Record</a>
+        <a href="#dividends" data-jump-view="investor" class="link link-hover">Dividends</a>
+        <a href="#holdings" data-jump-view="investor" class="link link-hover">Holdings</a>
+        <a href="#referrals" data-jump-view="investor" class="link link-hover">Referrals</a>
+        <a href="https://pulsar.money/i/EDMSX?s=tg" target="_blank" rel="noopener noreferrer" class="link link-hover">Pulsar Money</a>
+        <a href="https://nomadz.xyz/sign-up?referralCode=y453MHFA" target="_blank" rel="noopener noreferrer" class="link link-hover">Nomadz</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pure JSON Data Payload (non-executable) -->
+  <script id="portfolio-data" type="application/json">__PORTFOLIO_DATA__</script>
+</body>
+</html>

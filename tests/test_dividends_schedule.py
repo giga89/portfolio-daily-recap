@@ -39,11 +39,11 @@ class TestDividendsSchedule(unittest.TestCase):
         with open(index_path, "r", encoding="utf-8") as f:
             content = f.read()
             
-        # Extract nextDivsData JSON from HTML
-        match = re.search(r"const nextDivsData = (\[.*?\]);", content)
-        self.assertIsNotNone(match, "nextDivsData must be present in docs/index.html")
-        
-        data = json.loads(match.group(1))
+        # Extract embedded portfolio-data JSON payload from HTML
+        match = re.search(r'<script id="portfolio-data" type="application/json">(.*?)</script>', content, re.S)
+        self.assertIsNotNone(match, "portfolio-data JSON must be present in docs/index.html")
+        payload = json.loads(match.group(1).replace("<\\/", "</"))
+        data = payload["dividends"]["upcoming"]
         today = datetime.now(timezone.utc).date()
         
         for div in data:
@@ -56,11 +56,11 @@ class TestDividendsSchedule(unittest.TestCase):
 
     def test_client_side_filter_present(self):
         """Verify that client-side JavaScript implements dynamic date filtering."""
-        index_path = os.path.join(os.path.dirname(__file__), "..", "docs", "index.html")
-        with open(index_path, "r", encoding="utf-8") as f:
+        js_path = os.path.join(os.path.dirname(__file__), "..", "docs", "static", "js", "app.js")
+        with open(js_path, "r", encoding="utf-8") as f:
             content = f.read()
-            
-        self.assertIn("activeDivs = nextDivsData.filter", content)
+
+        self.assertIn("activeDivs = (d.upcoming || []).filter", content)
 
     def test_dashboard_breakdown_includes_ieur_and_all_28_payers(self):
         """Verify docs/index.html includes IEUR and all 28 dividend payers and excludes all 9 non-payers."""
@@ -68,9 +68,10 @@ class TestDividendsSchedule(unittest.TestCase):
         with open(index_path, "r", encoding="utf-8") as f:
             content = f.read()
 
-        match = re.search(r"const divBreakdownData = (\[.*?\]);", content)
-        self.assertIsNotNone(match, "divBreakdownData must be present in docs/index.html")
-        breakdown = json.loads(match.group(1))
+        match = re.search(r'<script id="portfolio-data" type="application/json">(.*?)</script>', content, re.S)
+        self.assertIsNotNone(match, "portfolio-data JSON must be present in docs/index.html")
+        payload = json.loads(match.group(1).replace("<\\/", "</"))
+        breakdown = payload["dividends"]["breakdown"]
         rendered_tickers = {row["ticker"] for row in breakdown}
 
         expected_payers = {

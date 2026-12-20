@@ -59,5 +59,15 @@ jobs:
             echo "Dashboard is already up to date. No changes to commit."
           else
             git commit -m "chore(dashboard): nightly refresh of metrics & track record [skip ci]"
-            git push origin main || echo "Git push failed or branch protected"
+            for attempt in 1 2 3; do
+              if git push origin main; then
+                echo "Pushed dashboard update on attempt ${attempt}."
+                exit 0
+              fi
+              echo "Push attempt ${attempt} failed; rebasing onto origin/main and retrying..."
+              git pull --rebase --autostash origin main
+              sleep 2
+            done
+            echo "ERROR: Failed to push updated dashboard after 3 attempts." >&2
+            exit 1
           fi
