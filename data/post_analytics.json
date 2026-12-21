@@ -1,6 +1,24 @@
 {
-  "last_updated": "2026-12-21T08:32:50.819566+00:00",
+  "last_updated": "2026-12-21T09:01:19.857890+00:00",
   "posts": [
+    {
+      "id": "164278d0-fd1d-11f1-8080-80001dbf9f3a",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $IEUR",
+      "published_at": "2026-12-21T09:01:19Z",
+      "day_of_week": "Monday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "ETF: iShares Core MSCI Europe $IEUR Cedola: $0.46 | Rendimento: 2.84% Peso in po...",
+      "tickers": [
+        "IEUR"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "c96683d0-fd17-11f1-8080-80004a8cc69a",
       "platform": "etoro",
