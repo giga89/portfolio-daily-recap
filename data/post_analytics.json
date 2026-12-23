@@ -1,6 +1,24 @@
 {
-  "last_updated": "2026-12-23T08:31:48.733443+00:00",
+  "last_updated": "2026-12-23T09:01:10.434039+00:00",
   "posts": [
+    {
+      "id": "6572f2c0-feaf-11f1-8080-800037f0ce06",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $NVDA",
+      "published_at": "2026-12-23T09:01:10Z",
+      "day_of_week": "Wednesday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "Pay Day su NVIDIA Corporation $NVDA : cedola accreditata oggi (Dec 23, 2026). Im...",
+      "tickers": [
+        "NVDA"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "f4d6ec10-fea9-11f1-8080-80002967894e",
       "platform": "etoro",
