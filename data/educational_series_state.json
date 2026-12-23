@@ -1,7 +1,7 @@
 {
-  "last_published_episode": 11,
-  "last_published_date": "2026-12-16",
-  "total_published_count": 11,
+  "last_published_episode": 12,
+  "last_published_date": "2026-12-23",
+  "total_published_count": 12,
   "history": [
     {
       "episode": 1,
@@ -68,6 +68,12 @@
       "title": "IL DILEMMA DEI DIVIDENDI: RENDITA O ILLUSIONE?",
       "date": "2026-12-16T21:17:40.266395",
       "post_id": "1fc74640-f996-11f1-8080-800038c3199b"
+    },
+    {
+      "episode": 12,
+      "title": "JIM SIMONS E IL METODO QUANTITATIVO",
+      "date": "2026-12-23T10:00:40.749485",
+      "post_id": "b59817f0-feb7-11f1-8080-80003a1419a2"
     }
   ]
 }
