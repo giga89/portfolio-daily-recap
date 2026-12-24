@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:14:47.252095+00:00",
+  "updated_at": "2026-12-24T10:25:17.667901+00:00",
   "tickers": {
     "IEUR": {
       "yahoo_ticker": "IEUR",
@@ -45,7 +45,7 @@
         "2026-12-02"
       ],
       "confirmed_ex_date": null,
-      "confirmed_pay_date": "2026-12-23"
+      "confirmed_pay_date": null
     },
     "LLY": {
       "yahoo_ticker": "LLY",
@@ -201,7 +201,7 @@
     },
     "TRIG.L": {
       "yahoo_ticker": "TRIG.L",
-      "comp_yield_pct": 9.26,
+      "comp_yield_pct": 9.22,
       "annual_dps": 0.0755,
       "last_tranche_dps": 0.0189,
       "currency": "GBP",
@@ -296,7 +296,7 @@
     },
     "VOF.L": {
       "yahoo_ticker": "VOF.L",
-      "comp_yield_pct": 2.71,
+      "comp_yield_pct": 2.74,
       "annual_dps": 0.1089,
       "last_tranche_dps": 0.0553,
       "currency": "GBP",
@@ -354,7 +354,7 @@
     },
     "GLEN.L": {
       "yahoo_ticker": "GLEN.L",
-      "comp_yield_pct": 2.59,
+      "comp_yield_pct": 2.57,
       "annual_dps": 0.1256,
       "last_tranche_dps": 0.0628,
       "currency": "GBP",
@@ -368,7 +368,7 @@
     },
     "01211.HK": {
       "yahoo_ticker": "1211.HK",
-      "comp_yield_pct": 0.73,
+      "comp_yield_pct": 0.72,
       "annual_dps": 0.4114,
       "last_tranche_dps": 0.4114,
       "currency": "HKD",
@@ -394,7 +394,7 @@
     },
     "2318.HK": {
       "yahoo_ticker": "2318.HK",
-      "comp_yield_pct": 6.18,
+      "comp_yield_pct": 6.14,
       "annual_dps": 3.1448,
       "last_tranche_dps": 1.1335,
       "currency": "HKD",
@@ -408,7 +408,7 @@
     },
     "BESI.NV": {
       "yahoo_ticker": "BESI.AS",
-      "comp_yield_pct": 1.14,
+      "comp_yield_pct": 1.13,
       "annual_dps": 1.58,
       "last_tranche_dps": 1.58,
       "currency": "EUR",
