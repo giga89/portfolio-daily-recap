@@ -31,7 +31,7 @@ MARKET_IDS = {
     "AMD": 1832,
     "MSFT": 1004,
     "AMZN": 1005,
-    "GOOGL": 1002,
+    "GOOGL": 6434,
     "GOOG": 1002,
     "TSM": 4481,
     "AVGO": 4236,
@@ -43,7 +43,6 @@ MARKET_IDS = {
     "LLY": 1567,
     "HUM": 1512,
     "ABBV": 1452,
-    "ABT": 1552,
     "ABT.US": 1552,
     "AZN.L": 2010,
 
@@ -80,6 +79,16 @@ MARKET_IDS = {
     "2318.HK": 2316,
     "WMT": 1035,
     "SPCX.RTH": 15623,
+    "BTC": 100000,
+    "ETH": 100001,
+    "SOL": 100063,
+    "DOGE": 100043,
+    "XRP": 100003,
+    "BNB": 100030,
+    "ADA": 100017,
+    "AVAX": 100085,
+    "LINK": 100040,
+    "LTC": 100005,
     "TRX": 100026,
 
     # Major Market Indices & Currencies
@@ -88,7 +97,9 @@ MARKET_IDS = {
     "DJ30": 29,
     "EURUSD": 1,
     "GER40": 32,
-    "UK100": 31,
+    "UK100": 30,
+    "EUSTX50": 43,
+    "CHINA50": 253,
 }
 
 

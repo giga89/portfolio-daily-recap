@@ -1442,9 +1442,14 @@ def clean_etoro_formatting(text: str) -> str:
     # Fix parenthesized cashtags: '($TICKER)' -> ' $TICKER'
     cleaned = re.sub(r'\(\$([A-Za-z0-9\.\-]+)\)', r' $\1', cleaned)
 
-    # Canonicalize BYD HK ticker to eToro's 5-digit symbol ($01211.HK) so non-existent $1211.HK never leaks
+    # Canonicalize non-existent/ambiguous tickers to eToro's exact symbols:
+    # - $1211.HK -> $01211.HK (BYD Co Ltd; 1211.HK does not exist on eToro)
+    # - $ABT -> $ABT.US (Abbott Laboratories; bare $ABT is Arcblock crypto ID 100594 on eToro!)
+    # - $BESI / $BESI.AS -> $BESI.NV (BE Semiconductor Industries NV)
     cleaned = re.sub(r'(?<![0-9])\$1211\.HK\b', '$01211.HK', cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r'(?<![0-9$.])1211\.HK\b', '01211.HK', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'\$ABT(?!\.[A-Za-z])\b', '$ABT.US', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'\$BESI(?:\.AS)?(?!\.[A-Za-z])\b', '$BESI.NV', cleaned, flags=re.IGNORECASE)
 
     # Auto-sanitize frequent LLM identity hallucinations
     # $WDEF.L is WisdomTree Europe Defence UCITS ETF (EU Defense & Aerospace), NEVER Europe Equity Income or "Windows"!
@@ -1498,19 +1503,19 @@ def clean_etoro_formatting(text: str) -> str:
 def extract_cashtags(text: str) -> List[str]:
     """
     Extract unique $TICKER cashtags from text in uppercase.
-    Ignores currency amounts like $10.000, $10,000, $500.
+    Ignores currency amounts like $10.000, $10,000., $500, $197.16M, $4.2B, $1.8T, $70K.
     """
     if not text:
         return []
-    raw_tags = re.findall(r'\$([A-Za-z0-9\.\-]+)', text)
+    raw_tags = re.findall(r'\$(\d{1,3}(?:,\d{3})+(?:\.\d+)?[KMBT%]?|[A-Za-z0-9\.\-]+)', text)
     seen = set()
     unique_tags = []
     for t in raw_tags:
-        # Ignore pure numerical / currency values (e.g. 10.000, 500, 10,000)
-        if re.match(r'^\d+(?:[.,]\d+)*$', t):
-            continue
         t_clean = t.rstrip('.,:;!?').upper()
         if not t_clean:
+            continue
+        # Ignore pure numerical / currency values and scale suffixes (e.g. 10.000, 10,000, 500, 197.16M, 4.2B, 1.8T, 70K)
+        if re.match(r'^\d+(?:[.,]\d+)*[KMBT%]?$', t_clean):
             continue
         if t_clean not in seen:
             seen.add(t_clean)
@@ -1552,12 +1557,12 @@ def limit_cashtags(
 
     def repl(match):
         raw_ticker = match.group(1)
-        # Skip pure numerical / currency values
-        if re.match(r'^\d+(?:[.,]\d+)*$', raw_ticker):
-            return match.group(0)
-
         t_body = raw_ticker.rstrip('.,:;!?')
         trail = raw_ticker[len(t_body):]
+        # Skip pure numerical / currency values and scale suffixes ($100, $10,000., $197.16M, $4.2B, $1.8T, $70K)
+        if not t_body or re.match(r'^\d+(?:[.,]\d+)*[KMBT%]?$', t_body, flags=re.IGNORECASE):
+            return match.group(0)
+
         t_upper = t_body.upper()
 
         if allowed_set is not None:
@@ -1573,7 +1578,7 @@ def limit_cashtags(
         # Exceeded limit: strip '$' and keep ticker as plain text
         return f"{t_body}{trail}"
 
-    cleaned = re.sub(r'\$([A-Za-z0-9\.\-]+)', repl, text)
+    cleaned = re.sub(r'\$(\d{1,3}(?:,\d{3})+(?:\.\d+)?[KMBT%]?|[A-Za-z0-9\.\-]+)', repl, text)
     cleaned = re.sub(r' +', ' ', cleaned)
     return cleaned.strip()
 

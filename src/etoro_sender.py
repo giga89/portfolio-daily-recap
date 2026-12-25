@@ -144,13 +144,19 @@ def send_etoro_post(
     except Exception:
         pass
 
-    # Automatically resolve all mentioned cashtags to eToro market IDs (strictly max 4, unique)
+    # Automatically resolve all mentioned cashtags to unique eToro market IDs (strictly max 4)
     found_tickers = re.findall(r"\$([A-Za-z0-9\.\-]+)", clean_content)
     unique_tickers = []
+    seen_market_ids = set()
     for t in found_tickers:
         t_clean = t.rstrip(".,:;!?")
         tu = t_clean.upper()
-        if tu in etoro_client.MARKET_IDS and tu not in [x.upper() for x in unique_tickers]:
+        # Skip numeric currency/scale amounts ($100, $10,000., $197.16M, $4.2B, $1.8T)
+        if not tu or re.match(r"^\d+(?:[.,]\d+)*[KMBT%]?$", tu):
+            continue
+        mid = etoro_client.MARKET_IDS.get(tu)
+        if mid is not None and mid not in seen_market_ids:
+            seen_market_ids.add(mid)
             unique_tickers.append(t_clean)
     valid_tickers = unique_tickers[:4]
     market_ids = etoro_client.get_market_ids_for_tickers(valid_tickers)

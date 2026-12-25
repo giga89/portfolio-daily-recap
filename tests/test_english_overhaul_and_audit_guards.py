@@ -243,8 +243,8 @@ class TestThirtyDayAuditBugFixes(unittest.TestCase):
 
     def test_build_etoro_post_text_removes_space_before_punctuation(self):
         import etoro_sender
-        got = etoro_sender.build_etoro_post_text("Tough week for $VOW3.DE , watch $NVDA .")
-        self.assertEqual(got, "Tough week for $VOW3.DE, watch $NVDA.")
+        got = etoro_sender.build_etoro_post_text("Tough week for $VOW3.DE , watch ( $SPX500 +0.71% ) and $NVDA .")
+        self.assertEqual(got, "Tough week for $VOW3.DE, watch ($SPX500 +0.71%) and $NVDA.")
 
 
 if __name__ == "__main__":

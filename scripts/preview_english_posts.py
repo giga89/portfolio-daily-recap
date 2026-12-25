@@ -27,6 +27,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 def _record(results, name, text, extra=None, session_name=None, primary_ticker=None, stock_data=None, benchmark_daily=None):
     import post_verifier
+    import etoro_client
     text = (text or "").strip()
     is_clean, issues, _ = post_verifier.verify_post_deterministic(
         text,
@@ -35,11 +36,25 @@ def _record(results, name, text, extra=None, session_name=None, primary_ticker=N
         benchmark_daily=benchmark_daily,
         stock_data=stock_data,
     ) if text else (False, ["CRITICAL: Empty output"], "")
+    tags = post_verifier.extract_cashtags(text) if text else []
+    non_canonical = [t for t in tags if t in ("ABT", "BESI", "BESI.AS", "1211.HK")]
+    unresolved = [t for t in tags if t not in etoro_client.MARKET_IDS]
+    resolved_ids = etoro_client.get_market_ids_for_tickers([t for t in tags if t in etoro_client.MARKET_IDS][:4])
+    cashtag_ok = (len(tags) <= 4) and not non_canonical and not unresolved
+    if len(tags) > 4:
+        issues = list(issues) + [f"CASHTAG: {len(tags)} tags (>4): {tags}"]
+    if non_canonical:
+        issues = list(issues) + [f"CASHTAG: Non-canonical eToro ticker(s): {non_canonical}"]
+    if unresolved:
+        issues = list(issues) + [f"CASHTAG: Unresolved in MARKET_IDS: {unresolved}"]
     entry = {
         "name": name,
         "session_name": session_name or name,
         "chars": len(text),
         "verifier_clean": is_clean,
+        "cashtag_ok": cashtag_ok,
+        "cashtags": tags,
+        "market_ids": resolved_ids,
         "issues": issues,
         "text": text,
         "extra": extra or {},
@@ -48,7 +63,7 @@ def _record(results, name, text, extra=None, session_name=None, primary_ticker=N
     fname = name.lower().replace(" ", "_").replace(":", "").replace("$", "").replace(".", "_") + ".txt"
     with open(os.path.join(OUT_DIR, fname), "w", encoding="utf-8") as f:
         f.write(text)
-    print(f"\n{'='*65}\n[{name}] chars={len(text)} | verifier={'PASS' if is_clean else 'FAIL'}\n{'='*65}")
+    print(f"\n{'='*65}\n[{name}] chars={len(text)} | verifier={'PASS' if is_clean else 'FAIL'} | tags={tags} | ids={resolved_ids}\n{'='*65}")
     if issues:
         print(f"Issues: {issues}")
     print(text)
@@ -104,7 +119,7 @@ def main():
                 stock_data=stock_data,
                 portfolio_daily=portfolio_daily,
                 sheets_data=sheets_data,
-                benchmark_data={"SPX500": 128.0, "NSDQ100": 215.0, "EUSTX500": 65.0},
+                benchmark_data={"SPX500": 128.0, "NSDQ100": 215.0, "EUSTX50": 65.0},
                 ath_distance=-21.67,
                 include_promo=include_promo,
             )
@@ -237,18 +252,19 @@ def main():
     md_lines = [
         f"# English Post Overhaul — Dry-Run Preview ({now_str})",
         "",
-        "| Post Type | Chars | Promo | Verifier | Issues |",
-        "|---|---:|:---:|:---:|---|",
+        "| Post Type | Chars | Promo | Cashtags (eToro IDs) | Verifier | Issues |",
+        "|---|---:|:---:|---|:---:|---|",
     ]
     for r in results:
         promo_flag = "YES (1/day)" if r["extra"].get("include_promo") else ("NO" if "include_promo" in r["extra"] else "-")
-        v_flag = "PASS" if r["verifier_clean"] else "FAIL"
+        v_flag = "PASS" if (r["verifier_clean"] and r.get("cashtag_ok", True)) else "FAIL"
+        ct_str = f"{len(r.get('cashtags', []))}/4: {', '.join('$'+t for t in r.get('cashtags', []))} `{r.get('market_ids', [])}`"
         iss = "; ".join(r["issues"][:2]).replace("|", "/") if r["issues"] else "-"
-        md_lines.append(f"| {r['name']} | {r['chars']} | {promo_flag} | {v_flag} | {iss} |")
+        md_lines.append(f"| {r['name']} | {r['chars']} | {promo_flag} | {ct_str} | {v_flag} | {iss} |")
 
     md_lines.append("")
     for r in results:
-        md_lines.append(f"## {r['name']} ({r['chars']} chars, verifier: {'PASS' if r['verifier_clean'] else 'FAIL'})")
+        md_lines.append(f"## {r['name']} ({r['chars']} chars, verifier: {'PASS' if r['verifier_clean'] else 'FAIL'}, tags: `{r.get('cashtags', [])}` -> `{r.get('market_ids', [])}`)")
         if r["issues"]:
             md_lines.append(f"**Issues:** `{r['issues']}`")
         md_lines.append("```text")
@@ -266,8 +282,8 @@ def main():
         with open(step_summary, "a", encoding="utf-8") as f:
             f.write(md_text + "\n")
 
-    passed = sum(1 for r in results if r["verifier_clean"])
-    print(f"\nDONE: {passed}/{len(results)} previews passed deterministic verification. Saved to {OUT_DIR}")
+    passed = sum(1 for r in results if r["verifier_clean"] and r.get("cashtag_ok", True))
+    print(f"\nDONE: {passed}/{len(results)} previews passed deterministic & cashtag verification. Saved to {OUT_DIR}")
 
 
 if __name__ == "__main__":

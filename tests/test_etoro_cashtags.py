@@ -101,6 +101,56 @@ class TestEtoroCashtags(unittest.TestCase):
         copy_cashtags = extract_cashtags(copy_tweets[0])
         self.assertLessEqual(len(copy_cashtags), 1, f"Copy trading tweet exceeds 1 cashtag: {copy_cashtags}")
 
+    def test_dollar_scale_amounts_not_counted_as_cashtags(self):
+        """$197.16M, $4.2B, $1.8T, $70K, and $10,000. must never consume the 4-cashtag budget."""
+        sample = (
+            "Crypto recap: $BTC $95,000 ($1.8T cap), $ETH $3,200 (Volume: $197.16M), "
+            "$SOL $210 (Vol: $4.2B), $DOGE $0.32 (reserve $10,000.). Extra $TRX."
+        )
+        tags = extract_cashtags(sample)
+        self.assertEqual(tags, ["BTC", "ETH", "SOL", "DOGE", "TRX"])
+
+        limited = limit_cashtags(sample, max_tags=4)
+        self.assertEqual(extract_cashtags(limited), ["BTC", "ETH", "SOL", "DOGE"])
+        for amt in ("$1.8T", "$197.16M", "$4.2B", "$10,000."):
+            self.assertIn(amt, limited)
+        self.assertNotIn("$TRX", limited)
+
+    def test_canonicalizes_ambiguous_and_nonexistent_etoro_tickers(self):
+        """$ABT (Arcblock on eToro!), $BESI, $BESI.AS, and $1211.HK must rewrite to canonical eToro symbols."""
+        from post_verifier import clean_etoro_formatting
+        import dividend_tracker
+        cleaned = clean_etoro_formatting("Watch $ABT, $BESI, $BESI.AS, $1211.HK and $ABBV.")
+        self.assertIn("$ABT.US,", cleaned)
+        self.assertIn("$BESI.NV,", cleaned)
+        self.assertIn("$01211.HK", cleaned)
+        self.assertIn("$ABBV.", cleaned)
+        self.assertNotIn("$1211.HK", cleaned)
+        self.assertIsNone(re.search(r"\$ABT(?!\.)\b", cleaned))
+        self.assertEqual(dividend_tracker.DIVIDEND_PROFILES["ABT.US"]["cashtag"], "$ABT.US")
+
+    def test_etoro_market_ids_live_verified_entries(self):
+        """Check live-verified eToro IDs for cryptos, indices, GOOGL, UK100, and ABT.US safety."""
+        self.assertNotIn("ABT", etoro_client.MARKET_IDS)
+        self.assertEqual(etoro_client.MARKET_IDS["ABT.US"], 1552)
+        self.assertEqual(etoro_client.MARKET_IDS["GOOGL"], 6434)
+        self.assertEqual(etoro_client.MARKET_IDS["GOOG"], 1002)
+        self.assertEqual(etoro_client.MARKET_IDS["UK100"], 30)
+        self.assertEqual(etoro_client.MARKET_IDS["EUSTX50"], 43)
+        self.assertEqual(etoro_client.MARKET_IDS["CHINA50"], 253)
+        for coin, expected_id in {
+            "BTC": 100000,
+            "ETH": 100001,
+            "SOL": 100063,
+            "DOGE": 100043,
+            "TRX": 100026,
+            "XRP": 100003,
+            "ADA": 100017,
+            "LINK": 100040,
+            "AVAX": 100085,
+        }.items():
+            self.assertEqual(etoro_client.MARKET_IDS[coin], expected_id)
+
 
 if __name__ == "__main__":
     unittest.main()

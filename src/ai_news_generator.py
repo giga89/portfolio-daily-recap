@@ -540,7 +540,7 @@ def _limit_tags_in_text(text, allowed_tags, max_tags=MAX_TAGS_PER_POST, preferre
         present_canon = []
         for raw_m in re.findall(tag_pattern, text):
             body = raw_m.rstrip('.,:;!?')
-            if not body or re.match(r'^\d+(?:[.,]\d+)*$', body):
+            if not body or re.match(r'^\d+(?:[.,]\d+)*[KMBT%]?$', body, flags=re.IGNORECASE):
                 continue
             matched = _resolve_allowed(body)
             key = matched if matched else body.upper()
@@ -563,8 +563,8 @@ def _limit_tags_in_text(text, allowed_tags, max_tags=MAX_TAGS_PER_POST, preferre
         raw_full = match.group(1)
         tag = raw_full.rstrip('.,:;!?')
         trail = raw_full[len(tag):]
-        # Skip pure numerical / currency values (e.g. $100, $5.000)
-        if not tag or re.match(r'^\d+(?:[.,]\d+)*$', tag):
+        # Skip pure numerical / currency values and scale suffixes (e.g. $100, $5.000, $197.16M, $4.2B)
+        if not tag or re.match(r'^\d+(?:[.,]\d+)*[KMBT%]?$', tag, flags=re.IGNORECASE):
             return match.group(0)
 
         matched_portfolio_tag = _resolve_allowed(tag)
@@ -671,8 +671,10 @@ def sanitize_etoro_cashtags(text: str) -> str:
     
     # 5. Clean up excess spaces while preserving newlines
     lines = [re.sub(r'[ \t]+', ' ', line).strip() for line in text.split('\n')]
-    # Collapse spaces left right before closing punctuation
+    # Collapse spaces left right before closing punctuation or inside parentheses
     lines = [re.sub(r'[ \t]+([.,:;!?])', r'\1', line) for line in lines]
+    lines = [re.sub(r'\([ \t]+', '(', line) for line in lines]
+    lines = [re.sub(r'[ \t]+\)', ')', line) for line in lines]
     return '\n'.join(lines)
 
 

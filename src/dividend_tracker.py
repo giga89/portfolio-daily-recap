@@ -135,7 +135,7 @@ DIVIDEND_PROFILES = {
     },
     "ABT.US": {
         "name": "Abbott Laboratories",
-        "cashtag": "$ABT",
+        "cashtag": "$ABT.US",
         "emoji": "🏥",
         "sector": "Dispositivi Medici & Diagnostica (Dividend King)",
         "annual_yield_pct": 2.1,

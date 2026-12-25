@@ -786,7 +786,7 @@ PORTFOLIO_ASSETS_METADATA = {
             "Normalizzazione definitiva dei volumi di test diagnostici post-pandemici",
             "Riforme tariffarie sui rimborsi dei dispositivi medici nei mercati internazionali"
         ],
-        "related_tickers": ["$MDT", "$BSX", "$SYK"], "primary_tags": ["$ABT.US", "$ABT"]
+        "related_tickers": ["$MDT", "$BSX", "$SYK"], "primary_tags": ["$ABT.US"]
     },
     "HUM": {
         "ticker": "HUM", "yahoo_ticker": "HUM", "name": "Humana Inc", "emoji": "🏥",
