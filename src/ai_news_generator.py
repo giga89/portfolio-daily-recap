@@ -3422,9 +3422,9 @@ VERIFIED ASSET DATA:
 STRICT RULES (ENGLISH):
 1. Opening line exactly: "{opening_line}"
 2. If fresh news is listed above, summarize it in 1-2 concrete sentences and tie it to why you hold the position ({weight_str.strip() if weight_str else ''}).
-3. Natural first person ("In my portfolio...", "The bet here is..."). Never introduce yourself by name.
-4. Section "🚀 BULL CASE (UPSIDE)": 2 sharp bullets strictly grounded above.
-5. Section "⚠️ BEAR CASE (DOWNSIDE)": 2 sharp bullets strictly grounded above.
+3. Natural first person ("In my portfolio...", "The bet here is..."). Include {primary_tags[0]} explicitly in the opening paragraph. Never introduce yourself by name.
+4. Section "🚀 BULL CASE (UPSIDE)": keep this exact heading line + 2 sharp bullets strictly grounded above.
+5. Section "⚠️ BEAR CASE (DOWNSIDE)": keep this exact heading line + 2 sharp bullets strictly grounded above.
 6. DIVIDEND GUARDRAIL: {dividend_constraint}
 7. IDENTITY GUARDRAIL: Stick strictly to {sector_str}. If $WDEF.L, it is WisdomTree Europe Defence UCITS ETF (EU defense/aerospace, accumulating, ZERO dividends).
 8. Include {primary_tags_str} and {related_tags_str} naturally (max 4 unique cashtags total, no parentheses).
@@ -3450,11 +3450,13 @@ Output ONLY the post text in English."""
                     if API_TRACKER_AVAILABLE:
                         log_api_request(model_name, True, "stock_focus_post")
                     cleaned_post = _clean_robotic_phrases(response.text.strip())
+                    pref_focus_tags = [t.lstrip("$") for t in (primary_tags + related_tags)]
                     approved, verified_text = _run_post_verification(
                         cleaned_post,
                         primary_ticker=ticker,
                         session_name=f"Stock focus ({ticker})",
                         generator_model=model_name,
+                        preferred_tags=pref_focus_tags,
                     )
                     if not approved or not verified_text:
                         print(f"⚠️ Stock focus post on {ticker} rejected by verifier ({model_name}), trying next model...")
@@ -3732,7 +3734,7 @@ MANDATORY TIME & SENTIMENT CONTEXT:
 RULES:
 1. Title exactly: "⚡ CRYPTO SNAPSHOT & SENTIMENT 🪙"
 2. Lead with the exact Fear & Greed score ({sent_score}/100, {sent_cls}) and what it signals right now.
-3. Report exact price, 24h %, and 24h volume for each of the 4 cryptos ({cashtags_str}). Note that $TRX is held in the portfolio.
+3. Report exact price, 24h %, and 24h volume WITH '$' prefix (e.g. $201.20M, $27.12B) for ALL 4 cryptos with their '$' cashtags ({cashtags_str}). Note that $TRX is held in the portfolio.
 4. Add 2 crisp, sober sentences on liquidity/sentiment drivers (zero hype).
 5. Zero '#' hashtags, zero markdown (**asterisks**), standard USD formatting ($46,711.38 — NEVER 46.711$).
 6. NO closing CTA or comment prompt (no "What do you think?", no "Leave a comment below!").
@@ -3884,6 +3886,7 @@ Write a SHORT, concrete English post about a credited dividend (Pay Day):
 
 STRICT RULES:
 - Direct, factual ENGLISH. No fluff or clichés.
+- First line MUST be exactly: "💰 DIVIDEND CREDITED: {cashtag}" (keep this header line!)
 - 450-750 characters max, zero markdown (**asterisks**), zero '#' hashtags.
 - Lead with the numbers (payout, yield, weight, exact date) in 2-3 clean lines.
 - Add 1-2 lines on the practical value for copiers (real cash without selling shares).
@@ -3908,6 +3911,8 @@ Output ONLY the final English post text."""
                     if API_TRACKER_AVAILABLE:
                         log_api_request(model_name, True, "dividend_post")
                     text = _clean_robotic_phrases(response.text.strip())
+                    if "DIVIDEND CREDITED" not in text.upper() and "PAY DAY" not in text.upper():
+                        text = f"💰 DIVIDEND CREDITED: {cashtag}\n\n" + text
                     text = sanitize_etoro_cashtags(text)
                     if len(text) > 100:
                         print(f"✅ Dividend Pay Day post generated with {model_name}")
@@ -4070,6 +4075,8 @@ Output ONLY the final English post text."""
                     if API_TRACKER_AVAILABLE:
                         log_api_request(model_name, True, "earnings_post")
                     text = _clean_robotic_phrases(response.text.strip())
+                    if "DIVIDEND CREDITED" not in text.upper() and "PAY DAY" not in text.upper():
+                        text = f"💰 DIVIDEND CREDITED: {cashtag}\n\n" + text
                     text = sanitize_etoro_cashtags(text)
                     if len(text) > 100:
                         print(f"✅ Earnings post generated with {model_name}")

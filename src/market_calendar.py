@@ -201,7 +201,7 @@ def generate_holiday_post_text(holiday_name: str, market: str = "US") -> str:
         post_text = (
             f"🛋️ WALL STREET CLOSED: {holiday_name.upper()} 🗽\n\n"
             f"U.S. equity markets (NYSE and NASDAQ) are closed today for {holiday_name}.\n\n"
-            "European markets ($SX7PEX.DE, $ENI.MI, $WDEF.L) and crypto continue trading normally. "
+            "European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally. "
             "Portfolio stays unleveraged and focused on the long term.\n\n"
             "Regular U.S. trading resumes next session at 9:30 AM ET.\n\n"
             "📌 $SPX500 $NSDQ100 $PLTR $NVDA"

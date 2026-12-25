@@ -385,6 +385,8 @@ TESTO DEL POST DA AUDITARE:
 =========================================
 REGOLE DI AUDIT INDIPENDENTE (TASSATIVE):
 =========================================
+0. REGOLA LINGUA TASSATIVA (CRITICAL): 'verified_text' DEVE restare ESATTAMENTE nella STESSA LINGUA del post originale! Se il post è in INGLESE, ogni singola parola e correzione dentro 'verified_text' DEVE essere in INGLESE (è SEVERAMENTE VIETATO inserire o riscrivere frasi in italiano dentro un post inglese!).
+
 {temporal_rule_1}
 
 2. VERIFICA CARICHE E FIGURE ISTITUZIONALI:

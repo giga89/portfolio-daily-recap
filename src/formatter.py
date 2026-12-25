@@ -151,22 +151,22 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
         period_label = "DAY"
     
     if current_perf > 2.0:
-        perf_text = "PORTFOLIO SURGING! 🚀"
-        perf_emoji = "🔥"
+        perf_text = "PORTFOLIO SURGING!"
+        perf_emoji = "🚀"
     elif current_perf > 0.5:
-        perf_text = f"STRONG {period_label}! 🟢"
-        perf_emoji = "✅"
+        perf_text = f"STRONG {period_label}!"
+        perf_emoji = "🟢"
     elif current_perf >= 0:
-        perf_text = "MODEST GAIN 🌱"
+        perf_text = "MODEST GAIN"
         perf_emoji = "🌱"
     elif current_perf > -0.5:
-        perf_text = "FLAT / SLIGHT DIP ⚖️"
+        perf_text = "FLAT / SLIGHT DIP"
         perf_emoji = "⚖️"
     elif current_perf > -2.0:
-        perf_text = f"TOUGH {period_label} 🩸"
+        perf_text = f"TOUGH {period_label}"
         perf_emoji = "🩸"
     else:
-        perf_text = "SHARP PULLBACK 🆘"
+        perf_text = "SHARP PULLBACK"
         perf_emoji = "🆘"
 
     recap = f"""{header}

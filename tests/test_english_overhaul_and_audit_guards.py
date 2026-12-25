@@ -116,10 +116,18 @@ class TestEnglishDefaultsAndNoCta(unittest.TestCase):
             msg = market_calendar.generate_holiday_post_text("Christmas Day", market=mkt)
             self.assertNotIn("Buona festa", msg)
             self.assertNotIn("👇", msg)
-            for line in msg.splitlines():
-                if line.strip().startswith("📌"):
-                    tags = [t for t in line.split() if t.startswith("$")]
-                    self.assertLessEqual(len(tags), 4)
+            ok, issues, _ = post_verifier.verify_post_deterministic(msg)
+            self.assertTrue(ok, f"Holiday {mkt} post failed verifier: {issues}")
+            self.assertEqual(len(post_verifier.extract_cashtags(msg)), 4)
+
+    def test_verifier_allows_portfolio_average_yield_alongside_stock_yield(self):
+        text = (
+            "💰 UPCOMING DIVIDEND: $ABT (~2.3% YIELD) 🏥\n\n"
+            "↳ Portfolio-wide annual dividend estimate: ~$300/year (~3.0% average yield)\n\n"
+            "📌 $ABT $SX7PEX.DE $ENI.MI $ENEL.MI"
+        )
+        ok, issues, _ = post_verifier.verify_post_deterministic(text, primary_ticker="ABT.US")
+        self.assertTrue(ok, f"Unexpected false positive: {issues}")
 
     def test_poll_templates_max_4_tickers_no_comment_cta(self):
         for tpl in poll_generator.POLL_TEMPLATES:

@@ -1439,8 +1439,8 @@ def clean_etoro_formatting(text: str) -> str:
     cleaned = re.sub(r'(?<!\w)\*([^\*\n]+)\*(?!\w)', r'\1', cleaned)
     cleaned = cleaned.replace('**', '').replace('__', '')
 
-    # Fix parenthesized cashtags: '($TICKER)' -> ' $TICKER '
-    cleaned = re.sub(r'\(\$([A-Za-z0-9\.\-]+)\)', r' $\1 ', cleaned)
+    # Fix parenthesized cashtags: '($TICKER)' -> ' $TICKER'
+    cleaned = re.sub(r'\(\$([A-Za-z0-9\.\-]+)\)', r' $\1', cleaned)
 
     # Canonicalize BYD HK ticker to eToro's 5-digit symbol ($01211.HK) so non-existent $1211.HK never leaks
     cleaned = re.sub(r'(?<![0-9])\$1211\.HK\b', '$01211.HK', cleaned, flags=re.IGNORECASE)
@@ -1487,8 +1487,11 @@ def clean_etoro_formatting(text: str) -> str:
     # Fix sign/sentiment oxymorons (e.g. 'in flessione del +2.26%')
     cleaned = fix_sign_sentiment_oxymorons(cleaned)
 
-    # Clean multiple spaces caused by regex replacements
-    cleaned = re.sub(r' +', ' ', cleaned)
+    # Clean multiple spaces caused by regex replacements and collapse spaces before punctuation
+    cleaned = re.sub(r'[ \t]+', ' ', cleaned)
+    cleaned = re.sub(r'[ \t]+([.,:;!?])', r'\1', cleaned)
+    cleaned = re.sub(r'\([ \t]+', '(', cleaned)
+    cleaned = re.sub(r'[ \t]+\)', ')', cleaned)
     return cleaned.strip()
 
 
@@ -1873,10 +1876,15 @@ def verify_post_deterministic(
             )
 
     # 3d. Internal dividend yield mismatch (e.g. '~2.1% YIELD' in header vs '~2.4%' in body)
+    # Exclude portfolio-wide average yield lines (e.g. '~$300/year (~3.0% average yield)')
     if any(k in cleaned_text.upper() for k in ("UPCOMING DIVIDEND", "DIVIDEND CREDITED", "DIVIDENDO IN ARRIVO", "PAY DAY")):
+        stock_yield_lines = [
+            ln for ln in cleaned_text.splitlines()
+            if not re.search(r'\b(?:portfolio[- ]wide|intero\s+portafoglio|average\s+yield|yield\s+medio|media\s+\d|all[- ]portfolio|total\s+portfolio)\b', ln, flags=re.IGNORECASE)
+        ]
         yield_hits = re.findall(
             r'(?:~|yield(?:\s+of|\s+at|\s+di|\s+del|\s+dello)?\s*|rendimento(?:\s+del|\s+annuo)?\s*[:]?\s*)(\d+[.,]\d+)\s*%',
-            cleaned_text,
+            "\n".join(stock_yield_lines),
             flags=re.IGNORECASE,
         )
         y_vals = sorted({float(y.replace(",", ".")) for y in yield_hits})
@@ -2189,6 +2197,7 @@ TESTO DEL POST DA REVISIONARE:
 =========================
 REGOLE DI VERIFICA TASSATIVE:
 =========================
+0. REGOLA LINGUA TASSATIVA (CRITICAL): 'verified_text' DEVE restare ESATTAMENTE nella STESSA LINGUA del post da revisionare! Se il post è in INGLESE, ogni correzione o riscrittura dentro 'verified_text' DEVE essere in INGLESE (MAI inserire frasi in italiano in un post inglese!).
 1. VERIFICA DIVIDENDI (CRITICA): Se un asset ha 'Paga Dividendi: NO (ACCUMULAZIONE / ZERO CEDOLE DISTRIBUITE)' (come ad esempio $WDEF.L, $INDO.PA, $IB01.L, $PPFB.DE), il post NON DEVE IN ALCUN MODO attribuirgli dividendi, cedole, rendimenti da dividendo o considerarlo un asset di "income/reddito da dividendo". Se questa allucinazione è presente, DEVI CORREGGERLA spiegando che l'asset capitalizza tutti i proventi nel NAV ad accumulazione, oppure rimuovere ogni riferimento ai dividendi.
 2. VERIFICA IDENTITÀ & SETTORE: Il nome dell'azienda o dell'ETF e il settore devono corrispondere esattamente ai dati ufficiali. (Es: $WDEF.L è WisdomTree Europe Defence UCITS ETF, settore Difesa e Aerospazio europeo ad accumulazione, MAI Equity Income o 'Windows Europe'; $IQQL.DE è iShares Listed Private Equity UCITS ETF, settore Private Equity, NON MSCI World Quality).
 3. GERARCHIA INVIOLABILE DEI NUMERI: I numeri di performance indici e titoli riportati in 'GROUND TRUTH YAHOO FINANCE' sono certificati al 100%. NON sovrascriverli MAI con numeri diversi e NON inserire MAI meta-commenti come 'nelle fonti principali' o 'le fonti non confermano' dentro verified_text.
@@ -2501,6 +2510,7 @@ TESTO DA REVISIONARE:
 "{text}"
 
 REGOLE DI AUDIT:
+0. REGOLA LINGUA TASSATIVA: mantieni 'verified_text' nella STESSA LINGUA del commento originale (se è in INGLESE, restituiscilo in INGLESE, MAI tradurlo in italiano!).
 1. DIVIETO ASSOLUTO DI DCA / PAC: Rifiuta o rimuovi qualsiasi menzione di DCA, Dollar-Cost Averaging, PAC, piani di accumulo o ingressi periodici/frazionati (non facciamo mai DCA/PAC).
 2. DIVIETO ASSOLUTO DI CEDOLE SU ASSET AD ACCUMULAZIONE: Se un asset è ad accumulazione ($WDEF.L, $INDO.PA, $IB01.L, $PPFB.DE), non deve mai essere citato come fonte di dividendi o reddito.
 3. CLASSIFICAZIONE $WDEF.L: $WDEF.L è un ETF settoriale Difesa & Aerospazio europeo (industria militare/riarmo), MAI un titolo difensivo o bene rifugio. I veri cuscinetti difensivi/safe-haven sono $PPFB.DE (oro fisico) e $IB01.L (liquidità/T-Bills), oltre ai settori consumer staples/healthcare.
