@@ -54,6 +54,11 @@ def build_etoro_post_text(
             cut = 3700
         clean_text = clean_text[:cut].rstrip()
 
+    try:
+        from ai_news_generator import sanitize_etoro_cashtags
+        clean_text = sanitize_etoro_cashtags(clean_text)
+    except Exception:
+        pass
     return clean_text.strip()[:3950]
 
 

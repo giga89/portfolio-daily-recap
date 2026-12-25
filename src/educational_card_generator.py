@@ -164,7 +164,7 @@ def generate_educational_card(
     # ── Header Bar ───────────────────────────────────────────────────
     # Episode Badge
     font_badge = _get_font(15)
-    badge_text = f"EPISODIO {episode:02d} / {total_episodes:02d}"
+    badge_text = f"EPISODE {episode:02d} / {total_episodes:02d}"
     badge_bbox = draw.textbbox((0, 0), badge_text, font=font_badge)
     badge_w = badge_bbox[2] - badge_bbox[0] + 28
     badge_h = 32
@@ -173,7 +173,7 @@ def generate_educational_card(
 
     # Series Title next to badge
     font_series = _get_font(15)
-    series_text = "INVESTING MASTERY · GUIDA ALL'INVESTIMENTO STRATEGICO"
+    series_text = "INVESTING MASTERY · STRATEGIC INVESTING GUIDE"
     draw.text((60 + badge_w + 16, 45), series_text, font=font_series, fill=(145, 160, 185))
 
     # Right branding text
@@ -244,7 +244,7 @@ def generate_educational_card(
         draw.ellipse([(px + 28, py + 28), (px + 36, py + 36)], fill=dot_color)
 
         label_color = accent if is_portfolio else (220, 230, 245)
-        p_label = p.get("label", f"PUNTO CHIAVE {i+1}").upper()
+        p_label = p.get("label", f"KEY POINT {i+1}").upper()
         draw.text((px + 44, py + 23), p_label, font=font_pillar_title, fill=label_color)
 
         # Highlight Takeaway / Metric Callout (if present)
@@ -298,13 +298,13 @@ def generate_educational_card(
     font_author = _get_font(16)
     font_subauthor = _get_font(13)
     draw.text((avatar_offset, bot_y + 22), "Andrea Ravalli", font=font_author, fill=(255, 255, 255))
-    draw.text((avatar_offset, bot_y + 44), "Popular Investor su eToro", font=font_subauthor, fill=accent)
+    draw.text((avatar_offset, bot_y + 44), "Popular Investor on eToro", font=font_subauthor, fill=accent)
 
     # Cashtags Pills in the center/right
     font_tag = _get_font(14)
     tag_x = 420
     tag_y = bot_y + 24
-    draw.text((tag_x, tag_y + 5), "STRUMENTI:", font=_get_font(13), fill=(95, 110, 130))
+    draw.text((tag_x, tag_y + 5), "ASSETS:", font=_get_font(13), fill=(95, 110, 130))
     curr_tx = tag_x + 95
 
     for t in tickers[:4]:

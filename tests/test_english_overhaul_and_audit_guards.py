@@ -241,6 +241,11 @@ class TestThirtyDayAuditBugFixes(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(any("Inversione di segno" in i or "Contraddizione direzionale" in i for i in issues))
 
+    def test_build_etoro_post_text_removes_space_before_punctuation(self):
+        import etoro_sender
+        got = etoro_sender.build_etoro_post_text("Tough week for $VOW3.DE , watch $NVDA .")
+        self.assertEqual(got, "Tough week for $VOW3.DE, watch $NVDA.")
+
 
 if __name__ == "__main__":
     unittest.main()

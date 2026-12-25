@@ -934,11 +934,12 @@ def _run_post_verification(
         if not approved:
             print(f"⚠️ Post rejected by verifier: {audit.get('explanation')}")
             return False, ""
-        # Defensive safeguard: strictly re-enforce tag budget post-verification
+        # Defensive safeguard: strictly re-enforce tag budget and clean cashtag spacing post-verification
         if allowed_tickers:
             final_text = _limit_tags_in_text(final_text, allowed_tickers, max_tags, preferred_tags=preferred_tags)
         else:
             final_text = limit_cashtags(final_text, max_tags=max_tags, preferred_tags=preferred_tags)
+        final_text = sanitize_etoro_cashtags(final_text)
         return True, final_text
     except Exception as exc:
         print(f"⚠️ Post verification warning: {exc}")
@@ -3461,6 +3462,16 @@ Output ONLY the post text in English."""
                     if not approved or not verified_text:
                         print(f"⚠️ Stock focus post on {ticker} rejected by verifier ({model_name}), trying next model...")
                         continue
+                    # Guarantee the primary focus ticker cashtag is always present (within max 4 cashtags)
+                    primary_ct = primary_tags[0] if primary_tags else f"${ticker}"
+                    if primary_ct.upper() not in verified_text.upper():
+                        try:
+                            from post_verifier import limit_cashtags as _lim_sf
+                            verified_text = f"🔍 STOCK FOCUS: {company_name} {primary_ct}\n\n{verified_text}"
+                            verified_text = _lim_sf(verified_text, max_tags=4, preferred_tags=pref_focus_tags)
+                        except Exception:
+                            pass
+                    verified_text = sanitize_etoro_cashtags(verified_text)
                     return ticker, verified_text
             except Exception as exc:
                 print(f"⚠️ Stock focus model {model_name} failed: {exc}")
@@ -3767,6 +3778,18 @@ Output ONLY the post text in English."""
                     if not approved or not verified_text:
                         print(f"⚠️ Crypto recap rejected by verifier ({model_name}), trying next model...")
                         continue
+                    # Deterministically fix missing '$' on 24h volume (e.g. '197.16M' -> '$197.16M'), '-0.00%', and bare coin tickers
+                    verified_text = re.sub(r'((?:24h\s+)?Vol(?:ume)?:\s*)(\d+(?:\.\d+)?[TBM])\b', r'\1$\2', verified_text, flags=re.IGNORECASE)
+                    verified_text = re.sub(r'-0\.00%', '+0.00%', verified_text)
+                    for c_sym in list(cryptos.keys())[:4]:
+                        if f"${c_sym.upper()}" not in verified_text.upper():
+                            verified_text = re.sub(rf'(?<![A-Za-z0-9\$\.])({re.escape(c_sym)})\b', r'$\1', verified_text, count=1)
+                    try:
+                        from post_verifier import limit_cashtags as _lim_cr
+                        verified_text = _lim_cr(verified_text, max_tags=4, preferred_tags=list(cryptos.keys())[:4])
+                    except Exception:
+                        pass
+                    verified_text = sanitize_etoro_cashtags(verified_text)
                     return "Daily crypto recap", verified_text
             except Exception as exc:
                 err_str = str(exc).lower()

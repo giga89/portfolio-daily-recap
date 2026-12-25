@@ -56,7 +56,13 @@ class TestEducationalSeries(unittest.TestCase):
             content = ep.get("post_content", "")
             self.assertTrue(len(content) > 100, f"Post content too short in ep {num}")
             self.assertTrue(len(content) <= 3900, f"Post content exceeds eToro 4000 char limit in ep {num}")
-            self.assertIn("etoro.com/people/andrearavalli", content, f"Missing profile CTA in ep {num}")
+            if num <= 12:
+                self.assertIn("etoro.com/people/andrearavalli", content, f"Missing profile CTA in legacy ep {num}")
+            else:
+                self.assertNotIn("etoro.com/people/andrearavalli", content, f"Unexpected hardcoded CTA in ep {num}")
+                self.assertNotIn("👇", content, f"Unexpected comment CTA emoji in ep {num}")
+                for it_marker in ("NEL NOSTRO PORTAFOGLIO", "DOMANDA", "Scrivetelo", "Ditemelo"):
+                    self.assertNotIn(it_marker, content, f"Italian marker '{it_marker}' found in English ep {num}")
 
     def test_all_images_exist(self):
         """Verify all 20 image card assets exist on disk."""
