@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T22:26:09.803173+00:00",
+  "updated_at": "2026-12-25T10:26:15.788804+00:00",
   "tickers": {
     "IEUR": {
       "yahoo_ticker": "IEUR",
@@ -85,14 +85,14 @@
       "annual_dps": 3.54,
       "last_tranche_dps": 0.885,
       "currency": "USD",
-      "last_ex_date": "2026-10-30",
+      "last_ex_date": "2026-12-24",
       "recent_ex_dates": [
-        "2025-12-26",
         "2026-03-27",
         "2026-06-26",
-        "2026-10-30"
+        "2026-10-30",
+        "2026-12-24"
       ],
-      "confirmed_ex_date": "2026-12-24",
+      "confirmed_ex_date": null,
       "confirmed_pay_date": "2027-01-29"
     },
     "SX7PEX.DE": {
