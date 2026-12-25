@@ -181,7 +181,7 @@ def publish_episode(
     success = etoro_sender.send_etoro_post(
         text=content,
         image_path=img_path,
-        language="it"
+        language="en"
     )
 
     if success:

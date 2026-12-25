@@ -34,332 +34,243 @@ from economic_calendar import smart_truncate
 POLL_TEMPLATES = [
     {
         "id": "megatrend_h2",
-        "title": "Quale megatrend guiderà le performance nei prossimi mesi? 🚀",
+        "title": "Which megatrend leads returns over the coming quarters? 🚀",
         "options": [
-            "AI & Tech ($NVDA, $PLTR)",
-            "GLP-1 ($LLY)",
-            "Energia & Uranio ($CCJ)",
-            "Difesa Europea ($WDEF.L)"
+            "AI & Tech $NVDA, $PLTR",
+            "GLP-1 $LLY",
+            "Nuclear & Uranium",
+            "EU Defense $WDEF.L"
         ],
-        "tickers": [
-            "NVDA",
-            "PLTR",
-            "LLY",
-            "CCJ",
-            "WDEF.L"
-        ],
-        "message": "🗳️ SONDAGGIO COMMUNITY: I GRANDI MEGATREND GLOBALI\n\nNel nostro portafoglio bilanciamo la crescita secolare dell'infrastruttura AI su $NVDA e $PLTR con pilastri strategici ad alta visibilità: terapie GLP-1 di nuova generazione con $LLY, riattivazione nucleare per data center con $CCJ e riarmo NATO europeo tramite $WDEF.L.\n\nSecondo voi, quale tra questi 4 megatrend offrirà il miglior profilo rischio/rendimento nei prossimi trimestri?\n\nVotate l'opzione e lasciate un commento con la vostra analisi! 👇"
+        "tickers": ["NVDA", "PLTR", "LLY", "WDEF.L"],
+        "message": "🗳️ PORTFOLIO MEGATRENDS\n\nOur book balances AI infrastructure $NVDA, $PLTR with GLP-1 leaders $LLY and European defense $WDEF.L.\n\nWhich theme carries the best risk/reward over the next few quarters?"
     },
     {
         "id": "ai_valuation_debate",
-        "title": "Come valutate l'attuale fase dell'Intelligenza Artificiale? 🤖",
+        "title": "Where are we in the AI cycle right now? 🤖",
         "options": [
-            "Primi stadi: forte upside",
-            "Fase matura: solo i leader",
-            "Valutazioni troppo tirate",
-            "Preferisco ETF tematici"
+            "Early innings",
+            "Mature — leaders only",
+            "Valuations stretched",
+            "Prefer broad ETFs"
         ],
-        "tickers": [
-            "PLTR",
-            "NVDA",
-            "TSM",
-            "MSFT",
-            "GOOG"
-        ],
-        "message": "🗳️ SONDAGGIO COMMUNITY: IL FUTURO DELL'ECOSISTEMA AI & SOFTWARE\n\nTra l'adozione enterprise e sovrana di AIP su $PLTR, la transizione dalle architetture Blackwell alla nuova piattaforma Vera Rubin di $NVDA e gli investimenti infrastrutturali degli hyperscaler cloud come $MSFT e $GOOG, l'AI agente continua a ridefinire la produttività globale.\n\nCome vi state posizionando sui titoli leader del settore tech?\n\nDite la vostra nel sondaggio con 1 tap! 👇"
+        "tickers": ["PLTR", "NVDA", "TSM", "MSFT"],
+        "message": "🗳️ AI ECOSYSTEM & SOFTWARE\n\nBetween enterprise AIP adoption at $PLTR, $NVDA hardware transitions, $TSM foundry capacity, and cloud capex at $MSFT, AI remains the market's central debate.\n\nHow are you positioning across the leaders?"
     },
     {
         "id": "risk_management_choice",
-        "title": "Qual è la vostra priorità principale di asset allocation? ⚖️",
+        "title": "What is your top asset-allocation priority right now? ⚖️",
         "options": [
-            "Massima crescita (High Beta)",
-            "Crescita bilanciata (Core)",
-            "Dividendi & Flussi di cassa",
-            "Beni rifugio e liquidità"
+            "Max growth (high beta)",
+            "Balanced core growth",
+            "Dividends & cash flow",
+            "Safe havens & cash"
         ],
-        "tickers": [
-            "PLTR",
-            "LLY",
-            "SX7PEX.DE",
-            "PPFB.DE"
-        ],
-        "message": "🗳️ SONDAGGIO: GESTIONE DEL RISCHIO E ASSET ALLOCATION\n\nLa nostra strategia mantiene un Risk Score controllato su eToro con zero leva finanziaria e una solida performance composta dal 2020, bilanciando leader growth come $PLTR e $LLY con flussi di cassa su $SX7PEX.DE e oro fisico $PPFB.DE.\n\nQual è il vostro approccio attuale al rapporto rischio/rendimento sui mercati?\n\nVotate qui sotto per confrontarvi con la community! 👇"
+        "tickers": ["PLTR", "LLY", "SX7PEX.DE", "PPFB.DE"],
+        "message": "🗳️ RISK & ALLOCATION\n\nWith zero leverage and a controlled Risk Score, the portfolio pairs growth $PLTR, $LLY with income $SX7PEX.DE and gold $PPFB.DE.\n\nWhat matters most in your allocation right now?"
     },
     {
         "id": "pltr_conviction",
-        "title": "Palantir $PLTR: Quale scenario vi aspettate a medio termine? 🛡️",
+        "title": "Palantir $PLTR: base case over the medium term? 🛡️",
         "options": [
-            "Nuovi massimi grazie ad AIP",
-            "Crescita solida e costante",
-            "Correzione tecnica salutare",
-            "Preferisco altri titoli tech"
+            "New highs on AIP",
+            "Steady compounding",
+            "Healthy pullback",
+            "Prefer other tech"
         ],
-        "tickers": [
-            "PLTR",
-            "NVDA"
-        ],
-        "message": "🗳️ SONDAGGIO DEL GIORNO: FOCUS SU PALANTIR $PLTR\n\nPalantir $PLTR si conferma uno dei pilastri a più alta convinzione del nostro portafoglio, spinto dall'accelerazione del segmento US Commercial tramite AIP, dai contratti di difesa per l'AI sovrana e dalla partnership strategica con $NVDA.\n\nQual è la vostra visione sul titolo nei prossimi mesi?\n\nVotate e commentate con il vostro target! 👇"
+        "tickers": ["PLTR", "NVDA"],
+        "message": "🗳️ SPOTLIGHT: PALANTIR $PLTR\n\n$PLTR stays a core conviction holding driven by US commercial AIP growth, sovereign defense demand, and AI partnerships including $NVDA.\n\nWhich scenario plays out next?"
     },
     {
         "id": "gold_safe_haven",
-        "title": "Scudo difensivo: Oro $PPFB.DE, Treasury $IB01.L o azionario? 🥇",
+        "title": "Defensive sleeve: Gold $PPFB.DE, T-Bills $IB01.L, or equities? 🥇",
         "options": [
-            "Oro fisico $PPFB.DE",
-            "Treasury $IB01.L",
-            "Azioni difensive $LLY",
-            "Solo liquidità"
+            "Physical gold $PPFB.DE",
+            "Short T-Bills $IB01.L",
+            "Defensive stocks $LLY",
+            "Pure cash"
         ],
-        "tickers": [
-            "PPFB.DE",
-            "IB01.L",
-            "LLY"
-        ],
-        "message": "🗳️ SFIDA DIFENSIVA: DOVE METTERE LO SCUDO DEL PORTAFOGLIO?\n\nQuando sale la volatilità, meglio la copertura fisica dell'oro $PPFB.DE, il rendimento dei Treasury USA 0-1 anno $IB01.L o la qualità difensiva di $LLY?\n\nVoi dove parcheggiate la quota prudenziale: oro, bond brevi o liquidità?\n\nVotate con 1 tap e dite il peso ideale nei commenti! 👇"
+        "tickers": ["PPFB.DE", "IB01.L", "LLY"],
+        "message": "🗳️ DEFENSIVE SLEEVE\n\nWhen volatility rises, do you anchor with physical gold $PPFB.DE, 0-1yr U.S. Treasuries $IB01.L, or defensive quality $LLY?"
     },
     {
         "id": "glp1_pharma_battle",
-        "title": "Rivoluzione GLP-1 / Obesità: Chi dominerà il mercato pharma? 💊",
+        "title": "GLP-1 & obesity: who leads long term? 💊",
         "options": [
-            "Eli Lilly ($LLY) leader",
-            "Novo Nordisk",
-            "Duopolio paritario a lungo",
-            "Nuovi competitor emergenti"
+            "Eli Lilly $LLY leads",
+            "Novo Nordisk rebounds",
+            "Balanced duopoly",
+            "New entrants disrupt"
         ],
-        "tickers": [
-            "LLY",
-            "ABBV"
-        ],
-        "message": "🗳️ SONDAGGIO HEALTHCARE: IL BOOM DEI TRATTAMENTI GLP-1\n\nOltre al successo globale di Mounjaro/Zepbound per $LLY e Ozempic/Wegovy per Novo Nordisk, la sfida si gioca ora sulle pillole orali come Orforglipron di $LLY e sulle combinazioni di nuova generazione come CagriSema (>25% di riduzione peso in Fase 3).\n\nChi manterrà la leadership e i margini più elevati nel lungo periodo?\n\nVotate qui sotto! 👇"
+        "tickers": ["LLY", "ABBV"],
+        "message": "🗳️ HEALTHCARE & GLP-1\n\nBeyond injectable leaders, the race is moving toward oral candidates and next-gen combinations, alongside diversified pharma cash flow like $ABBV.\n\nWho keeps the strongest margins long term?"
     },
     {
         "id": "nuclear_energy_ai",
-        "title": "Nucleare & Uranio $CCJ: Saranno essenziali per i Data Center AI? ⚡",
+        "title": "Nuclear & uranium $CCJ: essential for AI data centers? ⚡",
         "options": [
-            "Sì, energia pulita 24/7",
-            "Sì, ma orizzonte lungo",
-            "Meglio solare ed eolico",
-            "Gas e combustibili ponte"
+            "Yes, 24/7 clean baseload",
+            "Yes, but long horizon",
+            "Solar & wind win",
+            "Natural gas bridges"
         ],
-        "tickers": [
-            "CCJ",
-            "TRIG.L",
-            "ENEL.MI"
-        ],
-        "message": "🗳️ SONDAGGIO ENERGIA: IL RINASCIMENTO NUCLEARE $CCJ\n\nL'esplosione dei consumi elettrici dei cluster AI sta spingendo gli hyperscaler tech a siglare contratti PPA nucleari 24/7 a zero emissioni e riattivare reattori. Con Cameco $CCJ siamo esposti alle principali miniere occidentali di uranio e al 49% di Westinghouse.\n\nCredete che il nucleare sarà il vincitore energetico del decennio?\n\nDite la vostra! 👇"
+        "tickers": ["CCJ", "TRIG.L", "ENEL.MI"],
+        "message": "🗳️ POWERING AI DATA CENTERS\n\nRising data-center power demand is reviving 24/7 nuclear contracts alongside renewables $TRIG.L, $ENEL.MI. $CCJ anchors our exposure to Western uranium and Westinghouse.\n\nWill nuclear be this decade's power winner?"
     },
     {
         "id": "semiconductor_foundry_moat",
-        "title": "Semiconduttori: Quale azienda possiede il Moat più solido? 🏭",
+        "title": "Semiconductors: widest long-term moat? 🏭",
         "options": [
-            "TSMC ($TSM - Fonderia)",
-            "NVIDIA ($NVDA - CUDA Moat)",
-            "Broadcom ($AVGO - ASIC AI)",
-            "Marvell ($MRVL - Rete AI)"
+            "TSMC ($TSM foundry)",
+            "NVIDIA ($NVDA CUDA)",
+            "Broadcom ($AVGO ASICs)",
+            "Marvell ($MRVL optics)"
         ],
-        "tickers": [
-            "TSM",
-            "NVDA",
-            "AVGO",
-            "MRVL"
-        ],
-        "message": "🗳️ SONDAGGIO CHIP: DOVE RISIEDE IL VERO VANTAGGIO COMPETITIVO?\n\nDai nodi a 2nm/3nm e packaging avanzato CoWoS di $TSM all'ecosistema CUDA e Vera Rubin di $NVDA, fino agli acceleratori XPU custom di $AVGO e alle interconnessioni ottiche di $MRVL, i semiconduttori sono le fondamenta dell'economia AI.\n\nTra questi giganti nel nostro portafoglio, chi ha il fossato competitivo più inespugnabile?\n\nVotate e motivate nei commenti! 👇"
+        "tickers": ["TSM", "NVDA", "AVGO", "MRVL"],
+        "message": "🗳️ SEMICONDUCTOR MOATS\n\nFrom leading-edge nodes at $TSM and $NVDA's software stack to custom silicon at $AVGO and optical networking at $MRVL.\n\nWhich link in the chain has the widest moat?"
     },
     {
         "id": "defense_europe_rearmament",
-        "title": "Difesa Europea $WDEF.L: Cosa aspettarsi dalla spesa militare NATO? 🛡️",
+        "title": "EU Defense $WDEF.L: structural trend or priced in? 🛡️",
         "options": [
-            "Crescita secolare NATO",
-            "Valutazioni già tirate",
-            "Rischio freno politico",
-            "Preferisco difesa USA"
+            "Multi-year NATO growth",
+            "Valuations stretched",
+            "Political risk ahead",
+            "Prefer US defense"
         ],
-        "tickers": [
-            "WDEF.L",
-            "PLTR"
-        ],
-        "message": "🗳️ SONDAGGIO SETTORE DIFESA: LA RI-MILITARIZZAZIONE EUROPEA $WDEF.L\n\nCon la soglia NATO del 2% del PIL ormai superata verso i nuovi target del 3%-3,5%+ e i programmi UE di approvvigionamento domestico, l'ETF WisdomTree Europe Defence $WDEF.L e i sistemi AI di $PLTR beneficiano di portafogli ordini pluriennali record.\n\nIl settore Difesa resterà un driver strutturale nei prossimi anni?\n\nEsprimete il vostro voto! 👇"
+        "tickers": ["WDEF.L", "PLTR"],
+        "message": "🗳️ EUROPEAN DEFENSE $WDEF.L\n\nHigher NATO spending targets and domestic EU procurement support multi-year order backlogs across $WDEF.L and defense AI names like $PLTR.\n\nDoes defense remain a structural driver?"
     },
     {
         "id": "dividends_cash_yield",
-        "title": "Titoli da dividendo: Quale settore offre il flusso più solido? 💰",
+        "title": "Dividend income: most reliable sector? 💰",
         "options": [
-            "Banche UE ($SX7PEX.DE)",
-            "Energy & Utility ($ENI.MI)",
-            "Pharma Aristocrat ($ABBV)",
-            "Infrastrutture ($TRIG.L)"
+            "EU banks $SX7PEX.DE",
+            "Energy & utility $ENI.MI",
+            "Pharma $ABBV",
+            "Renewables $TRIG.L"
         ],
-        "tickers": [
-            "SX7PEX.DE",
-            "ENI.MI",
-            "ENEL.MI",
-            "ABBV",
-            "TRIG.L"
-        ],
-        "message": "🗳️ SONDAGGIO CASH FLOW: GENERAZIONE DI RENDITA PASSIVA\n\nIl nostro portafoglio bilancia posizioni growth con asset a dividendo sostenibile (~3-4% yield medio sul comparto income tra $SX7PEX.DE, $ENI.MI, $ENEL.MI, $ABBV e $TRIG.L) per finanziare costantemente nuova liquidità.\n\nQuale comparto ritenete più affidabile per la generazione di flussi di cassa?\n\nVotate con 1 tap! 👇"
+        "tickers": ["SX7PEX.DE", "ENI.MI", "ABBV", "TRIG.L"],
+        "message": "🗳️ INCOME & CASH FLOW\n\nThe portfolio blends growth with steady dividend payers across $SX7PEX.DE, $ENI.MI, $ABBV, and $TRIG.L.\n\nWhich sector looks most durable for cash generation?"
     },
     {
         "id": "emerging_markets_opportunity",
-        "title": "Mercati Emergenti: Dove vedete la maggiore opportunità? 🌏",
+        "title": "Emerging markets: where is the best asymmetry? 🌏",
         "options": [
-            "Finanza Cina ($2318.HK)",
-            "Cina & EV ($01211.HK)",
-            "Vietnam & Frontiera ($VOF.L)",
-            "Indonesia ETF ($INDO.PA)"
+            "China finance $2318.HK",
+            "China EVs $01211.HK",
+            "Vietnam $VOF.L",
+            "Indonesia $INDO.PA"
         ],
-        "tickers": [
-            "2318.HK",
-            "01211.HK",
-            "VOF.L",
-            "INDO.PA"
-        ],
-        "message": "🗳️ SONDAGGIO MERCATI EMERGENTI: CRESCITA E DEMOGRAFIA\n\nDalla leadership fintech e assicurativa di Ping An $2318.HK e il dominio EV di BYD $01211.HK, fino al boom manifatturiero del Vietnam $VOF.L e alle materie prime critiche dell'Indonesia $INDO.PA, cerchiamo alpha selettivo globale.\n\nQuale area emergente offre il miglior potenziale?\n\nVotate e commentate la vostra scelta! 👇"
+        "tickers": ["2318.HK", "01211.HK", "VOF.L", "INDO.PA"],
+        "message": "🗳️ EMERGING MARKETS\n\nSelective global exposure spanning $2318.HK, $01211.HK, frontier manufacturing in $VOF.L, and resources via $INDO.PA.\n\nWhich region offers the best upside?"
     },
     {
         "id": "luxury_vs_defensive_consumer",
-        "title": "Consumi & Resilienza: Quale pilastro difensivo preferite? 🛒",
+        "title": "Defensive anchor for the next 3-5 years? 🛒",
         "options": [
-            "Retail difensivo ($WMT)",
-            "Beni di consumo ($ULVR.L)",
-            "Auto globale ($VOW3.DE)",
-            "Pharma difensivo ($LLY)"
+            "Staples retail $WMT",
+            "Consumer $ULVR.L",
+            "Autos $VOW3.DE",
+            "Pharma $LLY"
         ],
-        "tickers": [
-            "WMT",
-            "ULVR.L",
-            "VOW3.DE",
-            "LLY"
-        ],
-        "message": "🗳️ SONDAGGIO CONSUMI & DIFENSIVI: PRICING POWER E RESILIENZA\n\nNelle diverse fasi del ciclo economico, la resilienza dei consumi e della salute rappresenta una solida ancora: la scala omnicanale globale di $WMT, i marchi di beni di largo consumo usati quotidianamente da miliardi di persone come $ULVR.L o la leadership farmaceutica con pricing power inattaccabile come $LLY.\n\nSu quale pilastro puntereste con un orizzonte di 3-5 anni?\n\nDite la vostra nel sondaggio! 👇"
+        "tickers": ["WMT", "ULVR.L", "VOW3.DE", "LLY"],
+        "message": "🗳️ DEFENSIVE PRICING POWER\n\nBalancing macro cycles with everyday demand across $WMT, $ULVR.L, $VOW3.DE, and healthcare leadership in $LLY.\n\nWhich anchor fits a 3-5 year horizon best?"
     },
     {
         "id": "electrification_grid_supercycle",
-        "title": "Elettrificazione globale: Quale segmento sarà più redditizio? 🔌",
+        "title": "Grid electrification: best value chain pick? 🔌",
         "options": [
-            "Cavi & Reti ($PRY.MI)",
-            "Rame & Metalli ($GLEN.L)",
-            "Reti Elettriche ($ENEL.MI)",
-            "Intera filiera elettrica"
+            "Cables & grids $PRY.MI",
+            "Copper & metals $GLEN.L",
+            "Utilities $ENEL.MI",
+            "Whole value chain"
         ],
-        "tickers": [
-            "PRY.MI",
-            "GLEN.L",
-            "ENEL.MI"
-        ],
-        "message": "🗳️ SONDAGGIO INFRASTRUTTURE: IL SUPERCICLO DELL'ELETTRIFICAZIONE\n\nL'ammodernamento delle reti elettriche per data center AI e rinnovabili guida una domanda storica per i cavi ad alta tensione e in fibra ottica di Prysmian $PRY.MI (rafforzata in Nord America con Encore Wire e Channell), il rame di Glencore $GLEN.L e le smart grid di $ENEL.MI.\n\nQuale comparto premierà di più?\n\nVotate qui sotto! 👇"
+        "tickers": ["PRY.MI", "GLEN.L", "ENEL.MI"],
+        "message": "🗳️ ELECTRIFICATION SUPERCYCLE\n\nGrid upgrades for data centers and renewables fuel demand across $PRY.MI cables, $GLEN.L copper, and $ENEL.MI smart grids.\n\nWhere do you see the best risk/reward?"
     },
     {
         "id": "big_tech_cloud_battle",
-        "title": "Hyperscale Cloud & AI: Chi vincerà la sfida enterprise? ☁️",
+        "title": "Hyperscale cloud & AI: enterprise winner? ☁️",
         "options": [
-            "Microsoft Azure ($MSFT)",
-            "Amazon AWS ($AMZN)",
-            "Google Cloud ($GOOG)",
-            "Crescita condivisa per tutti"
+            "Microsoft Azure $MSFT",
+            "Amazon AWS $AMZN",
+            "Google Cloud $GOOG",
+            "Rising tide for all"
         ],
-        "tickers": [
-            "MSFT",
-            "AMZN",
-            "GOOG"
-        ],
-        "message": "🗳️ SONDAGGIO BIG TECH: LA BATTAGLIA DELL'INFRASTRUTTURA CLOUD\n\nI tre giganti del Cloud $MSFT, $AMZN e $GOOG stanno investendo centinaia di miliardi in cluster AI, chip proprietari (Maia, Trainium, TPU) e agenti AI aziendali per monetizzare il backlog miliardario dei clienti enterprise.\n\nQuale piattaforma conquisterà la quota maggiore di budget IT nei prossimi anni?\n\nVotate e lasciate la vostra previsione! 👇"
+        "tickers": ["MSFT", "AMZN", "GOOG"],
+        "message": "🗳️ HYPERSCALE CLOUD\n\n$MSFT, $AMZN, and $GOOG are pouring billions into custom silicon and enterprise AI infrastructure.\n\nWhich platform captures the largest share of IT budgets?"
     },
     {
         "id": "ev_revolution_byd",
-        "title": "Auto Elettriche e Mobilità: BYD $01211.HK guiderà il mercato globale? 🔋",
+        "title": "EVs & mobility: will BYD $01211.HK lead globally? 🔋",
         "options": [
-            "Sì, integrazione verticale",
-            "Sì, anche con fabbriche UE",
-            "I brand storici recuperano",
-            "Crescita EV più selettiva"
+            "Yes, vertical integration",
+            "Yes, via EU factories",
+            "Legacy brands catch up",
+            "Slower EV adoption"
         ],
-        "tickers": [
-            "01211.HK",
-            "VOW3.DE"
-        ],
-        "message": "🗳️ SONDAGGIO MOBILITÀ: LA SCALA INDUSTRIALE DI BYD $01211.HK\n\nGrazie a batterie Blade, ibridi plug-in DM-i di quinta generazione e nuovi stabilimenti produttivi in Europa (Ungheria) per superare le barriere doganali UE, BYD $01211.HK continua a guadagnare quote di mercato globali sfidando i gruppi storici come $VOW3.DE.\n\nQual è la vostra visione sul futuro del settore auto?\n\nVotate il sondaggio! 👇"
+        "tickers": ["01211.HK", "VOW3.DE"],
+        "message": "🗳️ GLOBAL EV RACE\n\nBlade batteries, plug-in hybrids, and European plants position $01211.HK against incumbents like $VOW3.DE.\n\nHow do you see global auto market share evolving?"
     },
     {
         "id": "alternative_assets_frontier",
-        "title": "Asset Alternativi: Quale asset class per diversificare? 🏛️",
+        "title": "Diversifiers outside traditional equities? 🏛️",
         "options": [
-            "Private Equity ($IQQL.DE)",
-            "Difesa Europea ($WDEF.L)",
-            "Mercati frontiera ($VOF.L)",
-            "Oro fisico ($PPFB.DE)"
+            "Private Equity $IQQL.DE",
+            "EU Defense $WDEF.L",
+            "Frontier $VOF.L",
+            "Physical gold $PPFB.DE"
         ],
-        "tickers": [
-            "IQQL.DE",
-            "WDEF.L",
-            "VOF.L",
-            "PPFB.DE"
-        ],
-        "message": "🗳️ SONDAGGIO ASSET ALTERNATIVI: DIVERSIFICAZIONE FUORI DAI LISTINI TRADIZIONALI\n\nDai colossi globali del private equity e private credit via $IQQL.DE al riarmo strategico europeo $WDEF.L, fino ai mercati di frontiera $VOF.L e all'oro fisico $PPFB.DE, ricerchiamo fonti di rendimento decorrelate.\n\nQuale classe di asset alternativi ritenete più interessante per diversificare?\n\nEsprimete la vostra preferenza! 👇"
+        "tickers": ["IQQL.DE", "WDEF.L", "VOF.L", "PPFB.DE"],
+        "message": "🗳️ UNCORRELATED DIVERSIFIERS\n\nLooking beyond large-cap indices via listed private equity $IQQL.DE, EU defense $WDEF.L, frontier markets $VOF.L, and gold $PPFB.DE.\n\nWhich diversifier stands out most?"
     },
     {
         "id": "european_banking_profitability",
-        "title": "Banche Europee $SX7PEX.DE: Extra-rendimenti e buyback sostenibili? 🏛️",
+        "title": "European banks $SX7PEX.DE: buybacks sustainable? 🏛️",
         "options": [
-            "Sì, dividendi record",
-            "Sì, con crescita moderata",
-            "Rischio margini in calo",
-            "Preferisco altri settori UE"
+            "Yes, strong payouts",
+            "Yes, modest growth",
+            "Margin squeeze risk",
+            "Prefer other EU sectors"
         ],
-        "tickers": [
-            "SX7PEX.DE",
-            "2318.HK"
-        ],
-        "message": "🗳️ SONDAGGIO BANCHE EUROPEE: REDDITIVITÀ E REMUNERAZIONE DEGLI AZIONISTI\n\nCon tassi BCE normalizzati in territorio positivo, solidi coefficienti patrimoniali CET1 e piani miliardari di dividendi e buyback, il settore bancario europeo $SX7PEX.DE mantiene multipli ancora contenuti.\n\nQual è la vostra aspettativa sul comparto bancario per i prossimi mesi?\n\nVotate qui sotto! 👇"
+        "tickers": ["SX7PEX.DE", "2318.HK"],
+        "message": "🗳️ EUROPEAN BANKS $SX7PEX.DE\n\nStrong CET1 ratios, dividends, and buybacks continue to support $SX7PEX.DE at modest multiples, alongside Asian financials like $2318.HK.\n\nWhat is your outlook for bank profitability?"
     },
     {
         "id": "healthcare_biopharma_defensive",
-        "title": "Sanità & Diagnostica: Quale comparto offre la massima solidità? 🏥",
+        "title": "Healthcare sleeve: strongest fundamental anchor? 🏥",
         "options": [
-            "Diagnostica ($ABT.US)",
-            "Oncologia & Bio ($ABBV)",
-            "Assicurazioni ($HUM)",
-            "GLP-1 & Diabete ($LLY)"
+            "Diagnostics $ABT.US",
+            "Immunology $ABBV",
+            "Managed care $HUM",
+            "GLP-1 $LLY"
         ],
-        "tickers": [
-            "ABT.US",
-            "ABBV",
-            "AZN.L",
-            "HUM",
-            "LLY"
-        ],
-        "message": "🗳️ SONDAGGIO HEALTHCARE: DOMANDA ANELASTICA E INNOVAZIONE\n\nLa sanità offre una protezione unica grazie ai trend demografici globali, unita a forti catalizzatori nel monitoraggio glicemico continuo Libre di $ABT.US, nei blockbuster immunologici post-Humira (Skyrizi e Rinvoq di $ABBV) e nell'oncologia di $AZN.L.\n\nQuale area sanitaria preferite avere in portafoglio?\n\nDite la vostra nel sondaggio! 👇"
+        "tickers": ["ABT.US", "ABBV", "HUM", "LLY"],
+        "message": "🗳️ HEALTHCARE ANCHORS\n\nStructural demographics back devices $ABT.US, post-Humira immunology $ABBV, managed care $HUM, and GLP-1 innovation $LLY.\n\nWhich healthcare sub-sector wins long term?"
     },
     {
         "id": "copytrading_portfolio_secrets",
-        "title": "Investimenti a lungo termine: Qual è il fattore più determinante? 🏆",
+        "title": "Long-term investing: what matters most? 🏆",
         "options": [
-            "Zero leva & Risk Score basso",
-            "Diversificazione globale",
-            "Pazienza e Buy & Hold",
-            "Reinvestimento dividendi"
+            "Zero leverage & low risk",
+            "Global diversification",
+            "Patience / buy & hold",
+            "Dividend reinvestment"
         ],
-        "tickers": [
-            "PLTR",
-            "NVDA",
-            "PPFB.DE",
-            "SX7PEX.DE"
-        ],
-        "message": "🗳️ SONDAGGIO STRATEGIA: I PILASTRI DEL LUNGO PERIODO\n\nGenerare rendimento composto costante riducendo i drawdown richiede metodo: niente leva finanziaria, Risk Score contenuto e diversificazione tra leader AI come $PLTR e $NVDA, flussi di cassa su $SX7PEX.DE e Oro fisico $PPFB.DE.\n\nSecondo la vostra esperienza, qual è l'elemento più cruciale per investire con successo?\n\nVotate e raccontateci il vostro approccio! 👇"
+        "tickers": ["PLTR", "NVDA", "PPFB.DE", "SX7PEX.DE"],
+        "message": "🗳️ LONG-TERM PILLARS\n\nCompounding smoothly requires zero leverage, controlled drawdowns, and balance across growth $PLTR, $NVDA, income $SX7PEX.DE, and gold $PPFB.DE.\n\nWhich discipline drives the biggest edge?"
     },
     {
         "id": "fintech_digital_assets_future",
-        "title": "Fintech & Pagamenti: Come evolverà il trasferimento di valore? 💳",
+        "title": "Fintech & rails: biggest winner in 5 years? 💳",
         "options": [
-            "Social Investing ($ETOR)",
-            "Stablecoin & Rails ($TRX)",
-            "Banche Europee ($SX7PEX.DE)",
-            "Banche e circuiti legacy"
+            "Social investing $ETOR",
+            "Stablecoin rails $TRX",
+            "EU banks $SX7PEX.DE",
+            "Legacy payment rails"
         ],
-        "tickers": [
-            "ETOR",
-            "TRX",
-            "SX7PEX.DE"
-        ],
-        "message": "🗳️ SONDAGGIO FINTECH: IL FUTURO DEI SERVIZI FINANZIARI\n\nDall'espansione globale del social investing con $ETOR (quotata al Nasdaq) al dominio di TRON $TRX nei regolamenti globali in stablecoin USDT, fino alla trasformazione digitale dei grandi istituti bancari con $SX7PEX.DE, la finanza digitale scala rapidamente.\n\nQuale piattaforma sarà più rilevante nel prossimo quinquennio?\n\nVotate e confrontatevi con noi! 👇"
+        "tickers": ["ETOR", "TRX", "SX7PEX.DE"],
+        "message": "🗳️ FINTECH & PAYMENT RAILS\n\nBetween social investing $ETOR, stablecoin settlement $TRX, and digital EU banks $SX7PEX.DE.\n\nWhich model gains the most relevance over the next 5 years?"
     }
 ]
 
@@ -390,26 +301,24 @@ def generate_monday_macro_poll() -> Dict[str, Any]:
         return economic_calendar.get_weekly_macro_poll()
     except Exception as e:
         print(f"⚠️ Failed to load economic_calendar module: {e}")
-        # Curated fallback
+        # Curated English fallback (zero CTA, max 4 cashtags)
         return {
-            "title": "Macro della settimana: quale catalizzatore guiderà i mercati? 🗓️",
+            "title": "Macro week ahead: which catalyst moves markets most? 🗓️",
             "options": [
-                "Inflazione USA (CPI/PPI)",
-                "Decisione Tassi BCE/Fed",
-                "Dati Occupazione USA",
-                "Altro (nei commenti)",
+                "US Inflation (CPI/PPI)",
+                "Fed / ECB Rate Calls",
+                "US Jobs / NFP",
+                "Other",
             ],
             "tickers": ["SPX500", "NSDQ100", "EURUSD"],
             "message": (
-                "🗓️ CALENDARIO MACRO DELLA SETTIMANA\n\n"
-                "I market mover più attesi da monitorare sui mercati:\n"
-                "▪️ Lunedì: Apertura mercati e posizionamento flussi azionari\n"
-                "▪️ Martedì: Dati bilancia commerciale e aste governative\n"
-                "▪️ Mercoledì: Scorte energetiche e discorsi banchieri centrali\n"
-                "▪️ Giovedì: Decisioni tassi d'interesse & PPI prezzi produzione\n"
-                "▪️ Venerdì: Inflazione (CPI) & report occupazione USA\n\n"
-                "Quale tra questi catalizzatori peserà di più sui mercati?\n"
-                "Votate con 1 tap nel sondaggio e dite la vostra nei commenti! 👇"
+                "🗓️ WEEKLY MACRO CALENDAR\n\n"
+                "Key market movers to watch:\n"
+                "▪️ Monday: Positioning & equity flows\n"
+                "▪️ Tuesday: Trade data & bond auctions\n"
+                "▪️ Wednesday: Energy inventories & central bank speakers\n"
+                "▪️ Thursday: Rate decisions & PPI\n"
+                "▪️ Friday: Inflation (CPI) & US labor data"
             ),
         }
 
@@ -488,30 +397,28 @@ def generate_friday_performers_poll() -> Dict[str, Any]:
     opt1 = f"${top1[0]} (+{top1[2]:.1f}%)" if top1[2] >= 0 else f"${top1[0]} ({top1[2]:.1f}%)"
     opt2 = f"${top2[0]} (+{top2[2]:.1f}%)" if top2[2] >= 0 else f"${top2[0]} ({top2[2]:.1f}%)"
     opt3 = f"${top3[0]} (+{top3[2]:.1f}%)" if top3[2] >= 0 else f"${top3[0]} ({top3[2]:.1f}%)"
-    opt4 = "Nessuno / Altro"
+    opt4 = "None / Other"
 
     options = [opt1[:28].strip(), opt2[:28].strip(), opt3[:28].strip(), opt4]
 
     iso_week = datetime.now(timezone.utc).isocalendar()[1]
     title_variants = [
-        f"${top1[0]} {top1[2]:+.1f}% in 5 giorni: chi continua a correre? 🔥",
-        "Sfida della settimana: su quale dei Top 3 restereste dentro? 🚀",
-        f"Rally settimanale: ${top1[0]}, ${top2[0]} o ${top3[0]}? 📊",
-        "Top 3 della settimana: continuazione o prese di beneficio? ⚖️",
+        f"${top1[0]} {top1[2]:+.1f}% in 5 days: keeps running? 🔥",
+        "Weekly leaders: which Top 3 holding runs further? 🚀",
+        f"Weekly rally: ${top1[0]}, ${top2[0]} or ${top3[0]}? 📊",
+        "Top 3 this week: continuation or profit-taking? ⚖️",
     ]
     title = _unwrap_cashtag_parens(title_variants[iso_week % len(title_variants)])[:200]
 
     message = (
-        "🗳️ SFIDA SETTIMANALE: TOP 3 DEL PORTAFOGLIO 🚀\n\n"
-        "Si chiude la settimana su $SPX500 e $NSDQ100. Le 3 migliori performance degli ultimi 5 giorni in portafoglio:\n"
+        "🗳️ WEEKLY TOP 3 PERFORMERS 🚀\n\n"
+        "Top 3 portfolio moves over the last 5 sessions alongside $SPX500:\n"
         f"🥇 ${top1[0]} {top1[1]}: {top1[2]:+.1f}%\n"
         f"🥈 ${top2[0]} {top2[1]}: {top2[2]:+.1f}%\n"
-        f"🥉 ${top3[0]} {top3[1]}: {top3[2]:+.1f}%\n\n"
-        "Quale di questi continua a correre settimana prossima — e su quale invece prendereste profitto?\n\n"
-        "Votate con 1 tap e scrivete la vostra nei commenti! 👇"
+        f"🥉 ${top3[0]} {top3[1]}: {top3[2]:+.1f}%"
     )
 
-    tickers = [top1[0], top2[0], top3[0], "SPX500", "NSDQ100"]
+    tickers = [top1[0], top2[0], top3[0], "SPX500"]
 
     return {
         "title": title,
@@ -595,15 +502,19 @@ def publish_etoro_poll(
     ]
     all_tickers = list(dict.fromkeys([t.rstrip(".-") for t in tickers] + found_tickers))  # preserve order & deduplicate
 
-    market_ids = etoro_client.get_market_ids_for_tickers(all_tickers)
-
-    # Format prominent cashtags footer (NO HASHTAGS)
-    cashtags_str = " ".join([f"${t.replace('$', '')}" for t in all_tickers[:8]])
+    # Strictly cap footer cashtags to 4 unique tickers (NO HASHTAGS, NO orphaned >4 tags)
+    market_ids = etoro_client.get_market_ids_for_tickers(all_tickers[:4])
+    cashtags_str = " ".join([f"${t.replace('$', '')}" for t in all_tickers[:4]])
     footer_parts = []
     if cashtags_str:
         footer_parts.append(f"📌 {cashtags_str}")
-    footer_parts.append("👤 Segui il mio portafoglio: https://www.etoro.com/people/andrearavalli")
-    tag_footer = "\n\n" + "\n\n".join(footer_parts)
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="community_poll", session_name="Community Poll", dry_run=dry_run):
+            footer_parts.append("👤 Follow my portfolio: https://www.etoro.com/people/andrearavalli")
+    except Exception:
+        pass
+    tag_footer = ("\n\n" + "\n\n".join(footer_parts)) if footer_parts else ""
 
     full_message = message.strip()
     if "andrearavalli" not in full_message.lower():
@@ -645,7 +556,8 @@ def publish_etoro_poll(
             "dry_run": True,
             "title": title,
             "options": options,
-            "tickers": all_tickers,
+            "message": full_message,
+            "tickers": all_tickers[:4],
             "market_ids": market_ids,
         }
 
@@ -658,7 +570,7 @@ def publish_etoro_poll(
         message=full_message,
         poll_title=title,
         poll_options=options,
-        language="it",
+        language="en",
         market_ids=market_ids if market_ids else None,
     )
 

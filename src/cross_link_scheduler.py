@@ -434,7 +434,7 @@ def run_comments_sequence(
         res = etoro_client.add_post_comment(
             post_id=post_id,
             message=clean_msg,
-            language="it"
+            language="en"
         )
         
         if res.get("success"):

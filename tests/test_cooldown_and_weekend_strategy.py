@@ -110,7 +110,7 @@ class TestCooldownAndWeekendStrategy(unittest.TestCase):
         found_forward_looking = False
         for g in greetings:
             g_lower = g.lower()
-            if any(k in g_lower for k in ["prossima settimana", "nuova settimana", "riaprire", "anteprima", "prossimi giorni"]):
+            if any(k in g_lower for k in ["week ahead", "next week", "monday", "preview", "reopen", "prossima settimana", "nuova settimana", "riaprire", "anteprima", "prossimi giorni"]):
                 found_forward_looking = True
                 break
         self.assertTrue(found_forward_looking, "WEEKLY_SUN greetings should contain forward-looking preview phrasing.")

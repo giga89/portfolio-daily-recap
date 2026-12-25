@@ -28,7 +28,7 @@ class TestEventMonitor(unittest.TestCase):
         )
         self.assertIn("$GLEN.L", text)
         self.assertIn("Glencore PLC", text)
-        self.assertIn("ACCREDITO DIVIDENDO", text)
+        self.assertIn("DIVIDEND CREDITED", text)
         self.assertIn("Sep 18, 2026", text)
         self.assertNotIn("#", text, "eToro posts must not contain '#' hashtags")
         self.assertLess(len(text), 1400, "Must be under eToro 1400 character limit")

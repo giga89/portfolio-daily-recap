@@ -118,23 +118,22 @@ def build_wave2_followup_comments(
 
     # Comment 1: Mid-Session / Post-Hour Deep Dive
     c1 = (
-        f"⏱️ <b>UPDATE A 1H DALLA SESSIONE — FOCUS: ${primary_ticker} ({profile['name']})</b> {profile.get('emoji', '🎯')}\n\n"
-        f"Approfondimento sulla posizione in portafoglio:\n"
-        f"↳ <b>Ruolo strategico</b>: {profile.get('role', 'Asset core')}\n"
-        f"↳ <b>Fossato competitivo (Moat)</b>: {profile.get('thesis', 'Solida tesi di crescita')}\n"
-        f"↳ <b>Metriche chiave</b>: {profile.get('driver', 'Solida generazione di cassa')}\n\n"
-        f"Manteniamo un'allocazione calibrata per beneficiare dei catalyst dei prossimi trimestri senza sovraesporsi al rischio specifico."
+        f"⏱️ <b>1H SESSION UPDATE — FOCUS: ${primary_ticker} ({profile['name']})</b> {profile.get('emoji', '🎯')}\n\n"
+        f"Position notes:\n"
+        f"↳ <b>Strategic role</b>: {profile.get('role', 'Core holding')}\n"
+        f"↳ <b>Moat</b>: {profile.get('thesis', 'Solid long-term thesis')}\n"
+        f"↳ <b>Key metrics</b>: {profile.get('driver', 'Durable cash generation')}\n\n"
+        f"Position size stays capped to capture catalysts without over-concentrating risk."
     )
     comments.append({
         "title": f"Update 1h (${primary_ticker})",
         "text": c1,
     })
 
-    # Comment 2: Community Question & Open Debate
+    # Comment 2: Key Thesis Question (zero CTA)
     c2 = (
-        f"💬 <b>DIBATTITO CON LA COMMUNITY</b>\n\n"
-        f"{profile.get('question', f'Qual è la vostra visione su ${primary_ticker} per i prossimi mesi?')}\n\n"
-        f"👇 Scrivete la vostra opinione o i vostri target di prezzo nei commenti qui sotto!"
+        f"💬 <b>CORE DEBATE</b>\n\n"
+        f"{profile.get('question', f'What matters most for ${primary_ticker} over the next 12 months?')}"
     )
     comments.append({
         "title": "Community Debate",
@@ -261,7 +260,7 @@ def run_delayed_engagement(
         res = etoro_client.add_post_comment(
             post_id=target_post_id,
             message=clean_text,
-            language="it"
+            language="en"
         )
         if res.get("success"):
             print(f"✅ Comment {idx} posted! ID: {res.get('id')}")

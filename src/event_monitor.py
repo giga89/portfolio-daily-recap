@@ -173,20 +173,25 @@ def publish_dividend_digest(
     for it in valid:
         sym = it["ticker"]
         w = _get_current_weight(sym)
-        w_str = f"peso {w:.2f}%" if w else "in portafoglio"
+        w_str = f"weight {w:.2f}%" if w else "in portfolio"
         dps_str = f" ({it['dps_amount']})" if it.get("dps_amount") else ""
-        lines.append(f"• ${sym}{dps_str} — valuta {it['pay_date']}, {w_str}")
+        lines.append(f"• ${sym}{dps_str} — value date {it['pay_date']}, {w_str}")
         tickers.append(sym)
 
-    cashtags_line = " ".join(f"${t}" for t in tickers)
+    cashtags_line = " ".join(f"${t}" for t in tickers[:4])
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="dividend_digest", session_name="Dividend Pay Day Digest"):
+            profile_footer = "\n\n👤 Full portfolio: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
     post_text = ai_news_generator.sanitize_etoro_cashtags(
-        f"💰 RIEPILOGO DIVIDENDI ACCREDITATI ({len(valid)} POSIZIONI)\n\n"
-        f"Negli ultimi giorni abbiamo incassato cassa reale in portafoglio senza vendere azioni:\n"
+        f"💰 DIVIDEND CREDITS SUMMARY ({len(valid)} POSITIONS)\n\n"
+        f"Real cash credited to the portfolio without selling a share:\n"
         + "\n".join(lines)
-        + "\n\nPer chi copia la strategia, questi accrediti finiscono in automatico nel saldo disponibile per essere reinvestiti o usati sui ribassi.\n\n"
-        "Preferite titoli ad alto dividendo costante o aziende growth che reinvestono tutti gli utili?\n\n"
-        f"📌 {cashtags_line}\n\n"
-        "👤 Portafoglio completo: https://www.etoro.com/people/andrearavalli"
+        + "\n\nFor copiers, these payouts land directly in available cash ready to reinvest.\n\n"
+        f"📌 {cashtags_line}{profile_footer}"
     )
 
     print(f"\n📝 Generated Consolidated Dividend Digest ({len(valid)} tickers):\n" + "-" * 50)
@@ -207,7 +212,7 @@ def publish_dividend_digest(
         dps_amount=lead_item.get("dps_amount"),
         weight_pct=_get_current_weight(lead_sym),
         output_path=out_card,
-        lang="it",
+        lang="en",
     )
 
     post_id = None
@@ -265,7 +270,7 @@ def publish_dividend_for_ticker(
     weight_pct = _get_current_weight(clean_sym)
 
     # Fetch live yield & DPS if missing via analytics_tracker or yfinance
-    div_yield = "Sostenibile"
+    div_yield = "Sustainable"
     
     # 1. Try cached dynamic dividend breakdown first, then curated DIVIDEND_BREAKDOWN
     try:
@@ -274,7 +279,7 @@ def publish_dividend_for_ticker(
         for item in list(cached_breakdown) + list(DIVIDEND_BREAKDOWN):
             if item.get("ticker", "").upper() == clean_sym:
                 if not dps_amount:
-                    dps_amount = f"{item.get('dps', '')} / azione"
+                    dps_amount = f"{item.get('dps', '')} / share"
                 div_yield = item.get("comp_yield", div_yield)
                 if not comp_name or comp_name == clean_sym:
                     comp_name = item.get("name")
@@ -283,15 +288,15 @@ def publish_dividend_for_ticker(
         pass
 
     # 2. Fallback to yfinance if still needed
-    if YFINANCE_AVAILABLE and (not dps_amount or div_yield == "Sostenibile"):
+    if YFINANCE_AVAILABLE and (not dps_amount or div_yield == "Sustainable"):
         try:
             t = yf.Ticker(clean_sym)
             y_info = t.info
             rate = y_info.get("dividendRate")
             if rate and not dps_amount:
-                dps_amount = f"${rate:.2f} / anno"
+                dps_amount = f"${rate:.2f} / year"
             y_val = y_info.get("dividendYield")
-            if y_val and div_yield == "Sostenibile":
+            if y_val and div_yield == "Sustainable":
                 # Handle both decimal (0.0128 -> 1.28%) and percent (1.28 -> 1.28%) formats
                 div_yield = f"{y_val:.2f}%" if y_val > 0.20 else f"{y_val * 100:.2f}%"
             if not comp_name or comp_name == clean_sym:
@@ -309,7 +314,7 @@ def publish_dividend_for_ticker(
         div_yield=div_yield,
         weight_pct=weight_pct,
         output_path=out_card,
-        lang="it",
+        lang="en",
     )
 
     # Fetch live risk score from eToro rankings when available
@@ -449,7 +454,7 @@ def check_and_publish_earnings(dry_run: bool = False, lookback_days: int = 3) ->
             box3_data = earnings_timing.resolve_box3_content(
                 ticker=ticker,
                 quarter=quarter_str,
-                lang="it",
+                lang="en",
             )
 
             res = publish_earnings_for_ticker(
@@ -541,7 +546,7 @@ def publish_earnings_for_ticker(
         box3_data = earnings_timing.resolve_box3_content(
             ticker=clean_sym,
             quarter=quarter,
-            lang="it",
+            lang="en",
         )
 
     # Generate visual card
@@ -560,7 +565,7 @@ def publish_earnings_for_ticker(
         box3_data=box3_data,
         weight_pct=weight_pct,
         output_path=out_card,
-        lang="it",
+        lang="en",
     )
 
     # Generate Italian post

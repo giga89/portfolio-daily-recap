@@ -381,42 +381,47 @@ def generate_catalyst_comment_text(
     api_key: Optional[str] = None,
 ) -> str:
     """
-    Generate a concise, professional Italian follow-up comment for eToro.
+    Generate a concise, professional English follow-up comment for eToro.
+    Explicitly injects the current UTC date/year so stale years (e.g. 'in 2025')
+    are never emitted, and omits generic comment-bait CTAs.
     """
     title = news_item['title']
     desc = news_item.get('description', '')
     pub_date = news_item.get('pub_date', '')
+    now_utc = datetime.now(timezone.utc)
+    today_str = now_utc.strftime("%B %d, %Y")
+    curr_year = now_utc.year
 
     fallback_text = (
         f"⚡ UPDATE ${ticker} ({company_name}) 📰\n\n"
-        f"• Notizia del giorno: {title}\n"
-        f"• Lettura operativa: seguiamo da vicino l'evoluzione di questo sviluppo e i possibili riflessi sui prossimi trimestri.\n\n"
-        f"💬 Come valutate questa novità per ${ticker}? Lasciate un commento qui sotto! 👇"
+        f"• News: {title}\n"
+        f"• Portfolio angle: tracking how this development feeds into revenue durability and upcoming quarters."
     )
 
     api_key = api_key or os.environ.get("GEMINI_API_KEY")
     if not api_key or not GENAI_AVAILABLE:
         return fallback_text
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor italiano su eToro.
-Abbiamo precedentemente pubblicato un post di approfondimento su ${ticker} ({company_name}).
-È appena emersa questa importante notizia di mercato / catalyst aziendale:
+    prompt = f"""You are Andrea Ravalli, a Popular Investor on eToro.
+Today's exact date is {today_str} (calendar year {curr_year}).
+We previously posted a deep-dive on ${ticker} ({company_name}).
+A fresh catalyst/news item just emerged:
 
-- Titolo Notizia: {title}
-- Dettagli: {desc}
-- Data: {pub_date}
+- Headline: {title}
+- Details: {desc}
+- Published: {pub_date}
 
-Scrivi un breve commento di aggiornamento (news update) in ITALIANO da pubblicare come commento sotto al post originale di ${ticker} su eToro.
+Write a short follow-up comment in ENGLISH to post beneath our original ${ticker} post on eToro.
 
-REGOLE OBBLIGATORIE:
-1. Inizia con: ⚡ UPDATE ${ticker} ({company_name}) 📰
-2. • Notizia: [1-2 frasi chiare e oggettive che spiegano i fatti salienti della notizia in italiano]
-3. • Impatto Portafoglio: [1-2 frasi sintetiche che spiegano perché questa notizia supporta la nostra tesi di investimento a medio/lungo termine o la crescita dei fondamentali]
-4. Concludi con una brevissima domanda stimolante per la community di eToro (max 1 riga).
-5. Lunghezza totale: tra 300 e 500 caratteri. Stile sobrio, lucido, professionale. NO cliché da robot, NO 'Ciao a tutti'. NO hashtag generici.
-6. NON usare mai il markdown per il grassetto (NON usare **testo** o asterischi).
+MANDATORY RULES:
+1. Start with: ⚡ UPDATE ${ticker} ({company_name}) 📰
+2. • News: [1-2 crisp, factual sentences summarizing the key development]
+3. • Portfolio angle: [1 crisp sentence explaining what this means for the long-term thesis]
+4. TEMPORAL RULE: Today is {today_str} ({curr_year}). NEVER refer to a past year ({curr_year - 1}) as future or current outlook!
+5. NO closing CTA or comment prompt (NO "What do you think?", NO "Leave a comment below!").
+6. Total length: 240-420 characters. No robotic phrasing, no hashtags, no markdown (**asterisks**).
 
-Output SOLO il testo del commento in italiano."""
+Output ONLY the comment text in English."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=45.0)
@@ -610,7 +615,7 @@ def run_stock_news_commenter(
                 res = etoro_client.add_post_comment(
                     post_id=post_id,
                     message=clean_text,
-                    language="it"
+                    language="en"
                 )
 
                 if res.get("success"):

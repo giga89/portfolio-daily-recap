@@ -71,7 +71,7 @@ def generate_earnings_card(
     thesis_impact: Optional[str] = None,
     weight_pct: Optional[float] = None,
     output_path: str = "output/earnings_card.png",
-    lang: str = "it",
+    lang: str = "en",
     box3_data: Optional[Dict[str, Any]] = None,
 ) -> str:
     """

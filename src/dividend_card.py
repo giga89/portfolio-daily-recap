@@ -64,7 +64,7 @@ def generate_dividend_card(
     strategic_role: Optional[str] = None,
     weight_pct: Optional[float] = None,
     output_path: str = "output/dividend_card.png",
-    lang: str = "it",
+    lang: str = "en",
 ) -> str:
     """
     Generate a 1280x720 landscape Dividend Pay Day Card.

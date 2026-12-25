@@ -305,10 +305,10 @@ class TestEngagementBotAndFixedMessagesModernization(unittest.TestCase):
             avg_yearly_return=15,
             benchmark_performance={"SPX500": 123, "NSDQ100": 203},
         )
-        self.assertIn("PERCHÉ COPIARE QUESTO PORTAFOGLIO?", msg)
-        self.assertIn("✅ VS SPX500: +45% (sovraperformance)", msg)
+        self.assertIn("WHY COPY THIS PORTFOLIO?", msg)
+        self.assertIn("✅ VS SPX500: +45% (outperformance)", msg)
         self.assertIn("📊 VS NSDQ100: -35%", msg)
-        self.assertNotIn("(sottoperformance)", msg)
+        self.assertNotIn("(underperformance)", msg)
 
         # 3. delayed_engagement fallback no longer hardcodes +200% or 3/10
         with patch("etoro_client.fetch_trader_rankings", return_value=None):
@@ -344,10 +344,10 @@ class TestEngagementBotAndFixedMessagesModernization(unittest.TestCase):
         self.assertIn("$66,756", cleaned)
         self.assertNotIn("$66 ,756", cleaned)
         self.assertIn("$10,000.", cleaned)
-        self.assertIn("$01211.HK ,", cleaned)
+        self.assertIn("$01211.HK,", cleaned)
         self.assertIn("$ENEL.MI", cleaned)
         self.assertNotIn("($ENEL.MI)", cleaned)
-        self.assertIn("$NVDA .", cleaned)
+        self.assertIn("$NVDA.", cleaned)
 
     def test_poll_rotation_and_gold_reframe(self):
         from datetime import datetime, timezone
@@ -400,8 +400,8 @@ class TestEngagementBotAndFixedMessagesModernization(unittest.TestCase):
             ticker="GOOG", company_name="Alphabet Inc", pay_date="Dec 14, 2026",
             dps_amount="$0.21", div_yield="0.33%", weight_pct=5.02, risk_score=4,
         )
-        self.assertNotIn("oggi", fb_past.lower())
-        self.assertIn("con valuta Dec 14, 2026", fb_past)
+        self.assertNotIn("today", fb_past.lower())
+        self.assertIn("value date Dec 14, 2026", fb_past)
         self.assertIn("Risk Score 4/10", fb_past)
 
         today_str = datetime.now(timezone.utc).strftime("%b %d, %Y")

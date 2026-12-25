@@ -28,66 +28,60 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # ─────────────────────────────────────────────────────────────────────────────
 FALLBACK_MACRO_TEMPLATES = [
     {
-        "title": "Macro della settimana: quale catalizzatore guiderà i mercati? 🗓️",
+        "title": "Macro week ahead: which catalyst moves markets most? 🗓️",
         "options": [
-            "Inflazione USA (CPI/PPI)",
-            "Decisioni Tassi BCE/Fed",
-            "Dati Occupazione & NFP",
-            "Altro (nei commenti)",
+            "US Inflation (CPI/PPI)",
+            "Fed / ECB Rate Calls",
+            "Jobs & NFP Data",
+            "Other",
         ],
         "tickers": ["SPX500", "NSDQ100", "EURUSD"],
         "message": (
-            "🗓️ CALENDARIO MACRO DELLA SETTIMANA\n\n"
-            "I market mover più attesi da monitorare sui mercati:\n"
-            "▪️ Lunedì: Apertura mercati e monitoraggio flussi azionari\n"
-            "▪️ Martedì: Dati bilancia commerciale e aste governative\n"
-            "▪️ Mercoledì: Scorte energetiche e discorsi banchieri centrali\n"
-            "▪️ Giovedì: Decisioni tassi d'interesse & PPI prezzi produzione\n"
-            "▪️ Venerdì: Inflazione (CPI) & report occupazione USA\n\n"
-            "Quale tra questi catalizzatori peserà di più — e vi aspettate un rialzo o un ribasso dopo il dato?\n"
-            "Votate con 1 tap e scrivete la vostra direzione nei commenti! 👇"
+            "🗓️ WEEKLY MACRO CALENDAR\n\n"
+            "Key events on the radar:\n"
+            "▪️ Monday: Equity flows & positioning\n"
+            "▪️ Tuesday: Trade data & bond auctions\n"
+            "▪️ Wednesday: Energy inventories & central bank speakers\n"
+            "▪️ Thursday: Rate decisions & PPI\n"
+            "▪️ Friday: Inflation (CPI) & US labor report"
         ),
     },
     {
-        "title": "Banche Centrali & Tassi: quale catalizzatore peserà di più? 🏦",
+        "title": "Central banks & rates: biggest driver ahead? 🏦",
         "options": [
-            "Tassi & Discorsi Fed",
-            "Politica Monetaria BCE",
-            "Rendimenti Bond & Spread",
-            "Altro (nei commenti)",
+            "Fed rates & speeches",
+            "ECB monetary policy",
+            "Bond yields & spreads",
+            "Other",
         ],
         "tickers": ["SPX500", "NSDQ100", "SX7PEX.DE", "IB01.L"],
         "message": (
-            "🗓️ CALENDARIO MACRO: FOCUS BANCHE CENTRALI E TASSI\n\n"
-            "I principali appuntamenti monetari della settimana:\n"
-            "▪️ Lunedì: Analisi della curva dei rendimenti obbligazionari\n"
-            "▪️ Martedì: Interventi esponenti Federal Reserve\n"
-            "▪️ Mercoledì: Riunioni preparatorie e minute di politica monetaria\n"
-            "▪️ Giovedì: Decisione ufficiale sui tassi d'interesse BCE\n"
-            "▪️ Venerdì: Dati su inflazione attesa e fiducia dei consumatori\n\n"
-            "Su quale fronte vi aspettate la maggiore volatilità per azioni e bond?\n"
-            "Esprimete il vostro voto e commentate la vostra strategia! 👇"
+            "🗓️ MACRO CALENDAR: CENTRAL BANKS & RATES\n\n"
+            "Key monetary catalysts this week:\n"
+            "▪️ Monday: Yield-curve positioning\n"
+            "▪️ Tuesday: Fed officials' remarks\n"
+            "▪️ Wednesday: Policy minutes & prep\n"
+            "▪️ Thursday: ECB rate decision\n"
+            "▪️ Friday: Inflation expectations & consumer sentiment"
         ),
     },
     {
-        "title": "Dati USA vs Europa: quale sorpresa muoverà i mercati? 📊",
+        "title": "US vs Europe data: where is the bigger surprise? 📊",
         "options": [
-            "Inflazione & Consumi USA",
-            "PIL & Manifattura Europa",
-            "Trimestrali & Outlook",
-            "Altro (nei commenti)",
+            "US inflation & retail",
+            "EU GDP & PMIs",
+            "Earnings & guidance",
+            "Other",
         ],
         "tickers": ["SPX500", "IEUR", "ENI.MI"],
         "message": (
-            "🗓️ CALENDARIO MACRO: USA ED EUROPA A CONFRONTO\n\n"
-            "Gli appuntamenti economici più attesi dell'ottava:\n"
-            "▪️ Lunedì: Reazione iniziale dei listini europei e Wall Street\n"
-            "▪️ Martedì: Indici PMI manifatturieri e dei servizi Eurozona\n"
-            "▪️ Mercoledì: Dati su consumi e vendite al dettaglio USA\n"
-            "▪️ Giovedì: Report inflazione all'ingrosso (PPI) e sussidi disoccupazione\n"
-            "▪️ Venerdì: Indice prezzi al consumo (CPI) e sentiment Michigan\n\n"
-            "Quale area geografica o catalizzatore determinerà la direzione dei flussi?\n"
-            "Votate nel sondaggio e scrivete la vostra analisi nei commenti! 👇"
+            "🗓️ MACRO CALENDAR: US VS EUROPE\n\n"
+            "Key prints to track:\n"
+            "▪️ Monday: Opening cross-asset tone\n"
+            "▪️ Tuesday: Eurozone manufacturing & services PMIs\n"
+            "▪️ Wednesday: US retail sales & consumption\n"
+            "▪️ Thursday: US PPI & jobless claims\n"
+            "▪️ Friday: CPI & Michigan sentiment"
         ),
     },
 ]
@@ -352,23 +346,23 @@ def fetch_macro_calendar_feed() -> Optional[Dict[str, Any]]:
                         # Translate / shorten to <= 28 chars
                         short_title = title
                         if "CPI" in title:
-                            short_title = "Inflazione (CPI)"
+                            short_title = "Inflation (CPI)"
                         elif "PPI" in title:
-                            short_title = "Prezzi Prod. (PPI)"
+                            short_title = "Producer Prices (PPI)"
                         elif "Monetary Policy" in title or "Statement" in title:
-                            short_title = "Comunicato Tassi"
+                            short_title = "Rate Statement"
                         elif "Refinancing Rate" in title or "Interest Rate" in title:
-                            short_title = "Decisione Tassi"
+                            short_title = "Rate Decision"
                         elif "Press Conference" in title:
-                            short_title = "Conferenza Stampa"
+                            short_title = "Press Conference"
                         elif "Employment" in title or "Payrolls" in title:
-                            short_title = "Dati Lavoro (NFP)"
+                            short_title = "Jobs Report (NFP)"
                         elif "GDP" in title:
-                            short_title = "Dati PIL"
+                            short_title = "GDP Print"
                         elif "Retail Sales" in title:
-                            short_title = "Vendite Dettaglio"
+                            short_title = "Retail Sales"
                         elif "PMI" in title:
-                            short_title = "Indici PMI"
+                            short_title = "PMI Surveys"
 
                         opt_str = f"[{country}] {short_title}".strip()
                         if len(opt_str) > 28:
@@ -376,17 +370,17 @@ def fetch_macro_calendar_feed() -> Optional[Dict[str, Any]]:
                         options.append(opt_str)
                         details.append(f"• {country}: {title}")
 
-                    options.append("Altro (nei commenti)")
+                    options.append("Other")
                     options = options[:4]
 
-                    # Group events into Day-by-Day Calendar
-                    day_names = {0: "Lunedì", 1: "Martedì", 2: "Mercoledì", 3: "Giovedì", 4: "Venerdì"}
+                    # Group events into Day-by-Day Calendar (English)
+                    day_names = {0: "Monday", 1: "Tuesday", 2: "Wednesday", 3: "Thursday", 4: "Friday"}
                     default_descs = {
-                        0: "Avvio settimana e monitoraggio flussi azionari",
-                        1: "Dati macroeconomici e aste di titoli di stato",
-                        2: "Scorte energetiche e discorsi banche centrali",
-                        3: "Decisioni tassi BCE e dati prezzi produzione (PPI)",
-                        4: "Report inflazione (CPI) e dati sulla fiducia",
+                        0: "Weekly open & equity flow positioning",
+                        1: "Macro releases & sovereign bond auctions",
+                        2: "Energy inventories & central bank speakers",
+                        3: "Rate decisions & producer prices (PPI)",
+                        4: "Inflation (CPI) & consumer sentiment",
                     }
                     day_events: Dict[int, List[str]] = {i: [] for i in range(5)}
                     for e in high_events:
@@ -398,17 +392,17 @@ def fetch_macro_calendar_feed() -> Optional[Dict[str, Any]]:
                                 title_c = e["title"].split(" m/m")[0].split(" y/y")[0].strip()
                                 ctry = e.get("country", "")
                                 if "CPI" in title_c:
-                                    item_t = "Inflazione (CPI)"
+                                    item_t = f"CPI ({ctry})"
                                 elif "PPI" in title_c:
-                                    item_t = "Prezzi Prod. (PPI)"
+                                    item_t = f"PPI ({ctry})"
                                 elif "Refinancing Rate" in title_c or "Interest Rate" in title_c:
-                                    item_t = f"Tassi {ctry}"
+                                    item_t = f"Rates ({ctry})"
                                 elif "Monetary Policy" in title_c:
-                                    item_t = f"Comunicato {ctry}"
+                                    item_t = f"Policy Statement ({ctry})"
                                 elif "Employment" in title_c or "Payrolls" in title_c:
-                                    item_t = f"Dati Lavoro {ctry}"
+                                    item_t = f"Jobs ({ctry})"
                                 elif "GDP" in title_c:
-                                    item_t = f"PIL {ctry}"
+                                    item_t = f"GDP ({ctry})"
                                 else:
                                     item_t = f"{title_c} ({ctry})"
                                 if item_t not in day_events[dow]:
@@ -427,15 +421,13 @@ def fetch_macro_calendar_feed() -> Optional[Dict[str, Any]]:
                         calendar_bullets.append(f"▪️ {dname}: {line_desc}")
 
                     message = (
-                        "🗓️ CALENDARIO MACRO DELLA SETTIMANA\n\n"
-                        "I principali market mover da seguire giorno per giorno:\n"
+                        "🗓️ WEEKLY MACRO CALENDAR\n\n"
+                        "Key market movers day by day:\n"
                         + "\n".join(calendar_bullets)
-                        + "\n\nQuale tra questi appuntamenti guiderà maggiormente il trend dei mercati?\n"
-                        "Votate con 1 tap nel sondaggio e dite la vostra nei commenti! 👇"
                     )
 
                     return _sanitize_macro_poll({
-                        "title": "Calendario Economico: quale dato guiderà i mercati? 🗓️",
+                        "title": "Economic Calendar: which print moves markets most? 🗓️",
                         "options": options,
                         "message": message,
                         "tickers": ["SPX500", "NSDQ100", "EURUSD"],

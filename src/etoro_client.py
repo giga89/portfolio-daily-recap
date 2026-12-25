@@ -374,7 +374,7 @@ def upload_attachment(file_path: str) -> Optional[Dict[str, Any]]:
 
 def create_post(
     content: str,
-    language: str = "it",
+    language: str = "en",
     attachment_ids: Optional[List[str]] = None,
     attachment_objects: Optional[List[Dict[str, Any]]] = None,
     market_ids: Optional[List[int]] = None,
@@ -551,7 +551,7 @@ def get_post_metrics(
 def add_post_comment(
     post_id: str,
     message: str,
-    language: str = "it",
+    language: str = "en",
     attachment_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
@@ -604,7 +604,7 @@ def create_poll_post(
     message: str,
     poll_title: str,
     poll_options: List[str],
-    language: str = "it",
+    language: str = "en",
     market_ids: Optional[List[int]] = None,
 ) -> Dict[str, Any]:
     """
@@ -893,7 +893,7 @@ def get_post_comments(post_id: str) -> List[Dict[str, Any]]:
     return all_comments
 
 
-def reply_to_comment(post_id: str, comment_id: str, message: str, language: str = "it") -> Dict[str, Any]:
+def reply_to_comment(post_id: str, comment_id: str, message: str, language: str = "en") -> Dict[str, Any]:
     """
     Reply to a specific comment on an eToro post via POST /api/v1/posts/{postId}/comments/{commentId}/replies.
     """

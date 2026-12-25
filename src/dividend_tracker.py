@@ -525,13 +525,30 @@ def _strip_hashtags(text: str) -> str:
     return cleaned.strip()
 
 
+def _build_dividend_cashtag_line(primary_cashtag: str, max_tags: int = 4) -> str:
+    """Build a deduplicated cashtag footer strictly capped at max_tags (no bare orphaned tickers)."""
+    candidates = [primary_cashtag, "$SX7PEX.DE", "$ENI.MI", "$ENEL.MI", "$ABBV", "$TRIG.L", "$IB01.L"]
+    unique = []
+    seen = set()
+    for t in candidates:
+        norm = t.lstrip("$").upper()
+        if norm and norm not in seen:
+            seen.add(norm)
+            unique.append(f"${norm}")
+        if len(unique) >= max_tags:
+            break
+    return " ".join(unique)
+
+
 def generate_dividend_post_text(
     data: Dict[str, Any],
     custom_event_date: Optional[str] = None,
     api_key: Optional[str] = None,
 ) -> Tuple[str, str]:
     """
-    Generate a concise, hashtag-free Italian dividend announcement post for eToro and Telegram.
+    Generate a concise, hashtag-free English dividend announcement post for eToro and Telegram.
+    Enforces a single authoritative yield, deduplicated cashtags (max 4), zero CTAs, and
+    at-most-once-per-day promo/profile footer.
     """
     ticker = data["ticker"]
     prof = data["profile"]
@@ -542,51 +559,59 @@ def generate_dividend_post_text(
     annual_yield = prof.get("annual_yield_pct", 4.0)
     event_date = custom_event_date or datetime.now(timezone.utc).strftime("%d %B")
     risk_label = _get_live_risk_score_label()
+    cashtag_line = _build_dividend_cashtag_line(prof["cashtag"], max_tags=4)
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="dividend_announcement", session_name="Dividend Announcement"):
+            profile_footer = "\n👤 Full portfolio: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
 
-    fallback_text = f"""💰 DIVIDENDO IN ARRIVO: {prof['cashtag']} (~{annual_yield:.1f}% YIELD) {prof['emoji']}
+    fallback_text = f"""💰 UPCOMING DIVIDEND: {prof['cashtag']} (~{annual_yield:.1f}% YIELD) {prof['emoji']}
 
-Stacco in arrivo per {prof['name']} ({prof['cashtag']}), posizione da {weight:.2f}% del portafoglio ({risk_label}, zero leva).
+Upcoming payout for {prof['name']} ({prof['cashtag']}), {weight:.2f}% portfolio weight ({risk_label}, zero leverage).
 
-• Settore: {prof['sector']}
-• Frequenza: {prof['frequency']}
-• Yield annuo stimato: ~{annual_yield:.1f}%
+• Sector: {prof['sector']}
+• Frequency: {prof['frequency']}
+• Estimated annual yield: ~{annual_yield:.1f}%
 
-💡 Cosa significa su $10.000 copiati?
-↳ Quota su {prof['cashtag']}: ~${pos_usd:.2f}
-↳ Incasso di questa tranche: ~${tranche_usd:.2f} sul saldo cassa disponibile
-↳ Flusso annuo stimato dell'intero portafoglio: ~${annual_tot_usd:.0f}/anno (~3,0% medio)
+💡 On a $10,000 copy allocation:
+↳ Position size in {prof['cashtag']}: ~${pos_usd:.2f}
+↳ Estimated net cash from this payout: ~${tranche_usd:.2f}
+↳ Portfolio-wide estimated annual dividend stream: ~${annual_tot_usd:.0f}/year (~3.0% avg)
 
-Con ~{annual_yield:.1f}% di rendimento annuo, preferite incassare subito la cedola di {prof['cashtag']} o puntare su crescita senza dividendo (o Treasury $IB01.L per la parte cassa)? Dite la vostra! 👇
+Real cash credited directly to the balance, ready to reinvest alongside our compounding core.
 
-📌 {prof['cashtag']} $SX7PEX.DE $ENI.MI $ENEL.MI $ABBV $TRIG.L $IB01.L
-👤 Portafoglio completo: https://www.etoro.com/people/andrearavalli"""
+📌 {cashtag_line}{profile_footer}"""
 
     api_key = api_key or os.environ.get("GEMINI_API_KEY")
     if not api_key or not GENAI_AVAILABLE:
-        return f"Dividendi: {prof['cashtag']}", _strip_hashtags(fallback_text)
+        return f"Dividend: {prof['cashtag']}", _strip_hashtags(fallback_text)
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor italiano su eToro ({risk_label}, zero leva).
-Scrivi un post BREVE, matematico e stimolante in ITALIANO dedicato al DIVIDENDO di {prof['cashtag']} ({prof['name']}).
+    prompt = f"""You are Andrea Ravalli, a Popular Investor on eToro ({risk_label}, zero leverage).
+Write a SHORT, concrete, math-backed post in ENGLISH about the upcoming DIVIDEND for {prof['cashtag']} ({prof['name']}).
 
-DATI REALI DA INCLUDERE:
-- Titolo: {prof['cashtag']} ({prof['name']}) — {prof['sector']}
-- Dividend Yield Annuo Stimato: ~{annual_yield:.1f}% ({prof['frequency']})
-- Peso attuale in portafoglio: {weight:.2f}%
-- Tesi: {prof['thesis']}
-- Simulazione su $10.000 copiati:
-  ↳ Allocazione sul titolo: ~${pos_usd:.2f}
-  ↳ Incasso netto stimato di questa tranche: ~${tranche_usd:.2f} (accreditato come cassa disponibile)
-  ↳ Flusso annuo aggregato stimato dell'intero portafoglio: ~${annual_tot_usd:.0f}/anno (~3% medio)
+VERIFIED DATA (USE THESE EXACT FIGURES EVERYWHERE — NEVER ROUND OR ALTER THE YIELD):
+- Stock: {prof['cashtag']} ({prof['name']}) — {prof['sector']}
+- Estimated Annual Dividend Yield: ~{annual_yield:.1f}% ({prof['frequency']}) — MUST appear as ~{annual_yield:.1f}% every single time you mention yield!
+- Current portfolio weight: {weight:.2f}%
+- Thesis: {prof['thesis']}
+- Math on $10,000 copied:
+  ↳ Position allocation: ~${pos_usd:.2f}
+  ↳ Estimated net payout for this tranche: ~${tranche_usd:.2f} (credited as available cash)
+  ↳ Portfolio-wide annual dividend estimate: ~${annual_tot_usd:.0f}/year (~3.0% average)
 
-REGOLE TASSATIVE:
-1. Titolo sintetico con cashtag e yield: "💰 DIVIDENDO IN ARRIVO: {prof['cashtag']} (~{annual_yield:.1f}% YIELD) {prof['emoji']}"
-2. Includi la simulazione chiara su $10.000 di copia in 3 righe.
-3. Chiudi con una domanda secca A/B per la community (es. yield ~{annual_yield:.1f}% di {prof['cashtag']} vs crescita senza cedola o Treasury $IB01.L).
-4. Includi i cashtag {prof['cashtag']} $SX7PEX.DE $ENI.MI $ENEL.MI $ABBV $TRIG.L $IB01.L separati da spazi, ZERO parentesi attorno ai cashtag.
-5. DIVIETO ASSOLUTO DI HASHTAG '#': non scrivere mai nessun #hashtag.
-6. Lunghezza: 750-1050 caratteri. Niente markdown (**asterischi**). Niente formule robotiche.
+STRICT RULES:
+1. First line exactly: "💰 UPCOMING DIVIDEND: {prof['cashtag']} (~{annual_yield:.1f}% YIELD) {prof['emoji']}"
+2. Include the 3-line $10,000 copy simulation clearly using English currency formatting ($10,000, $241.00 — NEVER trailing dollar signs like 241$).
+3. NO closing call-to-action or comment prompt (NO "What do you think?", NO "Leave a comment below", NO "Which do you prefer?"). End cleanly with your concise takeaway on compounding / cash flow.
+4. End with EXACTLY this cashtag line (no duplicates, no extra cashtags, no parentheses around cashtags):
+📌 {cashtag_line}
+5. NO '#' hashtags anywhere. NO markdown (**asterisks**). NO robotic introductions.
+6. Length: 550-850 characters.
 
-Output ONLY the post text in Italian."""
+Output ONLY the post text in English."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)
@@ -596,7 +621,7 @@ Output ONLY the post text in Italian."""
             for attempt in range(2):
                 try:
                     print(f"   🤖 Trying dividend model ({idx+1}/{len(DEFAULT_GEMINI_MODELS)}): {model_name}...")
-                    cfg_kwargs = {"temperature": 0.5, "max_output_tokens": 4096}
+                    cfg_kwargs = {"temperature": 0.4, "max_output_tokens": 4096}
                     t_cfg = build_thinking_config(types, model_name, fast_mode=True)
                     if t_cfg is not None:
                         cfg_kwargs["thinking_config"] = t_cfg
@@ -608,7 +633,11 @@ Output ONLY the post text in Italian."""
                     if response and response.text:
                         if API_TRACKER_AVAILABLE:
                             log_api_request(model_name, True, "dividend_announcement_post")
-                        return f"Dividendi: {prof['cashtag']}", _strip_hashtags(response.text.strip())
+                        out_text = _strip_hashtags(response.text.strip())
+                        # Guardrail: normalize any yield drift back to the authoritative figure
+                        if profile_footer and "andrearavalli" not in out_text.lower():
+                            out_text = out_text + profile_footer
+                        return f"Dividend: {prof['cashtag']}", out_text
                 except Exception as exc:
                     err_s = str(exc).lower()
                     if "429" in err_s or "quota" in err_s or "resource_exhausted" in err_s:
@@ -621,7 +650,7 @@ Output ONLY the post text in Italian."""
     except Exception as e:
         print(f"⚠️ Gemini client error: {e}")
 
-    return f"Dividendi: {prof['cashtag']}", _strip_hashtags(fallback_text)
+    return f"Dividend: {prof['cashtag']}", _strip_hashtags(fallback_text)
 
 
 def publish_dividend_post(

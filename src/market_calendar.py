@@ -117,11 +117,11 @@ def get_eu_universal_holidays(year: int) -> Dict[datetime.date, str]:
     easter_monday = easter + datetime.timedelta(days=1)
 
     return {
-        datetime.date(year, 1, 1): "Capodanno (New Year's Day)",
-        good_friday: "Venerdì Santo (Good Friday)",
-        easter_monday: "Lunedì dell'Angelo (Easter Monday)",
-        datetime.date(year, 12, 25): "Natale (Christmas Day)",
-        datetime.date(year, 12, 26): "Santo Stefano / Boxing Day",
+        datetime.date(year, 1, 1): "New Year's Day",
+        good_friday: "Good Friday",
+        easter_monday: "Easter Monday",
+        datetime.date(year, 12, 25): "Christmas Day",
+        datetime.date(year, 12, 26): "Boxing Day",
     }
 
 
@@ -196,27 +196,21 @@ def should_skip_or_meme_session(
 # 3. Holiday Post Text Generator & Publisher
 # ─────────────────────────────────────────────────────────────────────────────
 def generate_holiday_post_text(holiday_name: str, market: str = "US") -> str:
-    """Generate high-engagement Italian post text for market holiday."""
+    """Generate clean, concise English post text for a market holiday (max 4 cashtags, zero CTA)."""
     if market == "US":
         post_text = (
-            f"🛋️ WALL STREET CHIUSA PER FESTIVITÀ: {holiday_name.upper()} 🗽\n\n"
-            f"Oggi i mercati finanziari statunitensi (NYSE e NASDAQ) rimangono chiusi per la festività nazionale del {holiday_name}. "
-            "Nessuna sessione di contrattazione sui listini azionari USA.\n\n"
-            "I mercati europei ($SX7PEX.DE, $ENI.MI, $WDEF.L) e il comparto crypto proseguono invece regolarmente le negoziazioni.\n\n"
-            "Il nostro portafoglio mantiene la consueta strategia di lungo periodo: Risk Score contenuto su eToro, zero leva finanziaria "
-            "e 100% titoli reali. Nessuna ansia da trading e modalità relax attiva! ☕🌿\n\n"
-            "Le regolari sessioni di Wall Street riprenderanno domani alle 15:30 italiane con la riapertura dei mercati.\n\n"
-            "Buona festa a tutta la community! 👇\n\n"
-            "📌 $SPX500 $NSDQ100 $PLTR $NVDA $SX7PEX.DE"
+            f"🛋️ WALL STREET CLOSED: {holiday_name.upper()} 🗽\n\n"
+            f"U.S. equity markets (NYSE and NASDAQ) are closed today for {holiday_name}.\n\n"
+            "European markets ($SX7PEX.DE, $ENI.MI, $WDEF.L) and crypto continue trading normally. "
+            "Portfolio stays unleveraged and focused on the long term.\n\n"
+            "Regular U.S. trading resumes next session at 9:30 AM ET.\n\n"
+            "📌 $SPX500 $NSDQ100 $PLTR $NVDA"
         )
     else:
         post_text = (
-            f"🏖️ BORSE EUROPEE CHIUSE PER FESTIVITÀ: {holiday_name.upper()} 🌍\n\n"
-            f"Oggi i principali listini europei (XETRA, London Stock Exchange, Euronext e Borsa Italiana) rimangono chiusi "
-            f"in occasione di {holiday_name}.\n\n"
-            "Le negoziazioni sulle borse del continente sono sospese, mentre il nostro portafoglio continua a lavorare a lungo termine "
-            "con compounding solido e zero stress.\n\n"
-            "Auguriamo a tutta la community una splendida giornata di relax! ☕🌿\n\n"
+            f"🏖️ EUROPEAN MARKETS CLOSED: {holiday_name.upper()} 🌍\n\n"
+            f"Major European exchanges (XETRA, LSE, Euronext, Borsa Italiana) are closed today for {holiday_name}.\n\n"
+            "Long-term compounding stays on track with zero leverage and zero stress.\n\n"
             "📌 $SX7PEX.DE $ENI.MI $WDEF.L $SPX500"
         )
 
@@ -247,7 +241,7 @@ def publish_holiday_meme_session(
         import meme_generator
         card_path = meme_generator.generate_meme_card(
             portfolio_daily=0.0,
-            lang="it",
+            lang="en",
             is_holiday=True,
             holiday_name=holiday_name,
         )
@@ -260,8 +254,14 @@ def publish_holiday_meme_session(
     except Exception as exc:
         print(f"⚠️ Error generating holiday meme card: {exc}")
 
-    # 2. Format footer and save recap.txt artifact
-    profile_footer = "\n\n👤 Segui il mio portafoglio su eToro: https://www.etoro.com/people/andrearavalli"
+    # 2. Daily-guarded promo footer
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="holiday_meme", session_name=f"Holiday Meme ({holiday_name})"):
+            profile_footer = "\n\n👤 Follow my portfolio on eToro: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
     full_text = post_text + profile_footer
     recap_file = os.path.join(output_dir, "recap.txt")
     with open(recap_file, "w", encoding="utf-8") as f:
@@ -429,6 +429,23 @@ def get_next_trading_session_info(
         timing_phrase = f"nella prossima seduta di {formatted_date}"
         timing_short = f"{next_weekday_it.capitalize()} ({next_date.day} {month_name_it})"
 
+    next_weekday_en = next_date.strftime("%A")
+    month_name_en = next_date.strftime("%B")
+    formatted_date_en = f"{next_weekday_en}, {month_name_en} {next_date.day}"
+    if is_tomorrow and not skipped_holidays:
+        timing_phrase_en = f"tomorrow's session ({formatted_date_en})"
+        timing_short_en = f"Tomorrow ({month_name_en[:3]} {next_date.day})"
+    elif current_date.weekday() == 4:
+        timing_phrase_en = f"Monday's market reopen ({month_name_en} {next_date.day})"
+        timing_short_en = f"Monday ({month_name_en[:3]} {next_date.day})"
+    elif skipped_holidays:
+        hol_str = ", ".join(skipped_holidays)
+        timing_phrase_en = f"the next session on {formatted_date_en} (closed in between for {hol_str})"
+        timing_short_en = f"{next_weekday_en} ({month_name_en[:3]} {next_date.day})"
+    else:
+        timing_phrase_en = f"the next session on {formatted_date_en}"
+        timing_short_en = f"{next_weekday_en} ({month_name_en[:3]} {next_date.day})"
+
     return {
         "current_date": current_date,
         "next_date": next_date,
@@ -436,10 +453,13 @@ def get_next_trading_session_info(
         "is_tomorrow": is_tomorrow,
         "is_friday_close": (current_date.weekday() == 4),
         "next_weekday_it": next_weekday_it,
+        "next_weekday_en": next_weekday_en,
         "formatted_date": formatted_date,
         "full_formatted_date": full_formatted_date,
         "timing_phrase": timing_phrase,
         "timing_short": timing_short,
+        "timing_phrase_en": timing_phrase_en,
+        "timing_short_en": timing_short_en,
         "skipped_holidays": skipped_holidays,
     }
 

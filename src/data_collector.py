@@ -416,7 +416,7 @@ def main():
             engagement_card_path = meme_generator.generate_meme_card(
                 portfolio_daily=portfolio_daily,
                 top_performers=top_performers,
-                lang="it",
+                lang="en",
                 is_weekend=is_weekly,
             )
         else:

@@ -112,26 +112,32 @@ def fetch_fear_and_greed_index() -> Dict[str, Any]:
                 score = int(items[0].get("value", 50))
                 cls_raw = items[0].get("value_classification", "Neutral")
                 
-                # Sentiment Italian translation & emoji
+                # Sentiment English & Italian labels + emoji
                 if score >= 75:
+                    cls_en = "Extreme Greed"
                     cls_it = "Avidità Estrema (Extreme Greed)"
                     emoji = "🔥"
                 elif score >= 55:
+                    cls_en = "Greed"
                     cls_it = "Avidità (Greed)"
                     emoji = "🟢"
                 elif score >= 45:
+                    cls_en = "Neutral"
                     cls_it = "Neutrale (Neutral)"
                     emoji = "⚖️"
                 elif score >= 25:
+                    cls_en = "Fear"
                     cls_it = "Paura (Fear)"
                     emoji = "🟠"
                 else:
+                    cls_en = "Extreme Fear"
                     cls_it = "Paura Estrema (Extreme Fear)"
                     emoji = "🩸"
 
                 return {
                     "score": score,
-                    "classification": cls_raw,
+                    "classification": cls_en,
+                    "classification_en": cls_en,
                     "classification_it": cls_it,
                     "emoji": emoji,
                 }
@@ -141,6 +147,7 @@ def fetch_fear_and_greed_index() -> Dict[str, Any]:
     return {
         "score": 50,
         "classification": "Neutral",
+        "classification_en": "Neutral",
         "classification_it": "Neutrale (Neutral)",
         "emoji": "⚖️",
     }
@@ -228,7 +235,9 @@ def fetch_crypto_from_yfinance(symbols: List[str]) -> Dict[str, Dict[str, Any]]:
                 cur_price = float(hist["Close"].iloc[-1])
                 prev_price = float(hist["Close"].iloc[-2])
                 change_24h = ((cur_price - prev_price) / prev_price) * 100
-                vol_usd = float(hist["Volume"].iloc[-1] * cur_price)
+                # Yahoo Finance reports crypto Volume (e.g. BTC-USD) ALREADY in USD —
+                # never multiply by cur_price (that inflated volume by ~40,000x into quadrillions).
+                vol_usd = float(hist["Volume"].iloc[-1])
                 high_24h = float(hist["High"].iloc[-1])
                 low_24h = float(hist["Low"].iloc[-1])
 

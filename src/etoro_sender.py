@@ -45,7 +45,7 @@ def build_etoro_post_text(
     """
     clean_text = _strip_html(plain_recap)
 
-    # Cleanly truncate if needed to fit eToro limit (leaving room for footer)
+    # Cleanly truncate if needed to fit eToro limit
     if len(clean_text) > 3700:
         cut = clean_text.rfind('\n\n', 0, 3700)
         if cut == -1:
@@ -54,10 +54,7 @@ def build_etoro_post_text(
             cut = 3700
         clean_text = clean_text[:cut].rstrip()
 
-    footer = "\n\n💬 Cosa ne pensate della sessione di oggi? Lasciate un commento qui sotto! 👇"
-    
-    post_content = f"{clean_text}{footer}".strip()
-    return post_content[:3950]
+    return clean_text.strip()[:3950]
 
 
 LAST_PUBLISHED_POST_ID = None
@@ -66,7 +63,7 @@ LAST_PUBLISHED_POST_ID = None
 def send_etoro_post(
     text: str,
     image_path: Optional[str] = None,
-    language: str = "it",
+    language: str = "en",
     session_name: Optional[str] = None,
     stock_data: Optional[dict] = None,
     benchmark_daily: Optional[dict] = None,
@@ -77,7 +74,7 @@ def send_etoro_post(
     Args:
         text (str): Post content in plain text / markdown / HTML.
         image_path (str, optional): Local path to image file to attach.
-        language (str): Post language code (default "it").
+        language (str): Post language code (default "en").
         session_name (str, optional): Market session label for deterministic checks.
         stock_data (dict, optional): Certified Yahoo Finance stock performance dict.
         benchmark_daily (dict, optional): Certified Yahoo Finance index performance dict.
@@ -198,24 +195,24 @@ def build_stock_focus_cross_link_comment(recent_count: int = 3) -> str:
     recent.reverse()  # most recent first
 
     lines = [
-        "💡 <b>APPROFONDIMENTI TITOLI IN PORTAFOGLIO</b>",
-        "Se vuoi approfondire le singole posizioni e la tesi di lungo termine, ecco gli ultimi focus dedicati:\n"
+        "💡 <b>PORTFOLIO POSITION DEEP-DIVES</b>",
+        "If you want to explore individual holdings and our long-term thesis, here are the latest Stock Focus posts:\n"
     ]
 
     for idx, ticker in enumerate(recent, 1):
         info = TICKER_THEMES.get(ticker, {})
-        sector = info.get("sector", "Azienda")
-        thesis = info.get("thesis", "Tesi fondamentale di crescita.")
+        sector = info.get("sector", "Company")
+        thesis = info.get("thesis", "Long-term fundamental growth thesis.")
         lines.append(f"{idx}️⃣ <b>${ticker}</b> · {sector}\n   ↳ <i>{thesis}</i>\n")
 
-    lines.append("👉 Trovi tutti i dettagli e le analisi sul mio profilo! 🎯")
+    lines.append("Full notes and breakdowns are available on my profile.")
     return "\n".join(lines)
 
 
 def send_delayed_cross_link_comment(
     post_id: str,
     delay_seconds: int = 600,
-    language: str = "it",
+    language: str = "en",
 ) -> bool:
     """
     Wait `delay_seconds` (default 10 minutes) then post the cross-linking comment under `post_id`.

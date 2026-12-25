@@ -152,7 +152,7 @@ def _create_base_canvas() -> Image.Image:
     return base
 
 
-def _draw_footer(base: Image.Image, footer_y: int = 612, lang: str = "it"):
+def _draw_footer(base: Image.Image, footer_y: int = 612, lang: str = "en"):
     """Draw clean branding footer with verified avatar and profile link."""
     draw = ImageDraw.Draw(base)
     draw.line([(80, footer_y), (CARD_W - 80, footer_y)], fill=(35, 48, 72, 180), width=1)
@@ -165,7 +165,7 @@ def _draw_footer(base: Image.Image, footer_y: int = 612, lang: str = "it"):
     f_footer = _font(16)
     f_url    = _reg_font(15)
 
-    sub_footer = "Questions on copy or risk? Ask in the comments" if lang == "en" else "Domande su replica o rischi? Chiedi nei commenti"
+    sub_footer = "Unleveraged long-term portfolio · eToro" if lang == "en" else "Portafoglio lungo termine senza leva · eToro"
     draw.text((146, footer_y + 22), AUTHOR_TEXT, fill=C_WHITE, font=f_footer)
     draw.text((146, footer_y + 46), sub_footer, fill=C_MUTED, font=f_url)
 
@@ -187,7 +187,7 @@ def generate_copy_dashboard_card(
     highlight_badge: Optional[str] = None,
     subtitle: Optional[str] = None,
     output_path: str = "output/copy_trading_card.png",
-    lang: str = "it",
+    lang: str = "en",
     cagr_str: str = "",
 ) -> str:
     """Generate Style 1: Dashboard with 2 Hero Stats and 4 Key Pillars."""
@@ -367,9 +367,9 @@ def generate_copy_profit_focus_card(
     copiers_count: int = 0,
     risk_score: int = 4,
     win_rate: Optional[float] = None,
-    historical_return: str = "Live su eToro",
+    historical_return: str = "Live on eToro",
     output_path: str = "output/copy_trading_card_profit.png",
-    lang: str = "it",
+    lang: str = "en",
     cagr_str: str = "",
     years_on_etoro: Optional[float] = None,
 ) -> str:
@@ -539,9 +539,9 @@ def generate_copy_steps_card(
     copiers_count: int = 0,
     risk_score: int = 4,
     win_rate: Optional[float] = None,
-    historical_return: str = "Live su eToro",
+    historical_return: str = "Live on eToro",
     output_path: str = "output/copy_trading_card_steps.png",
-    lang: str = "it",
+    lang: str = "en",
 ) -> str:
     """Generate Style 3: Visual 3-step onboarding guide."""
     if not PIL_AVAILABLE:
@@ -711,7 +711,7 @@ def generate_copy_card_auto(
     portfolio_perf: Optional[float] = None,
     style: Optional[str] = None,
     output_path: str = "output/copy_trading_card.png",
-    lang: str = "it",
+    lang: str = "en",
 ) -> str:
     """
     Auto-generate the most fitting Copy Trading card with live metrics from eToro.

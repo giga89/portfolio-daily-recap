@@ -71,11 +71,11 @@ class TestPollArchitecture(unittest.TestCase):
         self.assertLessEqual(len(poll["message"]), 1000)
         self.assertNotIn("#", poll["message"])
 
-        # Check Day-by-Day Calendar format
+        # Check Day-by-Day Calendar format (English)
         msg = poll["message"]
-        self.assertIn("CALENDARIO MACRO", msg)
-        self.assertIn("Lunedì", msg)
-        self.assertIn("Venerdì", msg)
+        self.assertIn("MACRO CALENDAR", msg)
+        self.assertIn("Monday", msg)
+        self.assertIn("Friday", msg)
         self.assertIn("▪️", msg)
 
     def test_wednesday_thematic_poll_structure(self):
@@ -120,9 +120,9 @@ class TestPollArchitecture(unittest.TestCase):
             self.assertNotIn("#", opt)
 
         self.assertNotIn("#", poll["message"])
-        # Should include broad market tags
+        # Should include broad market tag while respecting max 4 cashtags
         self.assertIn("SPX500", poll["tickers"])
-        self.assertIn("NSDQ100", poll["tickers"])
+        self.assertLessEqual(len(poll["tickers"]), 4)
 
     @unittest.mock.patch("finance_fetcher.fetch_stock_data")
     def test_dry_run_modes(self, mock_fetch):

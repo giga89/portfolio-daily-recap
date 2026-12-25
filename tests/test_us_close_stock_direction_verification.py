@@ -417,20 +417,20 @@ class TestUSCloseStockDirectionVerification(unittest.TestCase):
     # ── 5. US_CLOSE Prompt Safety When <3 Portfolio Stocks Closed Positive ───
 
     def test_us_close_prompt_instruction_handles_negative_stocks_on_deep_red_day(self):
-        """When <3 stocks are positive on a red day, negative stocks must NOT be labeled 'variazione positiva'."""
+        """When <3 stocks are positive on a red day, negative stocks must NOT be labeled as a positive gain."""
         pos_inst = _format_us_close_stock_microtopic_instruction(
-            1, {"ticker": "TSM", "daily_change": 6.24, "news_snippet": "Domanda AI."}
+            1, {"ticker": "TSM", "daily_change": 6.24, "news_snippet": "AI demand."}
         )
-        self.assertIn("RIALZO CERTIFICATO", pos_inst)
-        self.assertIn("maggiore variazione positiva", pos_inst)
+        self.assertIn("CERTIFIED GAIN", pos_inst)
+        self.assertIn("Top portfolio mover", pos_inst)
 
         neg_inst = _format_us_close_stock_microtopic_instruction(
-            2, {"ticker": "NVDA", "daily_change": -2.45, "news_snippet": "Prese di beneficio."}
+            2, {"ticker": "NVDA", "daily_change": -2.45, "news_snippet": "Profit-taking."}
         )
-        self.assertIn("RIBASSO CERTIFICATO", neg_inst)
-        self.assertIn("IN CALO (-2.45%", neg_inst)
-        self.assertNotIn("Secondo titolo per variazione positiva", neg_inst)
-        self.assertIn("SEVERAMENTE VIETATO definirlo in rialzo", neg_inst)
+        self.assertIn("CERTIFIED DECLINE", neg_inst)
+        self.assertIn("LOWER (-2.45%", neg_inst)
+        self.assertNotIn("CERTIFIED GAIN", neg_inst)
+        self.assertIn("NEVER describe it as rising", neg_inst)
 
     def test_micro_topics_skip_static_tables_and_why_copy_footer_and_support_change_pct(self):
         """split_into_micro_topics must not audit deterministic MIGLIORI tables or PERCHÈ COPIARE footer; change_pct alias works."""

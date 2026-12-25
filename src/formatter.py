@@ -31,7 +31,7 @@ def format_ticker(etoro_symbol, company_name, performance, use_tag=False):
     return f"{emoji} {symbol_str} {performance:+.2f}%"
 
 
-def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None, portfolio_weekly=None, portfolio_monthly=None, ath_distance=None):
+def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None, portfolio_weekly=None, portfolio_monthly=None, ath_distance=None, include_promo=None):
     """
     Generate the formatted daily recap matching the desired output format
     """
@@ -115,26 +115,26 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
         yearly_sorted = sorted(stock_data.items(), key=lambda x: x[1]['yearly_change'], reverse=True)[:5 if is_monthly else 3]
 
     
-    # Determine dynamic header based on session
+    # Determine dynamic header based on session (English)
     session_upper = market_session.upper()
     if "MONTHLY" in session_upper:
-        header = f"📅 RESOCONTO MENSILE PORTAFOGLIO 🗓️"
+        header = "📅 MONTHLY PORTFOLIO RECAP 🗓️"
     elif "WEEKLY" in session_upper:
         if "SAT" in session_upper:
-            header = f"📅 RESOCONTO SETTIMANALE (SABATO) 📆"
+            header = "📅 WEEKLY PORTFOLIO RECAP (SAT) 📆"
         elif "SUN" in session_upper:
-            header = f"🏆 CLASSIFICA SETTIMANALE DEI TITOLI 📊"
+            header = "🏆 WEEKLY PORTFOLIO LEADERS 📊"
         else:
-            header = f"📅 RESOCONTO SETTIMANALE 📆"
+            header = "📅 WEEKLY PORTFOLIO RECAP 📆"
     elif "OPEN" in session_upper:
         if "EUROPEAN" in session_upper:
-            header = f"🌅 APERTURA MERCATI EUROPEI 🌍"
+            header = "🌅 EUROPEAN MARKET OPEN 🌍"
         else:
-            header = f"🌅 APERTURA WALL STREET 🗽"
+            header = "🌅 WALL STREET OPEN 🗽"
     elif "CLOSE" in session_upper:
-        header = f"🌆 CHIUSURA DEI MERCATI 📈"
+        header = "🌆 U.S. MARKET CLOSE 📈"
     elif "RECAP" in session_upper:
-        header = f"🌠 RESOCONTO GIORNALIERO 🌙"
+        header = "🌠 DAILY PORTFOLIO RECAP 🌙"
     else:
         header = f"✨ {market_session.upper()} ✨"
 
@@ -142,45 +142,38 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
     # Use monthly performance if this is a monthly recap, weekly if weekly, else daily
     if is_monthly:
         current_perf = portfolio_monthly if portfolio_monthly is not None else portfolio_daily
-        period_label = "MESE"
+        period_label = "MONTH"
     elif is_weekly and portfolio_weekly is not None:
         current_perf = portfolio_weekly
-        period_label = "SETTIMANA"
+        period_label = "WEEK"
     else:
         current_perf = portfolio_daily
-        period_label = "GIORNATA"
+        period_label = "DAY"
     
     if current_perf > 2.0:
-        perf_text = "PORTAFOGLIO IN VOLO! 🚀"
+        perf_text = "PORTFOLIO SURGING! 🚀"
         perf_emoji = "🔥"
     elif current_perf > 0.5:
-        perf_text = f"OTTIMA {period_label}! 🟢"
+        perf_text = f"STRONG {period_label}! 🟢"
         perf_emoji = "✅"
     elif current_perf >= 0:
-        perf_text = f"LIEVE CRESCITA 🌱"
+        perf_text = "MODEST GAIN 🌱"
         perf_emoji = "🌱"
     elif current_perf > -0.5:
-        perf_text = f"STABILE / LIEVE CALO ⚖️"
+        perf_text = "FLAT / SLIGHT DIP ⚖️"
         perf_emoji = "⚖️"
     elif current_perf > -2.0:
-        perf_text = f"{period_label} DIFFICILE 🩸"
+        perf_text = f"TOUGH {period_label} 🩸"
         perf_emoji = "🩸"
     else:
-        perf_text = f"FORTE CORREZIONE! 🆘"
+        perf_text = "SHARP PULLBACK 🆘"
         perf_emoji = "🆘"
 
     recap = f"""{header}
 
-{perf_emoji} {perf_emoji} {perf_emoji} {perf_text}: {current_perf:+.2f}% {perf_emoji} {perf_emoji} {perf_emoji}
+{perf_emoji} {perf_text}: {current_perf:+.2f}%
+
 """
-    
-    # Optional: Display ATH distance
-    if ath_distance is not None and ath_distance < 0:
-        recap += f"🏔️ Distanza dal Massimo Storico (ATH): {ath_distance:.2f}%\n"
-    elif ath_distance is not None and ath_distance >= 0:
-        recap += f"🏔️ Nuovo Massimo Storico Raggiunto! 🎉\n"
-        
-    recap += "\n"
     
     # --- TAG SELECTION LOGIC ---
     # Goal: Max 4 tags total. Randomly select from Daily/Monthly/Yearly lists, 
@@ -231,7 +224,7 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
     if show_perf_lists:
         # Only show daily/weekly performance if not monthly recap
         if not is_monthly and daily_sorted:
-            recap += f"MIGLIORI 5 {'SETTIMANALI' if is_weekly else 'DI OGGI'} DEL PORTAFOGLIO 📈\n"
+            recap += f"TOP 5 {'THIS WEEK' if is_weekly else 'TODAY'} IN PORTFOLIO 📈\n"
             for etoro_symbol, data in daily_sorted:
                 should_tag = False
                 performance = data['weekly_change'] if is_weekly else data['daily_change']
@@ -240,7 +233,7 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
         
         # Show monthly performance (skip in January for monthly recap since it equals YTD)
         if monthly_sorted:
-            recap += f"MIGLIORI {len(monthly_sorted)} PERFORMANCE MENSILI 📈\n"
+            recap += f"TOP {len(monthly_sorted)} THIS MONTH 📈\n"
             for etoro_symbol, data in monthly_sorted:
                 should_tag = False
                 recap += format_ticker(etoro_symbol, data['company_name'], data['monthly_change'], use_tag=should_tag) + "\n"
@@ -248,8 +241,8 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
         
         # Show yearly performance (always show for monthly recap, otherwise top 3)
         if yearly_sorted:
-            yearly_label = "YTD" if (is_monthly and is_january) else ("DELL'ANNO" if is_monthly else "DI SEMPRE (YTD)")
-            recap += f"MIGLIORI {len(yearly_sorted)} {yearly_label} DEL PORTAFOGLIO 📈\n"
+            yearly_label = "YTD"
+            recap += f"TOP {len(yearly_sorted)} {yearly_label} IN PORTFOLIO 📈\n"
             for etoro_symbol, data in yearly_sorted:
                 should_tag = False
                 recap += format_ticker(etoro_symbol, data['company_name'], data['yearly_change'], use_tag=should_tag) + "\n"
@@ -289,13 +282,27 @@ def generate_recap(stock_data, portfolio_daily, sheets_data, benchmark_data=None
     if ai_news:
         recap += ai_news
     
-    # Add fixed "why copy" message with performance data (tags @AndreaRavalli only on US close)
-    recap += ai_news_generator.get_why_copy_message(
-        five_year_return=five_year_return,
-        avg_yearly_return=avg_yearly_return,
-        benchmark_performance=benchmark_data,
-        market_session=market_session
-    )
+    # Add fixed "why copy" promotional block at most ONCE per day (reserved for close/weekly/monthly)
+    if include_promo is None:
+        try:
+            import daily_promo_guard
+            emit_promo = daily_promo_guard.claim_daily_promo_slot(
+                platform="etoro",
+                source="recap",
+                session_name=market_session,
+            )
+        except Exception:
+            emit_promo = "CLOSE" in session_upper
+    else:
+        emit_promo = bool(include_promo)
+
+    if emit_promo:
+        recap += ai_news_generator.get_why_copy_message(
+            five_year_return=five_year_return,
+            avg_yearly_return=avg_yearly_return,
+            benchmark_performance=benchmark_data,
+            market_session=market_session
+        )
     
     # Enforce maximum recap length matching Telegram's 4000-character limit (using 3950 for safety)
     MAX_RECAP_LENGTH = 3950

@@ -64,9 +64,9 @@ def build_etoro_footer_long(platform: str = "telegram", campaign: str = "recap",
     return (
         "\n\n"
         "━━━━━━━━━━━━━━━━━━━━\n"
-        f"📊 Hub interattivo, dividendi e analisi completa:\n{hub_url}\n\n"
-        f"👤 Segui e copia il mio portfolio su eToro:\n{ETORO_PROFILE}\n\n"
-        f"🎁 Non sei ancora su eToro? Iscriviti gratis (Link Partner):\n{partner_url}"
+        f"📊 Portfolio Hub, dividends & full analytics:\n{hub_url}\n\n"
+        f"👤 Follow & copy my portfolio on eToro:\n{ETORO_PROFILE}\n\n"
+        f"🎁 New to eToro? Sign up free (Partner Link):\n{partner_url}"
     )
 
 
@@ -74,10 +74,21 @@ def build_etoro_footer_short(platform: str = "telegram", campaign: str = "recap"
     hub_url = build_tracked_hub_url(platform, campaign)
     partner_url = build_tracked_etoro_url(platform, campaign)
     return (
-        f"\n\n📊 Hub & Dati: {hub_url}\n"
+        f"\n\n📊 Hub & Data: {hub_url}\n"
         f"👤 {ETORO_PROFILE}\n"
         f"🎁 {partner_url}"
     )
+
+
+def _get_daily_promo_footer(platform: str = "telegram", source: str = "recap", session_name: str = "") -> str:
+    """Return ETORO_FOOTER_LONG at most ONCE per UTC day per platform."""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform=platform, source=source, session_name=session_name):
+            return ETORO_FOOTER_LONG
+    except Exception:
+        pass
+    return ""
 
 
 ETORO_FOOTER_LONG = build_etoro_footer_long("telegram", "recap")
@@ -373,7 +384,8 @@ def publish_all(
         return results
 
     plain_recap = _strip_html(full_recap)
-    plain_with_footer = plain_recap + ETORO_FOOTER_LONG
+    tg_promo_footer = _get_daily_promo_footer(platform="telegram", source="recap", session_name=market_session)
+    plain_with_footer = plain_recap + tg_promo_footer
     top_performers = _extract_top_performers(plain_recap, stock_data)
 
     # ── 1. Telegram (every session) — sends AI cover + recap + charts ──
@@ -402,7 +414,7 @@ def publish_all(
         if ok and engagement_card_path and os.path.exists(engagement_card_path):
             try:
                 is_meme = "meme" in os.path.basename(engagement_card_path).lower()
-                caption = "🎭 Market Meme del giorno! Lascia un commento qui sotto! ⬇️" if is_meme else "💬 Lascia un commento qui sotto! ⬇️"
+                caption = "🎭 Market Meme of the day" if is_meme else "📊 Top & Flop snapshot"
                 telegram_sender.send_telegram_photo(
                     engagement_card_path,
                     caption=caption,
@@ -608,8 +620,8 @@ def _publish_monday_posts(
         history_stats_text=history_stats_text,
     )
     if decision_text:
-        header = "<b>📋 DECISIONE DELLA SETTIMANA</b>\n\n"
-        footer = ETORO_FOOTER_LONG
+        header = "<b>📋 DECISION OF THE WEEK</b>\n\n"
+        footer = _get_daily_promo_footer(platform="telegram", source="decision", session_name="Monday decision post")
         full_msg = header + decision_text + footer
         ok = telegram_sender.send_telegram_message(full_msg[:4096])
         results["telegram_decision"] = ok
@@ -626,8 +638,8 @@ def _publish_monday_posts(
         history_stats_text=history_stats_text,
     )
     if empathy_text:
-        header = "<b>💬 UN PENSIERO PER VOI</b>\n\n"
-        footer = ETORO_FOOTER_LONG
+        header = "<b>💬 A NOTE TO COPIERS</b>\n\n"
+        footer = _get_daily_promo_footer(platform="telegram", source="empathy", session_name="Monday empathy post")
         full_msg = header + empathy_text + footer
         ok = telegram_sender.send_telegram_message(full_msg[:4096])
         results["telegram_empathy"] = ok
@@ -767,7 +779,7 @@ def _publish_stock_focus_post(ticker: str = None) -> dict:
     except Exception as v_err:
         print(f"⚠️ Verifier check warning: {v_err}")
 
-    full_text = post_text + ETORO_FOOTER_LONG
+    full_text = post_text + _get_daily_promo_footer(platform="telegram", source="stock_focus", session_name="Stock focus")
     _save_post_to_artifacts(f"stock_focus_{ticker_sym}.txt", f"Stock Focus - {ticker_sym}", full_text)
 
     # 1. Generate High-End Investor Infographic (Hitachi Style)
@@ -833,7 +845,7 @@ def _publish_stock_focus_post(ticker: str = None) -> dict:
         try:
             telegram_sender.send_telegram_message(full_text)
             if card_path and os.path.exists(card_path):
-                telegram_sender.send_telegram_photo(card_path, caption=f"🔍 Focus Titolo: ${ticker_sym}")
+                telegram_sender.send_telegram_photo(card_path, caption=f"🔍 Stock Focus: ${ticker_sym}")
             print(f"✅ Stock Focus post for {ticker_sym} published to Telegram")
             results["telegram_stock_focus"] = True
         except Exception as e:
@@ -884,7 +896,7 @@ def _publish_weekly_portfolio_outlook(engagement_card_path: str = None) -> dict:
         print("⚠️ Weekly portfolio outlook post text empty, skipping publish.")
         return {"telegram_portfolio_outlook": False, "etoro_portfolio_outlook": False}
 
-    full_text = post_text + ETORO_FOOTER_LONG
+    full_text = post_text + _get_daily_promo_footer(platform="telegram", source="portfolio_outlook", session_name="Weekly portfolio outlook")
     _save_post_to_artifacts("weekly_portfolio_outlook.txt", "Weekly Portfolio Outlook", full_text)
 
     # eToro send with Meme / Winners & Losers card if available
@@ -930,7 +942,7 @@ def _publish_weekly_macro_outlook(engagement_card_path: str = None) -> dict:
         print("⚠️ Weekly macro outlook post text empty, skipping publish.")
         return {"telegram_macro_outlook": False, "etoro_macro_outlook": False}
 
-    full_text = post_text + ETORO_FOOTER_LONG
+    full_text = post_text + _get_daily_promo_footer(platform="telegram", source="macro_outlook", session_name="Weekly macro outlook")
     _save_post_to_artifacts("weekly_macro_outlook.txt", "Weekly Macro Outlook", full_text)
 
     # eToro send
@@ -980,7 +992,7 @@ def _publish_crypto_recap_post() -> dict:
         print("⚠️ Crypto post text empty, skipping publish.")
         return {"telegram_crypto_recap": False, "etoro_crypto_recap": False}
 
-    full_text = post_text + ETORO_FOOTER_LONG
+    full_text = post_text + _get_daily_promo_footer(platform="telegram", source="crypto_recap", session_name="Daily crypto recap")
     _save_post_to_artifacts("crypto_daily_recap.txt", "Crypto Daily Recap", full_text)
 
     # 1. Generate 16:9 Crypto Card
@@ -1086,8 +1098,8 @@ def _publish_copy_trading_post(portfolio_perf: float = None) -> dict:
         results["telegram_copy_trading"] = False
         return results
 
-    # Ensure prominent cashtags for eToro feeds and social visibility (NO # hashtags)
-    core_cashtags = ["$PLTR", "$NVDA", "$CCJ", "$MSFT", "$AMZN", "$SX7PEX.DE", "$TSM"]
+    # Ensure prominent cashtags for eToro feeds (strictly capped at 4, NO # hashtags)
+    core_cashtags = ["$PLTR", "$NVDA", "$MSFT", "$AMZN"]
     tag_suffix = ""
     if not any(tag.lower() in post_text.lower() for tag in core_cashtags):
         tag_suffix += "\n\n📌 " + " ".join(core_cashtags)
@@ -1095,7 +1107,8 @@ def _publish_copy_trading_post(portfolio_perf: float = None) -> dict:
     if tag_suffix:
         post_text = post_text.strip() + tag_suffix
 
-    full_text = post_text + ETORO_FOOTER_LONG
+    tg_footer = _get_daily_promo_footer(platform="telegram", source="copy_trading", session_name="Copy trading post")
+    full_text = post_text + tg_footer
     _save_post_to_artifacts("copy_trading_post.txt", "Copy Trading Post", full_text)
 
     # Generate dedicated Copy Trading visual card with live eToro metrics & rotation
@@ -1151,8 +1164,8 @@ def _publish_copy_trading_post(portfolio_perf: float = None) -> dict:
     print("\n📨 Telegram (Copy Trading Post):")
     if os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
         try:
-            header = "<b>🔁 COPY TRADING — IL MIO PORTFOLIO SU ETORO</b>\n\n"
-            full_tg_text = (header + post_text + ETORO_FOOTER_LONG)
+            header = "<b>🔁 COPY TRADING — MY PORTFOLIO ON ETORO</b>\n\n"
+            full_tg_text = (header + post_text + tg_footer)
             telegram_sender.send_telegram_message(full_tg_text[:4096])
             if visual_path and os.path.exists(visual_path):
                 telegram_sender.send_telegram_photo(visual_path, caption="📊 Copy Trading Strategy Card")

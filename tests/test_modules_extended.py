@@ -143,6 +143,7 @@ class TestEtoroSenderFormatting(unittest.TestCase):
         self.assertNotIn("#hashtag", formatted)
         self.assertIn("$NVDA", formatted)
         self.assertIn("$PLTR", formatted)
+        self.assertNotIn("Cosa ne pensate della sessione di oggi?", formatted)
 
 
 class TestAiModelCascadeModule(unittest.TestCase):

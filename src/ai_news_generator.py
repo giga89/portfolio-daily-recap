@@ -631,13 +631,27 @@ def _remove_intro_text(text):
 
 def sanitize_etoro_cashtags(text: str) -> str:
     """
-    Ensure all $TICKER cashtags are properly isolated with whitespace on eToro.
-    eToro requires cashtags (e.g. $AAPL, $ENEL.MI) to not be enclosed in parentheses or asterisks
-    e.g. ($ENEL.MI) -> $ENEL.MI, **$NVDA** -> $NVDA
-    and not immediately glued to punctuation e.g. $IBE.MC. -> $IBE.MC .
+    Ensure all $TICKER cashtags are cleanly unwrapped for eToro without breaking punctuation:
+    - Unwraps parentheses/brackets/markdown asterisks: ($ENEL.MI) -> $ENEL.MI, **$NVDA** -> $NVDA
+    - Keeps natural punctuation glued ($NVDA, $ENEL.MI.) because eToro parses it natively
+    - Normalizes European trailing dollar signs: 66.000$ -> $66,000, 278,61$ -> $278.61, 40$ -> $40
+    - Preserves standard USD amounts ($66,756, $10,000.) untouched
     """
     if not text:
         return text
+    # Normalize trailing European dollar signs (e.g. 278,61$ -> $278.61, 66.000$ -> $66,000, 40$ -> $40)
+    def _fix_trailing_dollar(match):
+        num = match.group(1)
+        if re.fullmatch(r'\d{1,3}(?:\.\d{3})+', num):
+            num = num.replace('.', ',')
+        elif ',' in num and '.' not in num:
+            num = num.replace(',', '.')
+        elif '.' in num and ',' in num:
+            num = num.replace('.', '').replace(',', '.')
+        return f"${num}"
+
+    text = re.sub(r'(?<![A-Za-z0-9\$])(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\$', _fix_trailing_dollar, text)
+
     # Only match real cashtags (letter-initial or 4-5 digit exchange tickers like $01211.HK), never currency ($66,756)
     ct = r'\$(?:[A-Za-z][A-Za-z0-9.\-_]*|\d{4,5}\.[A-Za-z]{2})'
 
@@ -646,22 +660,19 @@ def sanitize_etoro_cashtags(text: str) -> str:
     
     # 2. Remove markdown asterisks around cashtags: **$TICKER** -> $TICKER
     text = re.sub(rf'\*\*\s*({ct})\s*\*\*', r' \1 ', text)
-    text = re.sub(rf'\*\s*({ct})\s*\* ', r' \1 ', text)
+    text = re.sub(rf'\*\s*({ct})\s*\*', r' \1 ', text)
 
     # 3. Remove enclosing parentheses or brackets around cashtags: ($TICKER) -> $TICKER
     text = re.sub(rf'\(\s*({ct})\s*\)', r' \1 ', text)
     text = re.sub(rf'\[\s*({ct})\s*\]', r' \1 ', text)
-    text = re.sub(rf'\(\s*({ct})', r'( \1', text)
-    text = re.sub(rf'({ct})\s*\)', r'\1 )', text)
+
+    # 4. Strip accidental extra spaces before punctuation after cashtags ($NVDA . -> $NVDA.)
+    text = re.sub(rf'({ct})[ \t]+([.,:;!?])', r'\1\2', text)
     
-    # 4. Separate punctuation immediately glued to the end of a cashtag (?, !, ,, :, ;)
-    text = re.sub(rf'({ct})([?!,:;])', r'\1 \2', text)
-    
-    # 5. Handle trailing period at end of cashtag (e.g. '$ENEL.MI.' or '$NVDA.')
-    text = re.sub(r'(\$(?:[A-Za-z][A-Za-z0-9\-_]*|\d{4,5}\.[A-Za-z]{2})(?:\.[A-Za-z0-9\-_]+)*)\.(\s|$)', r'\1 .\2', text)
-    
-    # 6. Clean up any excess spaces while preserving newlines
+    # 5. Clean up excess spaces while preserving newlines
     lines = [re.sub(r'[ \t]+', ' ', line).strip() for line in text.split('\n')]
+    # Collapse spaces left right before closing punctuation
+    lines = [re.sub(r'[ \t]+([.,:;!?])', r'\1', line) for line in lines]
     return '\n'.join(lines)
 
 
@@ -687,6 +698,9 @@ def _clean_robotic_phrases(text: str) -> str:
     patterns = [
         (r"(?i)@AndreaRavalli\b", ""),
         (r"(?i)@andrearavalli\b", ""),
+        (r"(?i)As\s+Andrea\s+Ravalli[,\s]+(I\s+)?(monitor|manage|invest|follow|track|believe|watch|hold)?\s*", r"\2 "),
+        (r"(?i)As\s+Andrea\s+Ravalli[,\s]*", ""),
+        (r"(?i)I\s+am\s+Andrea\s+Ravalli[,\s]*", ""),
         (r"(?i)Come\s+Andrea\s+Ravalli[,\s]+(io\s+)?(monitoro|gestisco|investo|seguo|ritengo|credo|osservo)?\s*", r"\2 "),
         (r"(?i)Come\s+Andrea\s+Ravalli[,\s]*", ""),
         (r"(?i)In\s+qualit[àa]\s+di\s+Andrea\s+Ravalli[,\s]*", ""),
@@ -767,14 +781,15 @@ def ensure_thematic_emojis(text: str, session_name: Optional[str] = None) -> str
             "━━━━━━━━━━━━━━━━━━━━━━━━━━━" in block
             or "💡 PERCHÈ COPIARE QUESTO PORTAFOGLIO" in block
             or "💡 PERCHÉ COPIARE QUESTO PORTAFOGLIO" in block
+            or "💡 WHY COPY THIS PORTFOLIO" in block
         ):
             in_why_copy_footer = True
 
-        # 1. Skip footers / disclaimer / hashtags / links / deterministic MIGLIORI ranking tables
+        # 1. Skip footers / disclaimer / hashtags / links / deterministic TOP/MIGLIORI ranking tables
         if (
             in_why_copy_footer
-            or block.startswith(('📌', '👤', '#', 'http', '🏔️', '📊 PERFORMANCE DEL PORTAFOGLIO'))
-            or re.match(r'^(?:🏆\s*)?MIGLIORI\s+\d+\s+', block, flags=re.IGNORECASE)
+            or block.startswith(('📌', '👤', '#', 'http', '🏔️', '📊 PERFORMANCE DEL PORTAFOGLIO', '📊 PORTFOLIO PERFORMANCE'))
+            or re.match(r'^(?:🏆\s*)?(?:MIGLIORI|TOP)\s+\d+\s+', block, flags=re.IGNORECASE)
         ):
             formatted_blocks.append(block)
             continue
@@ -853,45 +868,39 @@ def ensure_thematic_emojis(text: str, session_name: Optional[str] = None) -> str
 
 def _format_us_close_stock_microtopic_instruction(rank: int, g: dict) -> str:
     """
-    Formats direction-safe Italian prompt instructions for a US_CLOSE portfolio stock micro-topic.
-    Prevents labeling negative stocks as 'variazione positiva' on deep red days when <3 holdings closed green.
+    Formats direction-safe, concise English prompt instructions for a US_CLOSE portfolio stock micro-topic.
+    Prevents labeling negative stocks positively on deep red days when <3 holdings closed green.
     """
     chg = float(g.get('daily_change', g.get('change_pct', 0.0)) or 0.0)
     snippet = g.get('news_snippet', '')
-    rank_labels = {1: "Primo", 2: "Secondo", 3: "Terzo"}
-    ord_lbl = rank_labels.get(rank, f"{rank}°")
+    rank_labels = {1: "Top", 2: "Second", 3: "Third"}
+    ord_lbl = rank_labels.get(rank, f"#{rank}")
     if chg > 0.05:
-        lead = (
-            f"Titolo del portafoglio con la maggiore variazione positiva di oggi ({chg:+.2f}%, RIALZO CERTIFICATO)."
-            if rank == 1
-            else f"{ord_lbl} titolo per variazione positiva di oggi ({chg:+.2f}%, RIALZO CERTIFICATO)."
-        )
+        lead = f"{ord_lbl} portfolio mover today ({chg:+.2f}%, CERTIFIED GAIN)."
         dir_guard = (
-            f"REGOLA TASSATIVA DI SEGNO: ${g['ticker']} ha chiuso IN RIALZO ({chg:+.2f}%). "
-            f"Descrivilo esclusivamente in positivo/rialzo; è VIETATO dire che è sceso/in calo o usare il segno meno."
+            f"STRICT SIGN RULE: ${g['ticker']} closed HIGHER ({chg:+.2f}%). "
+            f"Describe it strictly as positive/higher; NEVER say it fell/dropped or use a minus sign."
         )
     elif chg < -0.05:
-        lead = (
-            f"{ord_lbl} titolo in evidenza del portafoglio nella seduta odierna, che ha chiuso IN CALO ({chg:+.2f}%, RIBASSO CERTIFICATO)."
-        )
+        lead = f"{ord_lbl} highlighted portfolio holding today, closing LOWER ({chg:+.2f}%, CERTIFIED DECLINE)."
         dir_guard = (
-            f"REGOLA TASSATIVA DI SEGNO: ${g['ticker']} ha chiuso IN CALO ({chg:+.2f}%). "
-            f"Descrivilo coerentemente in flessione/calo riportando il segno meno ({chg:+.2f}%); "
-            f"è SEVERAMENTE VIETATO definirlo in rialzo, positivo, brillante o attribuirgli guadagni di giornata!"
+            f"STRICT SIGN RULE: ${g['ticker']} closed LOWER ({chg:+.2f}%). "
+            f"Describe it strictly as down/lower with the minus sign ({chg:+.2f}%); "
+            f"NEVER describe it as rising, positive, or gaining today!"
         )
     else:
-        lead = f"{ord_lbl} titolo in evidenza del portafoglio, sostanzialmente stabile/invariato oggi ({chg:+.2f}%)."
-        dir_guard = f"Descrivi ${g['ticker']} come sostanzialmente stabile ({chg:+.2f}%), senza inventare forti rialzi o crolli."
+        lead = f"{ord_lbl} highlighted portfolio holding today, roughly flat ({chg:+.2f}%)."
+        dir_guard = f"Describe ${g['ticker']} as roughly flat ({chg:+.2f}%), without inventing big rallies or drops."
 
     if g.get('is_fallback_no_news'):
         return (
             f"{lead} {dir_guard} {snippet} "
-            f"NON inventare contratti, upgrade o trimestrali non presenti nelle fonti."
+            f"Write strictly 1-2 crisp sentences (max 30 words). Do NOT invent contracts, upgrades, or earnings."
         )
 
     return (
-        f"{lead} {dir_guard} Apri direttamente con la news fresca del giorno riportata qui: {snippet}. "
-        f"Cita dettagli concreti (chi ha promosso il titolo, accordo, prodotto, numeri o target price) e vieta vecchie trimestrali non uscite oggi."
+        f"{lead} {dir_guard} Lead directly with today's fresh catalyst: {snippet}. "
+        f"Write strictly 1-2 crisp sentences (max 30 words) with the key fact/number — no fluff or old earnings."
     )
 
 
@@ -972,75 +981,59 @@ def _remove_market_section_tags(text):
 _GREETING_POOLS = {
     "EU_OPEN": {
         0: [
-            "Buon lunedì! Si riparte, vediamo subito cosa ci aspetta sull'apertura europea...",
-            "Lunedì mattina: nuova settimana, nuove opportunità sui mercati europei! Ecco le prime notizie...",
-            "Ripartiamo! È lunedì e i mercati europei stanno per accendersi...",
+            "Good Monday morning — European markets are about to open for a fresh week.",
+            "Monday morning check-in ahead of the European open.",
         ],
         4: [
-            "Buon venerdì! Ultimo giorno della settimana di trading europeo, vediamo come chiudiamo...",
-            "È venerdì e i mercati europei aprono per l'ultima sessione della settimana. Ecco cosa tenere d'occhio...",
-            "Siamo all'ultimo sprint! Apertura europea di venerdì in avvicinamento...",
+            "Happy Friday — final European trading session of the week ahead.",
+            "Friday morning in Europe: here is what matters before the bell.",
         ],
         "default": [
-            "Buongiorno! I mercati europei stanno per aprire, ecco le prime notizie del giorno...",
-            "Un nuovo giorno di trading europeo. Ecco gli spunti principali da tenere d'occhio questa mattina...",
-            "Eccoci qui, inizia una nuova sessione europea! Vediamo cosa ci riserva il mercato oggi...",
-            "Apertura europea in avvicinamento! Ecco le notizie che potrebbero muovere i titoli del nostro portafoglio...",
-            "Buongiorno a tutti! Nuova mattinata, nuova sessione europea: partiamo con un rapido sguardo ai mercati...",
+            "Good morning — European markets are opening shortly. Key drivers below:",
+            "Fresh European session ahead. Here is what I am watching this morning:",
+            "Heading into the European open with a quick snapshot of today's movers:",
         ],
     },
     "US_OPEN": {
         0: [
-            "Buon pomeriggio! Si apre la settimana anche a Wall Street: vediamo come si presentano i mercati USA...",
-            "Lunedì pomeriggio e Wall Street si sveglia! Ecco le prime notizie per capire come potrebbe andare...",
+            "Wall Street opens shortly for the first session of the week.",
+            "Monday pre-market check-in before the U.S. opening bell.",
         ],
         4: [
-            "Buon pomeriggio di venerdì! Ultimo giorno di Wall Street questa settimana: vediamo come si chiuderà...",
-            "Venerdì pomeriggio: apertura USA in arrivo. Sarà un finale di settimana in rosa o in rosso?",
+            "Final Wall Street session of the week ahead — pre-market snapshot below.",
+            "Friday U.S. open approaching. Key setups to watch today:",
         ],
         "default": [
-            "Buon pomeriggio! Tra poco apre Wall Street: vediamo cosa ci aspetta nella sessione americana...",
-            "È l'ora di Wall Street! Ecco gli spunti principali prima dell'apertura USA...",
-            "Ci prepariamo all'apertura americana. Ecco le notizie chiave da monitorare per i titoli del nostro portafoglio...",
-            "Pomeriggio di borsa! Wall Street sta per aprire e questo è il momento per capire l'umore del mercato...",
-            "Buon pomeriggio! La sessione americana si avvicina: facciamo il punto su cosa succede oltreoceano...",
+            "Ahead of the Wall Street open, here are today's key setups:",
+            "U.S. pre-market snapshot before the opening bell:",
+            "Quick look at Wall Street futures and portfolio catalysts before the open:",
         ],
     },
     "US_CLOSE": {
         0: [
-            "Buona sera! La prima sessione della settimana si chiude: vediamo com'è andata sui mercati USA...",
-            "Lunedì sera: Wall Street ha chiuso i battenti, ecco il nostro primo resoconto settimanale...",
+            "Wall Street has closed the first session of the week — recap below:",
+            "Monday's U.S. close is in the books. Key takeaways:",
         ],
         4: [
-            "Buona sera e buon weekend anticipato! Wall Street ha chiuso l'ultima sessione della settimana...",
-            "È venerdì sera e i mercati USA hanno detto l'ultima parola della settimana. Ecco com'è andata...",
+            "Final U.S. close of the week is in — concise wrap-up below:",
+            "Friday wrap from Wall Street. Here is what moved today:",
         ],
         "default": [
-            "Buonasera! I mercati USA hanno chiuso: ecco il nostro recap di fine giornata...",
-            "Giornata conclusa! Analizziamo insieme i movimenti di oggi su Wall Street...",
-            "I mercati americani hanno abbassato il sipario. Ecco com'è andata oggi sul nostro portafoglio...",
-            "Buonasera a tutti! Chiusura USA completata: vediamo cosa ha combinato il mercato oggi...",
-            "Fine sessione! Facciamo un po' di chiarezza su quello che è successo oggi oltre Atlantico...",
+            "U.S. markets have closed — concise end-of-day recap below:",
+            "Closing bell snapshot from Wall Street:",
+            "Wrapping up today's U.S. session with the key movers:",
         ],
     },
     "WEEKLY_SAT": {
         "default": [
-            "Buon sabato! Con i mercati chiusi, è il momento perfetto per fare il punto sulla settimana...",
-            "Weekend! È arrivato il momento di guardare la settimana nel suo insieme: com'è andata?",
-            "Sabato di analisi! Prendiamoci un attimo per capire cosa ha mosso il portafoglio questa settimana...",
-            "Buon fine settimana! Approfittiamo della pausa dai mercati per un bilancio settimanale onesto...",
+            "Weekend review: looking back at what moved the portfolio this week.",
+            "With markets closed, here is an honest weekly check-in:",
         ],
     },
     "WEEKLY_SUN": {
         "default": [
-            "Buona domenica! Oggi diamo uno sguardo più da vicino ai titoli che hanno guidato la classifica settimanale...",
-            "Domenica di recap! Analizziamo insieme i migliori titoli di questa settimana e le ragioni dei loro movimenti...",
-            "Eccoci alla domenica! Un'occhiata alla classifica settimanale per capire chi ha brillato di più...",
-            "Buona domenica a tutti! Oggi ci concentriamo sui titoli che hanno fatto la differenza in questa settimana...",
-            "Buona domenica! Con i mercati pronti a riaprire, facciamo il punto sui driver e i catalizzatori della prossima settimana...",
-            "Domenica sera di strategia! Diamo uno sguardo agli appuntamenti chiave, macro ed earnings, che muoveranno i mercati nei prossimi giorni...",
-            "Buona domenica a tutti! Prepariamoci alla nuova settimana di borsa: ecco i catalizzatori che monitoreremo con attenzione...",
-            "Domenica di anteprima strategica! Prima che suoni la campanella di lunedì, vediamo gli eventi chiave per il nostro portafoglio...",
+            "Sunday preview: key portfolio leaders and the week ahead.",
+            "Before Monday's bell, here are the catalysts I am tracking next week:",
         ],
     },
 }
@@ -1084,53 +1077,13 @@ def _get_dynamic_greeting(session_upper: str, day_of_week: int = None) -> str:
 
 def _get_closing_question_instruction(session_upper: str) -> str:
     """
-    Return a prompt instruction asking Gemini to close the post with a
-    contextual, open-ended question to boost follower interaction.
-
-    The instruction includes a few example questions to guide the model;
-    Gemini should pick the most fitting one or write a similar variant.
+    CTAs have been intentionally removed across all posts.
+    Returns an explicit instruction telling the LLM to end cleanly with zero CTA.
     """
-    import random as _random
-
-    if "EUROPEAN" in session_upper and "OPEN" in session_upper:
-        examples = [
-            "Quali titoli europei state seguendo oggi?",
-            "Vi aspettate un'apertura europea positiva o negativa?",
-            "C'è qualche notizia europea che vi preoccupa o entusiasma questa mattina?",
-        ]
-    elif "U.S." in session_upper and "OPEN" in session_upper:
-        examples = [
-            "Vi aspettate una giornata positiva o negativa per Wall Street oggi?",
-            "Quale titolo USA del portafoglio monitorate con più attenzione questa sessione?",
-            "Come pensate che reagirà Wall Street alle notizie di oggi?",
-        ]
-    elif "WEEKLY" in session_upper and "SAT" in session_upper:
-        examples = [
-            "Qual è stato per voi il titolo più sorprendente di questa settimana?",
-            "Cosa vi ha colpito di più nell'andamento del mercato questa settimana?",
-            "Siete soddisfatti della direzione del portafoglio questa settimana?",
-        ]
-    elif "WEEKLY" in session_upper and "SUN" in session_upper:
-        examples = [
-            "Cosa vi aspettate dalla prossima settimana? Ottimismo o cautela?",
-            "Quale titolo pensate potrà sorprendere la prossima settimana?",
-            "Qual è il vostro sentiment per la settimana che inizia domani?",
-        ]
-    else:  # US Close / generic
-        examples = [
-            "Cosa vi aspettate dalla prossima seduta per i nostri titoli?",
-            "Quale catalizzatore o trimestrale monitorerete con più attenzione nella prossima sessione?",
-            "Com'è andata la vostra giornata? Soddisfatti dell'andamento del portafoglio?",
-            "Qual è stato il movimento di mercato che vi ha sorpreso di più oggi?",
-            "Avete domande sull'andamento di oggi o su qualche titolo in particolare?",
-        ]
-
-    chosen = _random.choice(examples)
     return (
-        f"- Concludi il tuo messaggio con una domanda aperta e naturale per coinvolgere i lettori. "
-        f"Scegli la domanda più adatta al contesto di oggi, oppure scrivi una variante simile. "
-        f"Esempi: \"{chosen}\" — ma adattala liberamente al contenuto che hai scritto sopra. "
-        f"La domanda deve sembrare spontanea, non formulaica."
+        "NO CALL-TO-ACTION: Do NOT end with a generic question or comment prompt "
+        "(no 'What do you think?', 'Leave a comment below', 'Drop your thoughts', etc.). "
+        "Close naturally on your final factual takeaway."
     )
 
 # ─── End dynamic greeting helpers ───────────────────────────────────────────
@@ -1620,7 +1573,7 @@ NOTIZIE VERIFICATE DEL MESE (GROUND TRUTH TAVILY):
         print(f"   ℹ️ Tavily grounding note: {tavily_err}")
 
     prompt = f"""You are a senior financial analyst. Generate a comprehensive MONTHLY MARKET RECAP for {current_month}.
-Write ENTIRELY in ENGLISH — a separate translation step will convert the output to Italian.
+Write ENTIRELY in ENGLISH. No closing call-to-action or comment prompt.
 
 =====================================================
 REAL-WORLD PERFORMANCE DATA (MANDATORY GROUND TRUTH):
@@ -1791,16 +1744,13 @@ Factual impact and outlook summary...
     recap_text = _remove_market_section_tags(recap_text)
     recap_text = _limit_tags_in_text(recap_text, selected_tags, MAX_TAGS_PER_POST)
 
-    # Translate English → Italian (via Groq -> Mistral -> Gemini cascade)
-    translated_text = _translate_monthly_recap_to_italian(recap_text, client=client if 'client' in locals() else None)
-
-    # Auto-repair any remaining contradictory phrasing in translated Italian
-    final_text = _repair_monthly_contradictions(translated_text, ticker_directions)
+    # Keep native English output (no ENG->ITA translation step needed)
+    final_text = _repair_monthly_contradictions(recap_text, ticker_directions)
 
     # Final coherence verification
     is_valid, reason = _validate_monthly_recap_coherence(final_text, ticker_directions)
     if not is_valid:
-        print(f"⚠️ Warning after translation and repair: {reason}")
+        print(f"⚠️ Warning after coherence check: {reason}")
     else:
         print("✅ Monthly recap passed all factual coherence checks!")
 
@@ -1966,9 +1916,9 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             emoji_niche = EMOJI_MAP.get(niche1) or EMOJI_MAP.get(niche1.split('.')[0]) or '🔹'
             selected_tags_str = f"${fav1}, ${fav2}, ${niche1}, ${macro_tag}"
             tag_instruction = f"""
-- REGOLA ASSOLUTA SUI TAG: devi usare ESATTAMENTE 4 tag con il simbolo $ nel testo: ${fav1}, ${fav2}, ${niche1}, ${macro_tag}. Non uno di meno, non uno di più.
-- Inserisci ${macro_tag} nel Microtema 1 sul sentiment di Wall Street. NON aggiungere il simbolo '$' a nessun altro indice nel Microtema 1.
-- Inserisci ${fav1}, ${fav2} e ${niche1} nei rispettivi microtemi dedicati aprendo direttamente con le news fresche del giorno (upgrade, accordi, lanci o sviluppi delle ultime 24-36h).
+- STRICT TAG RULE: use EXACTLY 4 $-prefixed tags in the post: ${fav1}, ${fav2}, ${niche1}, ${macro_tag}. No more, no fewer.
+- Place ${macro_tag} in Micro-topic 1 on overall Wall Street sentiment. Do NOT put '$' before any other index in Micro-topic 1.
+- Place ${fav1}, ${fav2}, and ${niche1} in their dedicated micro-topics, opening directly with today's fresh news (upgrades, deals, launches, or developments from the last 24-36h).
 """
         elif is_us_close:
             top_gainers = _get_top_gainers_with_news(stock_data=stock_data, count=4)
@@ -1995,16 +1945,16 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             selected_tags_str = f"${macro_heavy}, ${g1['ticker']}, ${g2['ticker']}, ${g3['ticker']}"
             g_descrs = f"${g1['ticker']} ({g1.get('daily_change', 0.0):+.2f}%), ${g2['ticker']} ({g2.get('daily_change', 0.0):+.2f}%), ${g3['ticker']} ({g3.get('daily_change', 0.0):+.2f}%)"
             tag_instruction = f"""
-- REGOLA ASSOLUTA SUI TAG: devi usare ESATTAMENTE 4 tag con il simbolo $ nel testo: {selected_tags_str}. Non uno di meno, non uno di più.
-- Inserisci ${macro_heavy} nel Microtema 1 per inquadrare la chiusura generale di Wall Street (${macro_heavy} {macro_change:+.2f}%, $SPX500 {spx_change:+.2f}%, $NSDQ100 {ndx_change:+.2f}%). Il tuo commento DEVE rispettare rigorosamente il segno e l'entità del movimento reale.
-- Inserisci i 3 titoli del portafoglio in evidenza ({g_descrs}) nei rispettivi microtemi 2, 3, 4 dedicati spiegando le notizie fresche del giorno e i catalizzatori reali odierni.
-- Nel Microtema 5 (Sguardo alla prossima seduta), se citi società per le trimestrali non comprese nei 4 tag autorizzati, usa solo il nome aziendale semplice SENZA il prefisso '$' (es. 'Microsoft', 'Alphabet') per NON superare la quota tassativa di 4 tag.
+- STRICT TAG RULE: use EXACTLY 4 $-prefixed tags in the post: {selected_tags_str}. No more, no fewer.
+- Place ${macro_heavy} in Micro-topic 1 to frame Wall Street's close (${macro_heavy} {macro_change:+.2f}%, $SPX500 {spx_change:+.2f}%, $NSDQ100 {ndx_change:+.2f}%). Respect exact signs and magnitudes.
+- Place the 3 highlighted portfolio holdings ({g_descrs}) in Micro-topics 2, 3, and 4 with concise fresh catalysts from today.
+- In Micro-topic 5 (Next session lookahead), write any non-selected company names in plain text WITHOUT '$' so the 4-tag cap is strictly respected.
 """
         else:
             # Fallback for weekly recap
             selected_tags = _select_tags_for_rotation(max(0, max_tags - 1), excluded_tags, US_TICKERS)
-            selected_tags_str = ', '.join([f'${tag}' for tag in selected_tags]) if selected_tags else "Nessuno"
-            tag_instruction = f"- Usa esattamente {max_tags} tag con $ inclusi {selected_tags_str} e un indice $SPX500 o $NSDQ100."
+            selected_tags_str = ', '.join([f'${tag}' for tag in selected_tags]) if selected_tags else "None"
+            tag_instruction = f"- Use exactly {max_tags} $-prefixed tags including {selected_tags_str} and one index ($SPX500 or $NSDQ100)."
 
         # Get all portfolio tickers for context with descriptions (exclude Russian stocks and closed/purged assets)
         excluded_tickers = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD'}
@@ -2043,12 +1993,12 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
                     live_news_for_verifier = t_news
                     tavily_grounding_section = f"""
 =====================================================
-NOTIZIE FINANZIARIE REALI & CATALIZZATORI DEL GIORNO (GROUND TRUTH WEB LIVE):
+VERIFIED LIVE FINANCIAL NEWS & CATALYSTS (GROUND TRUTH):
 =====================================================
 {t_news}
 =====================================================
-REGOLA D'USO TASSATIVA: Usa ESATTAMENTE queste notizie fresche e verificate come apertura OBBLIGATORIA di ogni paragrafo titolo.
-Estrai i fatti concreti del giorno (chi ha promosso il titolo, target price, accordi commerciali, lanci, sviluppi normativi, variazioni di ricavi/stime). NON sostituire la notizia del giorno con descrizioni generiche aziendali!
+MANDATORY RULE: Open each company micro-topic directly with its fresh, verified catalyst above.
+Cite the concrete fact (analyst rating, target price, deal, launch, regulatory shift, revenue/guidance). Do NOT replace today's news with generic company descriptions!
 """
                     print(f"   🌐 Tavily/RSS Live Grounding: fornite notizie fresche al generatore ({len(t_news)} caratteri).")
         except Exception as tavily_err:
@@ -2063,22 +2013,22 @@ Estrai i fatti concreti del giorno (chi ha promosso il titolo, target price, acc
                 clean_tag = tag.replace("$", "").strip()
                 meta = PORTFOLIO_ASSETS_METADATA.get(clean_tag) or PORTFOLIO_ASSETS_METADATA.get(clean_tag.split('.')[0])
                 if meta:
-                    div_note = "SÌ (distribuisce dividendi)" if meta.get("is_dividend_paying") else "NO (accumulazione, ZERO dividendi)"
+                    div_note = "YES (dividend-paying)" if meta.get("is_dividend_paying") else "NO (accumulating, ZERO dividends)"
                     has_fresh = bool(fresh_news_by_ticker.get(tag) or fresh_news_by_ticker.get(clean_tag))
                     if has_fresh:
                         fundamental_lines.append(
-                            f"• ${tag}: {meta.get('name', tag)} — Settore: {meta.get('sector', '')} | Dividendi: {div_note}"
+                            f"• ${tag}: {meta.get('name', tag)} — Sector: {meta.get('sector', '')} | Dividends: {div_note}"
                         )
                     else:
                         cat_str = "; ".join(meta.get("upside_catalysts", [])[:2])
                         fundamental_lines.append(
-                            f"• ${tag}: {meta.get('name', tag)} — Settore: {meta.get('sector', '')} | Dividendi: {div_note}\n"
-                            f"  Contesto operativo: {cat_str}"
+                            f"• ${tag}: {meta.get('name', tag)} — Sector: {meta.get('sector', '')} | Dividends: {div_note}\n"
+                            f"  Operating context: {cat_str}"
                         )
             if fundamental_lines:
                 holdings_fundamental_section = (
                     "=====================================================\n"
-                    "SCHEDA IDENTITÀ TITOLI IN EVIDENZA (solo vincoli identità/dividendi):\n"
+                    "HOLDING IDENTITY CARDS (identity/dividend guardrails only):\n"
                     "=====================================================\n" +
                     "\n".join(fundamental_lines) + "\n"
                     "=====================================================\n"
@@ -2088,29 +2038,28 @@ Estrai i fatti concreti del giorno (chi ha promosso il titolo, target price, acc
 
         temporal_ground_truth_header = f"""
 =====================================================
-INFORMAZIONI TEMPORALI TASSATIVE (GROUND TRUTH):
+MANDATORY TEMPORAL CONTEXT (GROUND TRUTH):
 =====================================================
-- DATA DI OGGI: {temporal_ctx['formatted_date']} (Anno solare: {temporal_ctx['year']})
-- ORA LOCALE ITALIANA: {temporal_ctx['rome_time']}
-- ORA A NEW YORK / WALL STREET: {temporal_ctx['ny_time']}
-- STATO DEI MERCATI: {temporal_ctx['market_state']}
+- TODAY'S DATE: {temporal_ctx['formatted_date']} (Calendar year: {temporal_ctx['year']})
+- ROME TIME (CET/CEST): {temporal_ctx['rome_time']}
+- NEW YORK TIME (EST/EDT): {temporal_ctx['ny_time']}
+- MARKET STATE: {temporal_ctx['market_state']}
 =====================================================
 """
 
         temporal_rules_us_close = f"""
-- REGOLE TEMPORALI TASSATIVE PER CHIUSURA USA (US_CLOSE):
-  * La seduta di Wall Street di oggi è DEFINITIVAMENTE CONCLUSA (mercati chiusi).
-  * Tutti gli eventi, dati macro e decisioni di banche centrali della giornata sono GIÀ AVVENUTI nel passato.
-  * È SEVERAMENTE VIETATO parlare al futuro di eventi di oggi (è tassativamente vietato scrivere: 'oggi deciderà', 'in attesa della decisione di oggi', 'si attende la riunione di stasera').
-  * Parla di quanto accaduto oggi SOLO ED ESCLUSIVAMENTE AL PASSATO ('la Fed ha tagliato/mantenuto i tassi', 'la seduta ha visto...').
-  * Se non conosci l'esito reale di una decisione di oggi con certezza assoluta, NON inventarlo e NON menzionare la decisione: concentrati sulle performance effettive e verificate dei titoli del nostro portafoglio.
+- STRICT TEMPORAL RULES FOR U.S. CLOSE:
+  * Today's Wall Street session is DEFINITIVELY CLOSED.
+  * All events, macro prints, and central bank decisions from today already happened — use PAST TENSE ONLY.
+  * NEVER write about today's events in future tense ('will decide today', 'ahead of today's meeting').
+  * If an outcome is not confirmed in the verified sources above, do NOT guess it.
 """
 
         benchmarks_close_ground_truth = f"""
 =====================================================
-DATI CHIUSURA INDICI WALL STREET OGGI (GROUND TRUTH ASSOLUTA):
+WALL STREET OFFICIAL CLOSE (GROUND TRUTH):
 =====================================================
-- Indice primario da commentare: ${macro_heavy} ({macro_change:+.2f}%)
+- Primary index to feature: ${macro_heavy} ({macro_change:+.2f}%)
 - S&P 500 ($SPX500): {spx_change:+.2f}%
 - Nasdaq 100 ($NSDQ100): {ndx_change:+.2f}%
 =====================================================
@@ -2121,87 +2070,75 @@ DATI CHIUSURA INDICI WALL STREET OGGI (GROUND TRUTH ASSOLUTA):
             is_neg = (macro_change < -0.15) or (spx_change < -0.15 and ndx_change < -0.15)
             if is_pos:
                 index_tone_rules_us_close = f"""
-- REGOLA MATEMATICA E VERBALE SUL TONO DI CHIUSURA DEGLI INDICI (TASSATIVO E RIGIDO):
-  * GLI INDICI DI WALL STREET HANNO CHIUSO LA SEDUTA IN RIALZO (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
-  * È SEVERAMENTE E TASSATIVAMENTE VIETATO definire la seduta generale o di Wall Street come "in flessione", "in calo", "seduta negativa", "giornata negativa", "ha perso X%", "in territorio negativo", "chiudendo a -X%".
-  * È TASSATIVAMENTE VIETATO invertire il segno positivo (+) trasformandolo in negativo (-) o dire che un indice positivo "ha perso".
-  * DEVI descrivere la chiusura come positiva, in rialzo, con guadagni per i listini USA, citando esplicitamente la percentuale reale positiva con il segno + ({macro_change:+.2f}%).
-  * Spiega i fattori reali che hanno sostenuto il rialzo dei mercati (dati economici, trimestrali, comparto tecnologico, flussi istituzionali).
-  * NOTA BENE SUI SINGOLI TITOLI DEL PORTAFOGLIO: I singoli titoli (Microtemi 2, 3, 4) con variazione POSITIVA (+X.XX%) DEVONO essere descritti con formule positive (es. 'ottima performance', 'in rialzo', 'salito del...').
+- STRICT SIGN & TONE RULE (U.S. INDICES CLOSED HIGHER):
+  * Wall Street finished POSITIVE (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
+  * NEVER describe the session or indices as 'down', 'lower', 'negative', 'fell', or invert the '+' sign.
+  * Describe the close as higher/positive with the exact '+' percentages.
 """
-                tone_rule_micro1 = f"Ricorda la REGOLA TASSATIVA SUL TONO: La seduta è stata POSITIVA / IN RIALZO (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Rispecchia fedelmente il segno positivo (+): è SEVERAMENTE VIETATO usare espressioni come 'in flessione', 'in calo', 'seduta negativa', 'giornata negativa', 'ha perso', 'chiudendo a -...'. DEVI descrivere la chiusura come positiva/in rialzo. Includi il tag ${macro_heavy}."
+                tone_rule_micro1 = f"STRICT TONE: The session closed HIGHER (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Match the '+' sign faithfully. Include ${macro_heavy}."
             elif is_neg:
                 index_tone_rules_us_close = f"""
-- REGOLA MATEMATICA E VERBALE SUL TONO DI CHIUSURA DEGLI INDICI (TASSATIVO E RIGIDO):
-  * GLI INDICI DI WALL STREET HANNO CHIUSO LA SEDUTA IN CALO (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
-  * È SEVERAMENTE VIETATO usare espressioni come "tono positivo", "tono complessivamente positivo", "chiusura positiva", "seduta positiva", "ottimismo", "rialzo", "guadagni", "in spolvero", "entusiasmo" per descrivere l'andamento dell'indice o di Wall Street.
-  * DEVI descrivere la chiusura coerentemente con i numeri: seduta in calo, flessione, chiusura in territorio negativo, prese di beneficio, correzione, seduta pesante o debolezza dei listini, citando esplicitamente la percentuale reale negativa ({macro_change:+.2f}%).
-  * NOTA BENE SUI SINGOLI TITOLI DEL PORTAFOGLIO: Il divieto sui toni positivi riguarda ESCLUSIVAMENTE l'indice macro e Wall Street nel Microtema 1. I singoli titoli o ETF del portafoglio (Microtemi 2, 3, 4) che hanno una variazione POSITIVA (+X.XX%) in controtendenza DEVONO essere descritti con formule positive (es. 'ottima performance', 'in rialzo', 'salito del...'). È SEVERAMENTE VIETATO definire 'in flessione' o 'in calo' un titolo con variazione percentuale positiva!
+- STRICT SIGN & TONE RULE (U.S. INDICES CLOSED LOWER):
+  * Wall Street finished NEGATIVE (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
+  * NEVER describe the broader session as 'positive', 'rally', 'gains', or 'optimistic'.
+  * Describe the close accurately as lower/pullback/profit-taking with the exact '-' percentages.
+  * Note: individual holdings in Micro-topics 2-4 with a '+' move MUST still be described positively.
 """
-                tone_rule_micro1 = f"Ricorda la REGOLA TASSATIVA SUL TONO: La seduta è stata IN CALO / FLESSIONE (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Rispecchia fedelmente il segno negativo (-): è SEVERAMENTE VIETATO inventare toni positivi, rialzi o guadagni per gli indici. DEVI descrivere la chiusura coerentemente con i numeri (calo, flessione, prese di beneficio). Includi il tag ${macro_heavy}."
+                tone_rule_micro1 = f"STRICT TONE: The session closed LOWER (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Match the '-' sign faithfully. Include ${macro_heavy}."
             else:
                 index_tone_rules_us_close = f"""
-- REGOLA MATEMATICA E VERBALE SUL TONO DI CHIUSURA DEGLI INDICI (TASSATIVO E RIGIDO):
-  * GLI INDICI DI WALL STREET HANNO CHIUSO POCO MOSSI (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
-  * Descrivi la seduta come poco mossa / invariata / all'insegna della cautela / contrastata ({macro_change:+.2f}%).
-  * Rispetta rigorosamente i numeri esatti senza inventare forti rally né forti crolli.
+- STRICT SIGN & TONE RULE (FLAT SESSION):
+  * Wall Street closed roughly FLAT (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
+  * Describe it as muted/mixed/flat without exaggerating rallies or sell-offs.
 """
-                tone_rule_micro1 = f"Ricorda la REGOLA TASSATIVA SUL TONO: La seduta è stata poco mossa / invariata (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Rispecchia la cautela o l'andamento piatto. Includi il tag ${macro_heavy}."
+                tone_rule_micro1 = f"STRICT TONE: Flat/muted close (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Include ${macro_heavy}."
 
-            # Sguardo alla prossima seduta (Micro-tema 5) & Calendario trimestrali
+            # Next session lookahead (Micro-topic 5) & earnings calendar
             import market_calendar
             next_sess_info = market_calendar.get_next_trading_session_info(current_date=_dt.utcnow().date(), market="US")
             next_date = next_sess_info["next_date"]
-            next_timing_phrase = next_sess_info["timing_phrase"]
-            next_timing_short = next_sess_info["timing_short"]
+            next_timing_phrase = next_sess_info.get("timing_phrase_en") or next_sess_info["timing_phrase"]
+            next_timing_short = next_sess_info.get("timing_short_en") or next_sess_info["timing_short"]
             next_is_tomorrow = next_sess_info["is_tomorrow"]
-            next_weekday_it = next_sess_info["next_weekday_it"]
+            next_weekday_lbl = next_sess_info.get("next_weekday_en") or next_sess_info["next_weekday_it"]
             next_earnings = market_calendar.get_earnings_for_session(next_date)
 
             if next_earnings:
-                earnings_items = [f"• {e['name']} ({e['ticker']}) - data annunciata: {next_sess_info['full_formatted_date']}" for e in next_earnings]
+                earnings_items = [f"• {e['name']} ({e['ticker']}) - scheduled: {next_sess_info['full_formatted_date']}" for e in next_earnings]
                 earnings_gt_str = "\n".join(earnings_items)
                 next_session_ground_truth_section = f"""
 =====================================================
-CALENDARIO TRIMESTRALI DELLA PROSSIMA SEDUTA ({next_timing_short}) [GROUND TRUTH CERTO]:
+NEXT SESSION EARNINGS CALENDAR ({next_timing_short}) [GROUND TRUTH]:
 =====================================================
-Le seguenti aziende del portafoglio hanno la pubblicazione dei conti confermata per questa data:
+Confirmed portfolio earnings on this date:
 {earnings_gt_str}
 
-REGOLA TASSATIVA SULLE TRIMESTRALI:
-- Cita ESCLUSIVAMENTE le aziende sopra elencate per le trimestrali in uscita nella prossima seduta.
-- È SEVERAMENTE E TASSATIVAMENTE VIETATO inventare trimestrali per qualsiasi altra azienda non presente in questa lista (es. non dire che NVDA, Apple, Tesla o altre riportano se non sono qui sopra)!
-- Per rispettare il limite tassativo di 4 cashtag totali del post, cita queste aziende con il loro NOME AZIENDALE SEMPLICE (es. 'Microsoft', 'Alphabet') SENZA aggiungere il prefisso '$' se non fanno parte dei 4 tag selezionati ({selected_tags_str}).
+STRICT RULE:
+- Cite ONLY the companies listed above for next-session earnings.
+- Write any company NOT among the 4 authorized tags ({selected_tags_str}) in plain text WITHOUT '$'.
 =====================================================
 """
                 micro5_focus_instruction = (
-                    f"Commenta l'attesa del mercato per le trimestrali in arrivo: {', '.join([e['name'] for e in next_earnings])}. "
-                    f"Spiega su cosa saranno puntati i riflettori degli investitori senza inventare numeri o stime non verificate."
+                    f"Highlight upcoming earnings for: {', '.join([e['name'] for e in next_earnings])}. "
+                    f"One crisp sentence on what investors will watch, zero invented estimates."
                 )
             else:
                 next_session_ground_truth_section = f"""
 =====================================================
-CALENDARIO TRIMESTRALI DELLA PROSSIMA SEDUTA ({next_timing_short}) [GROUND TRUTH CERTO]:
+NEXT SESSION EARNINGS CALENDAR ({next_timing_short}) [GROUND TRUTH]:
 =====================================================
-NESSUNA AZIENDA DEL NOSTRO PORTAFOGLIO HA TRIMESTRALI IN PROGRAMMA PER QUESTA DATA ({next_sess_info['full_formatted_date']}).
-
-REGOLA TASSATIVA SULLE TRIMESTRALI:
-- È SEVERAMENTE E TASSATIVAMENTE VIETATO inventare che una qualsiasi azienda del nostro portafoglio (es. NVIDIA, Microsoft, Apple, Eli Lilly, ecc.) riporterà la trimestrale o pubblicherà i conti in questa data!
-- Nel Microtema 5, concentrati ESCLUSIVAMENTE sui catalizzatori macroeconomici attesi in agenda, sulle decisioni/discorsi di politica monetaria, sulle aste di titoli di Stato o sulle aspettative per la riapertura dei listini.
+NO portfolio holdings are scheduled to report earnings on {next_sess_info['full_formatted_date']}.
+Focus strictly on macro catalysts, bond auctions, or central bank commentary ahead.
 =====================================================
 """
                 micro5_focus_instruction = (
-                    "Non ci sono trimestrali del nostro portafoglio in programma per questa data. "
-                    "Concentrati sui catalizzatori macroeconomici attesi in agenda, discorsi di banchieri centrali, "
-                    "aste obbligazionarie o sul clima e sentiment con cui apriranno i mercati."
+                    "No portfolio earnings are scheduled for this session. Focus briefly on macro catalysts, Treasury auctions, or opening sentiment in 1-2 crisp sentences."
                 )
 
             temporal_rules_micro5 = f"""
-- REGOLE TASSATIVE PER LO SGUARDO ALLA PROSSIMA SEDUTA (MICRO-TEMA 5):
-  * FORMULAZIONE TEMPORALE RIGIDA: La prossima seduta di borsa è: "{next_timing_phrase}".
-  * DIVIETO 'DOMANI' SE FINE SETTIMANA: Se oggi è venerdì o pre-festivo ({'OGGI È VENERDÌ' if not next_is_tomorrow else 'OGGI È INFRASETTIMANALE'}), è SEVERAMENTE VIETATO dire 'domani' o 'nella seduta di domani'. DEVI riferirti a '{next_weekday_it}' / 'alla riapertura della prossima settimana'!
-  * ZERO RIPETIZIONI DELLA GIORNATA CHIUSA: È SEVERAMENTE VIETATO ripetere i numeri di chiusura, le variazioni percentuali o la rotazione settoriale della giornata appena terminata (già trattati nel Microtema 1). Il Microtema 5 deve guardare SOLO ED ESCLUSIVAMENTE IN AVANTI verso la prossima sessione!
-  * NESSUNA INVENZIONE SULLE TRIMESTRALI: Rispetta scrupolosamente il Ground Truth sopra riportato.
+- NEXT SESSION TIMING (MICRO-TOPIC 5):
+  * Next trading session: "{next_timing_phrase}" ({'TODAY IS FRIDAY/PRE-HOLIDAY — DO NOT SAY tomorrow' if not next_is_tomorrow else 'weekday'}; refer to {next_weekday_lbl}).
+  * Do NOT repeat today's close numbers or past rotation. Look forward only.
 """
         else:
             index_tone_rules_us_close = ""
@@ -2213,40 +2150,34 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
             next_timing_phrase = ""
 
         news_of_the_day_rules = (
-            "- REGOLA NOTIZIE TITOLI (NEWS FRESCHE DEL GIORNO VS DESCRIZIONI GENERICHE - TASSATIVO):\n"
-            "  * APRI CON LA NOTIZIA DEL GIORNO: ogni paragrafo su un singolo titolo DEVE aprirsi con l'evento concreto delle ultime 24-36 ore presente nel Ground Truth sopra (upgrade/downgrade di analisti e nuovo target price, nuovo contratto/commessa, approvazione regolatoria, quotazione/M&A, dati di vendita mensili, flussi di settore odierni).\n"
-            "  * VIETATE LE SCHEDE ENCICLOPEDICHE / EVERGREEN: È SEVERAMENTE VIETATO aprire o riempire il paragrafo con descrizioni generiche valide tutto l'anno come 'resta un pilastro', 'poggia su un portafoglio ordini', 'punta sui 30 Power Brands', 'garantisce accesso ai colossi del private equity', 'punta a 80 miliardi entro il 2030'.\n"
-            "  * STOP ALL'ABUSO DELLE TRIMESTRALI (EARNINGS): cita una trimestrale SOLO SE i risultati sono usciti ESATTAMENTE OGGI (o ieri sera a mercato chiuso). Altrimenti parla esclusivamente delle novità correnti del giorno."
+            "- FRESH NEWS RULE (STRICT):\n"
+            "  * Open each stock note with the concrete 24-36h catalyst from the Ground Truth above (rating/target price, contract, regulatory update, M&A, sales data, sector flow).\n"
+            "  * NO evergreen filler ('remains a pillar', 'long-term leader', 'strong backlog').\n"
+            "  * Mention earnings ONLY if released today or after yesterday's close."
         )
 
         dynamic_greeting = _get_dynamic_greeting(session_upper)
         closing_question_instruction = _get_closing_question_instruction(session_upper)
 
         asset_identity_rules = (
-            "- REGOLE IDENTITÀ ASSET (TASSATIVE): $WDEF.L è WisdomTree Europe Defence UCITS ETF "
-            "(difesa e aerospazio UE, ad accumulazione, ZERO dividendi/cedole). È SEVERAMENTE VIETATO chiamarlo "
-            "'WisdomTree Europe Equity Income', 'Windows Europe' o attribuirgli dividendi! "
-            "$IQQL.DE è iShares Listed Private Equity UCITS ETF (Private Equity, es. KKR, Blackstone), NON World Quality. "
-            "Nessuna menzione di XEON, MAU, SPCX, MELI, WCLD o ANT.24-7 / Anthropic (dismessi dal portafoglio)."
+            "- ASSET IDENTITY (STRICT): $WDEF.L is WisdomTree Europe Defence UCITS ETF "
+            "(EU defense/aerospace, accumulating, ZERO dividends). NEVER call it Equity Income or Windows Europe! "
+            "$IQQL.DE is iShares Listed Private Equity UCITS ETF (Private Equity), NOT World Quality. "
+            "Never mention purged tickers: XEON, MAU, SPCX, MELI, WCLD, or ANT.24-7 / Anthropic."
         )
 
         anti_platitude_rules = (
-            "- REGOLA ANTI-BANALITÀ E NOTIZIE VERE (TASSATIVA E RIGIDA):\n"
-            "  * È SEVERAMENTE VIETATO scrivere frasi fatte, banali, ovvie o prive di dati come: "
-            "'continuiamo a seguire con estrema fiducia', 'la tesi rimane solida', 'sostenuta dalla forte domanda', "
-            "'rappresenta una copertura strategica importante', 'continua ad offrire ottima stabilità', "
-            "'pronti a gestire la volatilità', 'attendiamo sviluppi futuri', 'prospettive incoraggianti'.\n"
-            "  * Ogni volta che citi un titolo del portafoglio, DEVI riportare NOTIZIE VERE, RECENTI e CONCRETE: numeri di bilancio, crescita percentuale, guidance, accordi vinti, buyback azionari, investimenti industriali o prodotti specifici.\n"
-            "  * Se scrivi anche solo una frase generica o ovvia senza dati o fatti, il post risulterà inaccettabile e verrà bloccato dai filtri di conformità."
+            "- NO PLATITUDES: Avoid vague filler like 'we continue watching with confidence', 'thesis remains solid', "
+            "'supported by strong demand', or 'ready to handle volatility'. Every sentence must carry a concrete fact, catalyst, or number."
         )
 
         daily_cal_str = temporal_ctx.get("daily_macro_calendar") or ""
         daily_calendar_ground_truth = (
             f"\n=====================================================\n"
-            f"AGENDA MACRO & TRIMESTRALI ODIERNA (GROUND TRUTH VERIFICATA):\n"
+            f"TODAY'S MACRO & EARNINGS AGENDA (VERIFIED GROUND TRUTH):\n"
             f"=====================================================\n"
             f"{daily_cal_str}\n"
-            f"REGOLA AGENDA: Cita SOLO eventi reali, orari italiani e stime presenti qui sopra. Se usi eventi marcati [GIÀ TRASCORSO], parlane al passato; se usi eventi marcati [IN AGENDA], parlane al futuro.\n"
+            f"AGENDA RULE: Cite ONLY real events, times, and consensus figures listed above. Use past tense for passed events and future tense for upcoming ones.\n"
             f"=====================================================\n"
         ) if (daily_cal_str and (is_eu_open or is_us_open)) else ""
 
@@ -2255,136 +2186,107 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
             b_lines = []
             if is_eu_open:
                 if "GER40" in benchmark_daily_data:
-                    b_lines.append(f"- DAX tedesco (GER40): {benchmark_daily_data['GER40']:+.2f}%")
+                    b_lines.append(f"- German DAX (GER40): {benchmark_daily_data['GER40']:+.2f}%")
                 if "EUSTX50" in benchmark_daily_data:
                     b_lines.append(f"- Euro Stoxx 50 (EUSTX50): {benchmark_daily_data['EUSTX50']:+.2f}%")
                 if "SPX500" in benchmark_daily_data:
-                    b_lines.append(f"- S&P 500 chiusura USA precedente: {benchmark_daily_data['SPX500']:+.2f}%")
+                    b_lines.append(f"- S&P 500 prior U.S. close: {benchmark_daily_data['SPX500']:+.2f}%")
                 if "NSDQ100" in benchmark_daily_data:
-                    b_lines.append(f"- Nasdaq 100 chiusura USA precedente: {benchmark_daily_data['NSDQ100']:+.2f}%")
+                    b_lines.append(f"- Nasdaq 100 prior U.S. close: {benchmark_daily_data['NSDQ100']:+.2f}%")
                 if "CHINA50" in benchmark_daily_data:
                     b_lines.append(f"- China A50 / HK: {benchmark_daily_data['CHINA50']:+.2f}%")
             else:
-                for k_sym, k_lbl in [("SPX500", "S&P 500"), ("NSDQ100", "Nasdaq 100"), ("DJ30", "Dow Jones"), ("GER40", "DAX europeo")]:
+                for k_sym, k_lbl in [("SPX500", "S&P 500"), ("NSDQ100", "Nasdaq 100"), ("DJ30", "Dow Jones"), ("GER40", "European DAX")]:
                     if k_sym in benchmark_daily_data:
                         b_lines.append(f"- {k_lbl}: {benchmark_daily_data[k_sym]:+.2f}%")
             if b_lines:
                 open_benchmarks_gt = (
                     "\n=====================================================\n"
-                    "DATI REALI INDICI DI RIFERIMENTO (GROUND TRUTH — NON INVERTIRE I SEGNI):\n"
+                    "LIVE BENCHMARK DATA (GROUND TRUTH — NEVER INVERT SIGNS):\n"
                     "=====================================================\n"
                     + "\n".join(b_lines) + "\n"
-                    + "Usa il simbolo '$' SOLO per il singolo indice autorizzato ($" + macro_tag + "); scrivi gli altri indici senza '$'.\n"
+                    + "Use '$' ONLY for the single authorized index ($" + macro_tag + "); write all other indices without '$'.\n"
                     + "=====================================================\n"
                 )
 
-        # Build prompt for each specific session
+        # Build prompt for each specific session (English, concise company news, zero CTA)
         if is_eu_open:
-            prompt = f"""Sei Andrea Ravalli, investitore privato italiano su eToro. Scrivi un post di buongiorno caldo, professionale e naturale sull'apertura dei mercati europei.
+            prompt = f"""You are Andrea Ravalli, a private investor on eToro. Write a crisp, natural morning note ahead of the European market open.
             {temporal_ground_truth_header}
             {open_benchmarks_gt}
             {daily_calendar_ground_truth}
             {tavily_grounding_section}
             {holdings_fundamental_section}
-            Usa lo strumento Google Search per notizie finanziarie ed eventi delle ultime 12-24 ore sui mercati europei/asiatici e sui nostri titoli.
+            Use Google Search if needed for verified financial news from the last 12-24 hours.
 
-            LINEE GUIDA GENERALI:
-            - Scrivi in ITALIANO naturale, fluido e colloquiale (come a compagni investitori che ti copiano). No toni accademici o robotici.
-            - NON usare mai markdown per il grassetto (no **testo** o asterischi), solo testo semplice.
-            - Parla direttamente in prima persona ("Nel nostro portafoglio...", "Monitoriamo...", "La mia strategia..."). Mai presentarsi col proprio nome nel testo!
+            GUIDELINES:
+            - Write in natural, clear ENGLISH (no academic jargon, no robotic tone, no markdown **asterisks**).
+            - First person ("In the portfolio...", "Watching...", "I'm tracking..."). Never introduce yourself by name.
+            - Standard English currency formatting ($10,000, $245.50 — NEVER trailing dollar signs like 245$).
             {asset_identity_rules}
             {anti_platitude_rules}
             {news_of_the_day_rules}
-            - Inizia il messaggio ESATTAMENTE con: "{dynamic_greeting}"
+            - Start EXACTLY with: "{dynamic_greeting}"
 
-            STRUTTURA RIGIDA DEI 5 MICROTEMI A EMOTICON (TASSATIVO):
-            - NON USARE NUMERI PER ORDINARE I MICROTEMI (È SEVERAMENTE VIETATO usare elenchi numerati come '1)', '2)', '3)', '4)', '5)' o '1.', '2.').
-            - OGNI microtema DEVE iniziare TASSATIVAMENTE con la sua emoticon dedicata all'inizio della prima riga:
-              * Microtema 1 DEVE iniziare con: 🌍
-              * Microtema 2 DEVE iniziare con: 📅
-              * Microtema 3 DEVE iniziare con: {emoji_fav1}
-              * Microtema 4 DEVE iniziare con: {emoji_fav2}
-              * Microtema 5 DEVE iniziare con: {emoji_niche}
-            - Se per qualsiasi motivo non sai cosa mettere, usa il simbolo di elenco '🔹'.
-            - NON omettere mai l'emoticon a inizio riga per nessun microtema.
+            STRICT 5 EMOJI MICRO-TOPICS (NO numbered lists like 1), 2), 1., 2.):
+            - Each micro-topic MUST start on a new paragraph with its dedicated emoji:
+              * Micro-topic 1: 🌍
+              * Micro-topic 2: 📅
+              * Micro-topic 3: {emoji_fav1}
+              * Micro-topic 4: {emoji_fav2}
+              * Micro-topic 5: {emoji_niche}
 
-            🌍 MICRO-TEMA 1: Sentiment generale e avvio dei mercati europei
-               Panoramica sintetica su apertura europea (DAX/Euro Stoxx 50), chiusura USA di ieri (S&P 500, Nasdaq) e listini asiatici. Includi ESCLUSIVAMENTE il tag ${macro_tag} con il simbolo '$' (nessun altro '$' in questo paragrafo).
-
-            📅 MICRO-TEMA 2: Appuntamenti macroeconomici di oggi
-               Cita gli appuntamenti concreti dall'AGENDA MACRO ODIERNA (es. dati EUR/GBP di stamattina, ZEW, vendite al dettaglio USA, banche centrali) con gli orari italiani e le stime reali, evitando frasi vaghe generiche.
-
-            {emoji_fav1} MICRO-TEMA 3: ${fav1}
-               Titolo europeo del portafoglio a rotazione. Riporta news fresche, contratti, rating o catalizzatori industriali concreti.
-
-            {emoji_fav2} MICRO-TEMA 4: ${fav2}
-               Secondo titolo europeo del portafoglio a rotazione. Notizie concrete e sviluppi operativi verificati.
-
-            {emoji_niche} MICRO-TEMA 5: ${niche1}
-               Titolo di diversificazione (EU o Asia/Emergenti) in portafoglio. Spiega catalizzatori reali e prospettive operative del giorno.
+            🌍 MICRO-TOPIC 1: Market sentiment & European open (1-2 crisp sentences, max 35 words). Cover DAX/Euro Stoxx 50, prior U.S. close, and Asia. Put '$' ONLY on ${macro_tag}.
+            📅 MICRO-TOPIC 2: Today's macro agenda (1-2 crisp sentences, max 30 words). Cite real events/times from the agenda above.
+            {emoji_fav1} MICRO-TOPIC 3: ${fav1} — SHORT company catalyst: strictly 1-2 crisp sentences (max 30 words). Lead with today's concrete news/number.
+            {emoji_fav2} MICRO-TOPIC 4: ${fav2} — SHORT company catalyst: strictly 1-2 crisp sentences (max 30 words). Lead with today's concrete news/number.
+            {emoji_niche} MICRO-TOPIC 5: ${niche1} — SHORT company catalyst: strictly 1-2 crisp sentences (max 30 words). Lead with today's concrete news/number.
 
             {tag_instruction}
             - {closing_question_instruction}
-            - Mantieni la lunghezza totale generata sotto i 1800 caratteri.
+            - Keep the TOTAL generated text under 1,050 characters. Crisp, scannable, high-signal.
 
-            Output format (ONLY return the plain text of the post in Italian):
-            [Il tuo messaggio naturale in italiano]
-            """
+            Output ONLY the plain text of the post in English."""
 
         elif is_us_open:
-            prompt = f"""Sei Andrea Ravalli, investitore privato italiano su eToro. Scrivi un post caldo, professionale e naturale prima dell'apertura di Wall Street (U.S. market open).
+            prompt = f"""You are Andrea Ravalli, a private investor on eToro. Write a crisp, natural pre-market note ahead of the Wall Street open.
             {temporal_ground_truth_header}
             {open_benchmarks_gt}
             {daily_calendar_ground_truth}
             {tavily_grounding_section}
             {holdings_fundamental_section}
-            Usa lo strumento Google Search per notizie finanziarie ed eventi delle ultime 12-24 ore sui mercati americani e sui nostri titoli.
+            Use Google Search if needed for verified financial news from the last 12-24 hours.
 
-            LINEE GUIDA GENERALI:
-            - Scrivi in ITALIANO naturale, fluido e colloquiale (come a compagni investitori che ti copiano). No toni accademici o robotici.
-            - NON usare mai markdown per il grassetto (no **testo** o asterischi), solo testo semplice.
-            - Parla direttamente in prima persona ("Nel nostro portafoglio...", "Oggi all'apertura guardiamo...", "La mia strategia..."). Mai presentarsi col proprio nome nel testo!
+            GUIDELINES:
+            - Write in natural, clear ENGLISH (no markdown **asterisks**, no robotic phrasing).
+            - First person ("In the portfolio...", "Watching ahead of the bell..."). Never introduce yourself by name.
+            - Standard English currency formatting ($10,000, $245.50 — NEVER trailing dollar signs like 245$).
             {asset_identity_rules}
             {anti_platitude_rules}
             {news_of_the_day_rules}
-            - Inizia il messaggio ESATTAMENTE con: "{dynamic_greeting}"
+            - Start EXACTLY with: "{dynamic_greeting}"
 
-            STRUTTURA RIGIDA DEI 5 MICROTEMI A EMOTICON (TASSATIVO):
-            - NON USARE NUMERI PER ORDINARE I MICROTEMI (È SEVERAMENTE VIETATO usare elenchi numerati come '1)', '2)', '3)', '4)', '5)' o '1.', '2.').
-            - OGNI microtema DEVE iniziare TASSATIVAMENTE con la sua emoticon dedicata all'inizio della prima riga:
-              * Microtema 1 DEVE iniziare con: 🗽
-              * Microtema 2 DEVE iniziare con: 📅
-              * Microtema 3 DEVE iniziare con: {emoji_fav1}
-              * Microtema 4 DEVE iniziare con: {emoji_fav2}
-              * Microtema 5 DEVE iniziare con: {emoji_niche}
-            - Se per qualsiasi motivo non sai cosa mettere, usa il simbolo di elenco '🔹'.
-            - NON omettere mai l'emoticon a inizio riga per nessun microtema.
+            STRICT 5 EMOJI MICRO-TOPICS (NO numbered lists):
+              * Micro-topic 1: 🗽
+              * Micro-topic 2: 📅
+              * Micro-topic 3: {emoji_fav1}
+              * Micro-topic 4: {emoji_fav2}
+              * Micro-topic 5: {emoji_niche}
 
-            🗽 MICRO-TEMA 1: Sentiment generale con macro news
-               Panoramica su futures di Wall Street, rendimenti obbligazionari Treasury a 10 anni e rotazione settoriale. Includi ESCLUSIVAMENTE il tag ${macro_tag} con '$'.
-
-            📅 MICRO-TEMA 2: Appuntamenti del giorno che possono far variare l'indice
-               Agenda e market movers della sessione americana usando i dati reali dell'AGENDA MACRO ODIERNA (orari CET e stime reali).
-
-            {emoji_fav1} MICRO-TEMA 3: ${fav1}
-               Titolo USA a rotazione tra i più interessanti per i follower. Approfondimento concreto con novità del giorno, partnership, chip AI, contratti cloud o guidance.
-
-            {emoji_fav2} MICRO-TEMA 4: ${fav2}
-               Secondo titolo USA a rotazione tra i più interessanti per i follower. Notizie fresche e catalizzatori operativi reali.
-
-            {emoji_niche} MICRO-TEMA 5: ${niche1}
-               Titolo USA tra quelli più di nicchia e diversificazione. Aggiornamento concreto sulla pipeline e tesi industriale del giorno.
+            🗽 MICRO-TOPIC 1: Pre-market sentiment (1-2 crisp sentences, max 35 words). Futures, 10Y Treasury yields, sector tone. Put '$' ONLY on ${macro_tag}.
+            📅 MICRO-TOPIC 2: Today's U.S. macro catalysts (1-2 crisp sentences, max 30 words). Cite real events/times from the agenda above.
+            {emoji_fav1} MICRO-TOPIC 3: ${fav1} — SHORT company catalyst: strictly 1-2 crisp sentences (max 30 words). Fresh fact/number only.
+            {emoji_fav2} MICRO-TOPIC 4: ${fav2} — SHORT company catalyst: strictly 1-2 crisp sentences (max 30 words). Fresh fact/number only.
+            {emoji_niche} MICRO-TOPIC 5: ${niche1} — SHORT company catalyst: strictly 1-2 crisp sentences (max 30 words). Fresh fact/number only.
 
             {tag_instruction}
             - {closing_question_instruction}
-            - Mantieni la lunghezza totale generata sotto i 1800 caratteri.
+            - Keep the TOTAL generated text under 1,050 characters. Crisp, scannable, high-signal.
 
-            Output format (ONLY return the plain text of the post in Italian):
-            [Il tuo messaggio naturale in italiano]
-            """
+            Output ONLY the plain text of the post in English."""
 
         elif is_us_close:
-            prompt = f"""Sei Andrea Ravalli, investitore privato italiano su eToro. Scrivi un resoconto serale caldo, professionale e naturale dopo la chiusura dei mercati USA (U.S. market close).
+            prompt = f"""You are Andrea Ravalli, a private investor on eToro. Write a concise, honest end-of-day recap after the U.S. market close.
             {temporal_ground_truth_header}
             {benchmarks_close_ground_truth}
             {next_session_ground_truth_section}
@@ -2395,109 +2297,92 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
             {holdings_fundamental_section}
             {previous_topics_str}
 
-            LINEE GUIDA GENERALI:
-            - La seduta di oggi è DEFINITIVAMENTE CONCLUSA: parla di quanto accaduto oggi ESCLUSIVAMENTE al PASSATO.
-            - Il Microtema 5 guarda invece IN AVANTI verso la prossima seduta: usa le formule temporali e il calendario trimestrali indicati nel Ground Truth.
-            - Scrivi in ITALIANO naturale, fluido e colloquiale (un resoconto serale sincero per i tuoi compagni investitori).
-            - NON usare mai markdown per il grassetto (no **testo** o asterischi), solo testo semplice.
-            - Parla direttamente in prima persona ("Chiudiamo la sessione...", "Nel nostro portafoglio...", "Oggi abbiamo osservato..."). Mai presentarsi col proprio nome nel testo!
+            GUIDELINES:
+            - Today's session is CLOSED: use past tense for everything that happened today.
+            - Micro-topic 5 looks FORWARD to the next session only.
+            - Write in natural, clear ENGLISH (no markdown **asterisks**, no robotic phrasing).
+            - First person ("Today the portfolio...", "I noticed..."). Never introduce yourself by name.
+            - Standard English currency formatting ($10,000, $245.50 — NEVER trailing dollar signs like 245$).
             {asset_identity_rules}
             {anti_platitude_rules}
             {news_of_the_day_rules}
-            - Inizia il messaggio ESATTAMENTE con: "{dynamic_greeting}"
+            - Start EXACTLY with: "{dynamic_greeting}"
 
-            STRUTTURA RIGIDA DEI 5 MICROTEMI A EMOTICON (TASSATIVO):
-            - NON USARE NUMERI PER ORDINARE I MICROTEMI (È SEVERAMENTE VIETATO usare elenchi numerati come '1)', '2)', '3)', '4)', '5)' o '1.', '2.').
-            - OGNI microtema DEVE iniziare TASSATIVAMENTE con la sua emoticon dedicata all'inizio della prima riga:
-              * Microtema 1 DEVE iniziare con: 🌆 (oppure 🔹)
-              * Microtema 2 DEVE iniziare con: {emoji_g1}
-              * Microtema 3 DEVE iniziare con: {emoji_g2}
-              * Microtema 4 DEVE iniziare con: {emoji_g3}
-              * Microtema 5 DEVE iniziare con: 🔮 (oppure 📅 o 🔹)
-            - Se per qualsiasi motivo non sai cosa mettere, usa il simbolo di elenco '🔹'.
-            - NON omettere mai l'emoticon a inizio riga per nessun microtema.
+            STRICT 5 EMOJI MICRO-TOPICS (NO numbered lists):
+              * Micro-topic 1: 🌆
+              * Micro-topic 2: {emoji_g1}
+              * Micro-topic 3: {emoji_g2}
+              * Micro-topic 4: {emoji_g3}
+              * Micro-topic 5: 🔮
 
-            🌆 MICRO-TEMA 1: Chiusura ufficiale Wall Street (${macro_heavy}: {macro_change:+.2f}%)
-               Sintesi a bocce ferme dei numeri ufficiali di chiusura di Wall Street (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%).
-               Spiega i driver macroeconomici e monetari che hanno guidato la seduta (rendimenti obbligazionari Treasury, dati macroeconomici, dollaro). Concentrati sui dati oggettivi della giornata senza anticipare o fare divagazioni su rotazioni settoriali o strategie di portafoglio.
+            🌆 MICRO-TOPIC 1: Wall Street official close (${macro_heavy}: {macro_change:+.2f}%, $SPX500: {spx_change:+.2f}%, $NSDQ100: {ndx_change:+.2f}%). Strictly 1-2 crisp sentences (max 35 words) on yields/macro drivers.
                {tone_rule_micro1}
 
-            REGOLA CRITICA SULLA FRESCHEZZA DELLE NOTIZIE:
-            - Per ogni titolo, privilegia le notizie della giornata odierna o di ieri (accordi, partnership, rating, sviluppi operativi). Se non ci sono trimestrali di oggi, NON citare trimestrali passate.
-            - Se il news_snippet include una data [Fonte: YYYY-MM-DD], usala per verificare che sia recente. Se non è recente, spiega il movimento con dati di mercato (volumi, settore, flussi) anziché con notizie stale.
-            - MAI presentare una notizia di 3-5 giorni fa come se fosse il catalizzatore della sessione odierna.
-
-            {emoji_g1} MICRO-TEMA 2: ${g1['ticker']} ({g1['daily_change']:+.2f}%)
+            {emoji_g1} MICRO-TOPIC 2: ${g1['ticker']} ({g1['daily_change']:+.2f}%) — SHORT company catalyst:
                {_format_us_close_stock_microtopic_instruction(1, g1)}
 
-            {emoji_g2} MICRO-TEMA 3: ${g2['ticker']} ({g2['daily_change']:+.2f}%)
+            {emoji_g2} MICRO-TOPIC 3: ${g2['ticker']} ({g2['daily_change']:+.2f}%) — SHORT company catalyst:
                {_format_us_close_stock_microtopic_instruction(2, g2)}
 
-            {emoji_g3} MICRO-TEMA 4: ${g3['ticker']} ({g3['daily_change']:+.2f}%)
+            {emoji_g3} MICRO-TOPIC 4: ${g3['ticker']} ({g3['daily_change']:+.2f}%) — SHORT company catalyst:
                {_format_us_close_stock_microtopic_instruction(3, g3)}
 
-            🔮 MICRO-TEMA 5: Sguardo alla prossima seduta ({next_timing_short}) & Catalizzatori
-               Guarda in avanti verso {next_timing_phrase}.
+            🔮 MICRO-TOPIC 5: Looking ahead ({next_timing_short}) — strictly 1-2 crisp sentences (max 30 words).
                {micro5_focus_instruction}
-               Ricorda: è SEVERAMENTE VIETATO ripetere la chiusura di oggi o la rotazione settoriale passata. Se citi società per le trimestrali non comprese nei 4 tag autorizzati, usa solo il nome aziendale semplice senza '$'.
+               Any company not in the 4 authorized tags must appear WITHOUT '$'.
 
             {tag_instruction}
             - {closing_question_instruction}
-            - Mantieni la lunghezza totale generata sotto i 1800 caratteri.
+            - Keep the TOTAL generated text under 1,100 characters. Crisp, scannable, zero fluff.
 
-            Output format (ONLY return the plain text of the post in Italian):
-            [Il tuo messaggio naturale in italiano]
-            """
+            Output ONLY the plain text of the post in English."""
 
         elif "WEEKLY" in session_upper and "SAT" in session_upper:
-            prompt = f"""Sei Andrea Ravalli, investitore privato italiano su eToro. Scrivi un post di fine settimana (Weekly Recap - Sabato).
+            prompt = f"""You are Andrea Ravalli, a private investor on eToro. Write a concise Weekly Recap (Saturday) in ENGLISH.
             {temporal_ground_truth_header}
             {tavily_grounding_section}
             {holdings_fundamental_section}
-            CONTESTO PORTAFOGLIO: {portfolio_context}
+            PORTFOLIO CONTEXT: {portfolio_context}
             {asset_identity_rules}
             {anti_platitude_rules}
             {news_of_the_day_rules}
-            - Inizia con: "{dynamic_greeting}"
-            - Fai un bilancio sincero di cosa ha guidato il portafoglio in questa settimana, menzionando i movimenti principali con fatti e numeri precisi.
+            - Start with: "{dynamic_greeting}"
+            - Give an honest summary of what drove the portfolio this week with exact facts and numbers.
             - {tag_instruction}
             - {closing_question_instruction}
-            - Mantieni sotto i 1800 caratteri.
-            Output format: [Il tuo messaggio naturale in italiano]
-            """
+            - Keep under 1,300 characters. No markdown (**asterisks**).
+            Output ONLY the plain text in English."""
 
         elif "WEEKLY" in session_upper and "SUN" in session_upper:
-            prompt = f"""Sei Andrea Ravalli, investitore privato italiano su eToro. Scrivi un post domenicale (Weekly Outlook - Domenica).
+            prompt = f"""You are Andrea Ravalli, a private investor on eToro. Write a concise Weekly Outlook (Sunday) in ENGLISH.
             {temporal_ground_truth_header}
             {tavily_grounding_section}
             {holdings_fundamental_section}
-            CONTESTO PORTAFOGLIO: {portfolio_context}
+            PORTFOLIO CONTEXT: {portfolio_context}
             {asset_identity_rules}
             {anti_platitude_rules}
             {news_of_the_day_rules}
-            - Inizia con: "{dynamic_greeting}"
-            - Metti in evidenza i catalizzatori principali della settimana entrante con dati precisi.
+            - Start with: "{dynamic_greeting}"
+            - Highlight the key catalysts for the week ahead with verified data.
             - {tag_instruction}
             - {closing_question_instruction}
-            - Mantieni sotto i 1800 caratteri.
-            Output format: [Il tuo messaggio naturale in italiano]
-            """
+            - Keep under 1,300 characters. No markdown (**asterisks**).
+            Output ONLY the plain text in English."""
 
         else:
-            prompt = f"""Sei Andrea Ravalli, investitore privato italiano su eToro. Scrivi un resoconto di mercato per i tuoi follower.
+            prompt = f"""You are Andrea Ravalli, a private investor on eToro. Write a concise market recap in ENGLISH.
             {temporal_ground_truth_header}
             {tavily_grounding_section}
             {holdings_fundamental_section}
-            CONTESTO PORTAFOGLIO: {portfolio_context}
+            PORTFOLIO CONTEXT: {portfolio_context}
             {asset_identity_rules}
             {anti_platitude_rules}
             {news_of_the_day_rules}
-            - Inizia con: "{dynamic_greeting}"
+            - Start with: "{dynamic_greeting}"
             - {tag_instruction}
             - {closing_question_instruction}
-            - Mantieni sotto i 1800 caratteri.
-            Output format: [Il tuo messaggio naturale in italiano]
-            """
+            - Keep under 1,200 characters. No markdown (**asterisks**).
+            Output ONLY the plain text in English."""
         
         print("🤖 Generating AI market news recap...")
         print(f"   Selected tags for this post: {selected_tags_str}")
@@ -2689,53 +2574,41 @@ REGOLA TASSATIVA SULLE TRIMESTRALI:
 
 def get_why_copy_message(five_year_return=168, avg_yearly_return=15, benchmark_performance=None, market_session=''):
     """
-    Returns the fixed message explaining why to copy this portfolio.
-    Only includes the @AndreaRavalli tag in U.S. market close session to avoid notification spam on other sessions.
-    
-    Args:
-        five_year_return: Total return since strategy change (fallback 168%)
-        avg_yearly_return: CAGR - Compound Annual Growth Rate (fallback 15%)
-        benchmark_performance: Dict of {etoro_ticker: performance_value}
-        market_session: Current market session name
-    
-    Returns:
-        str: Formatted fixed message with performance data
+    Returns the fixed English message explaining why to copy this portfolio.
+    Caller controls emission frequency via daily_promo_guard (max once/day).
     """
-    # Calculate years to double using Rule of 72
     time_to_double = 72 / avg_yearly_return if avg_yearly_return > 0 else 0
     
     benchmark_lines = ""
     if benchmark_performance:
         for ticker, perf in benchmark_performance.items():
-            # Calculate the difference (delta) between our return and benchmark
             delta = five_year_return - perf
             if delta >= 0:
-                benchmark_lines += f"✅ VS {ticker}: {delta:+.0f}% (sovraperformance)\n"
+                benchmark_lines += f"✅ VS {ticker}: {delta:+.0f}% (outperformance)\n"
             else:
                 benchmark_lines += f"📊 VS {ticker}: {delta:+.0f}%\n"
     else:
-        # Fallback if no data
-        benchmark_lines = "✅ Confronto storico attivo vs S&P500, MSCI World ed Euro Stoxx 50"
+        benchmark_lines = "✅ Historical comparison active vs S&P 500, MSCI World & Euro Stoxx 50"
 
     message = f"""
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 PERCHÉ COPIARE QUESTO PORTAFOGLIO?
+💡 WHY COPY THIS PORTFOLIO?
 
-📈 STORICO DELLE PERFORMANCE:
-+{five_year_return:.0f}% dal cambio di strategia (2020)
-~{avg_yearly_return:.0f}% CAGR (rendimento annuo composto)
-Raddoppio del capitale stimato in ~{time_to_double:.1f} anni
+📈 TRACK RECORD:
++{five_year_return:.0f}% since strategy change (2020)
+~{avg_yearly_return:.0f}% CAGR (compound annual growth rate)
+Estimated capital doubling in ~{time_to_double:.1f} years
 
-✅ PUNTI DI FORZA DELLA STRATEGIA:
-• Zero leva finanziaria: solo azioni reali ed ETF fisici
-• Diversificazione globale su 3 continenti (USA, Europa, Asia)
-• Megatrend strutturali (AI, Semiconduttori, Sanità, Energia & Difesa)
-• Gestione attiva dei pesi e controllo del rischio (Risk Score contenuto)
+✅ CORE PILLARS:
+• Zero leverage: real stocks and physical ETFs only
+• Global diversification across 3 continents (US, Europe, Asia)
+• Secular themes (AI, Semiconductors, Healthcare, Energy & Defense)
+• Active sizing and disciplined risk control (low Risk Score)
 
-📊 DIFFERENZIALE RISPETTO AI BENCHMARK (Dal 2020):
+📊 BENCHMARK SPREAD (Since 2020):
 {benchmark_lines.strip()}
 
-🌐 Hub & Analisi Completa Portafoglio (Dividendi, Metriche, Simulatori):
+🌐 Portfolio Hub (Dividends, Metrics, Simulators):
 https://giga89.github.io/portfolio-daily-recap/
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
@@ -2788,11 +2661,11 @@ RECENT CLOSED POSITIONS (last 30 days):
 PORTFOLIO HISTORY CONTEXT:
 {history_stats_text if history_stats_text else ''}
 
-Write a post (max 1400 characters) in ITALIAN that:
+Write a post (max 1200 characters) in ENGLISH that:
 1. Opens with a personal, relatable hook (1-2 sentences about the market mood this week)
 2. Explains 1-2 specific decisions you made (why you exited or held, what you were thinking)
-3. Connects emotionally with copiers ("so che vederlo in rosso fa male, ma...")
-4. Ends with your forward-looking thesis (what you're watching next)
+3. Connects honestly with copiers ("seeing red hurts, but...")
+4. Ends with your forward-looking thesis (what you're watching next). NO closing CTA or comment prompt.
 
 TONE: Transparent, confident but humble, empathetic. Never overconfident.
 AVOID: Generic phrases, vague claims, percentage promises.
@@ -2890,11 +2763,11 @@ CURRENT CONTEXT:
 - Market context: {market_context if market_context else 'Mixed global markets'}
 - Portfolio history note: {history_stats_text[:200] if history_stats_text else ''}
 
-Write a post (max 1200 characters) in ITALIAN that:
+Write a post (max 1100 characters) in ENGLISH that:
 1. Opens with a human, relatable moment (something you felt or observed this week)
 2. Addresses how the week felt for copiers and validates their emotions
 3. Zooms out to the bigger picture (the long-term strategy, the "why")
-4. Closes with one concrete thing you are watching next week
+4. Closes with one concrete thing you are watching next week. NO closing CTA or comment prompt.
 
 TONE: Warm, honest, personal. Like a weekly letter to people who trust you.
 AVOID: Generic motivational quotes, exaggerated claims, financial advice promises.
@@ -2943,253 +2816,228 @@ Output ONLY the post text, no introduction or explanation."""
 COPY_TRADING_ETORO_THEMES = [
     {
         "id": "spx500_alpha",
-        "title": "Alpha Attivo vs S&P 500 Passivo",
+        "title": "Active Alpha vs Passive S&P 500",
         "tickers": ["SPX500", "NVDA", "MSFT"],
         "angle": (
-            "Perché copiare una strategia attiva e diversificata rispetto alla semplice replica passiva dell'indice $SPX500. "
-            "Evidenzia l'Alpha storico generato dal 2020 sovrappesando campioni strutturali come $NVDA e $MSFT "
-            "e gestendo attivamente il rischio per attutire le correzioni."
+            "Why copy an active, diversified portfolio instead of just holding passive $SPX500. "
+            "Highlight historical alpha since 2020 by sizing structural leaders like $NVDA and $MSFT "
+            "and actively managing risk to dampen drawdowns."
         ),
-        "fallback_angle": "Confronto attivo con l'indice $SPX500 e selezione disciplinata di leader come $NVDA e $MSFT.",
-        "header_prefix": "💡 ALPHA & GESTIONE ATTIVA SU eToro:",
+        "fallback_angle": "Active positioning vs $SPX500 with disciplined selection in leaders like $NVDA and $MSFT.",
+        "header_prefix": "💡 ACTIVE ALPHA ON eToro:",
         "hook": (
-            "Molti investitori scelgono la replica passiva dell'indice $SPX500 come base del portafoglio. "
-            "Ma nei cicli di mercato complessi, la vera differenza la fa la gestione attiva: "
-            "selezionare campioni con moat insormontabili come $NVDA e $MSFT e gestire la liquidità per attutire i ribassi genera valore nel tempo."
+            "Many investors rely solely on passive $SPX500 indexing. "
+            "In choppy cycles, disciplined active sizing matters: focusing on wide-moat leaders like $NVDA and $MSFT "
+            "while controlling drawdown risk builds durable value over time."
         ),
         "body": (
-            "Attraverso il Copy Trading su eToro puoi replicare in tempo reale e in proporzione ogni nostra operazione. "
-            "Un'opportunità per agganciare la crescita a un metodo che punta a sovraperformare il mercato nel medio-lungo termine, "
-            "con zero commissioni di gestione e piena libertà di avviare o fermare la copia con il capitale desiderato."
+            "With eToro Copy Trading every trade is replicated automatically in proportion to your allocation, "
+            "with zero management fees and full flexibility to pause or stop at any time."
         ),
-        "cta": "Preferisci una strategia totalmente passiva su indici o credi che la gestione attiva di qualità crei valore aggiunto nel tempo? Parliamone nei commenti! 👇",
     },
     {
         "id": "ai_secular_megatrend",
-        "title": "Megatrend Intelligenza Artificiale & Cloud",
+        "title": "AI Infrastructure & Cloud Secular Trend",
         "tickers": ["NVDA", "PLTR", "TSM"],
         "angle": (
-            "Perché investire nell'infrastruttura reale dell'AI invece di inseguire mode passeggere: "
-            "computing ($NVDA), fonderie avanzate ($TSM) e software enterprise ($PLTR). "
-            "Chiedi quale anello della filiera ha il vantaggio competitivo più duraturo."
+            "Investing in the real infrastructure of AI instead of hype: "
+            "compute ($NVDA), leading-edge foundries ($TSM), and enterprise software ($PLTR)."
         ),
-        "fallback_angle": "Esposizione strategica ai leader dell'infrastruttura AI ($NVDA, $PLTR, $TSM).",
-        "header_prefix": "🌐 MEGATREND & INNOVAZIONE SU eToro:",
+        "fallback_angle": "Strategic exposure to core AI infrastructure leaders ($NVDA, $PLTR, $TSM).",
+        "header_prefix": "🌐 SECULAR MEGATREND ON eToro:",
         "hook": (
-            "L'Intelligenza Artificiale non è una moda passeggera, ma una rivoluzione infrastrutturale che trasformerà l'economia per i prossimi decenni. "
-            "Invece di rincorrere speculazioni effimere, la nostra allocazione punta sui veri nodi della filiera: "
-            "il computing di $NVDA, le fonderie avanzate di $TSM e le soluzioni enterprise di $PLTR."
+            "AI is not a short-term theme — it is a multi-year infrastructure buildout. "
+            "Rather than chasing speculative names, allocation centers on the choke points: "
+            "compute ($NVDA), advanced foundries ($TSM), and enterprise software ($PLTR)."
         ),
         "body": (
-            "Grazie al Copy Trading su eToro puoi esporti a questo megatrend tecnologico in modo ponderato e professionale a leva zero. "
-            "I ribilanciamenti e la gestione delle posizioni avvengono automaticamente sul tuo conto in proporzione esatta al budget scelto."
+            "Copy Trading replicates this unleveraged allocation proportionally, handling rebalancing automatically "
+            "while keeping capital strictly under your control."
         ),
-        "cta": "Quale tra hardware, fonderie o software enterprise consideri il segmento più insostituibile nei prossimi 5 anni? Dì la tua qui sotto 👇",
     },
     {
         "id": "risk_management_score3",
-        "title": "Gestione del Rischio & Zero Leva",
+        "title": "Risk Management & Zero Leverage",
         "tickers": ["MSFT", "AMZN", "IB01.L"],
         "angle": (
-            "Affronta l'obiezione reale di chi ha copiato trader troppo aggressivi: perché perdere il 50% richiede un +100% per tornare in pari. "
-            "100% posizioni senza leva speculativa e bilanci solidi come $MSFT e $AMZN per reggere i ribassi."
+            "Address the real objection from copiers burned by aggressive traders: losing 50% requires +100% just to break even. "
+            "100% unleveraged positions anchored in strong balance sheets like $MSFT and $AMZN."
         ),
-        "fallback_angle": "Protezione del capitale, Risk Score contenuto e 100% zero leva con campioni dai bilanci solidi come $MSFT e $AMZN.",
-        "header_prefix": "🛡️ GESTIONE DEL RISCHIO SU eToro:",
+        "fallback_angle": "Capital preservation, controlled Risk Score, and 100% zero leverage with $MSFT and $AMZN.",
+        "header_prefix": "🛡️ RISK MANAGEMENT ON eToro:",
         "hook": (
-            "La prima regola per far correre l'interesse composto non è cercare il colpo a breve termine, ma evitare perdite rovinose nei momenti di turbolenza. "
-            "Con un Risk Score contenuto e controllato su eToro e il 100% di posizioni senza leva finanziaria, la priorità è la conservazione del capitale."
+            "The first rule of compounding is not chasing short-term spikes — it is avoiding permanent drawdowns. "
+            "With a controlled Risk Score and 100% unleveraged positions, capital preservation comes first."
         ),
         "body": (
-            "Ancoriamo il portafoglio a fortezze con flussi di cassa solidissimi come $MSFT e $AMZN. "
-            "Replicando la strategia con il Copy Trading su eToro ottieni una copertura bilanciata e trasparente, con liquidità immediata e pieno controllo sul tuo capitale."
+            "Cash-generative anchors like $MSFT and $AMZN help steady the book through volatility, "
+            "replicated transparently with zero lock-ups via eToro Copy Trading."
         ),
-        "cta": "Quanto pesa per te la protezione del capitale e la gestione del drawdown rispetto alla ricerca del massimo rendimento volatile? Scrivimelo nei commenti 👇",
     },
     {
         "id": "real_track_record_consistency",
-        "title": "Trasparenza Totale & Storico Certificato dal 2020",
+        "title": "Full Transparency & Public Track Record Since 2020",
         "tickers": ["SPX500", "PLTR", "CCJ"],
         "angle": (
-            "Su eToro parlano i numeri pubblici e verificati: storico mensile aperto dal 2020, win ratio solido e drawdown gestiti "
-            "con disciplina rispetto all'indice $SPX500. Metodo e trasparenza totale su posizioni di convinzione come $PLTR e $CCJ."
+            "On eToro only verified numbers count: public monthly history since 2020, solid win ratio, "
+            "and disciplined drawdown control vs $SPX500 with high-conviction positions like $PLTR and $CCJ."
         ),
-        "fallback_angle": "Storico reale pubblico su eToro, win ratio solido e gestione disciplinata rispetto a $SPX500 con $PLTR e $CCJ.",
-        "header_prefix": "🎯 TRASPARENZA & STORICO REALE SU eToro:",
+        "fallback_angle": "Public track record since 2020 vs $SPX500 with disciplined sizing in $PLTR and $CCJ.",
+        "header_prefix": "🎯 TRANSPARENCY & TRACK RECORD:",
         "hook": (
-            "Sui mercati finanziari le promesse non contano: contano solo i dati pubblici, verificabili e testati nel tempo. "
-            "Su eToro ogni dato della strategia è pubblico e verificabile: storico mensile trasparente, "
-            "win ratio solido e gestione disciplinata dei cicli di mercato rispetto all'indice $SPX500."
+            "In markets, promises mean nothing — only audited, public data matters. "
+            "Every month since 2020 is visible on eToro, benchmarked openly against $SPX500."
         ),
         "body": (
-            "Le posizioni di convinzione su driver strategici come $PLTR e l'energia di $CCJ sono frutto di disciplina e analisi fondamentale continua. "
-            "Con il Copy Trading su eToro puoi replicare con un semplice clic una gestione rodata sul campo nel lungo termine."
+            "Conviction positions such as $PLTR and nuclear energy leader $CCJ are sized through ongoing fundamental review "
+            "rather than short-term headlines."
         ),
-        "cta": "Cosa guardi per prima cosa quando analizzi un portafoglio: la performance degli ultimi 30 giorni o la solidità dello storico pluriennale? 👇",
     },
     {
         "id": "diversification_energy_pharma",
-        "title": "Decorrelazione Intelligente: Oltre la Sola Tecnologia",
+        "title": "Real Diversification Beyond Tech",
         "tickers": ["SPX500", "CCJ", "LLY"],
         "angle": (
-            "La trappola dei portafogli troppo concentrati solo su tech o passivi su $SPX500. "
-            "La nostra forza è la diversificazione reale: energia nucleare strategica con $CCJ per alimentare l'era digitale "
-            "e innovazione farmaceutica anticiclica con $LLY per generare sovraperformance in ogni fase del ciclo."
+            "The trap of holding only tech or passive $SPX500. Balancing innovation with nuclear power ($CCJ) "
+            "and defensive healthcare leadership ($LLY)."
         ),
-        "fallback_angle": "Diversificazione concreta tra energia nucleare ($CCJ) e pharma difensivo ($LLY) per superare l'indice $SPX500.",
-        "header_prefix": "⚖️ DECORRELAZIONE INTELLIGENTE SU eToro:",
+        "fallback_angle": "Diversification across nuclear energy ($CCJ) and healthcare ($LLY) alongside $SPX500.",
+        "header_prefix": "⚖️ DIVERSIFICATION BEYOND TECH:",
         "hook": (
-            "Concentrare tutto il capitale solo su titoli tech o sull'indice passivo $SPX500 può costare caro nei cambi di ciclo economico. "
-            "La vera resilienza richiede decorrelazione: affiancare all'innovazione pilastri insostituibili come l'energia nucleare con $CCJ per alimentare i datacenter, "
-            "e la stabilità anticiclica dell'innovazione farmaceutica con $LLY."
+            "Concentrating strictly in tech or passive $SPX500 can hurt sharply when leadership rotates. "
+            "True resilience pairs innovation with uncorrelated drivers: nuclear fuel ($CCJ) for data center power "
+            "and pharmaceutical innovation ($LLY)."
         ),
         "body": (
-            "Questa ripartizione multisettoriale permette di proteggere e accrescere il valore in qualsiasi contesto macroeconomico. "
-            "Tramite il Copy Trading su eToro replichi questa diversificazione globale professionale in proporzione al capitale che decidi di allocare."
+            "Multi-sector exposure helps keep the portfolio balanced across macro regimes, "
+            "automatically mirrored when copying on eToro."
         ),
-        "cta": "Quali settori utilizzi per decorrelare il tuo portafoglio dalla tecnologia? Condividi i tuoi preferiti nei commenti! 👇",
     },
     {
         "id": "how_copy_trading_works",
-        "title": "Come Funziona il Copy Trading: Frazioni, Zero Fee & Liquidità",
+        "title": "How Copy Trading Works: Fractional, Zero Fees & Liquid",
         "tickers": ["AMZN", "MSFT", "ETOR"],
         "angle": (
-            "Sfata il falso mito che per copiare servano grandi capitali o vincoli di uscita: replica proporzionale su asset come $AMZN e $MSFT, "
-            "zero commissioni di gestione e libertà totale di fermare la copia quando vuoi."
+            "Debunk the myth that copying requires large capital or lock-ups: proportional replication on $AMZN and $MSFT, "
+            "zero management fees, pause or stop anytime."
         ),
-        "fallback_angle": "Funzionamento pratico del Copy Trading: zero costi di gestione, piena liquidità e replica automatica su $AMZN e $MSFT.",
-        "header_prefix": "🚀 GUIDA PRATICA AL COPY TRADING SU eToro:",
+        "fallback_angle": "Proportional replication, zero management fees, and full liquidity on $AMZN and $MSFT.",
+        "header_prefix": "🚀 HOW COPY TRADING WORKS:",
         "hook": (
-            "Come funziona davvero il Copy Trading su eToro? Molti credono servano grandi cifre o competenze avanzate, ma il principio è semplice e intuitivo: "
-            "con un clic sul profilo puoi replicare automaticamente ogni ordine aperto e futuro su asset come $AMZN e $MSFT."
+            "Many assume replicating a global portfolio takes large capital or constant monitoring. "
+            "Fractional shares automatically mirror every open and future position — including $AMZN and $MSFT — in exact proportion."
         ),
         "body": (
-            "Le operazioni vengono ripartite in proporzione esatta al tuo budget grazie alle azioni frazionate. "
-            "Non ci sono commissioni di gestione patrimoniale, il capitale resta sempre interamente tuo e puoi mettere in pausa o interrompere la copia in qualsiasi momento."
+            "There are no management fees, capital stays in your own account, and you can pause or exit at any moment."
         ),
-        "cta": "Hai dubbi o curiosità pratiche sul funzionamento del Copy Trading o sulla gestione automatica dei ribilanciamenti? Scrivimi pure nei commenti 👇",
     },
     {
         "id": "multi_ai_quant_edge",
-        "title": "Metodo Scientifico Multi-AI & Decisioni Grounded sui Dati",
+        "title": "Data-Driven Multi-AI Process",
         "tickers": ["NVDA", "PLTR", "MSFT"],
         "angle": (
-            "Come tagliare fuori FOMO ed emotività su titoli volatili come $PLTR e $NVDA: "
-            "verifica delle fonti live, controllo dei fondamentali e regole predefinite prima di ogni ribilanciamento."
+            "Cutting FOMO and emotion on volatile holdings like $PLTR and $NVDA using live source verification, "
+            "fundamental checks, and predefined rules before rebalancing."
         ),
-        "fallback_angle": "Approccio razionale Multi-AI e notizie verificate live per gestire titoli volatili come $PLTR e $NVDA battendo l'emotività.",
-        "header_prefix": "🔬 METODO QUANTITATIVO MULTI-AI SU eToro:",
+        "fallback_angle": "Disciplined data-driven verification to manage volatile names like $PLTR and $NVDA.",
+        "header_prefix": "🔬 DATA-DRIVEN PROCESS:",
         "hook": (
-            "L'emotività e il rumore mediatico sono i peggiori nemici degli investitori. Nel nostro portafoglio le decisioni non nascono da opinioni estemporanee, "
-            "ma da un metodo Multi-AI quantitativo: verifica delle notizie in tempo reale alla fonte (Tavily) e monitoraggio dei catalizzatori societari su $PLTR e $NVDA."
+            "Emotion and headlines are the biggest drag on returns. Before touching volatile holdings like $PLTR or $NVDA, "
+            "I rely on live-verified data, clear fundamentals, and predefined sizing rules."
         ),
         "body": (
-            "Eliminare bias cognitivi e FOMO consente di prendere decisioni razionali e basate sui fatti. "
-            "Con il Copy Trading su eToro hai accesso diretto ai benefici di questo approccio strutturato senza dover passare ore ad analizzare bilanci e dati di mercato."
+            "Removing FOMO keeps decisions consistent across bull rallies and sudden pullbacks alike."
         ),
-        "cta": "Credi che l'intelligenza artificiale e l'analisi quantitativa dei dati daranno un vantaggio decisivo agli investitori nei prossimi anni? 👇",
     },
     {
         "id": "digital_backbone_cashflow",
-        "title": "L'Infrastruttura Digitale Globale & Flussi di Cassa",
+        "title": "Digital Backbone & Durable Cash Flows",
         "tickers": ["MSFT", "AMZN", "TSM"],
         "angle": (
-            "Cloud e semiconduttori come veri caselli autostradali dell'economia digitale: $MSFT, $AMZN e $TSM. "
-            "Focus su margini operativi, potere di prezzo e resilienza della cassa."
+            "Cloud and semiconductors as the tollbooths of the digital economy: $MSFT, $AMZN, and $TSM. "
+            "Focus on margins, pricing power, and free cash flow."
         ),
-        "fallback_angle": "Infrastruttura del cloud e semiconduttori con $MSFT, $AMZN e $TSM per una crescita composta sostenibile.",
-        "header_prefix": "🏢 INFRASTRUTTURA & CASH FLOW SU eToro:",
+        "fallback_angle": "Cloud and semiconductor leaders ($MSFT, $AMZN, $TSM) built on durable cash flows.",
+        "header_prefix": "🏢 INFRASTRUCTURE & CASH FLOW:",
         "hook": (
-            "I migliori investimenti sono quelli in aziende con moat competitivi quasi impossibili da scalfire e flussi di cassa operativi imponenti. "
-            "La spina dorsale del nostro portafoglio poggia su campioni come $MSFT e $AMZN per il cloud computing globale e $TSM per la produzione avanzata di semiconduttori."
+            "The strongest businesses act like tollbooths on the global economy. "
+            "$MSFT and $AMZN anchor global cloud infrastructure, while $TSM remains essential to advanced chip manufacturing."
         ),
         "body": (
-            "Investire in leader con elevato potere di prezzo è la miglior difesa contro l'inflazione. "
-            "Attraverso il Copy Trading su eToro partecipi alla crescita di queste eccellenze mondiali a leva zero, con un profilo di rischio contenuto e monitorato costantemente."
+            "Pricing power and high free cash flow remain the most reliable defense against inflation and rate volatility."
         ),
-        "cta": "Quale tra cloud, semiconduttori o piattaforme enterprise ritieni genererà i flussi di cassa più resilienti nel prossimo ciclo economico? 👇",
     },
     {
         "id": "crypto_asymmetric_allocation",
-        "title": "Allocazione Blockchain & Fintech Asimmetrica a Leva Zero",
+        "title": "Sized Blockchain & Fintech Exposure (Zero Leverage)",
         "tickers": ["TRX", "ETOR", "MSFT"],
         "angle": (
-            "Come dosare una quota in blockchain e fintech con $TRX ed $ETOR senza trasformare il portafoglio in una scommessa: "
-            "zero leva, peso controllato e regolamenti stablecoin reali."
+            "Keeping blockchain and fintech exposure ($TRX, $ETOR) strictly sized without turning the portfolio into a gamble: "
+            "zero leverage, measured weights, real stablecoin settlement usage."
         ),
-        "fallback_angle": "Presenza mirata e prudente di $TRX ed $ETOR a leva zero come esposizione blockchain e fintech integrata.",
-        "header_prefix": "🪙 ALLOCAZIONE ASIMMETRICA BLOCKCHAIN & FINTECH SU eToro:",
+        "fallback_angle": "Disciplined zero-leverage allocation to $TRX and $ETOR alongside core equities.",
+        "header_prefix": "🪙 ASYMMETRIC DIGITAL & FINTECH:",
         "hook": (
-            "Integrare asset digitali ed ecosistemi fintech in una strategia patrimoniale non deve mai trasformarsi in azzardo o trading frenetico. "
-            "La nostra allocazione prevede una quota dosata su $TRX ed $ETOR gestita con logica asimmetrica: "
-            "100% a leva zero, con un peso calibrato per catturare la crescita dei regolamenti su blockchain e del social investing senza compromettere la stabilità complessiva."
+            "Adding digital-asset and fintech exposure should never turn a long-term portfolio into a casino. "
+            "$TRX and $ETOR stay strictly sized at zero leverage to capture on-chain and social-investing growth responsibly."
         ),
         "body": (
-            "Questo approccio permette di beneficiare dell'adozione on-chain mantenendo un profilo prudente e disciplinato. "
-            "Tramite il Copy Trading su eToro replichi esattamente questa ponderazione senza dover gestire chiavi private o complessità tecniche."
+            "Measured weights let the portfolio benefit from upside without destabilizing overall risk."
         ),
-        "cta": "Che percentuale del portafoglio consideri equilibrata per un'allocazione in asset digitali e fintech senza alterare il profilo di rischio complessivo? Scrivilo sotto 👇",
     },
     {
         "id": "active_allocation_conviction",
-        "title": "Allocazione Attiva, Selezione Fondamentale & Gestione del Rischio",
+        "title": "Position Sizing & Fundamental Conviction",
         "tickers": ["AMZN", "MSFT", "GOOG"],
         "angle": (
-            "Come si decide davvero quanto pesa un titolo in portafoglio: convinzione fondamentale su leader come $AMZN e $MSFT, "
-            "limiti di concentrazione e riserve tattiche di liquidità."
+            "How position sizing beats single bets: conviction in cash-rich leaders ($AMZN, $MSFT), "
+            "concentration caps, and tactical cash reserves."
         ),
-        "fallback_angle": "Gestione attiva basata su selezione fondamentale di leader come $AMZN e $MSFT, pesi calibrati e controllo del rischio.",
-        "header_prefix": "📈 ALLOCAZIONE ATTIVA & GESTIONE DEL RISCHIO SU eToro:",
+        "fallback_angle": "Disciplined sizing around cash-generative leaders ($AMZN, $MSFT) with risk limits.",
+        "header_prefix": "📈 ACTIVE POSITION SIZING:",
         "hook": (
-            "La differenza nel lungo periodo la fa il dimensionamento dei pesi, non la singola scommessa. "
-            "Concentrare la ricerca sui fondamentali di leader ad alta generazione di cassa come $AMZN e $MSFT, calibrandone il peso nel portafoglio, permette di contenere gli scossoni."
+            "Long-term results come more from position sizing than from calling a single winner. "
+            "Capping concentration around cash-rich businesses like $AMZN and $MSFT keeps single-stock shocks manageable."
         ),
         "body": (
-            "Con il Copy Trading su eToro ogni movimento, ribilanciamento tattico e gestione delle coperture difensive viene replicato automaticamente in proporzione, "
-            "unendo gestione attiva professionale e zero commissioni di gestione."
+            "Every tactical rebalance is replicated proportionally via Copy Trading with zero management fees."
         ),
-        "cta": "Quali criteri fondamentali guardi per primi quando valuti il peso di una società in portafoglio? Parliamone nei commenti 👇",
     },
     {
         "id": "dividends_cash_compound",
-        "title": "Dividendi Crescenti & Flusso di Cassa Reinvestito",
+        "title": "Growing Dividends & Reinvested Cash Flow",
         "tickers": ["MSFT", "ENEL.MI", "ABBV"],
         "angle": (
-            "Il dibattito eterno: cedole costanti come $ENEL.MI oppure bassa cedola e crescita composta come $MSFT? "
-            "Come combinare entrambi nel portafoglio reinvestendo ogni accredito."
+            "Steady income ($ENEL.MI) paired with dividend growth and compounding ($MSFT, $ABBV), "
+            "reinvesting every payout directly."
         ),
-        "fallback_angle": "Flussi di cassa solidi da dividendi e reinvestimento automatico con $MSFT ed $ENEL.MI.",
-        "header_prefix": "💰 DIVIDENDI & CRESCITA COMPOSTA SU eToro:",
+        "fallback_angle": "Balanced cash flow combining income ($ENEL.MI) and compounding ($MSFT, $ABBV).",
+        "header_prefix": "💰 DIVIDENDS & COMPOUNDING:",
         "hook": (
-            "Un portafoglio equilibrato non vive solo di aspettative di crescita, ma anche di rendimenti tangibili e flussi di cassa regolari. "
-            "La combinazione tra utility difensive ad alto dividendo come $ENEL.MI e colossi con dividendi in crescita costante come $MSFT "
-            "crea un motore di cassa continuo che sostiene la performance in ogni fase di mercato."
+            "A resilient portfolio pairs growth expectations with real cash returns. "
+            "Combining steady payers like $ENEL.MI and $ABBV with dividend-growing tech like $MSFT builds a reliable cash engine."
         ),
         "body": (
-            "Con il Copy Trading su eToro tutti i dividendi staccati dalle società in portafoglio vengono automaticamente accreditati sul tuo conto di copia e reinvestiti, "
-            "accelerando la crescita del capitale in modo del tutto trasparente e a zero commissioni di gestione."
+            "All dividends credit directly to your copy balance as cash, ready to compound over time."
         ),
-        "cta": "Quanto peso dai ai dividendi nella tua strategia personale rispetto alle plusvalenze in conto capitale? Fammelo sapere nei commenti 👇",
     },
     {
         "id": "european_global_moats",
-        "title": "Campioni Globali & Moat Difensivi Europei",
+        "title": "European Value & Global Moats",
         "tickers": ["SX7PEX.DE", "NVDA", "PRY.MI"],
         "angle": (
-            "Stati Uniti vs Europa: è davvero saggio restare sbilanciati solo sul tech USA ($NVDA)? "
-            "Il ruolo di banche e industriali europei come $SX7PEX.DE tra valutazioni a sconto, buyback e dividendi."
+            "US vs Europe: why stay 100% concentrated in US tech ($NVDA)? "
+            "European banks ($SX7PEX.DE) and industrials ($PRY.MI) bring valuation support, buybacks, and currency balance."
         ),
-        "fallback_angle": "Integrazione strategica di campioni bancari europei ($SX7PEX.DE) e colossi USA ($NVDA) per una diversificazione globale bilanciata.",
-        "header_prefix": "🌍 DIVERSIFICAZIONE GLOBALE SU eToro:",
+        "fallback_angle": "Blending European banks ($SX7PEX.DE) and industrials ($PRY.MI) with US tech ($NVDA).",
+        "header_prefix": "🌍 GLOBAL DIVERSIFICATION:",
         "hook": (
-            "Una reale diversificazione internazionale non può limitarsi ai soli campioni statunitensi del silicio come $NVDA. "
-            "Integrare leader bancari e industriali europei solidi come $SX7PEX.DE offre valutazioni attraenti, ottimi flussi di dividendi e una preziosa decorrelazione geografica e valutaria."
+            "True diversification goes beyond US silicon leaders like $NVDA. "
+            "Pairing them with European banks ($SX7PEX.DE) and industrial leaders ($PRY.MI) adds valuation support, dividends, and geographic balance."
         ),
         "body": (
-            "Questa sintesi tra crescita tecnologica USA e valore fondamentale europeo crea un'architettura resiliente e bilanciata. "
-            "Attraverso il Copy Trading su eToro replichi questa visione macro globale in un unico portafoglio gestito con disciplina e senza leva speculativa."
+            "Blending US growth with European cash generation creates a steadier all-weather portfolio."
         ),
-        "cta": "Quale bilanciamento geografico preferisci attualmente tra mercati USA ed eccellenze europee? Scrivilo nei commenti qui sotto 👇",
     },
 ]
 
@@ -3269,34 +3117,34 @@ def generate_copy_trading_post(
 
     tickers_str = ", ".join([f"${t}" for t in theme["tickers"]])
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro. Data odierna: {today_str}.
-Scrivi un post BREVE, diretto e stimolante sul Copy Trading per generare confronto reale nei commenti (NON uno spot promozionale).
+    prompt = f"""You are Andrea Ravalli, a Popular Investor Elite on eToro. Today's date: {today_str}.
+Write a SHORT, honest, direct post in ENGLISH on Copy Trading (NOT a sales pitch — focus on real trade-offs, risk, and process).
 
-TEMA: "{theme['title']}"
-ANGOLO:
+THEME: "{theme['title']}"
+ANGLE:
 {theme['angle']}
 
-CASHTAG OBBLIGATORI (tutti presenti e isolati con spazi, senza parentesi):
+REQUIRED CASHTAGS (clean, unparenthesized):
 {tickers_str}
 
-DATI REALI VERIFICATI AL {today_str} (scegli SOLO 2-3 numeri pertinenti al tema, NON elencarli tutti):
+VERIFIED DATA AS OF {today_str} (pick ONLY 2-3 relevant metrics — do NOT dump all of them):
 {rankings_context if rankings_context else ''}
-{history_stats_text if history_stats_text else 'Portafoglio attivo su eToro con storico pubblico e trasparente.'}
+{history_stats_text if history_stats_text else 'Public eToro portfolio with transparent track record.'}
 {perf_context}
 {gain_context}
 
-REGOLE TASSATIVE:
-- Italiano naturale, concreto e onesto (mai auto-celebrativo)
-- MAX 1000 caratteri, suddiviso in 2-3 brevi paragrafi leggibili
-- Zero markdown (**asterischi**), zero hashtag '#'
-- Coerenza temporale: oggi è il {today_str} (NON scrivere mai "inizio {curr_year}" se siamo negli ultimi mesi dell'anno!)
-- Se menzioni i copiatori, rispetta il dato reale sopra (MAI dire "100% in profitto" se non esplicitamente confermato dai dati!)
-- Nessuna promessa futura (aggiungi un accenno sintetico che i rendimenti passati non garantiscono risultati futuri)
-- Attacco forte: apri con una tesi opinabile, un'obiezione reale dei copiatori o un numero secco (VIETATO iniziare con "Cari amici", "Molti investitori credono...", o con l'emoji 🌆)
-- Al max 2-3 emoji funzionali
-- Chiusura OBBLIGATORIA con una domanda secca A/B facile da rispondere in 1 riga (es. "Voi state su X o su Y? Perché?")
+STRICT RULES:
+- Natural, candid ENGLISH (never self-congratulatory)
+- MAX 850 characters, 2-3 short readable paragraphs
+- Zero markdown (**asterisks**), zero '#' hashtags, standard USD formatting ($66,000 — NEVER 66.000$)
+- Temporal consistency: today is {today_str} (NEVER say "start of {curr_year}" late in the year)
+- Never claim "100% of copiers in profit" unless explicitly confirmed above
+- Include a brief note that past performance does not guarantee future results
+- Strong opening hook: lead with an honest trade-off, real copier objection, or sharp metric
+- Max 2-3 functional emojis
+- NO closing CTA or comment prompt (no "What do you think?", no "Comment below"). End cleanly on your takeaway.
 
-Restituisci SOLO il testo del post in italiano:
+Output ONLY the post text in English:
 """
 
     try:
@@ -3348,24 +3196,24 @@ def _copy_trading_fallback(
     if not theme:
         theme = COPY_TRADING_ETORO_THEMES[0]
 
-    header_prefix = theme.get("header_prefix", "💡 PERCHÉ COPIARE IL MIO PORTAFOGLIO SU eToro:")
+    header_prefix = theme.get("header_prefix", "💡 WHY COPY MY PORTFOLIO ON eToro:")
     header = f"{header_prefix} {theme['title'].upper()}"
 
     perf_line = ""
     if portfolio_perf is not None:
         sign = "+" if portfolio_perf >= 0 else ""
-        perf_line = f"\n📈 Performance storica cumulativa: {sign}{portfolio_perf:.1f}%"
+        perf_line = f"\n📈 Cumulative historical performance: {sign}{portfolio_perf:.1f}%"
 
     copier_line = ""
     if rankings_data:
         copiers = rankings_data.get("copiers", 0)
         risk = rankings_data.get("riskScore", 4)
         if copiers > 0:
-            copier_line = f"\n👥 {copiers} copiatori attivi | 🛡️ Risk Score {risk}/10 (basso rischio)"
+            copier_line = f"\n👥 {copiers} active copiers | 🛡️ Risk Score {risk}/10 (low risk)"
         else:
-            copier_line = f"\n🛡️ Risk Score {risk}/10 (basso rischio)"
+            copier_line = f"\n🛡️ Risk Score {risk}/10 (low risk)"
     else:
-        copier_line = "\n🛡️ Risk Score contenuto (zero leva finanziaria)"
+        copier_line = "\n🛡️ Controlled Risk Score (zero leverage)"
 
     win_line = ""
     if rankings_data and rankings_data.get("winRatio"):
@@ -3377,33 +3225,29 @@ def _copy_trading_fallback(
                 break
 
     tickers = theme.get("tickers", [])
-    tickers_str = " ".join([f"${t}" for t in tickers])
+    tickers_str = " ".join([f"${t}" for t in tickers[:4]])
     hook = theme.get("hook")
     body = theme.get("body")
-    cta = theme.get("cta", "Hai curiosità o dubbi sul funzionamento della copia o sulla strategia? Scrivimelo nei commenti qui sotto 👇")
 
     if hook and body:
         missing_tickers = [f"${t}" for t in tickers if f"${t}" not in hook and f"${t}" not in body]
-        extra_tickers_line = f"\n\n📌 Focus Asset: {' '.join(missing_tickers)}" if missing_tickers else ""
+        extra_tickers_line = f"\n\n📌 Focus Assets: {' '.join(missing_tickers[:4])}" if missing_tickers else ""
         
         return (
             f"{header}\n\n"
             f"{hook}\n\n"
             f"{body}{extra_tickers_line}\n\n"
-            f"📊 Metriche e Profilo di Rischio eToro:{perf_line}{copier_line}{win_line}\n\n"
-            f"⚠️ Ricorda: i rendimenti passati non sono garanzia di risultati futuri. Investire comporta rischi.\n\n"
-            f"{cta}"
+            f"📊 eToro Copy Trading Risk & Track Record:{perf_line}{copier_line}{win_line}\n\n"
+            f"⚠️ Past performance is not an indication of future results. Investing involves risk."
         )
     else:
         return (
             f"{header}\n\n"
-            f"Con il Copy Trading puoi replicare in tempo reale e in proporzione tutte le mie operazioni su asset come {tickers_str}, "
-            "con il capitale che scegli tu — mantenendo sempre il pieno controllo e potendo fermare la copia in qualsiasi momento.\n\n"
-            f"La mia strategia punta su fondamentali solidi, diversificazione globale e zero leva speculativa.{perf_line}{copier_line}{win_line}\n\n"
-            f"🎯 Focus Strategico: {theme.get('fallback_angle', '')}\n\n"
-            "Investire con metodo, disciplina e trasparenza nel lungo periodo fa la differenza per costruire valore composto.\n\n"
-            "⚠️ Ricorda: i rendimenti passati non sono garanzia di risultati futuri. Investire comporta rischi.\n\n"
-            f"{cta}"
+            f"Copy Trading replicates every trade across assets like {tickers_str} in proportion to your budget, "
+            "with full control to pause or stop anytime.\n\n"
+            f"The strategy focuses on fundamentals, global diversification, and zero leverage.{perf_line}{copier_line}{win_line}\n\n"
+            f"🎯 Focus: {theme.get('fallback_angle', '')}\n\n"
+            "⚠️ Past performance is not an indication of future results. Investing involves risk."
         )
 
 
@@ -3523,9 +3367,9 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
         pass
 
     dividend_constraint = (
-        "DIVIETO ASSOLUTO DI PARLARE DI DIVIDENDI O CEDOLE: questo asset è ad ACCUMULAZIONE (Acc) o non stacca dividendi. NON usare mai parole come 'dividendo', 'cedola', 'flusso cedolare', 'income', 'rendimento da dividendo' o 'payout'! Concentrati al 100% sulla crescita del capitale, trend industriale e tesi fondamentale."
+        "STRICTLY NO DIVIDEND OR YIELD MENTIONS: this asset is accumulating (Acc) or pays zero dividends. NEVER use 'dividend', 'yield', 'payout', 'income', or 'distribution'. Focus 100% on capital growth and business fundamentals."
         if not is_dividend
-        else f"POLITICA DIVIDENDI CERTIFICATA: {dividend_policy_str}. Se citi i dividendi, attieniti scrupolosamente a questi dati senza esagerare."
+        else f"CERTIFIED DIVIDEND POLICY: {dividend_policy_str}. Stick strictly to these verified figures without exaggerating."
     )
 
     if not fresh_news_items and ticker not in excluded_focus:
@@ -3539,59 +3383,55 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
     if fresh_news_items:
         top_n = fresh_news_items[0]
         news_context_block = (
-            f"\n- NOTIZIA FRESCA DEL GIORNO (APRI IL POST PARTENDO DA QUESTO FATTO CONCRETO):\n"
-            f"  Titolo: {top_n['title']}\n"
-            f"  Data: {top_n.get('pub_date', '')}\n"
-            f"  Dettagli: {top_n.get('description', '')[:250]}\n"
+            f"\n- FRESH NEWS CATALYST (OPEN THE POST WITH THIS FACT):\n"
+            f"  Headline: {top_n['title']}\n"
+            f"  Date: {top_n.get('pub_date', '')}\n"
+            f"  Details: {top_n.get('description', '')[:250]}\n"
         )
 
     focus_openings = [
-        f"Il punto che il mercato sottovaluta su {company_name} {primary_tags[0]}",
-        f"Pro e contro reali di tenere {company_name} {primary_tags[0]} in portafoglio",
-        f"Perché tengo {company_name} {primary_tags[0]} (e cosa potrebbe farmi cambiare idea)",
-        f"🔍 FOCUS ASSET: Perché ho in portafoglio {company_name} {primary_tags[0]}",
+        f"What the market may be missing on {company_name} {primary_tags[0]}",
+        f"The real bull vs bear case for holding {company_name} {primary_tags[0]}",
+        f"Why I hold {company_name} {primary_tags[0]} (and what would change my mind)",
+        f"🔍 STOCK FOCUS: Why {company_name} {primary_tags[0]} sits in my portfolio",
     ]
     import datetime as _dt_sf
     opening_line = (
-        f"📰 {company_name} {primary_tags[0]}: ecco perché la notizia di oggi conta davvero"
+        f"📰 {company_name} {primary_tags[0]}: why today's news matters"
         if fresh_news_items
         else focus_openings[_dt_sf.date.today().toordinal() % len(focus_openings)]
     )
 
-    prompt = f"""Sei un investitore privato esperto su eToro.
-Scrivi un post di approfondimento sintetico e stimolante su un singolo strumento del tuo portafoglio, pensato per aprire un dibattito reale (Bull vs Bear) nei commenti e fare da punto di appoggio ai futuri aggiornamenti sul titolo.
+    prompt = f"""You are a seasoned private investor on eToro.
+Write a crisp, high-signal deep-dive post in ENGLISH on one holding from your portfolio, balancing bull catalysts and bear risks honestly.
 
-DATI VERIFICATI E CERTIFICATI DELLO STRUMENTO IN FOCUS:
-- Strumento: {company_name}
+VERIFIED ASSET DATA:
+- Asset: {company_name}
 - Ticker: {ticker} (Yahoo: {yahoo_ticker})
-{weight_str}- Tipo Asset: {asset_class_str}
-- Settore / Industria: {sector_str}
-- Politica Dividendi Reale: {dividend_policy_str}
-- Tesi di Investimento Reale: {thesis_str}
-- Catalizzatori di Crescita Certificati (Upside):
+{weight_str}- Asset Class: {asset_class_str}
+- Sector / Industry: {sector_str}
+- Dividend Policy: {dividend_policy_str}
+- Core Thesis: {thesis_str}
+- Verified Upside Catalysts:
 {upsides_formatted}
-- Rischi di Mercato Certificati (Downside):
+- Verified Downside Risks:
 {downsides_formatted}
-- Tag principali da includere nel testo: {primary_tags_str}
-- Tag di titoli correlati/competitor da includere nel testo: {related_tags_str}{news_context_block}
+- Primary tag(s): {primary_tags_str}
+- Related/competitor tag(s): {related_tags_str}{news_context_block}
 
-REGOLE MANDATARIE PER IL TESTO (in ITALIANO):
-1. Apertura esatta: "{opening_line}" (SENZA parentesi tonde attorno al tag!)
-2. Se presente una NOTIZIA FRESCA sopra, riassumila subito in 1-2 righe concrete e collegala al motivo per cui hai il titolo in portafoglio ({weight_str.strip() if weight_str else ''}). Altrimenti spiega in 2-3 righe concrete perché lo detieni.
-3. Parla in prima persona naturale ("Nel mio portafoglio...", "La scommessa qui è..."). VIETATO scrivere "Come Andrea Ravalli..." o presentarti per nome.
-4. Sezione "🚀 A FAVORE (UPSIDE)": 2 punti secchi basati rigorosamente sui catalizzatori forniti sopra.
-5. Sezione "⚠️ CONTRO (DOWNSIDE)": 2 punti secchi basati rigorosamente sui rischi forniti sopra.
-6. GUARDRAIL ANTI-ALLUCINAZIONE DIVIDENDI:
-   {dividend_constraint}
-7. GUARDRAIL ANTI-ALLUCINAZIONE SETTORE & IDENTITÀ:
-   Parla solo del business/settore certificato ({sector_str}). Se l'asset è $WDEF.L, è WisdomTree Europe Defence UCITS ETF (difesa e aerospazio UE ad accumulazione, ZERO dividendi).
-8. Inserisci in modo fluido i tag principali ({primary_tags_str}) e correlati ({related_tags_str}).
-9. Lunghezza compatta e leggibile: 900-1150 caratteri max, zero hashtag '#'.
-10. Usa solo emoji standard (🔍, 🚀, ⚠️, 📊, 👇).
-11. REGOLE CASHTAG ETORO: ogni cashtag DEVE avere spazio prima e dopo, MAI tra parentesi tonde e MAI attaccato alla punteggiatura.
-12. CHIUSURA OBBLIGATORIA BULL VS BEAR (A/B): chiudi con una sola domanda secca che metta a confronto il principale upside con il principale rischio sopra (es. "Per voi pesa di più [upside] o [rischio]? Oggi comprate, tenete o restate fuori? 👇").
+STRICT RULES (ENGLISH):
+1. Opening line exactly: "{opening_line}"
+2. If fresh news is listed above, summarize it in 1-2 concrete sentences and tie it to why you hold the position ({weight_str.strip() if weight_str else ''}).
+3. Natural first person ("In my portfolio...", "The bet here is..."). Never introduce yourself by name.
+4. Section "🚀 BULL CASE (UPSIDE)": 2 sharp bullets strictly grounded above.
+5. Section "⚠️ BEAR CASE (DOWNSIDE)": 2 sharp bullets strictly grounded above.
+6. DIVIDEND GUARDRAIL: {dividend_constraint}
+7. IDENTITY GUARDRAIL: Stick strictly to {sector_str}. If $WDEF.L, it is WisdomTree Europe Defence UCITS ETF (EU defense/aerospace, accumulating, ZERO dividends).
+8. Include {primary_tags_str} and {related_tags_str} naturally (max 4 unique cashtags total, no parentheses).
+9. Length: 750-1000 characters max. Zero '#' hashtags. Zero markdown (**asterisks**). Standard USD formatting ($10,000 — never 10.000$).
+10. NO closing call-to-action or comment prompt (no "What do you think?", no "Buy, hold, or pass?", no "Comment below"). End cleanly on your honest takeaway.
 
-Output ONLY the post text in Italian, no extra conversational preamble."""
+Output ONLY the post text in English."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)
@@ -3657,24 +3497,23 @@ def generate_weekly_portfolio_outlook() -> str:
 
     models_to_try = list(DEFAULT_GEMINI_MODELS)
 
-    prompt = f"""Sei Andrea Ravalli, un investitore privato italiano su eToro.
-Scrivi il post del Sabato pomeriggio per i tuoi follower e copier focalizzato su:
-"COSA CI ASPETTA NELLA PROSSIMA SETTIMANA PER I TITOLI IN PORTAFOGLIO".
+    prompt = f"""You are Andrea Ravalli, a private investor on eToro.
+Write a concise Saturday post in ENGLISH focused on:
+"WHAT TO WATCH NEXT WEEK FOR OUR PORTFOLIO HOLDINGS".
 
-Usa il tuo strumento di ricerca Google per cercare le notizie, le trimestrali (earnings), gli eventi societari e i catalizzatori previsti per la prossima settimana relativi ai titoli del nostro portafoglio.
+Use Google Search to verify earnings, corporate events, and catalysts scheduled next week for the portfolio below.
 
-PORTAFOGLIO PRINCIPALE:
+CORE HOLDINGS:
 {context_str}
 
-REGOLE PER IL TESTO (in ITALIANO):
-1. Inizio caldo ed empatico: "📅 ANTEPRIMA SETTIMANALE: I catalizzatori dei nostri titoli per la prossima settimana"
-2. Analizza 3-4 appuntamenti o eventi chiave previsti per i nostri titoli nella prossima settimana (es. risultati trimestrali, lanci prodotti, assemblee, date ex-dividendo o attesa per dati di settore).
-3. Spiega in modo chiaro ed esaustivo cosa monitoreremo e come questi eventi si inseriscono nella nostra tesi di investimento.
-4. Usa i tag delle aziende menzionate (es. $NVDA, $LLY, $MSFT, $AZN.L).
-5. Mantieni la lunghezza totale sotto i 1500 caratteri.
-6. Stile trasparente, appassionato ed empatico.
+RULES (ENGLISH):
+1. Opening line: "📅 WEEK AHEAD: Key catalysts for our portfolio"
+2. Highlight 3-4 verified upcoming events/catalysts (earnings, product launches, ex-dividend dates, sector releases).
+3. Keep it concrete: why each matters for the thesis.
+4. Include up to 4 cashtags max (e.g. $NVDA, $LLY, $MSFT, $AZN.L). Zero '#' hashtags, zero markdown (**asterisks**).
+5. Length under 1,200 characters. NO closing CTA or comment prompt.
 
-Output ONLY the post text in Italian."""
+Output ONLY the post text in English."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)
@@ -3737,29 +3576,28 @@ def generate_weekly_macro_outlook() -> str:
     temporal_ctx = get_current_temporal_context(session_name="Weekly macro outlook")
     temporal_ground_truth_header = f"""
 =====================================================
-INFORMAZIONI TEMPORALI TASSATIVE (GROUND TRUTH):
+MANDATORY TEMPORAL CONTEXT (GROUND TRUTH):
 =====================================================
-- DATA DI OGGI: {temporal_ctx['formatted_date']} (Anno solare: {temporal_ctx['year']})
-- ORA LOCALE ITALIANA: {temporal_ctx['rome_time']}
-- STATO DEI MERCATI: {temporal_ctx['market_state']}
+- TODAY'S DATE: {temporal_ctx['formatted_date']} (Calendar year: {temporal_ctx['year']})
+- ROME TIME (CET/CEST): {temporal_ctx['rome_time']}
+- MARKET STATE: {temporal_ctx['market_state']}
 =====================================================
 """
 
-    prompt = f"""Sei Andrea Ravalli, un investitore privato italiano su eToro.
-Scrivi il post del Sabato pomeriggio per i tuoi follower e copier focalizzato su:
-"COSA CI ASPETTA NELLA PROSSIMA SETTIMANA A LIVELLO MACROECONOMICO GLOBALE".
+    prompt = f"""You are Andrea Ravalli, a private investor on eToro.
+Write a concise Saturday post in ENGLISH focused on:
+"GLOBAL MACRO CALENDAR & KEY EVENTS NEXT WEEK".
 {temporal_ground_truth_header}
-Usa il tuo strumento di ricerca Google per consultare il calendario macroeconomico globale della prossima settimana (dati USA, Europa, Cina, banche centrali FED/BCE).
+Use Google Search to check next week's global macro calendar (US, Europe, China, Fed/ECB).
 
-REGOLE PER IL TESTO (in ITALIANO):
-1. Inizio chiaro e d'impatto: "🌍 MACRO OUTLOOK: Il calendario e gli eventi chiave della prossima settimana sui mercati"
-2. Elenca e spiega i 3-4 principali appuntamenti macroeconomici previsti per la settimana in arrivo (es. decisioni sui tassi di interesse FED o BCE, dati sull'inflazione CPI/PCE, report sul lavoro NFP, PIL, stime di crescita o tensioni geopolitiche).
-3. Fornisci la tua interpretazione di come questi dati potrebbero influenzare i mercati globali e l'impatto potenziale sul nostro portafoglio.
-4. OBBLIGATORIO - INSERISCI I TAG NEL TESTO: Devi obbligatoriamente includere ed integrare nel testo i tag degli indici di mercato principali (es. $SPX500, $NSDQ100, $EuroStoxx) E ALMENO 2-3 TAG di titoli del nostro portafoglio particolarmente sensibili ai dati macro (es. $NVDA, $ENI.MI, $IEUR, $MSFT, $CCJ, $ABBV).
-5. Mantieni la lunghezza totale sotto i 1500 caratteri.
-6. Stile lucido, professionale, accessibile ed esaustivo.
+RULES (ENGLISH):
+1. Opening line: "🌍 MACRO OUTLOOK: Key events on next week's calendar"
+2. Cover 3-4 major verified macro catalysts (central banks, CPI/PCE, NFP, GDP, key auctions).
+3. Explain concisely how each could move rates, FX, and portfolio holdings.
+4. Include up to 4 cashtags max (mix benchmark index e.g. $SPX500 or $NSDQ100 plus 2-3 macro-sensitive holdings like $NVDA, $ENI.MI, $IEUR, $MSFT). Zero '#' hashtags, zero markdown (**asterisks**).
+5. Length under 1,200 characters. NO closing CTA or comment prompt.
 
-Output ONLY the post text in Italian."""
+Output ONLY the post text in English."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)
@@ -3818,16 +3656,21 @@ def generate_crypto_daily_post(crypto_data: dict = None) -> tuple[str, str]:
 
     sentiment = crypto_data.get("sentiment", {})
     sent_score = sentiment.get("score", 50)
-    sent_cls = sentiment.get("classification_it", "Neutrale")
+    sent_cls = sentiment.get("classification_en") or sentiment.get("classification") or "Neutral"
     sent_emoji = sentiment.get("emoji", "⚖️")
+
+    from datetime import datetime as _dt_cr, timezone as _tz_cr
+    now_utc = _dt_cr.now(_tz_cr.utc)
+    hour_utc = now_utc.hour
+    time_of_day = "evening" if hour_utc >= 16 else ("afternoon" if hour_utc >= 12 else "morning")
+    today_label = now_utc.strftime("%B %d, %Y · %H:%M UTC")
 
     cryptos = crypto_data.get("cryptos", {})
     crypto_list = list(cryptos.values())
 
-    # Build dynamic crypto cards string for fallback and prompt
+    # Build dynamic crypto cards string for fallback and prompt (NO '#' hashtags on eToro)
     blocks = []
     cashtags_list = []
-    hashtags_list = ["#Crypto", "#eToro", "#Investimenti"]
 
     for d in crypto_list:
         sym = d.get("symbol", "")
@@ -3835,71 +3678,67 @@ def generate_crypto_daily_post(crypto_data: dict = None) -> tuple[str, str]:
         emoji = d.get("emoji", "🪙")
         cashtag = d.get("cashtag", f"${sym}")
         cashtags_list.append(cashtag)
-        hashtags_list.append(f"#{name.replace(' ', '')}")
 
-        portfolio_note = " | Posizione attiva in portafoglio" if sym == "TRX" else ""
+        portfolio_note = " | Active portfolio position" if sym == "TRX" else ""
         block = (
-            f"{emoji} {cashtag} ({name}): {d.get('price_formatted', 'N/D')} ({d.get('change_24h', 0.0):+.2f}%)\n"
-            f"↳ Volume 24h: {d.get('volume_formatted', 'N/D')} | Range: {d.get('low_formatted', 'N/D')} - {d.get('high_formatted', 'N/D')}{portfolio_note}"
+            f"{emoji} {cashtag} ({name}): {d.get('price_formatted', 'N/A')} ({d.get('change_24h', 0.0):+.2f}%)\n"
+            f"↳ 24h Vol: {d.get('volume_formatted', 'N/A')} | Range: {d.get('low_formatted', 'N/A')} - {d.get('high_formatted', 'N/A')}{portfolio_note}"
         )
         blocks.append(block)
 
     blocks_str = "\n\n".join(blocks)
-    cashtags_str = " ".join(cashtags_list)
-    hashtags_str = " ".join(hashtags_list)
+    cashtags_str = " ".join(cashtags_list[:4])
 
     # Build factual summary metrics string
     facts_list = []
     for sym, d in cryptos.items():
-        portfolio_tag = " [IN PORTAFOGLIO ANDREA]" if sym == "TRX" else ""
+        portfolio_tag = " [HELD IN PORTFOLIO]" if sym == "TRX" else ""
         facts_list.append(
             f"• {d.get('emoji', '🪙')} {d.get('name', sym)} ({d.get('cashtag', f'${sym}')}){portfolio_tag}: "
-            f"Prezzo {d.get('price_formatted', 'N/D')}, Variazione 24h: {d.get('change_24h', 0.0):+.2f}%, "
-            f"Volume 24h: {d.get('volume_formatted', 'N/D')}, Range: {d.get('low_formatted', 'N/D')} - {d.get('high_formatted', 'N/D')}"
+            f"Price {d.get('price_formatted', 'N/A')}, 24h: {d.get('change_24h', 0.0):+.2f}%, "
+            f"24h Volume: {d.get('volume_formatted', 'N/A')}, Range: {d.get('low_formatted', 'N/A')} - {d.get('high_formatted', 'N/A')}"
         )
     facts_str = "\n".join(facts_list)
 
-    # Fallback template if Gemini is unavailable
-    fallback_text = f"""⚡ FLASH CRYPTO DEL GIORNO & SENTIMENT 🪙
+    # Fallback template if Gemini is unavailable (zero CTA, zero hashtags, exact time-of-day)
+    fallback_text = f"""⚡ CRYPTO SNAPSHOT & SENTIMENT 🪙
 
-📊 Indice Crypto Fear & Greed: {sent_score}/100 · {sent_cls} {sent_emoji}
+📊 Crypto Fear & Greed Index: {sent_score}/100 · {sent_cls} {sent_emoji}
 
-Ecco i dati certi e i livelli chiave della sessione sulle 4 crypto monitorate:
+Verified 24h data as of {today_label}:
 
 {blocks_str}
 
-💡 SINTESI DI MERCATO:
-La sessione evidenzia una fase di consolidamento con volumi e sentiment allineati all'attuale contesto macro. $BTC e $ETH continuano a dettare la direzione della liquidità globale, mentre i principali altcoin monitorati e $TRX (detenuto in portafoglio) mostrano dinamiche di transazione e adozione on-chain resilienti.
-
-💬 Quale di questi 4 asset ritenete abbia il miglior rapporto rischio/rendimento nei prossimi mesi? Avete posizioni crypto aperte? 👇
-
-{hashtags_str}"""
+💡 TAKEAWAY:
+$BTC and $ETH continue to anchor digital-asset liquidity, while $TRX (held in the portfolio at zero leverage) tracks steady on-chain settlement demand."""
 
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        print("ℹ️ GEMINI_API_KEY missing, using high-quality fallback template for crypto recap")
+        print("ℹ️ GEMINI_API_KEY missing, using fallback template for crypto recap")
         return "Daily crypto recap", fallback_text
 
     models_to_try = list(DEFAULT_GEMINI_MODELS)
 
-    prompt = f"""Sei Andrea Ravalli, un Popular Investor italiano su eToro.
-Scrivi un post giornaliero in ITALIANO dedicato all'aggiornamento del mercato CRYPTO da pubblicare su eToro e Telegram.
+    prompt = f"""You are Andrea Ravalli, a Popular Investor on eToro.
+Write a concise CRYPTO market snapshot in ENGLISH for eToro & Telegram.
 
-DATI CERTI E REALI DELLA SESSIONE:
-- Indice Crypto Fear & Greed: {sent_score}/100 ({sent_cls} {sent_emoji})
-- Dati di mercato verificati per le 4 crypto su eToro:
+MANDATORY TIME & SENTIMENT CONTEXT:
+- Exact timestamp: {today_label} ({time_of_day} session — crypto trades 24/7!)
+- STRICT TIME RULE: It is {time_of_day} UTC. NEVER say "Good morning", "Buongiorno", or "the market is opening" when it is afternoon or evening!
+- Crypto Fear & Greed Index: {sent_score}/100 ({sent_cls} {sent_emoji})
+- Verified 24h data:
 {facts_str}
 
-REGOLE PER IL POST:
-1. Titolo d'impatto: "⚡ FLASH CRYPTO DEL GIORNO & SENTIMENT 🪙"
-2. Cita subito il punteggio esatto del Crypto Fear & Greed Index ({sent_score}/100) spiegando cosa significa per il sentiment attuale.
-3. Riporta i dati certi per ciascuna delle 4 crypto ({cashtags_str}): prezzo esatto, variazione 24h % e volume 24h. Ricorda che $TRX è detenuto anche nel nostro portafoglio.
-4. Fornisci un commento sintetico, lucido e professionale sui fatti del giorno, sui flussi di liquidità e sui driver di mercato.
-5. Includi OBBLIGATORIAMENTE i cashtag ({cashtags_str}) nel testo e gli hashtag finali ({hashtags_str}).
-6. Concludi con una domanda aperta e stimolante per invitare i follower di eToro a commentare.
-7. Lunghezza: 900-1400 caratteri. Tono autorevole, equilibrato e non da "hype" finanziario.
+RULES:
+1. Title exactly: "⚡ CRYPTO SNAPSHOT & SENTIMENT 🪙"
+2. Lead with the exact Fear & Greed score ({sent_score}/100, {sent_cls}) and what it signals right now.
+3. Report exact price, 24h %, and 24h volume for each of the 4 cryptos ({cashtags_str}). Note that $TRX is held in the portfolio.
+4. Add 2 crisp, sober sentences on liquidity/sentiment drivers (zero hype).
+5. Zero '#' hashtags, zero markdown (**asterisks**), standard USD formatting ($46,711.38 — NEVER 46.711$).
+6. NO closing CTA or comment prompt (no "What do you think?", no "Leave a comment below!").
+7. Total length: 650-950 characters.
 
-Output ONLY the post text in Italian."""
+Output ONLY the post text in English."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)
@@ -3950,16 +3789,16 @@ Output ONLY the post text in Italian."""
 # ══════════════════════════════════════════════════════════════════════════
 
 def _format_dividend_date_phrase(pay_date: str) -> str:
-    """Return 'oggi ({pay_date})' only when pay_date matches today UTC, else 'con valuta {pay_date}'."""
+    """Return 'today ({pay_date})' only when pay_date matches today UTC, else 'value date {pay_date}'."""
     from datetime import datetime as _dt_div, timezone as _tz_div
     today_utc = _dt_div.now(_tz_div.utc).date()
     for fmt in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d/%m/%Y", "%Y-%m-%d"):
         try:
             if _dt_div.strptime(pay_date.strip(), fmt).date() == today_utc:
-                return f"oggi ({pay_date})"
+                return f"today ({pay_date})"
         except ValueError:
             continue
-    return f"con valuta {pay_date}"
+    return f"value date {pay_date}"
 
 
 def _dividend_post_fallback(
@@ -3973,21 +3812,26 @@ def _dividend_post_fallback(
 ) -> str:
     clean_ticker = ticker.replace("$", "").strip().upper()
     cashtag = f"${clean_ticker}"
-    weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategico"
+    weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategic"
     dps_str = f" ({dps_amount})" if dps_amount else ""
-    yield_str = f" (yield ~{div_yield})" if div_yield and div_yield != "Sostenibile" else ""
+    yield_str = f" (~{div_yield} yield)" if div_yield and div_yield != "Sostenibile" else ""
     date_phrase = _format_dividend_date_phrase(pay_date)
-    risk_phrase = f"Risk Score {risk_score}/10" if risk_score is not None else "profilo prudente"
-    q_yield = f"un rendimento intorno al {div_yield}" if div_yield and div_yield != "Sostenibile" else "questa cedola"
+    risk_phrase = f"Risk Score {risk_score}/10" if risk_score is not None else "low-risk profile"
+
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="dividend_pay_day", session_name=f"Dividend Pay Day: {cashtag}"):
+            profile_footer = "\n\n👤 Full portfolio: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
 
     text = (
-        f"💰 ACCREDITO DIVIDENDO: {cashtag}{yield_str}\n\n"
-        f"Accredito registrato per {company_name} ({cashtag}){dps_str} {date_phrase}.\n\n"
-        f"• Cassa reale sul conto, senza vendere nemmeno un'azione (peso in portafoglio: {weight_str}).\n"
-        f"• Liquidità pronta per essere reinvestita o usata sui ribassi ({risk_phrase}, zero leva).\n\n"
-        f"Con {q_yield}, preferite incassare subito la cedola di {cashtag} o puntare su titoli senza dividendo che reinvestono tutto in crescita?\n\n"
-        f"📌 {cashtag}\n\n"
-        f"👤 Portafoglio completo: https://www.etoro.com/people/andrearavalli"
+        f"💰 DIVIDEND CREDITED: {cashtag}{yield_str}\n\n"
+        f"Payout recorded for {company_name} ({cashtag}){dps_str} — {date_phrase}.\n\n"
+        f"• Real cash added directly to the balance without selling a share (portfolio weight: {weight_str}).\n"
+        f"• Ready to reinvest or deploy on pullbacks ({risk_phrase}, zero leverage).\n\n"
+        f"📌 {cashtag}{profile_footer}"
     )
     return sanitize_etoro_cashtags(text)
 
@@ -4002,8 +3846,8 @@ def generate_dividend_post(
     risk_score: Optional[int] = None,
 ) -> str:
     """
-    Generate a concise, real-data Italian post for eToro celebrating a Dividend Pay Day.
-    Uses live risk_score when provided instead of hardcoding a stale value.
+    Generate a concise, real-data English post for eToro celebrating a Dividend Pay Day.
+    Uses live risk_score when provided, zero CTA, and daily promo guard.
     """
     clean_ticker = ticker.replace("$", "").strip().upper()
     cashtag = f"${clean_ticker}"
@@ -4016,32 +3860,38 @@ def generate_dividend_post(
     if not api_key:
         return fallback
 
-    weight_str = f"{weight_pct:.2f}%" if weight_pct else "rilevante"
-    dps_info = f"Tranche/DPS: {dps_amount}" if dps_amount else "Dividendo confermato"
-    yield_info = f"Rendimento: {div_yield}" if div_yield else ""
+    weight_str = f"{weight_pct:.2f}%" if weight_pct else "meaningful"
+    dps_info = f"Payout/DPS: {dps_amount}" if dps_amount else "Confirmed dividend"
+    yield_info = f"Yield: {div_yield} (reuse this EXACT figure whenever mentioning yield)" if div_yield else ""
     date_phrase = _format_dividend_date_phrase(pay_date)
-    risk_info = f"Risk Score live {risk_score}/10" if risk_score is not None else "profilo prudente"
+    risk_info = f"Live Risk Score {risk_score}/10" if risk_score is not None else "low-risk profile"
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro ({risk_info}, zero leva).
-Scrivi un post BREVE e stimolante per un dividendo accreditato (Pay Day):
-- Titolo: {company_name} ({cashtag})
-- Timing esatto: {date_phrase} (NON dire mai "oggi" se la frase sopra non contiene "oggi"!)
-- Dettaglio cedola: {dps_info}
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="dividend_pay_day", session_name=f"Dividend Pay Day: {cashtag}"):
+            profile_footer = "\n\n👤 Full portfolio: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
+
+    prompt = f"""You are Andrea Ravalli, a Popular Investor Elite on eToro ({risk_info}, zero leverage).
+Write a SHORT, concrete English post about a credited dividend (Pay Day):
+- Stock: {company_name} ({cashtag})
+- Exact timing: {date_phrase} (NEVER say "today" if the line above does not contain "today"!)
+- Payout detail: {dps_info}
 - {yield_info}
-- Peso in portafoglio: {weight_str}
+- Portfolio weight: {weight_str}
 
-REGOLE TASSATIVE:
-- Italiano diretto, concreto, zero cliché tipo "linfa vitale della nostra strategia" o "giorno di festa"
-- 650-950 caratteri max, zero markdown (**), zero hashtag '#'
-- Metti subito i numeri (cedola, yield, peso, data esatta) in 2-3 righe pulite
-- Spiega in 1-2 righe il valore pratico per chi copia (cassa reale sul conto senza vendere quote)
-- Chiusura con una domanda secca A/B per far commentare (es. "Con {div_yield or 'questa cedola'}, preferite incassare subito o puntare su titoli che reinvestono tutto in crescita/buyback? 👇")
-- Chiudi sempre con:
-📌 {cashtag}
+STRICT RULES:
+- Direct, factual ENGLISH. No fluff or clichés.
+- 450-750 characters max, zero markdown (**asterisks**), zero '#' hashtags.
+- Lead with the numbers (payout, yield, weight, exact date) in 2-3 clean lines.
+- Add 1-2 lines on the practical value for copiers (real cash without selling shares).
+- NO closing CTA or comment prompt (NO "What do you think?", NO "Which do you prefer?").
+- End with:
+📌 {cashtag}{profile_footer}
 
-👤 Segui e copia la strategia: https://www.etoro.com/people/andrearavalli
-
-Output ONLY the final Italian post text, with no introductory meta-comments."""
+Output ONLY the final English post text."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)
@@ -4089,39 +3939,42 @@ def _earnings_post_fallback(
 ) -> str:
     clean_ticker = ticker.replace("$", "").strip().upper()
     cashtag = f"${clean_ticker}"
-    weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategico"
-    beat_str = "superando le stime degli analisti" if eps_beat else "in linea con la traiettoria operativa"
-    eps_line = f"• Utile per Azione (EPS): {eps_actual} (vs stime {eps_est})" if eps_actual and eps_est else (f"• EPS: {eps_actual}" if eps_actual else "")
-    rev_line = f"• Ricavi trimestrali: {rev_actual} ({rev_growth_yoy})" if rev_actual and rev_growth_yoy else (f"• Ricavi: {rev_actual}" if rev_actual else "")
+    weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategic"
+    beat_str = "beating analyst estimates" if eps_beat else "in line with operating expectations"
+    eps_line = f"• EPS: {eps_actual} (vs {eps_est} est.)" if eps_actual and eps_est else (f"• EPS: {eps_actual}" if eps_actual else "")
+    rev_line = f"• Revenue: {rev_actual} ({rev_growth_yoy})" if rev_actual and rev_growth_yoy else (f"• Revenue: {rev_actual}" if rev_actual else "")
 
-    # Format Box 3 line based on fallback tier (C, B, or A)
     box3_line = ""
     if box3_data:
         mode = box3_data.get("mode")
         if mode == "metric" and box3_data.get("metric"):
-            sub = box3_data.get("sub", "Margine Operativo")
-            box3_line = f"• {box3_data.get('title', 'Redditività')}: {box3_data['metric']} ({sub})\n"
+            sub = box3_data.get("sub", "Operating Margin")
+            box3_line = f"• {box3_data.get('title', 'Profitability')}: {box3_data['metric']} ({sub})\n"
         elif mode == "bullets" and box3_data.get("lines"):
             box3_line = "\n".join(box3_data["lines"]) + "\n"
         elif mode == "text" and box3_data.get("text"):
-            box3_line = f"• Driver strategico: {box3_data['text']}\n"
+            box3_line = f"• Key driver: {box3_data['text']}\n"
     elif guidance_text:
-        box3_line = f"• Focus operativo: {guidance_text}\n"
+        box3_line = f"• Operating focus: {guidance_text}\n"
 
-    thesis_line = f"\nTesi di portafoglio: {thesis_impact}\n" if thesis_impact else ""
+    thesis_line = f"\nPortfolio thesis: {thesis_impact}\n" if thesis_impact else ""
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="earnings", session_name=f"Earnings Release: {cashtag}"):
+            profile_footer = "\n\n👤 Full portfolio: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
 
     text = (
-        f"📊 EARNINGS FLASH: RISULTATI TRIMESTRALI {quarter.upper()}\n\n"
-        f"{company_name} ({cashtag}) ha appena alzato il velo sui conti del {quarter}, {beat_str}.\n\n"
-        f"I punti chiave della trimestrale:\n"
+        f"📊 EARNINGS FLASH: {quarter.upper()} RESULTS — {cashtag}\n\n"
+        f"{company_name} ({cashtag}) just reported {quarter}, {beat_str}.\n\n"
         f"{eps_line}\n"
         f"{rev_line}\n"
         f"{box3_line}"
         f"{thesis_line}\n"
-        f"Con un peso del {weight_str} nel nostro portafoglio su eToro, confermiamo l'importanza di posizionarsi su business con bilanci solidi, forte generazione di cassa libera e barriere all'entrata difendibili.\n\n"
-        f"Come valutate la reazione del mercato sui conti di {cashtag}?\n\n"
-        f"📌 {cashtag}\n\n"
-        f"👤 Segui e copia la strategia: https://www.etoro.com/people/andrearavalli"
+        f"Weight in portfolio: {weight_str}.\n\n"
+        f"📌 {cashtag}{profile_footer}"
     )
     return sanitize_etoro_cashtags(text)
 
@@ -4141,8 +3994,8 @@ def generate_earnings_post(
     box3_data: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
-    Generate an Italian post for eToro commenting on corporate earnings release.
-    Analyzes EPS, revenue growth, box3 driver/highlights, and portfolio thesis impact.
+    Generate a concise English post for eToro commenting on corporate earnings.
+    Zero CTAs, daily promo guard for profile link.
     """
     clean_ticker = ticker.replace("$", "").strip().upper()
     cashtag = f"${clean_ticker}"
@@ -4159,48 +4012,48 @@ def generate_earnings_post(
     if not api_key:
         return fallback
 
-    weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategico"
-    beat_sentiment = "BATTUTE LE STIME (BEAT)" if eps_beat else "IN LINEA / SFIDE TEMPORANEE"
+    weight_str = f"{weight_pct:.2f}%" if weight_pct else "strategic"
+    beat_sentiment = "BEAT ESTIMATES" if eps_beat else "IN LINE / TEMPORARY HEADWINDS"
 
-    # Contextualize Box 3 focus for prompt
-    box3_context = "Guidance confermata e continuazione dell'esecuzione strategica."
+    box3_context = "Guidance affirmed and steady operational execution."
     if box3_data:
         mode = box3_data.get("mode")
         if mode == "metric" and box3_data.get("metric"):
-            box3_context = f"Redditività/Margini: {box3_data['metric']} ({box3_data.get('sub', 'Margine Operativo')})"
+            box3_context = f"Profitability/Margins: {box3_data['metric']} ({box3_data.get('sub', 'Operating Margin')})"
         elif mode == "bullets" and box3_data.get("lines"):
-            box3_context = "Punti operativi chiave: " + "; ".join(box3_data["lines"])
+            box3_context = "Key operating highlights: " + "; ".join(box3_data["lines"])
         elif mode == "text" and box3_data.get("text"):
-            box3_context = f"Driver strategico del business: {box3_data['text']}"
+            box3_context = f"Strategic driver: {box3_data['text']}"
     elif guidance_text:
-        box3_context = f"Focus operativo: {guidance_text}"
+        box3_context = f"Operating focus: {guidance_text}"
 
-    prompt = f"""Sei Andrea Ravalli, Popular Investor Elite italiano su eToro.
-Scrivi un post tempestivo, chiaro e penetrante per commentare i risultati trimestrali appena pubblicati per uno dei titoli del nostro portafoglio:
-- Società: {company_name} ({cashtag})
-- Trimestre: {quarter}
-- Risultato EPS: {eps_actual or 'N/D'} vs Stime analisti: {eps_est or 'N/D'} ({beat_sentiment})
-- Fatturato/Ricavi: {rev_actual or 'N/D'} (Crescita YoY: {rev_growth_yoy or 'N/D'})
-- Focus Operativo / Driver Chiave: {box3_context}
-- Tesi d'investimento nel portafoglio: {thesis_impact or 'Esposizione su megatrend strutturale di lungo termine.'}
-- Peso in portafoglio: {weight_str}
+    profile_footer = ""
+    try:
+        import daily_promo_guard
+        if daily_promo_guard.claim_daily_promo_slot(platform="etoro", source="earnings", session_name=f"Earnings Release: {cashtag}"):
+            profile_footer = "\n\n👤 Full portfolio: https://www.etoro.com/people/andrearavalli"
+    except Exception:
+        pass
 
-OBIETTIVO DEL POST:
-1. Riassumere con chiarezza i numeri della trimestrale (EPS, Ricavi, Margini).
-2. Spiegare cosa significano questi risultati per la nostra tesi di investimento a lungo termine.
-3. Mantenere l'orientamento di valore: focus sui fondamentali industriali e generazione di cassa, non sul rumore a breve termine.
-4. Concludere con una domanda aperta per stimolare la discussione tra copier e investitori.
+    prompt = f"""You are Andrea Ravalli, a Popular Investor Elite on eToro.
+Write a crisp, factual ENGLISH post covering just-released earnings:
+- Company: {company_name} ({cashtag})
+- Quarter: {quarter}
+- EPS: {eps_actual or 'N/A'} vs Est: {eps_est or 'N/A'} ({beat_sentiment})
+- Revenue: {rev_actual or 'N/A'} (YoY: {rev_growth_yoy or 'N/A'})
+- Key driver: {box3_context}
+- Portfolio thesis: {thesis_impact or 'Long-term structural exposure.'}
+- Portfolio weight: {weight_str}
 
-REGOLE TASSATIVE:
-- Lingua: ITALIANO, professionale, concreto e analitico.
-- Massimo 1400 caratteri.
-- ZERO hashtag '#' (usa solo cashtag ${clean_ticker}).
-- Includi sempre alla fine:
-📌 {cashtag}
+STRICT RULES:
+- Language: crisp, analytical ENGLISH.
+- Max 1,000 characters. Zero '#' hashtags. Zero markdown (**asterisks**). Standard USD formatting.
+- Cover EPS, revenue, margin/driver, and thesis takeaway cleanly.
+- NO closing CTA or comment prompt.
+- End with:
+📌 {cashtag}{profile_footer}
 
-👤 Segui e copia la strategia: https://www.etoro.com/people/andrearavalli
-
-Output ONLY the final Italian post text, with no introductory meta-comments."""
+Output ONLY the final English post text."""
 
     try:
         http_opts = build_http_options(types, timeout_seconds=55.0)

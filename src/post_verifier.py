@@ -73,6 +73,13 @@ POSITIVE_DIVIDEND_CLAIMS = [
     r'titoli\s+ad\s+alto\s+dividendo',
     r'investimento\s+da\s+reddito',
     r'base\s+di\s+reddito',
+    # English dividend claims
+    r'\b(?:strong|high|generous|rich|steady|growing|attractive|quarterly|annual|monthly|regular)\s+dividend\b',
+    r'\bdividend\s+(?:of|payout|distribution|income|stream|check|yield)\b',
+    r'\bpays?\s+(?:a\s+|out\s+)?dividends?\b',
+    r'\bdistributes?\s+(?:a\s+)?(?:dividend|payout|income|yield)\b',
+    r'\bincome[- ]generating\s+(?:etf|fund|stock|asset)\b',
+    r'\byield\s+of\s+\d',
 ]
 
 # Negations explaining that the asset does NOT distribute dividends
@@ -89,6 +96,13 @@ DIVIDEND_NEGATIONS = [
     r'non\s+offre\s+(un\s+)?dividendo',
     r'senza\s+staccare\s+(?:alcun[ao]?\s+)?(?:dividendo|dividendi|cedol[ae])',
     r'ad\s+accumulazione\s+senza\s+dividendi',
+    # English negations
+    r'\bno\s+dividends?\b',
+    r'\bzero\s+dividends?\b',
+    r'\bdoes\s+not\s+pay\s+(?:a\s+)?dividends?\b',
+    r'\bnon[- ]dividend\b',
+    r'\bwithout\s+(?:a\s+)?dividends?\b',
+    r'\baccumulating\b',
 ]
 
 # Specific forbidden identity and strategy misconceptions per asset
@@ -501,7 +515,9 @@ def _split_narrative_and_footer(text: str) -> Tuple[str, str]:
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━",
         "💡 PERCHÈ COPIARE QUESTO PORTAFOGLIO?",
         "💡 PERCHÉ COPIARE QUESTO PORTAFOGLIO?",
+        "💡 WHY COPY THIS PORTFOLIO?",
         "📊 DIFFERENZIALE RISPETTO AI BENCHMARK",
+        "📊 BENCHMARK SPREAD",
     ]
     cut_idx = len(text)
     for mk in markers:
@@ -521,9 +537,9 @@ def _extract_narrative_body_for_daily_checks(text: str) -> str:
     narrative, _ = _split_narrative_and_footer(text)
     if not narrative:
         return ""
-    # Strip ranking tables (e.g. MIGLIORI 5 DI OGGI / PERFORMANCE MENSILI / DI SEMPRE (YTD) / 🏆 MIGLIORI 3 DEL MESE)
+    # Strip ranking tables (Italian & English headers)
     cleaned = re.sub(
-        r'(?:🏆\s*)?MIGLIORI\s+\d+\s+[^\n]+\n(?:[^\n]+\n?)+',
+        r'(?:🏆\s*)?(?:MIGLIORI|TOP)\s+\d+\s+[^\n]+\n(?:[^\n]+\n?)+',
         '\n',
         narrative,
         flags=re.IGNORECASE,
@@ -813,20 +829,25 @@ _SESSION_MOVE_VERB_PATTERN = (
     rf'ha\s+(?:ceduto|perso|guadagnato|segnato|registrato\s+un[a]?\s+(?:rialzo|calo|flessione|ribasso|balzo|progresso|rimbalzo|correzione|perdita)|'
     rf'subito\s+un[a]?\s+(?:calo|flessione|ribasso|correzione|perdita)|messo\s+a\s+segno\s+un\s+(?:rialzo|progresso|balzo|rimbalzo))\s+{_PCT_PREP}|'
     rf'(?:cedendo|perdendo|guadagnando|avanzando|arretrando|salendo|scendendo)\s+{_PCT_PREP}|'
-    rf'in\s+(?:forte\s+|lieve\s+|netto\s+|leggero\s+|deciso\s+)?(?:rialzo|calo|flessione|ribasso|progresso|guadagno|rosso|verde)\s+{_PCT_PREP})'
+    rf'in\s+(?:forte\s+|lieve\s+|netto\s+|leggero\s+|deciso\s+)?(?:rialzo|calo|flessione|ribasso|progresso|guadagno|rosso|verde)\s+{_PCT_PREP}|'
+    rf'(?:closed|finished|ended)\s+(?:the\s+(?:day|session)\s+)?(?:up|down|higher|lower)\s*(?:by|at)?|'
+    rf'(?:rose|gained|jumped|surged|rallied|climbed|advanced|fell|dropped|slipped|declined|tumbled|sank|lost)\s*(?:by)?|'
+    rf'(?:up|down)\s+(?:by\s+)?)'
 )
 
 _NEGATIVE_MOVE_WORDS_RE = re.compile(
     r'\b(?:calo|flessione|ribasso|negativ[oa]|rosso|sces[oa]|scende|cede|perde|ceduto|perso|crollat[oa]|crolla|'
     r'arretrat[oa]|arretra|scivolat[oa]|scivola|cedendo|perdendo|arretrando|scendendo|correzione|perdita|'
-    r'prese\s+di\s+beneficio|ribassi|peggiori|difficile|pesante|debole)\b',
+    r'prese\s+di\s+beneficio|ribassi|peggiori|difficile|pesante|debole|'
+    r'fell|dropped|slipped|declined|tumbled|sank|slid|pullback|sell-?off|lower|negative|losses?)\b',
     flags=re.IGNORECASE,
 )
 
 _POSITIVE_MOVE_WORDS_RE = re.compile(
     r'\b(?:rialzo|progresso|positiv[oa]|guadagno|verde|salit[oa]|sale|balzat[oa]|balza|balzo|guadagna|guadagnato|'
     r'avanzat[oa]|avanza|rimbalzat[oa]|rimbalza|rimbalzo|guadagnando|avanzando|salendo|spolvero|allungo|'
-    r'accelerazione|spunto|brilla|brillanti|ottima|eccellente|solida|tonic[oa]|migliori|rialzi)\b',
+    r'accelerazione|spunto|brilla|brillanti|ottima|eccellente|solida|tonic[oa]|migliori|rialzi|'
+    r'rose|gained|jumped|surged|rallied|climbed|advanced|rebounded|higher|positive|gains?)\b',
     flags=re.IGNORECASE,
 )
 
@@ -1591,7 +1612,7 @@ def verify_post_deterministic(
 
     text_lower = cleaned_text.lower()
     has_positive_div_claim = any(re.search(p, text_lower) for p in POSITIVE_DIVIDEND_CLAIMS)
-    has_plain_div_word = bool(re.search(r'\b(dividendo|dividendi|cedola|cedole)\b', text_lower))
+    has_plain_div_word = bool(re.search(r'\b(dividendo|dividendi|cedola|cedole|dividend|dividends|payout)\b', text_lower))
     has_negation = any(re.search(n, text_lower) for n in DIVIDEND_NEGATIONS)
 
     # 0. Global severe hallucination check (runs on original text and cleaned_text)
@@ -1807,7 +1828,7 @@ def verify_post_deterministic(
         for para in paragraphs:
             para_lower = para.lower()
             para_has_positive = any(re.search(p, para_lower) for p in POSITIVE_DIVIDEND_CLAIMS)
-            para_has_div_word = bool(re.search(r'\b(dividendo|dividendi|cedola|cedole)\b', para_lower))
+            para_has_div_word = bool(re.search(r'\b(dividendo|dividendi|cedola|cedole|dividend|dividends|payout)\b', para_lower))
             para_has_neg = any(re.search(n, para_lower) for n in DIVIDEND_NEGATIONS)
 
             para_tags = extract_cashtags(para)
@@ -1821,6 +1842,75 @@ def verify_post_deterministic(
                                 f"ma è associato a termini di dividendo nel testo."
                             )
                             break
+
+    # 3. 30-day live post audit regression guards
+    # 3a. Trailing European dollar signs (e.g. '66.000$', '278,61$', '40$')
+    if re.search(r'(?<![A-Za-z0-9\$])\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?\$|\b\d+\$', cleaned_text):
+        issues.append(
+            "CRITICAL: Formato valuta USD errato (simbolo '$' dopo la cifra, es. '66.000$' o '278,61$'). Usare '$66,000' / '$278.61'."
+        )
+
+    # 3b. Absurd crypto 24h volume (catches yfinance USD volume multiplied by spot price -> '$1500596.24B')
+    for m_vol in re.finditer(r'(?:vol(?:ume)?(?:\s+24h)?\s*[:=]\s*\$?)(\d+(?:[\.,]\d+)?)\s*([BM])\b', cleaned_text, flags=re.IGNORECASE):
+        try:
+            v_num = float(m_vol.group(1).replace(",", ""))
+            v_unit = m_vol.group(2).upper()
+            v_billions = v_num if v_unit == "B" else v_num / 1000.0
+            if v_billions > 500.0:
+                issues.append(
+                    f"CRITICAL: Volume 24h crypto anomalo/gonfiato (${v_num:,.2f}{v_unit} > $500B). Verificare calcolo volume yfinance."
+                )
+        except ValueError:
+            pass
+
+    # 3c. Evening / close greeting mismatch (e.g. 'Good morning' / 'Buongiorno' / 'market opens' on crypto evening or US close)
+    from datetime import datetime as _dt_g, timezone as _tz_g
+    is_evening_crypto = ("CRYPTO" in session_upper and _dt_g.now(_tz_g.utc).hour >= 15)
+    if is_close_session or is_evening_crypto:
+        if re.search(r'\b(?:good\s+morning|buongiorno|the\s+market\s+is\s+opening|il\s+mercato\s+apre)\b', cleaned_text[:280], flags=re.IGNORECASE):
+            issues.append(
+                "CRITICAL: Saluto/orario incoerente: 'Good morning' / 'Buongiorno' / 'il mercato apre' in una sessione serale o di chiusura."
+            )
+
+    # 3d. Internal dividend yield mismatch (e.g. '~2.1% YIELD' in header vs '~2.4%' in body)
+    if any(k in cleaned_text.upper() for k in ("UPCOMING DIVIDEND", "DIVIDEND CREDITED", "DIVIDENDO IN ARRIVO", "PAY DAY")):
+        yield_hits = re.findall(
+            r'(?:~|yield(?:\s+of|\s+at|\s+di|\s+del|\s+dello)?\s*|rendimento(?:\s+del|\s+annuo)?\s*[:]?\s*)(\d+[.,]\d+)\s*%',
+            cleaned_text,
+            flags=re.IGNORECASE,
+        )
+        y_vals = sorted({float(y.replace(",", ".")) for y in yield_hits})
+        if len(y_vals) >= 2 and (max(y_vals) - min(y_vals)) >= 0.15:
+            issues.append(
+                f"CRITICAL: Incoerenza interna sullo yield del dividendo: trovati valori diversi ({y_vals}) nello stesso post."
+            )
+
+    # 3e. Footer '📌' cashtag line hygiene (no duplicates, max 4 cashtags, no bare orphaned tickers)
+    for line in cleaned_text.splitlines():
+        s_line = line.strip()
+        if s_line.startswith("📌"):
+            toks = s_line[1:].split()
+            dollar_toks = [tk for tk in toks if tk.startswith("$")]
+            dups = [tk for tk in set(t.upper() for t in dollar_toks) if sum(1 for x in dollar_toks if x.upper() == tk) > 1]
+            if dups:
+                issues.append(f"CRITICAL: Cashtag duplicato nel footer 📌: {dups}.")
+            if len(dollar_toks) > 4:
+                issues.append(f"CRITICAL: Troppi cashtag nel footer 📌 ({len(dollar_toks)} > 4).")
+            bare_tickers = [
+                tk for tk in toks
+                if not tk.startswith("$")
+                and re.fullmatch(r"[A-Z0-9]{2,6}\.(?:MI|DE|PA|L|HK|CO|NV|AS|US)|ABBV|ENEL|MSFT|NVDA|PLTR|TSM|GOOG|AMZN|LLY|CCJ|AVGO|MRVL|HUM|ABT|WMT|ETOR|TRX", tk)
+            ]
+            if bare_tickers:
+                issues.append(f"CRITICAL: Ticker orfani senza '$' nel footer 📌: {bare_tickers}.")
+
+    # 3f. Stale previous year in forward-looking catalyst phrasing (e.g. 'catalyst for ... in 2025' in 2026)
+    prev_yr = _dt_g.now(_tz_g.utc).year - 1
+    stale_yr_pat = rf'\b(?:catalizzatore|catalyst|outlook|driver|target|crescita|growth)\b.{{0,65}}\b(?:nel|in|for|by)\s+{prev_yr}\b'
+    if re.search(stale_yr_pat, cleaned_text, flags=re.IGNORECASE):
+        issues.append(
+            f"CRITICAL: Anno obsoleto ({prev_yr}) usato in frase prospettica (anno corrente: {prev_yr + 1})."
+        )
 
     is_clean = len([i for i in issues if i.startswith("CRITICAL")]) == 0
     return is_clean, issues, cleaned_text
