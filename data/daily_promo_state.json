@@ -1,0 +1,14 @@
+{
+  "etoro": {
+    "date": "2026-12-26",
+    "source": "recap",
+    "session": "Copy trading post",
+    "claimed_at": "2026-12-26T11:02:56.606616+00:00"
+  },
+  "telegram": {
+    "date": "2026-12-26",
+    "source": "copy_trading",
+    "session": "Copy trading post",
+    "claimed_at": "2026-12-26T11:04:24.884488+00:00"
+  }
+}
