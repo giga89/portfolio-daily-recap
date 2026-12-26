@@ -1590,6 +1590,7 @@ def verify_post_deterministic(
     benchmark_daily: Optional[Dict[str, float]] = None,
     stock_data: Optional[Dict[str, Any]] = None,
     preferred_tags: Optional[List[str]] = None,
+    current_date: Optional[Any] = None,
 ) -> Tuple[bool, List[str], str]:
     """
     Fast, rule-based verification against PORTFOLIO_ASSETS_METADATA, temporal rules,
@@ -1696,6 +1697,25 @@ def verify_post_deterministic(
     # 0d-bis. Individual stock ground-truth verification (blocks inverted signs / stale-day % moves)
     if stock_data:
         issues.extend(_verify_stock_ground_truth(narrative_body, stock_data, session_name=session_name))
+
+    # 0e-bis. Cross-market holiday verification (never claim EU or US is open/trading when closed today)
+    try:
+        import market_calendar as _mc_hol
+        cm_status = _mc_hol.get_cross_market_status(current_date)
+        if cm_status["eu_closed"]:
+            eu_open_claim = r'\b(?:european\s+(?:equity\s+)?(?:markets?|exchanges?|stocks?)|eu\s+(?:markets?|exchanges?)|mercati\s+europei|borse\s+europee)\b(?:(?!\.\s)[^\n]){0,120}\b(?:continue\s+trading\s+normally|trading\s+normally|are\s+open|remain\s+open|continuano\s+a\s+scambiare|sono\s+apert[ie])\b'
+            if re.search(eu_open_claim, cleaned_text, flags=re.IGNORECASE):
+                issues.append(
+                    "CRITICAL: Contraddizione festività cross-mercato: il testo indica i mercati europei aperti/in negoziazione normale, ma oggi risultano chiusi."
+                )
+        if cm_status["us_closed"]:
+            us_open_claim = r'\b(?:u\.?s\.?\s+(?:equity\s+)?markets?|wall\s+street|nyse(?:\s+and\s+nasdaq)?|mercati\s+(?:usa|americani))\b(?:(?!\.\s)[^\n]){0,120}\b(?:continue\s+trading\s+normally|trading\s+normally|are\s+open|remain\s+open|continuano\s+a\s+scambiare|sono\s+apert[ie])\b'
+            if re.search(us_open_claim, cleaned_text, flags=re.IGNORECASE):
+                issues.append(
+                    "CRITICAL: Contraddizione festività cross-mercato: il testo indica i mercati USA aperti/in negoziazione normale, ma oggi risultano chiusi."
+                )
+    except Exception:
+        pass
 
     # 0e. Next-session temporal and earnings verification for close/evening sessions
     if is_close_session:

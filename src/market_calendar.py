@@ -195,22 +195,90 @@ def should_skip_or_meme_session(
 # ─────────────────────────────────────────────────────────────────────────────
 # 3. Holiday Post Text Generator & Publisher
 # ─────────────────────────────────────────────────────────────────────────────
-def generate_holiday_post_text(holiday_name: str, market: str = "US") -> str:
-    """Generate clean, concise English post text for a market holiday (max 4 cashtags, zero CTA)."""
+def get_cross_market_status(d: Optional[datetime.date] = None) -> Dict[str, Any]:
+    """Return deterministic open/closed status for both US and universal EU markets on date d."""
+    if d is None:
+        d = datetime.datetime.now(datetime.timezone.utc).date()
+    is_weekend = d.weekday() >= 5
+    us_hol, us_hol_name = is_us_market_holiday(d)
+    eu_hol, eu_hol_name = is_all_eu_markets_closed(d)
+    return {
+        "date": d,
+        "is_weekend": is_weekend,
+        "us_closed": bool(is_weekend or us_hol),
+        "us_holiday": us_hol_name,
+        "eu_closed": bool(is_weekend or eu_hol),
+        "eu_holiday": eu_hol_name,
+    }
+
+
+def generate_holiday_post_text(
+    holiday_name: str,
+    market: str = "US",
+    d: Optional[datetime.date] = None,
+) -> str:
+    """
+    Generate clean, concise English post text for a market holiday (max 4 cashtags, zero CTA).
+    Always cross-checks whether the OTHER equity market (EU vs US) is also closed on date `d`
+    (holiday or weekend) before claiming it is trading normally.
+    """
+    status = get_cross_market_status(d)
+
     if market == "US":
+        if status["eu_closed"]:
+            if status["eu_holiday"]:
+                extra = (
+                    f" ({status['eu_holiday']})"
+                    if status["eu_holiday"].lower() != holiday_name.lower()
+                    else ""
+                )
+                other_line = (
+                    f"European markets (XETRA, LSE, Euronext, Borsa Italiana) are also closed today{extra}, "
+                    "while crypto continues trading 24/7. Portfolio stays unleveraged and focused on the long term."
+                )
+            else:
+                other_line = (
+                    "European markets are also closed for the weekend, while crypto continues trading 24/7. "
+                    "Portfolio stays unleveraged and focused on the long term."
+                )
+        else:
+            other_line = (
+                "European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally. "
+                "Portfolio stays unleveraged and focused on the long term."
+            )
         post_text = (
             f"🛋️ WALL STREET CLOSED: {holiday_name.upper()} 🗽\n\n"
             f"U.S. equity markets (NYSE and NASDAQ) are closed today for {holiday_name}.\n\n"
-            "European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally. "
-            "Portfolio stays unleveraged and focused on the long term.\n\n"
+            f"{other_line}\n\n"
             "Regular U.S. trading resumes next session at 9:30 AM ET.\n\n"
             "📌 $SPX500 $NSDQ100 $PLTR $NVDA"
         )
     else:
+        if status["us_closed"]:
+            if status["us_holiday"]:
+                extra = (
+                    f" ({status['us_holiday']})"
+                    if status["us_holiday"].lower() != holiday_name.lower()
+                    else ""
+                )
+                other_line = (
+                    f"U.S. equity markets (NYSE and NASDAQ) are also closed today{extra}, "
+                    "while crypto continues trading 24/7. Portfolio stays unleveraged and focused on the long term."
+                )
+            else:
+                other_line = (
+                    "U.S. equity markets are also closed for the weekend, while crypto continues trading 24/7. "
+                    "Portfolio stays unleveraged and focused on the long term."
+                )
+        else:
+            other_line = (
+                "U.S. equity markets (NYSE and NASDAQ) and crypto continue trading normally. "
+                "Portfolio stays unleveraged and focused on the long term."
+            )
         post_text = (
             f"🏖️ EUROPEAN MARKETS CLOSED: {holiday_name.upper()} 🌍\n\n"
             f"Major European exchanges (XETRA, LSE, Euronext, Borsa Italiana) are closed today for {holiday_name}.\n\n"
-            "Long-term compounding stays on track with zero leverage and zero stress.\n\n"
+            f"{other_line}\n\n"
             "📌 $SX7PEX.DE $ENI.MI $WDEF.L $SPX500"
         )
 
@@ -222,6 +290,7 @@ def publish_holiday_meme_session(
     holiday_name: str,
     market: str = "US",
     output_dir: str = "output",
+    current_date: Optional[datetime.date] = None,
 ) -> Dict[str, Any]:
     """
     Publish the Holiday Theme Meme card and post to eToro and Telegram.
@@ -233,7 +302,7 @@ def publish_holiday_meme_session(
     print("=" * 65)
 
     os.makedirs(output_dir, exist_ok=True)
-    post_text = generate_holiday_post_text(holiday_name, market)
+    post_text = generate_holiday_post_text(holiday_name, market, d=current_date)
 
     # 1. Generate Holiday Meme Card
     card_path = None
@@ -277,19 +346,25 @@ def publish_holiday_meme_session(
             ok_etoro = etoro_sender.send_etoro_post(
                 text=post_text,
                 image_path=card_path if (card_path and os.path.exists(card_path)) else None,
+                session_name=f"Holiday Meme ({holiday_name})",
             )
             results["etoro"] = ok_etoro
             if ok_etoro:
                 print("✅ Holiday Meme post published successfully to eToro!")
                 try:
                     import analytics_tracker
+                    holiday_tickers = (
+                        ["SX7PEX.DE", "ENI.MI", "WDEF.L", "SPX500"]
+                        if market == "EU"
+                        else ["SPX500", "NSDQ100", "PLTR", "NVDA"]
+                    )
                     analytics_tracker.record_post(
                         platform="etoro",
                         post_id=etoro_sender.LAST_PUBLISHED_POST_ID or f"holiday_{datetime.datetime.utcnow().strftime('%Y%m%d_%H%M')}",
                         session_name=f"Holiday Meme ({holiday_name})",
                         text=post_text,
                         image_type="meme_card",
-                        tickers=["SPX500", "NSDQ100", "PLTR", "NVDA"],
+                        tickers=holiday_tickers,
                     )
                     analytics_tracker.update_and_build_dashboard()
                 except Exception as a_err:

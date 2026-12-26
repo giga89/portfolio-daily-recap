@@ -93,17 +93,46 @@ class TestMarketCalendar(unittest.TestCase):
         self.assertEqual(eu_action["market"], "EU")
 
     def test_holiday_post_text(self):
-        """Verify holiday post text formatting, tickers, and absence of '#' hashtags."""
-        text_us = market_calendar.generate_holiday_post_text("Labor Day", market="US")
-        self.assertNotIn("#", text_us)
-        self.assertIn("Labor Day", text_us)
-        self.assertIn("$SPX500", text_us)
-        self.assertIn("$PLTR", text_us)
+        """Verify holiday post text formatting, tickers, cross-market awareness, and absence of '#' hashtags."""
+        # Single-market US holiday (EU is open)
+        labor_day = datetime.date(2026, 9, 7)
+        text_us_only = market_calendar.generate_holiday_post_text("Labor Day", market="US", d=labor_day)
+        self.assertNotIn("#", text_us_only)
+        self.assertIn("Labor Day", text_us_only)
+        self.assertIn("$SPX500", text_us_only)
+        self.assertIn("$PLTR", text_us_only)
+        self.assertIn("European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally", text_us_only)
 
-        text_eu = market_calendar.generate_holiday_post_text("Capodanno", market="EU")
-        self.assertNotIn("#", text_eu)
-        self.assertIn("Capodanno", text_eu)
-        self.assertIn("$SX7PEX.DE", text_eu)
+        # Dual holiday: Christmas Day 2026 (BOTH US and EU closed)
+        xmas = datetime.date(2026, 12, 25)
+        text_us_xmas = market_calendar.generate_holiday_post_text("Christmas Day", market="US", d=xmas)
+        self.assertNotIn("continue trading normally", text_us_xmas)
+        self.assertIn("also closed today", text_us_xmas)
+        self.assertIn("crypto continues trading 24/7", text_us_xmas)
+
+        text_eu_xmas = market_calendar.generate_holiday_post_text("Christmas Day", market="EU", d=xmas)
+        self.assertNotIn("continue trading normally", text_eu_xmas)
+        self.assertIn("also closed today", text_eu_xmas)
+        self.assertIn("U.S. equity markets", text_eu_xmas)
+
+        # Dual holiday: New Year's Day 2027 (Friday, BOTH US and EU closed)
+        nyd_2027 = datetime.date(2027, 1, 1)
+        self.assertNotIn("continue trading normally", market_calendar.generate_holiday_post_text("New Year's Day", market="US", d=nyd_2027))
+        self.assertNotIn("continue trading normally", market_calendar.generate_holiday_post_text("New Year's Day", market="EU", d=nyd_2027))
+
+        # Single-market EU holiday: Easter Monday 2026 (US is open)
+        easter_mon = datetime.date(2026, 4, 6)
+        text_eu_only = market_calendar.generate_holiday_post_text("Easter Monday", market="EU", d=easter_mon)
+        self.assertNotIn("#", text_eu_only)
+        self.assertIn("Easter Monday", text_eu_only)
+        self.assertIn("$SX7PEX.DE", text_eu_only)
+        self.assertIn("U.S. equity markets (NYSE and NASDAQ) and crypto continue trading normally", text_eu_only)
+
+        # Weekend + EU holiday: Saturday Boxing Day 2026 (US closed for weekend)
+        boxing_sat = datetime.date(2026, 12, 26)
+        text_eu_sat = market_calendar.generate_holiday_post_text("Boxing Day", market="EU", d=boxing_sat)
+        self.assertNotIn("continue trading normally", text_eu_sat)
+        self.assertIn("also closed for the weekend", text_eu_sat)
 
     def test_holiday_meme_card_generation(self):
         """Verify that generate_meme_card creates a valid 16:9 card for holiday sentiment."""

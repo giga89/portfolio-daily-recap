@@ -25,7 +25,7 @@ sys.path.insert(0, SRC_DIR)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
-def _record(results, name, text, extra=None, session_name=None, primary_ticker=None, stock_data=None, benchmark_daily=None):
+def _record(results, name, text, extra=None, session_name=None, primary_ticker=None, stock_data=None, benchmark_daily=None, current_date=None):
     import post_verifier
     import etoro_client
     text = (text or "").strip()
@@ -35,6 +35,7 @@ def _record(results, name, text, extra=None, session_name=None, primary_ticker=N
         session_name=session_name,
         benchmark_daily=benchmark_daily,
         stock_data=stock_data,
+        current_date=current_date,
     ) if text else (False, ["CRITICAL: Empty output"], "")
     tags = post_verifier.extract_cashtags(text) if text else []
     non_canonical = [t for t in tags if t in ("ABT", "BESI", "BESI.AS", "1211.HK")]
@@ -236,11 +237,17 @@ def main():
         _record(results, "Catalyst comment MRVL", f"ERROR: {e}", session_name="Catalyst comment")
         traceback.print_exc()
 
-    # 11. Holiday Meme EU & US (direct comparison to Dec 25 live posts)
+    # 11. Holiday Meme EU & US (cross-market aware: Christmas both closed, Labor Day EU open, Easter Monday US open)
     try:
+        import datetime as _dt
         import market_calendar
-        _record(results, "Holiday Meme EU", market_calendar.generate_holiday_post_text("Christmas Day", market="EU"))
-        _record(results, "Holiday Meme US", market_calendar.generate_holiday_post_text("Christmas Day", market="US"))
+        xmas = _dt.date(2026, 12, 25)
+        labor_day = _dt.date(2026, 9, 7)
+        easter_mon = _dt.date(2026, 4, 6)
+        _record(results, "Holiday Meme EU (Christmas)", market_calendar.generate_holiday_post_text("Christmas Day", market="EU", d=xmas), current_date=xmas)
+        _record(results, "Holiday Meme US (Christmas)", market_calendar.generate_holiday_post_text("Christmas Day", market="US", d=xmas), current_date=xmas)
+        _record(results, "Holiday Meme US (Labor Day)", market_calendar.generate_holiday_post_text("Labor Day", market="US", d=labor_day), current_date=labor_day)
+        _record(results, "Holiday Meme EU (Easter Mon)", market_calendar.generate_holiday_post_text("Easter Monday", market="EU", d=easter_mon), current_date=easter_mon)
     except Exception as e:
         _record(results, "Holiday Meme", f"ERROR: {e}")
 

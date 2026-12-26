@@ -112,13 +112,34 @@ class TestEnglishDefaultsAndNoCta(unittest.TestCase):
         self.assertIn("NO CALL-TO-ACTION", instr)
 
     def test_holiday_post_english_max_4_tags_no_cta(self):
+        xmas = datetime(2026, 12, 25, tzinfo=timezone.utc).date()
         for mkt in ("US", "EU"):
-            msg = market_calendar.generate_holiday_post_text("Christmas Day", market=mkt)
+            msg = market_calendar.generate_holiday_post_text("Christmas Day", market=mkt, d=xmas)
             self.assertNotIn("Buona festa", msg)
             self.assertNotIn("👇", msg)
-            ok, issues, _ = post_verifier.verify_post_deterministic(msg)
+            self.assertNotIn("continue trading normally", msg)
+            self.assertIn("also closed today", msg)
+            ok, issues, _ = post_verifier.verify_post_deterministic(msg, current_date=xmas)
             self.assertTrue(ok, f"Holiday {mkt} post failed verifier: {issues}")
             self.assertEqual(len(post_verifier.extract_cashtags(msg)), 4)
+
+    def test_verifier_blocks_claiming_other_market_open_on_dual_holiday(self):
+        xmas = datetime(2026, 12, 25, tzinfo=timezone.utc).date()
+        bad_us = (
+            "WALL STREET CLOSED: CHRISTMAS DAY\n"
+            "European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally."
+        )
+        ok, issues, _ = post_verifier.verify_post_deterministic(bad_us, current_date=xmas)
+        self.assertFalse(ok)
+        self.assertTrue(any("mercati europei" in i for i in issues), issues)
+
+        bad_eu = (
+            "EUROPEAN MARKETS CLOSED: CHRISTMAS DAY\n"
+            "U.S. equity markets (NYSE and NASDAQ) and crypto continue trading normally."
+        )
+        ok2, issues2, _ = post_verifier.verify_post_deterministic(bad_eu, current_date=xmas)
+        self.assertFalse(ok2)
+        self.assertTrue(any("mercati USA" in i for i in issues2), issues2)
 
     def test_verifier_allows_portfolio_average_yield_alongside_stock_yield(self):
         text = (
