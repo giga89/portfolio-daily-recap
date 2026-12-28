@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:45:55.570978+00:00",
+  "updated_at": "2026-12-28T05:43:21.200036+00:00",
   "tickers": {
     "IEUR": {
       "yahoo_ticker": "IEUR",
@@ -234,7 +234,7 @@
     },
     "1919.HK": {
       "yahoo_ticker": "1919.HK",
-      "comp_yield_pct": 5.48,
+      "comp_yield_pct": 5.36,
       "annual_dps": 1.001,
       "last_tranche_dps": 0.4969,
       "currency": "HKD",
@@ -368,7 +368,7 @@
     },
     "01211.HK": {
       "yahoo_ticker": "1211.HK",
-      "comp_yield_pct": 0.72,
+      "comp_yield_pct": 0.75,
       "annual_dps": 0.4114,
       "last_tranche_dps": 0.4114,
       "currency": "HKD",
@@ -394,7 +394,7 @@
     },
     "2318.HK": {
       "yahoo_ticker": "2318.HK",
-      "comp_yield_pct": 6.14,
+      "comp_yield_pct": 6.09,
       "annual_dps": 3.1448,
       "last_tranche_dps": 1.1335,
       "currency": "HKD",
