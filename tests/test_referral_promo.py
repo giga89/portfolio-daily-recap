@@ -73,6 +73,9 @@ class TestReferralPromoLogic(unittest.TestCase):
             ("nomadz", "Book stays with $SOL and $BTC discounts #Travel"),
             ("nomadz", "Save 15% on boutique hotels worldwide #Travel"),
             ("nomadz", "Visit nomadz.xyz for curated stays #Solana"),
+            ("pulsar", "New Year's..."),
+            ("pulsar", "Make everyday card spending pay back in USDC with Pulsar Money and enjoy zero FX markup on EUR and USD."),
+            ("nomadz", "Discover curated boutique hotels, villas, and coliving hubs worldwide with an extra checkout discount in $SOL. #Solana #Travel"),
         ]
         for partner, text in bad_cases:
             ok, _ = rpp.validate_promo_post1(text, partner)
@@ -80,13 +83,13 @@ class TestReferralPromoLogic(unittest.TestCase):
 
         # Allowed evergreen claims including 0% FX for Pulsar and single $SOL for Nomadz
         ok_p, r_p = rpp.validate_promo_post1(
-            "Multi-currency EUR & USD card with 0% FX fees and cashback in USDC. #Cashback #USDC",
+            "Pulsar Money offers a multi-currency EUR & USD card with 0% FX fees and everyday cashback paid in USDC. #Cashback #USDC",
             "pulsar",
         )
         self.assertTrue(ok_p, f"Unexpected reject for valid Pulsar copy: {r_p}")
 
         ok_n, r_n = rpp.validate_promo_post1(
-            "Curated boutique hotels & coliving hubs worldwide, with extra discount in $SOL. #Solana #Travel",
+            "Nomadz curates boutique hotels, villas & coliving hubs worldwide, with an extra checkout discount in $SOL. #Solana #Travel",
             "nomadz",
         )
         self.assertTrue(ok_n, f"Unexpected reject for valid Nomadz copy: {r_n}")

@@ -642,16 +642,23 @@ def validate_promo_post1(
     text: str,
     partner: str,
     max_len: int = X_MAX_WEIGHTED_CHARS,
+    min_len: int = 100,
 ) -> Tuple[bool, str]:
-    """Validate that Post 1 obeys link, cashtag, length, and strict evergreen policies."""
+    """Validate that Post 1 obeys completeness, link, cashtag, length, and strict evergreen policies."""
     if not text or not text.strip():
         return False, "Post 1 is empty"
 
     cleaned = text.strip()
+    if len(cleaned) < min_len:
+        return False, f"Post 1 too short / truncated (len={len(cleaned)} < min_len={min_len})"
     if len(cleaned) > max_len or twitter_weighted_length(cleaned) > max_len:
         return False, f"Post 1 exceeds {max_len} chars (len={len(cleaned)}, weighted={twitter_weighted_length(cleaned)})"
 
     low = cleaned.lower()
+    if partner.lower() not in low:
+        return False, f"Post 1 must mention partner name '{partner}'"
+    if not re.search(r"#[A-Za-z][A-Za-z0-9_]*", cleaned):
+        return False, "Post 1 must contain at least one hashtag"
     if any(token in low for token in ("http://", "https://", "pulsar.money", "nomadz.xyz")):
         return False, "Post 1 must not contain external URLs or domains"
 
@@ -738,7 +745,7 @@ def generate_post1_with_gemini(
         try:
             http_opts = ai_model_cascade.build_http_options(genai_types)
             client = genai.Client(api_key=api_key, http_options=http_opts) if http_opts else genai.Client(api_key=api_key)
-            cfg_kwargs: Dict[str, Any] = {"temperature": 0.7, "max_output_tokens": 220}
+            cfg_kwargs: Dict[str, Any] = {"temperature": 0.7, "max_output_tokens": 3072}
             thinking_cfg = ai_model_cascade.build_thinking_config(genai_types, model_name, fast_mode=True)
             if thinking_cfg is not None:
                 cfg_kwargs["thinking_config"] = thinking_cfg
@@ -942,6 +949,8 @@ def publish_referral_promo(
         for i, bp in enumerate(bsky_posts, 1):
             print(f"[Post {i} | len={len(bp)}]\n{bp}\n")
         return result
+
+    print(f"   📝 Post 1 ({len(x_tweets[0])} chars): {x_tweets[0]}")
 
     if os.environ.get("TWITTER_API_KEY") and os.environ.get("TWITTER_ACCESS_TOKEN"):
         try:
