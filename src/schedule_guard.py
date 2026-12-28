@@ -39,6 +39,7 @@ _SESSION_WINDOWS = {
     "Community Poll": (((1, 5), 1100, 1630),),
     "Weekly recap (Sat)": (((6,), 930, 1500),),
     "Weekly recap (Sun)": (((7,), 1630, 2345),),
+    "Referral Promo": (((1, 2, 3, 4, 5, 6, 7), 1600, 1830),),
 }
 
 

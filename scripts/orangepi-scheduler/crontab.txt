@@ -55,6 +55,9 @@ CRON_TZ=Europe/Rome
 # dispatch.sh verifies New York time >= 09:30 ET and auto-deduplicates.
 32 14,15 * * 1-5  /opt/portfolio-dispatch/dispatch.sh us_open >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 
+# ── Referral Promo — Pulsar Money & Nomadz on X + Bluesky (Daily check 17:00 ITA, publishes every 3 days) ──
+0 17 * * *        /opt/portfolio-dispatch/dispatch.sh referral_promo >> /opt/portfolio-dispatch/logs/cron.log 2>&1
+
 # ── Stock News & Catalyst Follow-up Check - Evening (Mon-Fri 19:30 ITA) ───────
 30 19 * * 1-5     /opt/portfolio-dispatch/dispatch.sh stock_news >> /opt/portfolio-dispatch/logs/cron.log 2>&1
 

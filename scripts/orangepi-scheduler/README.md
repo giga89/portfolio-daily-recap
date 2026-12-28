@@ -26,6 +26,7 @@ All cron entries are scheduled directly in Italian local time (`Europe/Rome` - C
 | **Copy Trading** | Thu 13:00 / Sat 12:00 | — | Educational copy trading post (2x/week, top historical days) |
 | **Stock Focus** | Tue, Fri 14:00 | — | Single-equity deep-dive anchored on fresh news (ETFs excluded) |
 | **US Open** | Mon–Fri 14:32 / 15:32 | 09:32 New York | Wall Street opening moves (guarded by ET) |
+| **Referral Promo** | Daily 17:00 (publishes every 3 days) | — | Alternating Pulsar Money & Nomadz evergreen promo threads with visual cards on X and Bluesky |
 | **Crypto Recap** | Wed, Sat 18:00 | — | Crypto card, fear & greed, altcoins (2x/week) |
 | **US Close** | Mon–Fri 21:02 / 22:02 | 16:02 New York | Daily wrap-up & benchmark charts (guarded by ET) |
 | **Monthly Recap** | Month end 21:02 / 22:02 | 16:02 New York | Full month recap (replaces US close on final day; last-day check is in `dispatch.sh`, since `%` is not allowed in crontab) |

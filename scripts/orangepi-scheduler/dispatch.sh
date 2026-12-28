@@ -29,7 +29,7 @@ source "$ENV_FILE"
 SESSION="${1:-}"
 FORCE_FLAG="${2:-}"
 if [ -z "$SESSION" ]; then
-    echo "Usage: $0 <eu_open|educational_series|community_poll|stock_focus|us_open|stock_news|crypto_recap|us_close|weekly_sat|weekly_sun|monthly|comment_responder> [--force]" >&2
+    echo "Usage: $0 <eu_open|educational_series|community_poll|stock_focus|us_open|referral_promo|stock_news|crypto_recap|us_close|weekly_sat|weekly_sun|monthly|comment_responder> [--force]" >&2
     exit 1
 fi
 
@@ -53,6 +53,7 @@ case "$SESSION" in
     copy_trading)          SESSION_NAME="Copy trading post" ;;
     educational_series)    SESSION_NAME="Educational Series" ;;
     dividend_post)         SESSION_NAME="Dividend Announcement" ;;
+    referral_promo)        SESSION_NAME="Referral Promo" ;;
     dashboard_sync)        SESSION_NAME="Daily Dashboard Sync" ;;
     event_monitor)         SESSION_NAME="Event Monitor (Earnings & Dividends)" ;;
     comment_responder)     SESSION_NAME="AI Community Comment Responder" ;;

@@ -33,6 +33,8 @@ except ImportError:
     GIST_AVAILABLE = False
 
 TWEET_URL = "https://api.twitter.com/2/tweets"
+MEDIA_UPLOAD_URL_V2 = "https://api.x.com/2/media/upload"
+MEDIA_UPLOAD_URL_V1 = "https://upload.twitter.com/1.1/media/upload.json"
 
 ETORO_PROFILE  = "https://www.etoro.com/people/andrearavalli"
 ETORO_PARTNER_BASE = "https://med.etoro.com/B10215_A132099_TClick.aspx"
@@ -65,11 +67,70 @@ def _get_oauth():
     )
 
 
-def _post_tweet(auth: OAuth1, text: str, reply_to_id: str = None) -> str | None:
-    """Post a single tweet, optionally as a reply. Returns tweet ID or None."""
-    payload = {"text": text[:280]}
+def upload_twitter_media(auth: OAuth1, image_path: str) -> Optional[str]:
+    """Upload an image to X/Twitter (API v2 primary, v1.1 fallback). Returns media_id string or None."""
+    if not image_path or not os.path.exists(image_path):
+        print(f"   ⚠️  Media file not found: {image_path}")
+        return None
+
+    lower = image_path.lower()
+    mime = "image/jpeg" if lower.endswith((".jpg", ".jpeg")) else "image/png"
+    filename = os.path.basename(image_path)
+
+    # Primary: X API v2 media upload endpoint
+    try:
+        with open(image_path, "rb") as f:
+            r = requests.post(
+                MEDIA_UPLOAD_URL_V2,
+                auth=auth,
+                files={"media": (filename, f, mime)},
+                data={"media_category": "tweet_image"},
+                timeout=30,
+            )
+        if r.ok:
+            res_json = r.json()
+            media_id = (res_json.get("data") or {}).get("id") or res_json.get("media_id_string")
+            if media_id:
+                print(f"   ✅ X media uploaded via v2 (media_id={media_id})")
+                return str(media_id)
+        print(f"   ⚠️  X media v2 upload failed {r.status_code}: {r.text[:200]}")
+    except Exception as exc:
+        print(f"   ⚠️  X media v2 upload error: {exc}")
+
+    # Fallback: legacy v1.1 media upload endpoint
+    try:
+        with open(image_path, "rb") as f:
+            r = requests.post(
+                MEDIA_UPLOAD_URL_V1,
+                auth=auth,
+                files={"media": (filename, f, mime)},
+                timeout=30,
+            )
+        if r.ok:
+            res_json = r.json()
+            media_id = res_json.get("media_id_string") or res_json.get("media_id")
+            if media_id:
+                print(f"   ✅ X media uploaded via v1.1 fallback (media_id={media_id})")
+                return str(media_id)
+        print(f"   ❌ X media v1.1 upload failed {r.status_code}: {r.text[:200]}")
+    except Exception as exc:
+        print(f"   ❌ X media v1.1 upload error: {exc}")
+
+    return None
+
+
+def _post_tweet(
+    auth: OAuth1,
+    text: str,
+    reply_to_id: Optional[str] = None,
+    media_ids: Optional[List[str]] = None,
+) -> Optional[str]:
+    """Post a single tweet, optionally as a reply and/or with media IDs. Returns tweet ID or None."""
+    payload: Dict[str, Any] = {"text": text[:280]}
     if reply_to_id:
         payload["reply"] = {"in_reply_to_tweet_id": reply_to_id}
+    if media_ids:
+        payload["media"] = {"media_ids": [str(mid) for mid in media_ids]}
 
     r = requests.post(
         TWEET_URL,
@@ -522,6 +583,55 @@ def send_twitter_post(text: str) -> bool:
     auth = _get_oauth()
     tweet_id = _post_tweet(auth, text[:280])
     return tweet_id is not None
+
+
+def send_twitter_thread_with_image(
+    tweets: list[str],
+    image_path: Optional[str] = None,
+) -> bool:
+    """
+    Post a thread of tweets on X, attaching `image_path` to Tweet 1.
+    Falls back to a text-only thread if media upload fails.
+    """
+    required = [
+        "TWITTER_API_KEY", "TWITTER_API_SECRET",
+        "TWITTER_ACCESS_TOKEN", "TWITTER_ACCESS_TOKEN_SECRET",
+    ]
+    print("=" * 50)
+    print(f"🐦 Posting Twitter/X thread with image ({len(tweets)} tweets)...")
+
+    missing = [k for k in required if not os.environ.get(k)]
+    if missing:
+        print(f"   ⚠️  Missing: {', '.join(missing)} — skipping.")
+        return False
+
+    if not tweets:
+        print("   ⚠️  No tweets to post.")
+        return False
+
+    auth = _get_oauth()
+    media_id = None
+    if image_path and os.path.exists(image_path):
+        media_id = upload_twitter_media(auth, image_path)
+        if not media_id:
+            print("   ⚠️  Image upload failed — continuing text-only.")
+    elif image_path:
+        print(f"   ⚠️  Image not found: {image_path} — continuing text-only.")
+
+    prev_id = None
+    all_ok = True
+
+    for i, text in enumerate(tweets):
+        print(f"   📝 Tweet {i+1}/{len(tweets)}...")
+        ids = [media_id] if (i == 0 and media_id) else None
+        tweet_id = _post_tweet(auth, text, reply_to_id=prev_id, media_ids=ids)
+        if tweet_id:
+            prev_id = tweet_id
+        else:
+            all_ok = False
+            break
+
+    return all_ok
 
 
 def send_twitter_thread(tweets: list[str]) -> bool:
