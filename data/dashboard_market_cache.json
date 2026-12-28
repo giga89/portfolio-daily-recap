@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-27T19:26:10.600612+00:00",
+  "updated_at": "2026-12-28T01:11:27.501208+00:00",
   "profile": {
     "risk_score": 4,
     "max_daily_risk": 4,
     "max_monthly_risk": 4,
-    "win_rate_1y": 25.2,
+    "win_rate_1y": 61.6,
     "trades_1y": 250,
     "copiers": 36,
     "aum_tier": "$50K-$100K",
     "long_pct": 100.0,
     "low_lev_pct": 100.0,
     "peak_to_valley_1y": -12.43,
-    "win_rate_2y": 37.2
+    "win_rate_2y": 64.6
   },
   "benchmarks": {
     "SPX_TR": {
