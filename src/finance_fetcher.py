@@ -77,32 +77,61 @@ def fetch_portfolio_ytd_from_etoro():
       2. etoro_client.fetch_gain_history(granularity="monthly")
       3. Fallback to legacy web sapi endpoints
     """
+    import etoro_gain_guard
+
+    def _compound_year(entries, year_str, date_key):
+        ytd_compound = 1.0
+        has_entries = False
+        for entry in entries:
+            d = str(entry.get(date_key) or entry.get("date") or entry.get("start") or "")
+            if d.startswith(year_str):
+                g = float(entry.get("gain", 0.0)) / 100.0
+                ytd_compound *= (1.0 + g)
+                has_entries = True
+        if not has_entries:
+            return None
+        return round((ytd_compound - 1.0) * 100.0, 2)
+
     try:
+        current_year = datetime.now().year
+        current_year_str = str(current_year)
+
         # Method 1: Official eToro Public API / MCP rankings endpoint
         if ETORO_CLIENT_AVAILABLE and etoro_client.is_configured():
             print(f"   Fetching YTD from official eToro Public API (user: {ETORO_USERNAME})...")
             rankings = etoro_client.fetch_trader_rankings(period="CurrYear")
             if rankings and "gain" in rankings:
                 ytd_val = float(rankings["gain"]) * 100.0
-                print(f"✓ eToro Portfolio YTD (official API / rankings): {ytd_val:.2f}%")
-                return ytd_val
+                is_bad, reason = etoro_gain_guard.is_etoro_gain_anomalous(
+                    ytd_val,
+                    period="CurrYear",
+                    allow_network=True,
+                )
+                if not is_bad:
+                    print(f"✓ eToro Portfolio YTD (official API / rankings): {ytd_val:.2f}%")
+                    return ytd_val
+                print(f"WARNING: Rejecting anomalous eToro CurrYear YTD ({ytd_val:+.2f}%): {reason}")
 
-            # Method 1b: monthly gain history compound for current year
+            # Method 1b: monthly gain history compound for current year (sanitized)
             gain_history = etoro_client.fetch_gain_history(granularity="monthly")
             if gain_history:
-                current_year_str = str(datetime.now().year)
-                ytd_compound = 1.0
-                has_entries = False
-                for entry in gain_history:
-                    d = str(entry.get("date", ""))
-                    if d.startswith(current_year_str):
-                        g = float(entry.get("gain", 0.0)) / 100.0
-                        ytd_compound *= (1.0 + g)
-                        has_entries = True
-                if has_entries:
-                    ytd_val = round((ytd_compound - 1.0) * 100.0, 2)
-                    print(f"✓ eToro Portfolio YTD (official API / monthly gain history): {ytd_val:.2f}%")
-                    return ytd_val
+                clean_history, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+                    gain_history,
+                    date_key="date",
+                )
+                if sanitized:
+                    print(f"WARNING: Sanitized eToro monthly gain history for YTD: {s_reason}")
+                ytd_val = _compound_year(clean_history, current_year_str, "date")
+                if ytd_val is not None:
+                    is_bad, reason = etoro_gain_guard.is_etoro_gain_anomalous(
+                        ytd_val,
+                        period="CurrYear",
+                        allow_network=True,
+                    )
+                    if not is_bad:
+                        print(f"✓ eToro Portfolio YTD (official API / monthly gain history): {ytd_val:.2f}%")
+                        return ytd_val
+                    print(f"WARNING: Reconstructed official API YTD still anomalous ({ytd_val:+.2f}%): {reason}")
 
         # Method 2: Legacy fallback
         print("   Trying userstats API fallback...")
@@ -113,13 +142,40 @@ def fetch_portfolio_ytd_from_etoro():
             response.raise_for_status()
             stats_data = response.json()
 
-            current_year = datetime.now().year
             for entry in stats_data.get('yearly', []):
                 entry_year = int(entry['start'][:4])
                 if entry_year == current_year:
-                    ytd_value = entry['gain']
-                    print(f"✓ eToro Portfolio YTD (userstats API): {ytd_value:.2f}%")
-                    return ytd_value
+                    ytd_value = float(entry['gain'])
+                    is_bad, reason = etoro_gain_guard.is_etoro_gain_anomalous(
+                        ytd_value,
+                        period="CurrYear",
+                        allow_network=True,
+                    )
+                    if not is_bad:
+                        print(f"✓ eToro Portfolio YTD (userstats API): {ytd_value:.2f}%")
+                        return ytd_value
+                    print(f"WARNING: Rejecting anomalous userstats YTD ({ytd_value:+.2f}%): {reason}")
+                    break
+
+            monthly_entries = stats_data.get('monthly', [])
+            if monthly_entries:
+                clean_monthly, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+                    monthly_entries,
+                    date_key="start",
+                )
+                if sanitized:
+                    print(f"WARNING: Sanitized userstats monthly entries for YTD: {s_reason}")
+                ytd_val = _compound_year(clean_monthly, current_year_str, "start")
+                if ytd_val is not None:
+                    is_bad, reason = etoro_gain_guard.is_etoro_gain_anomalous(
+                        ytd_val,
+                        period="CurrYear",
+                        allow_network=True,
+                    )
+                    if not is_bad:
+                        print(f"✓ eToro Portfolio YTD (reconstructed from sanitized monthly history): {ytd_val:.2f}%")
+                        return ytd_val
+                    print(f"WARNING: Reconstructed userstats YTD still anomalous ({ytd_val:+.2f}%): {reason}")
         except Exception as e:
             print(f"   ⚠️ Userstats API fallback failed: {e}")
 
@@ -753,10 +809,18 @@ def fetch_portfolio_history_from_etoro(start_year=2020):
     """
     print("📊 Fetching portfolio history from eToro API...")
     try:
+        import etoro_gain_guard
+
         # Try official eToro Public API first
         if ETORO_CLIENT_AVAILABLE and etoro_client.is_configured():
             gain_data = etoro_client.fetch_gain_history(granularity="monthly")
             if gain_data:
+                gain_data, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+                    gain_data,
+                    date_key="date",
+                )
+                if sanitized:
+                    print(f"WARNING: Sanitized official API monthly history: {s_reason}")
                 data = []
                 current_date = datetime.now()
                 current_year = current_date.year
@@ -807,6 +871,13 @@ def fetch_portfolio_history_from_etoro(start_year=2020):
         if not monthly_entries:
             print("❌ No monthly data returned from eToro API")
             return None
+
+        monthly_entries, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+            monthly_entries,
+            date_key="start",
+        )
+        if sanitized:
+            print(f"WARNING: Sanitized userstats monthly history: {s_reason}")
         
         # Convert to DataFrame
         data = []

@@ -513,7 +513,13 @@ class TestUSCloseStockDirectionVerification(unittest.TestCase):
         self.assertFalse(topics[3]["needs_audit"])
 
         # 4. US_CLOSE preferred_tickers must prioritize US holdings over European holdings
-        with patch("tavily_search.search_tavily", return_value=[{"title": "News", "content": "Operational catalyst verified today"}]):
+        with (
+            patch(
+                "tavily_search.fetch_fresh_google_news_for_ticker",
+                return_value=[{"title": "Fresh catalyst", "content": "Operational catalyst verified today.", "age_hours": 2.0, "published_date": "2026-12-28 08:00"}],
+            ),
+            patch("tavily_search.search_tavily", return_value=[{"title": "News", "content": "Operational catalyst verified today"}]),
+        ):
             mixed_data = {
                 "HUM": {"daily_change": 2.52, "has_traded_today": True},
                 "VOF.L": {"daily_change": 1.76, "has_traded_today": True},

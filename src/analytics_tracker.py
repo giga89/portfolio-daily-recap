@@ -37,6 +37,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from typing import Dict, Any, List, Optional, Tuple
 import etoro_client
+import etoro_gain_guard
 import gist_storage
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -108,6 +109,9 @@ def fetch_monthly_returns_matrix(start_year: int = 2020) -> Dict[str, Dict[str, 
                         row["Total"] = round((compound - 1.0) * 100.0, 2)
 
                 if matrix:
+                    matrix, sanitized, reason = etoro_gain_guard.sanitize_monthly_returns_matrix(matrix)
+                    if sanitized:
+                        print(f"WARNING: Sanitized eToro monthly returns (official API): {reason}")
                     print(f"✓ Fetched {len(matrix)} years of monthly returns via official eToro API")
                     return matrix
         except Exception as e:
@@ -178,6 +182,9 @@ def fetch_monthly_returns_matrix(start_year: int = 2020) -> Dict[str, Dict[str, 
                         row["Total"] = round((compound - 1.0) * 100.0, 2)
 
             if matrix:
+                matrix, sanitized, reason = etoro_gain_guard.sanitize_monthly_returns_matrix(matrix)
+                if sanitized:
+                    print(f"WARNING: Sanitized eToro monthly returns (userstats API): {reason}")
                 print(f"✓ Fetched {len(matrix)} years of monthly returns via eToro userstats API")
                 return matrix
     except Exception as e:
@@ -1412,6 +1419,7 @@ def load_dashboard_market_data(force_refresh: bool = False, max_age_hours: float
     profile = dict(cached.get("profile") or {})
     live_profile = _fetch_etoro_rankings_profile()
     if live_profile:
+        live_profile = etoro_gain_guard.guard_profile_win_rate(live_profile, cached.get("profile") or {})
         profile.update({k: v for k, v in live_profile.items() if v is not None})
 
     benchmarks, spx_monthly = _fetch_benchmarks_and_spx_monthly(

@@ -1077,9 +1077,45 @@ def _publish_copy_trading_post(portfolio_perf: float = None) -> dict:
     rankings_data = None
     try:
         import etoro_client as _ec
+        import etoro_gain_guard as _egg
         if _ec.is_configured():
             gain_history = _ec.fetch_gain_history(granularity="monthly")
+            if gain_history:
+                gain_history, sanitized, s_reason = _egg.sanitize_gain_history_entries(
+                    gain_history,
+                    date_key="date",
+                )
+                if sanitized:
+                    print(f"WARNING: Sanitized gain_history for copy trading post: {s_reason}")
             rankings_data = _ec.fetch_trader_rankings(period="CurrYear")
+            if rankings_data and "gain" in rankings_data:
+                rk_gain_pct = float(rankings_data["gain"]) * 100.0
+                is_bad, bad_reason = _egg.is_etoro_gain_anomalous(
+                    rk_gain_pct,
+                    period="CurrYear",
+                    allow_network=True,
+                )
+                if is_bad:
+                    print(f"WARNING: Anomalous rankings gain in copy trading post ({rk_gain_pct:+.2f}%): {bad_reason}")
+                    clean_ytd = None
+                    if gain_history:
+                        from datetime import datetime as _dt
+                        curr_y_str = str(_dt.utcnow().year)
+                        comp = 1.0
+                        has_m = False
+                        for entry in gain_history:
+                            d_str = str(entry.get("date") or entry.get("start") or "")
+                            if d_str.startswith(curr_y_str):
+                                comp *= 1.0 + float(entry.get("gain", 0.0)) / 100.0
+                                has_m = True
+                        if has_m:
+                            clean_ytd = round((comp - 1.0) * 100.0, 2)
+                    if clean_ytd is None:
+                        import finance_fetcher as _ff
+                        clean_ytd = _ff.fetch_portfolio_ytd_from_etoro()
+                    if clean_ytd is not None:
+                        rankings_data = dict(rankings_data)
+                        rankings_data["gain"] = clean_ytd / 100.0
     except Exception as exc:
         print(f"⚠️  Could not fetch live eToro data for copy trading post: {exc}")
 

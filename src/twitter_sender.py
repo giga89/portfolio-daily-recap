@@ -282,6 +282,16 @@ def compute_copy_strategy_metrics(
 
     # 1. Try from gain_history (most accurate compound series from 2020)
     if gain_history:
+        try:
+            import etoro_gain_guard
+            gain_history, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+                gain_history,
+                date_key="date",
+            )
+            if sanitized:
+                print(f"WARNING: Sanitized gain_history in twitter_sender: {s_reason}")
+        except Exception:
+            pass
         compound = 1.0
         m_count = 0
         for entry in gain_history:
@@ -305,6 +315,16 @@ def compute_copy_strategy_metrics(
             if etoro_client.is_configured():
                 gh = etoro_client.fetch_gain_history(granularity="monthly")
                 if gh:
+                    try:
+                        import etoro_gain_guard
+                        gh, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+                            gh,
+                            date_key="date",
+                        )
+                        if sanitized:
+                            print(f"WARNING: Sanitized official API gain_history in twitter_sender: {s_reason}")
+                    except Exception:
+                        pass
                     compound = 1.0
                     m_count = 0
                     for entry in gh:
@@ -335,6 +355,16 @@ def compute_copy_strategy_metrics(
             resp = requests.get(url, headers=headers, timeout=5)
             if resp.ok:
                 m_data = resp.json().get("monthly", [])
+                try:
+                    import etoro_gain_guard
+                    m_data, sanitized, s_reason = etoro_gain_guard.sanitize_gain_history_entries(
+                        m_data,
+                        date_key="start",
+                    )
+                    if sanitized:
+                        print(f"WARNING: Sanitized userstats gain_history in twitter_sender: {s_reason}")
+                except Exception:
+                    pass
                 compound = 1.0
                 m_count = 0
                 for entry in m_data:

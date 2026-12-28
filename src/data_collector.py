@@ -33,6 +33,7 @@ def _fetch_etoro_current_month_gain():
     """
     try:
         import etoro_client
+        import etoro_gain_guard
         if not etoro_client.is_configured():
             print("⚠️  _fetch_etoro_current_month_gain: etoro_client not configured")
             return None
@@ -42,6 +43,8 @@ def _fetch_etoro_current_month_gain():
         now = datetime.now()
         target_year, target_month, _, _, _ = schedule_guard.get_monthly_recap_target_month()
         target_prefix = f"{target_year}-{target_month:02d}"
+        is_curr = (target_year, target_month) == (now.year, now.month)
+        guard_period = "CurrMonth" if is_curr else "OneYearAgo"
 
         # Strategy 1: fetch_gain_history monthly array
         gain_history = etoro_client.fetch_gain_history(granularity="monthly")
@@ -54,16 +57,38 @@ def _fetch_etoro_current_month_gain():
                 date_str = str(entry.get('date', ''))
                 if date_str.startswith(target_prefix):
                     gain = float(entry.get('gain', 0.0))
+                    is_bad, reason = etoro_gain_guard.is_etoro_gain_anomalous(
+                        gain,
+                        period=guard_period,
+                        allow_network=True,
+                    )
+                    if is_bad:
+                        print(f"WARNING: Rejecting anomalous eToro monthly gain: {reason}")
+                        return etoro_gain_guard.estimate_month_usd_return(
+                            target_year=target_year,
+                            target_month=target_month,
+                        )
                     print(f"✓ eToro real monthly gain (gain_history): {gain:+.2f}% (date: {date_str})")
                     return gain
             print(f"⚠️  No entry found for prefix '{target_prefix}' in gain_history")
 
         # Strategy 2: fetch_trader_rankings with period=CurrMonth (only valid for current calendar month)
-        if (target_year, target_month) == (now.year, now.month):
+        if is_curr:
             print("   Trying fetch_trader_rankings(period='CurrMonth')...")
             rankings = etoro_client.fetch_trader_rankings(period="CurrMonth")
             if rankings and "gain" in rankings:
                 gain_val = float(rankings["gain"]) * 100.0
+                is_bad, reason = etoro_gain_guard.is_etoro_gain_anomalous(
+                    gain_val,
+                    period="CurrMonth",
+                    allow_network=True,
+                )
+                if is_bad:
+                    print(f"WARNING: Rejecting anomalous eToro CurrMonth ranking gain: {reason}")
+                    return etoro_gain_guard.estimate_month_usd_return(
+                        target_year=target_year,
+                        target_month=target_month,
+                    )
                 print(f"✓ eToro real monthly gain (rankings CurrMonth): {gain_val:+.2f}%")
                 return gain_val
 
@@ -326,9 +351,27 @@ def main():
             ath_value = float(max(max_hist_perf, current_perf))
             current_perf_float = float(current_perf)
 
-            # Upsert today's snapshot into Gist
+            # Upsert today's snapshot into Gist after continuity check
             today_str = pd.Timestamp.now().strftime('%Y-%m-%d')
-            gist_storage.upsert_perf_record(today_str, current_perf_float, ath_value)
+            import etoro_gain_guard
+            today_ts = pd.Timestamp(today_str)
+            prior_hist = port_hist[port_hist['Date'] < today_ts].sort_values('Date')
+            skip_upsert = False
+            if not prior_hist.empty:
+                last_date = prior_hist['Date'].iloc[-1]
+                last_perf = float(prior_hist['Performance'].iloc[-1])
+                days_gap = max(1, (today_ts - last_date).days)
+                is_bad, bad_reason = etoro_gain_guard.is_perf_jump_anomalous(
+                    current_perf_float,
+                    last_perf,
+                    daily_change_pct=portfolio_daily,
+                    days_gap=days_gap,
+                )
+                if is_bad:
+                    print(f"WARNING: Skipping Gist perf_history upsert for {today_str}: {bad_reason}")
+                    skip_upsert = True
+            if not skip_upsert:
+                gist_storage.upsert_perf_record(today_str, current_perf_float, ath_value)
 
             # Prepare deduplicated series for chart
             port_hist = port_hist.drop_duplicates(subset='Date', keep='last')

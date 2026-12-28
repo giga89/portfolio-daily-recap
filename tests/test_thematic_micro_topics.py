@@ -31,8 +31,12 @@ class TestThematicMicroTopics(unittest.TestCase):
         self.assertEqual(len(niche), 1)
         self.assertEqual(len(set(favs + niche)), 3)
 
+    @patch(
+        "tavily_search.fetch_fresh_google_news_for_ticker",
+        return_value=[{"title": "Fresh catalyst", "content": "Strong operational momentum across key markets today.", "age_hours": 2.0, "published_date": "2026-12-28 08:00"}],
+    )
     @patch("tavily_search.search_tavily", return_value=[{"title": "Catalyst news", "content": "Strong operational momentum"}])
-    def test_get_top_gainers_with_news_sorting_and_fallback(self, _mock_tavily):
+    def test_get_top_gainers_with_news_sorting_and_fallback(self, _mock_tavily, _mock_rss):
         mock_stock_data = {
             'MRVL': {'daily_change': 4.5, 'company_name': 'Marvell Technology'},
             'PRY.MI': {'daily_change': 3.2, 'company_name': 'Prysmian'},

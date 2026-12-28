@@ -35,8 +35,12 @@ import telegram_sender
 class TestTopGainersSelection(unittest.TestCase):
     """Test _get_top_gainers_with_news edge cases and default has_traded_today handling."""
 
+    @patch(
+        "tavily_search.fetch_fresh_google_news_for_ticker",
+        return_value=[{"title": "Fresh catalyst", "content": "Strong operational momentum across key markets today.", "age_hours": 2.0, "published_date": "2026-12-28 08:00"}],
+    )
     @patch("tavily_search.search_tavily")
-    def test_defaults_has_traded_today_to_true_when_omitted(self, mock_tavily):
+    def test_defaults_has_traded_today_to_true_when_omitted(self, mock_tavily, _mock_rss):
         mock_tavily.return_value = [{"title": "Catalyst news", "content": "Strong demand"}]
         stock_data = {
             "NVDA": {"daily_change": 4.5, "current_price": 135.0},
@@ -46,8 +50,12 @@ class TestTopGainersSelection(unittest.TestCase):
         top = ai_news_generator._get_top_gainers_with_news(stock_data, count=3)
         self.assertEqual([t["ticker"] for t in top], ["PLTR", "NVDA", "LLY"])
 
+    @patch(
+        "tavily_search.fetch_fresh_google_news_for_ticker",
+        return_value=[{"title": "Fresh catalyst", "content": "Strong operational momentum across key markets today.", "age_hours": 2.0, "published_date": "2026-12-28 08:00"}],
+    )
     @patch("tavily_search.search_tavily")
-    def test_skips_explicitly_untraded_and_excluded_money_market_tickers(self, mock_tavily):
+    def test_skips_explicitly_untraded_and_excluded_money_market_tickers(self, mock_tavily, _mock_rss):
         mock_tavily.return_value = [{"title": "Catalyst news", "content": "Strong demand"}]
         stock_data = {
             "IB01.L": {"daily_change": 9.9, "has_traded_today": True},
@@ -63,8 +71,12 @@ class TestTopGainersSelection(unittest.TestCase):
         self.assertNotIn("XEON.DE", tickers)
         self.assertNotIn("TSM", tickers)
 
+    @patch(
+        "tavily_search.fetch_fresh_google_news_for_ticker",
+        return_value=[{"title": "Fresh catalyst", "content": "Strong operational momentum across key markets today.", "age_hours": 2.0, "published_date": "2026-12-28 08:00"}],
+    )
     @patch("tavily_search.search_tavily")
-    def test_prioritizes_positive_gainers_over_negative_movers(self, mock_tavily):
+    def test_prioritizes_positive_gainers_over_negative_movers(self, mock_tavily, _mock_rss):
         mock_tavily.return_value = [{"title": "Catalyst news", "content": "Strong demand"}]
         stock_data = {
             "NVDA": {"daily_change": 2.5, "has_traded_today": True},
