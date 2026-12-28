@@ -1322,5 +1322,14 @@
       "bb549431-1bdd-4eec-807e-bcad1433742e"
     ],
     "last_updated_at": "2026-12-28T10:16:28.522197+00:00"
+  },
+  "36df7085-bfb1-475d-bc58-f47e9ed1564d": {
+    "post_id": "37dcda30-0295-11f2-8080-800101ab4b7d",
+    "author": "eToroTeam",
+    "first_answered_at": "2026-12-28T16:16:52.563758+00:00",
+    "reply_ids": [
+      "3ce8ccfc-7ad5-432d-9ff8-7f020881ec94"
+    ],
+    "last_updated_at": "2026-12-28T16:16:52.563777+00:00"
   }
 }
