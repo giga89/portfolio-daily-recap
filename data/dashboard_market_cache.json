@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-29T01:09:58.012035+00:00",
+  "updated_at": "2026-12-29T06:43:14.458807+00:00",
   "profile": {
     "risk_score": 4,
     "max_daily_risk": 4,
     "max_monthly_risk": 4,
-    "win_rate_1y": 61.6,
+    "win_rate_1y": 62.0,
     "trades_1y": 250,
     "copiers": 36,
     "aum_tier": "$50K-$100K",
     "long_pct": 100.0,
     "low_lev_pct": 100.0,
     "peak_to_valley_1y": -12.43,
-    "win_rate_2y": 64.6
+    "win_rate_2y": 64.9
   },
   "benchmarks": {
     "SPX_TR": {
@@ -40,9 +40,9 @@
         "2023": 23.95,
         "2024": 18.66,
         "2025": 21.36,
-        "2026": 8.9
+        "2026": 8.62
       },
-      "cumulative_pct": 125.75
+      "cumulative_pct": 125.17
     },
     "EUROSTOXX50": {
       "symbol": "^STOXX50E",
@@ -70,9 +70,9 @@
         "2023": -12.42,
         "2024": 28.98,
         "2025": 28.95,
-        "2026": -14.82
+        "2026": -15.76
       },
-      "cumulative_pct": -14.29
+      "cumulative_pct": -15.24
     },
     "NASDAQ100": {
       "symbol": "^NDX",
