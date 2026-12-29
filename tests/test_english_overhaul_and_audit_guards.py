@@ -127,7 +127,7 @@ class TestEnglishDefaultsAndNoCta(unittest.TestCase):
         xmas = datetime(2026, 12, 25, tzinfo=timezone.utc).date()
         bad_us = (
             "WALL STREET CLOSED: CHRISTMAS DAY\n"
-            "European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally."
+            "European markets (SX7PEX.DE, ENI.MI, PRY.MI) and crypto continue trading normally."
         )
         ok, issues, _ = post_verifier.verify_post_deterministic(bad_us, current_date=xmas)
         self.assertFalse(ok)
@@ -248,7 +248,7 @@ class TestThirtyDayAuditBugFixes(unittest.TestCase):
 
     def test_verifier_catches_english_accumulating_etf_dividend_claim(self):
         ok, issues, _ = post_verifier.verify_post_deterministic(
-            "$WDEF.L pays a strong dividend yield every quarter for income investors."
+            "$INDO.PA pays a strong dividend yield every quarter for income investors."
         )
         self.assertFalse(ok)
         self.assertTrue(any("ACCUMULAZIONE" in i for i in issues))

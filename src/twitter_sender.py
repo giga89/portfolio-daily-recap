@@ -297,7 +297,7 @@ COPY_TRADING_THEMES = [
         "id": "defense_security",
         "name": "Defense & Strategic Data",
         "pillars": "Defense & Data Analytics",
-        "tickers_line": "$PLTR WDEF.L LMT",
+        "tickers_line": "$PLTR MSFT AVGO",
         "hashtags": "#Defense #Palantir #BigData",
         "audience": "Palantir community & defense tech investors",
     },

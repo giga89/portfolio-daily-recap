@@ -86,19 +86,19 @@ class TestDividendsSchedule(unittest.TestCase):
         }
 
         self.assertEqual(len(expected_payers), 28)
-        self.assertEqual(len(expected_non_payers), 9)
+        self.assertEqual(len(expected_non_payers), 8)
         self.assertIn("IEUR", rendered_tickers)
         self.assertEqual(rendered_tickers, expected_payers)
         self.assertTrue(rendered_tickers.isdisjoint(expected_non_payers))
 
     def test_dashboard_kpi_panel_is_dynamic_and_current(self):
-        """Verify Panel 1 KPI text reflects 28 out of 37 rather than stale 29 out of 41."""
+        """Verify Panel 1 KPI text reflects 28 out of 36 rather than stale 29 out of 41."""
         index_path = os.path.join(os.path.dirname(__file__), "..", "docs", "index.html")
         with open(index_path, "r", encoding="utf-8") as f:
             content = f.read()
 
         self.assertNotIn("29 out of 41", content)
-        self.assertIn("28 out of 37", content)
+        self.assertIn("28 out of 36", content)
 
     def test_filter_ttm_dividend_events_drops_boundary_duplicate(self):
         """Verify 3 semiannual payments within 365 days are trimmed to 2 TTM payments."""
@@ -127,7 +127,7 @@ class TestDividendsSchedule(unittest.TestCase):
         ]
         suite = analytics_tracker.build_dynamic_dividend_suite(holdings, use_live_fetch=False)
         self.assertEqual(suite["payers_count"], 28)
-        self.assertEqual(suite["total_holdings"], 37)
+        self.assertEqual(suite["total_holdings"], 36)
         self.assertTrue(suite["portfolio_yield_str"].endswith("%"))
         self.assertGreater(len(suite["upcoming"]), 0)
         for ev in suite["upcoming"]:

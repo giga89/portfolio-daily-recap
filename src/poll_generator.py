@@ -38,11 +38,11 @@ POLL_TEMPLATES = [
         "options": [
             "AI & Tech $NVDA, $PLTR",
             "GLP-1 $LLY",
-            "Nuclear & Uranium",
-            "EU Defense $WDEF.L"
+            "Nuclear & Uranium $CCJ",
+            "Grid & Cables $PRY.MI"
         ],
-        "tickers": ["NVDA", "PLTR", "LLY", "WDEF.L"],
-        "message": "🗳️ PORTFOLIO MEGATRENDS\n\nOur book balances AI infrastructure $NVDA, $PLTR with GLP-1 leaders $LLY and European defense $WDEF.L.\n\nWhich theme carries the best risk/reward over the next few quarters?"
+        "tickers": ["NVDA", "PLTR", "LLY", "CCJ"],
+        "message": "🗳️ PORTFOLIO MEGATRENDS\n\nOur book balances AI infrastructure $NVDA, $PLTR with GLP-1 leaders $LLY and nuclear baseload $CCJ.\n\nWhich theme carries the best risk/reward over the next few quarters?"
     },
     {
         "id": "ai_valuation_debate",
@@ -129,16 +129,16 @@ POLL_TEMPLATES = [
         "message": "🗳️ SEMICONDUCTOR MOATS\n\nFrom leading-edge nodes at $TSM and $NVDA's software stack to custom silicon at $AVGO and optical networking at $MRVL.\n\nWhich link in the chain has the widest moat?"
     },
     {
-        "id": "defense_europe_rearmament",
-        "title": "EU Defense $WDEF.L: structural trend or priced in? 🛡️",
+        "id": "eu_grid_electrification",
+        "title": "EU grid & electrification $PRY.MI: multi-year tailwind? ⚡",
         "options": [
-            "Multi-year NATO growth",
+            "Long-term grid boom",
             "Valuations stretched",
-            "Political risk ahead",
-            "Prefer US defense"
+            "Capex slowdown risk",
+            "Prefer utilities $ENEL.MI"
         ],
-        "tickers": ["WDEF.L", "PLTR"],
-        "message": "🗳️ EUROPEAN DEFENSE $WDEF.L\n\nHigher NATO spending targets and domestic EU procurement support multi-year order backlogs across $WDEF.L and defense AI names like $PLTR.\n\nDoes defense remain a structural driver?"
+        "tickers": ["PRY.MI", "ENEL.MI"],
+        "message": "🗳️ EUROPEAN GRID & ELECTRIFICATION\n\nUpgrading power transmission and subsea cables supports multi-year order backlogs at $PRY.MI alongside regulated networks like $ENEL.MI.\n\nDoes grid infrastructure remain a core structural driver?"
     },
     {
         "id": "dividends_cash_yield",
@@ -217,12 +217,12 @@ POLL_TEMPLATES = [
         "title": "Diversifiers outside traditional equities? 🏛️",
         "options": [
             "Private Equity $IQQL.DE",
-            "EU Defense $WDEF.L",
+            "Indonesia EM $INDO.PA",
             "Frontier $VOF.L",
             "Physical gold $PPFB.DE"
         ],
-        "tickers": ["IQQL.DE", "WDEF.L", "VOF.L", "PPFB.DE"],
-        "message": "🗳️ UNCORRELATED DIVERSIFIERS\n\nLooking beyond large-cap indices via listed private equity $IQQL.DE, EU defense $WDEF.L, frontier markets $VOF.L, and gold $PPFB.DE.\n\nWhich diversifier stands out most?"
+        "tickers": ["IQQL.DE", "INDO.PA", "VOF.L", "PPFB.DE"],
+        "message": "🗳️ UNCORRELATED DIVERSIFIERS\n\nLooking beyond large-cap indices via listed private equity $IQQL.DE, Indonesian equities $INDO.PA, frontier markets $VOF.L, and gold $PPFB.DE.\n\nWhich diversifier stands out most?"
     },
     {
         "id": "european_banking_profitability",
@@ -364,7 +364,7 @@ def generate_friday_performers_poll() -> Dict[str, Any]:
         stock_data = finance_fetcher.fetch_stock_data()
         
         # Filter for active portfolio holdings with valid weekly_change
-        excluded = {"MNODL.L", "NVTKL.L", "XEON.DE", "IB01.L", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD"}
+        excluded = {"MNODL.L", "NVTKL.L", "XEON.DE", "IB01.L", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "WDEF.L", "WDEF"}
         candidates = []
         for ticker, data in stock_data.items():
             if ticker in excluded:

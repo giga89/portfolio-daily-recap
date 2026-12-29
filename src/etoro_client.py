@@ -59,7 +59,6 @@ MARKET_IDS = {
     # ETFs, Fixed Income & Cash
     "SX7PEX.DE": 10595,
     "IEUR": 3150,
-    "WDEF.L": 3297,
     "PPFB.DE": 2941,
     "IB01.L": 1442,
     "INDO.PA": 15327,
@@ -253,7 +252,7 @@ def fetch_portfolio_weights() -> Dict[str, float]:
                 print(f"   ⚠️ Dynamic instrument resolution error: {res_err}")
 
         weights = {}
-        FROZEN_OR_PURGED = {"MNODL.L", "NVTKL.L", "XEON.DE", "MAU.PA", "SPCX.RTH", "ANT.24-7", "MELI", "WCLD.L"}
+        FROZEN_OR_PURGED = {"MNODL.L", "NVTKL.L", "XEON.DE", "MAU.PA", "SPCX.RTH", "ANT.24-7", "MELI", "WCLD.L", "WDEF.L", "WDEF"}
         for iid, cur in current_val_by_inst.items():
             ticker = ID_TO_TICKER.get(iid)
             if not ticker:

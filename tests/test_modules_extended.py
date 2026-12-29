@@ -159,14 +159,14 @@ class TestPostVerifierDeterministicRules(unittest.TestCase):
     """Test deterministic fast-gate rules in post_verifier.py."""
 
     def test_blocks_accumulating_etfs_with_dividend_claims(self):
-        for acc_ticker in ["$WDEF.L", "$IB01.L", "$INDO.PA", "$PPFB.DE"]:
+        for acc_ticker in ["$IB01.L", "$INDO.PA", "$PPFB.DE"]:
             text = f"Ottimo rendimento cedolare e dividendo trimestrale per {acc_ticker} in portafoglio."
             ok, issues, _ = post_verifier.verify_post_deterministic(text)
             self.assertFalse(ok, f"Accumulating ETF {acc_ticker} with dividend claim must be blocked")
             self.assertTrue(len(issues) > 0)
 
     def test_blocks_purged_tickers_deterministically(self):
-        for purged in ["$XEON.DE", "$SPCX.RTH", "$MAU.PA"]:
+        for purged in ["$XEON.DE", "$SPCX.RTH", "$MAU.PA", "$WDEF.L"]:
             text = f"Manteniamo una quota strategica su {purged} nel lungo periodo."
             ok, issues, _ = post_verifier.verify_post_deterministic(text)
             self.assertFalse(ok, f"Purged ticker {purged} must be blocked")

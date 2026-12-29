@@ -15,7 +15,6 @@ DEFAULT_TICKERS = {
     'PPFB.DE': ('PPFB.DE', 'iShares Physical Gold ETC'),
     'SX7PEX.DE': ('EXV1.DE', 'iShares STOXX Europe 600 Banks UCITS ETF'),
     'TRIG.L': ('TRIG.L', 'The Renewables Infrastructure Group Ltd'),
-    'WDEF.L': ('WDEF.L', 'WisdomTree Europe Defence UCITS ETF'),
     'IEUR': ('IEUR', 'iShares Core MSCI Europe ETF'),
     'IQQL.DE': ('IQQL.DE', 'iShares Listed Private Equity UCITS ETF'),
     'VOF.L': ('VOF.L', 'VinaCapital Vietnam Opportunity Fund'),
@@ -66,7 +65,6 @@ DEFAULT_EMOJIS = {
     'PPFB.DE': '🥇',   # Physical Gold
     'SX7PEX.DE': '🏛️', # Banking
     'TRIG.L': '🌬️',    # Renewables (Wind/Solar)
-    'WDEF.L': '🛡️',    # European Defence
     'IEUR': '🌍',     # Europe
     'IQQL.DE': '🔥',   # Listed Private Equity
     'VOF.L': '🌏',     # Vietnam Opportunity Fund
@@ -205,8 +203,8 @@ def load_config():
             # Add new positions: IB01.L
             if "IB01.L" not in config["tickers"]:
                 config["tickers"]["IB01.L"] = ["IB01.L", "iShares Treasury Bond 0-1yr UCITS ETF"]
-            # Ensure purged positions are removed: XEON.DE, MAU.PA, SPCX.RTH, SPCX, ANT.24-7, MELI, WCLD, WCLD.L, NOVO-B.CO, and legacy unheld assets
-            for purged in ["XEON.DE", "VWCE.L", "IEMG", "ABT", "NET", "ENI", "DB1.DE", "PYPL", "MAU.PA", "WCLD", "WCLD.L", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "NOVO-B.CO", "NOVO-B", "NVO"]:
+            # Ensure purged positions are removed: XEON.DE, MAU.PA, SPCX.RTH, SPCX, ANT.24-7, MELI, WCLD, WCLD.L, NOVO-B.CO, WDEF.L, WDEF, and legacy unheld assets
+            for purged in ["XEON.DE", "VWCE.L", "IEMG", "ABT", "NET", "ENI", "DB1.DE", "PYPL", "MAU.PA", "WCLD", "WCLD.L", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "NOVO-B.CO", "NOVO-B", "NVO", "WDEF.L", "WDEF"]:
                 if purged in config.get("tickers", {}):
                     del config["tickers"][purged]
                     needs_save = True
@@ -402,7 +400,7 @@ def sync_portfolio(bullaware_weights):
         "GOOGL": "GOOG",
         "ABT": "ABT.US",
     }
-    PURGED_ASSETS = {"XEON.DE", "VWCE.L", "IEMG", "NET", "ENI", "DB1.DE", "PYPL", "MAU.PA", "WCLD", "WCLD.L", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "MNODL.L", "NVTKL.L"}
+    PURGED_ASSETS = {"XEON.DE", "VWCE.L", "IEMG", "NET", "ENI", "DB1.DE", "PYPL", "MAU.PA", "WCLD", "WCLD.L", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "MNODL.L", "NVTKL.L", "WDEF.L", "WDEF"}
     normalized_weights = {}
     for k, v in bullaware_weights.items():
         if k in PURGED_ASSETS:
@@ -523,7 +521,6 @@ RELATED_TICKERS_MAP = {
     'IEUR': ['$VGK', '$EZU', '$FEZ'],
     'IQQL.DE': ['$BX', '$KKR', '$PSP'],
     'IEMG': ['$EEM', '$VWO'],
-    'WDEF.L': ['$RHM.DE', '$BA.L', '$LMT'],
     'INDO.PA': ['$EIDO', '$IEMG'],
     'PPFB.DE': ['$GLD', '$IAU', '$SLV'],
     'IB01.L': ['$SHY', '$BIL', '$TLT'],
@@ -1118,26 +1115,7 @@ PORTFOLIO_ASSETS_METADATA = {
         "related_tickers": ["$EIDO", "$INDO.PA", "$IEMG"], "primary_tags": ["$INDO.PA"]
     },
 
-    # ── Strategic ETFs, Defence, Metals & Cash Reserves ────────────────────────
-    "WDEF.L": {
-        "ticker": "WDEF.L", "yahoo_ticker": "WDEF.L", "name": "WisdomTree Europe Defence UCITS ETF", "emoji": "🛡️",
-        "asset_class": "ETF", "sector": "Difesa Europea & Aerospazio", "geo": "Europe", "tier": "Strategic Defence ETF",
-        "is_dividend_paying": False, "dividend_policy": "Accumulazione (Acc) - Nessun dividendo distribuito, tutti i proventi e dividendi delle società sottostanti sono automaticamente capitalizzati e reinvestiti nel valore della quota (NAV)", "annual_yield_pct": 0.0, "frequency": "Nessuna (Accumulazione)",
-        "domain": "wisdomtree.com", "color": (0, 120, 215),
-        "desc": "Targeted exposure to leading European aerospace and defence companies benefiting from structural NATO rearmament.",
-        "thesis": "Esposizione diretta e mirata ai campioni europei dell'aerospazio, sicurezza e difesa (Rheinmetall, BAE Systems, Leonardo, Saab, Thales, Airbus) per catturare il megatrend decennale di riarmo strategico e aumento strutturale dei budget NATO oltre il 2% del PIL.",
-        "upside_catalysts": [
-            "Aumento vincolante dei budget di spesa militare nei paesi europei e NATO verso il 2.5-3% del PIL",
-            "Portafogli ordini record pluriennali per le aziende della difesa che garantiscono visibilità sui ricavi per il prossimo decennio",
-            "Piani europei di difesa aerea congiunta, modernizzazione delle flotte e ricostituzione degli arsenali strategici"
-        ],
-        "downside_risks": [
-            "Colli di bottiglia nelle catene di fornitura aerospaziali e reperibilità di componenti critici",
-            "Possibili ritardi burocratici o rinegoziazioni nelle tempistiche dei contratti di approvvigionamento governativi",
-            "Volatilità del sentiment legata a sviluppi geopolitici o distensione diplomatica"
-        ],
-        "related_tickers": ["$RHM.DE", "$BA.L", "$LMT"], "primary_tags": ["$WDEF.L"]
-    },
+    # ── Strategic ETFs, Metals & Cash Reserves ────────────────────────────────
     "PPFB.DE": {
         "ticker": "PPFB.DE", "yahoo_ticker": "PPFB.DE", "name": "iShares Physical Gold ETC", "emoji": "🥇",
         "asset_class": "Commodities", "sector": "Oro Fisico Safe Haven", "geo": "Global", "tier": "Safe Haven Hedge",

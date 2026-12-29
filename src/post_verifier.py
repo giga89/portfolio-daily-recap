@@ -1772,11 +1772,11 @@ def verify_post_deterministic(
 
     # Check for purged assets that must never appear in active communications
     for tag in tickers_to_check:
-        if tag in ("XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "RACE"):
+        if tag in ("XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "RACE", "WDEF.L", "WDEF"):
             issues.append(
                 f"CRITICAL: L'asset ${tag} è stato definitivamente dismesso dal portafoglio e non deve comparire in alcun post o commento."
             )
-    if primary_clean and primary_clean in ("XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "RACE"):
+    if primary_clean and primary_clean in ("XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "RACE", "WDEF.L", "WDEF"):
         issues.append(
             f"CRITICAL: L'asset ${primary_clean} è stato definitivamente dismesso dal portafoglio e non deve comparire in alcun post o commento."
         )
@@ -1803,6 +1803,12 @@ def verify_post_deterministic(
     if re.search(r'\b(ferrari)\b', cleaned_text, flags=re.IGNORECASE) or bool(re.search(r'\$race\b', cleaned_text, flags=re.IGNORECASE)):
         issues.append(
             "CRITICAL: L'asset RACE / Ferrari è stato definitivamente dismesso dal portafoglio e non deve mai comparire in alcun post o commento."
+        )
+
+    # Explicit check for WDEF / WisdomTree Europe Defence in text
+    if re.search(r'\b(wdef|wisdomtree\s+europe\s+defence)\b', cleaned_text, flags=re.IGNORECASE) or bool(re.search(r'\$wdef(\.l)?\b', cleaned_text, flags=re.IGNORECASE)):
+        issues.append(
+            "CRITICAL: L'asset WDEF / WDEF.L è stato definitivamente dismesso dal portafoglio e non deve mai comparire in alcun post o commento."
         )
 
     # Check for forbidden identity and strategy misconceptions per asset
@@ -2038,11 +2044,11 @@ def sanitize_or_prune_post_content(
         p_tags = extract_cashtags(para)
         p_lower = para.lower()
 
-        # Check if paragraph references purged assets (e.g. ANT.24-7, Anthropic, XEON, MAU, SPCX, MELI, WCLD, RACE)
+        # Check if paragraph references purged assets (e.g. ANT.24-7, Anthropic, XEON, MAU, SPCX, MELI, WCLD, RACE, WDEF)
         contains_purged = (
-            any(t in p_tags for t in ("XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "RACE"))
-            or bool(re.search(r'\b(ant\.24-7|anthropic|meli|mercadolibre|wcld|ferrari)\b', p_lower))
-            or bool(re.search(r'\$(ant|meli|wcld(\.l)?|race)\b', p_lower))
+            any(t in p_tags for t in ("XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "ANT.24-7", "ANT", "MELI", "WCLD.L", "WCLD", "RACE", "WDEF.L", "WDEF"))
+            or bool(re.search(r'\b(ant\.24-7|anthropic|meli|mercadolibre|wcld|ferrari|wdef|wisdomtree\s+europe\s+defence)\b', p_lower))
+            or bool(re.search(r'\$(ant|meli|wcld(\.l)?|race|wdef(\.l)?)\b', p_lower))
         )
         if contains_purged:
             print(f"⚠️ [EPURAZIONE PARAGRAFO]: Rimosso paragrafo contenente asset dismesso: {para[:80]}...")
@@ -2223,7 +2229,7 @@ TESTO DEL POST DA REVISIONARE:
 REGOLE DI VERIFICA TASSATIVE:
 =========================
 0. REGOLA LINGUA TASSATIVA (CRITICAL): 'verified_text' DEVE restare ESATTAMENTE nella STESSA LINGUA del post da revisionare! Se il post è in INGLESE, ogni correzione o riscrittura dentro 'verified_text' DEVE essere in INGLESE (MAI inserire frasi in italiano in un post inglese!).
-1. VERIFICA DIVIDENDI (CRITICA): Se un asset ha 'Paga Dividendi: NO (ACCUMULAZIONE / ZERO CEDOLE DISTRIBUITE)' (come ad esempio $WDEF.L, $INDO.PA, $IB01.L, $PPFB.DE), il post NON DEVE IN ALCUN MODO attribuirgli dividendi, cedole, rendimenti da dividendo o considerarlo un asset di "income/reddito da dividendo". Se questa allucinazione è presente, DEVI CORREGGERLA spiegando che l'asset capitalizza tutti i proventi nel NAV ad accumulazione, oppure rimuovere ogni riferimento ai dividendi.
+1. VERIFICA DIVIDENDI (CRITICA): Se un asset ha 'Paga Dividendi: NO (ACCUMULAZIONE / ZERO CEDOLE DISTRIBUITE)' (come ad esempio $INDO.PA, $IB01.L, $PPFB.DE), il post NON DEVE IN ALCUN MODO attribuirgli dividendi, cedole, rendimenti da dividendo o considerarlo un asset di "income/reddito da dividendo". Se questa allucinazione è presente, DEVI CORREGGERLA spiegando che l'asset capitalizza tutti i proventi nel NAV ad accumulazione, oppure rimuovere ogni riferimento ai dividendi.
 2. VERIFICA IDENTITÀ & SETTORE: Il nome dell'azienda o dell'ETF e il settore devono corrispondere esattamente ai dati ufficiali. (Es: $WDEF.L è WisdomTree Europe Defence UCITS ETF, settore Difesa e Aerospazio europeo ad accumulazione, MAI Equity Income o 'Windows Europe'; $IQQL.DE è iShares Listed Private Equity UCITS ETF, settore Private Equity, NON MSCI World Quality).
 3. GERARCHIA INVIOLABILE DEI NUMERI: I numeri di performance indici e titoli riportati in 'GROUND TRUTH YAHOO FINANCE' sono certificati al 100%. NON sovrascriverli MAI con numeri diversi e NON inserire MAI meta-commenti come 'nelle fonti principali' o 'le fonti non confermano' dentro verified_text.
 4. FORMATTAZIONE ETORO: Rimuovi qualsiasi markdown bold '**' o '__' perché eToro non lo supporta. I cashtag devono avere lo spazio prima e dopo (es. ' $NVDA ').
@@ -2537,9 +2543,9 @@ TESTO DA REVISIONARE:
 REGOLE DI AUDIT:
 0. REGOLA LINGUA TASSATIVA: mantieni 'verified_text' nella STESSA LINGUA del commento originale (se è in INGLESE, restituiscilo in INGLESE, MAI tradurlo in italiano!).
 1. DIVIETO ASSOLUTO DI DCA / PAC: Rifiuta o rimuovi qualsiasi menzione di DCA, Dollar-Cost Averaging, PAC, piani di accumulo o ingressi periodici/frazionati (non facciamo mai DCA/PAC).
-2. DIVIETO ASSOLUTO DI CEDOLE SU ASSET AD ACCUMULAZIONE: Se un asset è ad accumulazione ($WDEF.L, $INDO.PA, $IB01.L, $PPFB.DE), non deve mai essere citato come fonte di dividendi o reddito.
+2. DIVIETO ASSOLUTO DI CEDOLE SU ASSET AD ACCUMULAZIONE: Se un asset è ad accumulazione ($INDO.PA, $IB01.L, $PPFB.DE), non deve mai essere citato come fonte di dividendi o reddito.
 3. CLASSIFICAZIONE $WDEF.L: $WDEF.L è un ETF settoriale Difesa & Aerospazio europeo (industria militare/riarmo), MAI un titolo difensivo o bene rifugio. I veri cuscinetti difensivi/safe-haven sono $PPFB.DE (oro fisico) e $IB01.L (liquidità/T-Bills), oltre ai settori consumer staples/healthcare.
-4. DIVIETO ASSET DISMESSI: Nessuna menzione di XEON, MAU, SPCX, MELI, WCLD, RACE / Ferrari o ANT.24-7 / Anthropic (completamente dismessi dal portafoglio).
+4. DIVIETO ASSET DISMESSI: Nessuna menzione di XEON, MAU, SPCX, MELI, WCLD, RACE / Ferrari, WDEF / WDEF.L o ANT.24-7 / Anthropic (completamente dismessi dal portafoglio).
 5. PERTINENZA SPECIFICA: La risposta deve rispondere nel merito al punto specifico espresso dall'utente, evitando formule PR generiche e intercambiabili.
 6. TONO & COMPLIANCE: Rispettoso, pacato, nessun consiglio finanziario sollecitatore ("non è un consiglio finanziario", gestione attiva di lungo periodo e controllo del rischio 3/10 quando pertinente).
 7. COMPLETEZZA: Nessuna frase troncata, nessuna interruzione a metà parola o senza punteggiatura/emoji finale. NO markdown con asterischi (**).

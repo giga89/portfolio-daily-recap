@@ -101,7 +101,7 @@ class TestMarketCalendar(unittest.TestCase):
         self.assertIn("Labor Day", text_us_only)
         self.assertIn("$SPX500", text_us_only)
         self.assertIn("$PLTR", text_us_only)
-        self.assertIn("European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally", text_us_only)
+        self.assertIn("European markets (SX7PEX.DE, ENI.MI, PRY.MI) and crypto continue trading normally", text_us_only)
 
         # Dual holiday: Christmas Day 2026 (BOTH US and EU closed)
         xmas = datetime.date(2026, 12, 25)

@@ -240,14 +240,14 @@ class TestFeedCommentsDiscovery(unittest.TestCase):
                 "comment_id": "sub-reply-stefano",
                 "reply_target_comment_id": "focus-3-id",
                 "author": "StefanoCasulli",
-                "message": "@AndreaRavalli mai la difesa, mai.",
+                "message": "@AndreaRavalli ottima analisi su Prysmian.",
                 "post_title": "APERTURA WALL STREET",
-                "post_content": "Contesto $WDEF.L",
-                "tickers": ["WDEF.L"],
+                "post_content": "Contesto $PRY.MI",
+                "tickers": ["PRY.MI"],
                 "created_at": "2026-11-27T15:00:23Z",
             }
         ]
-        mock_gen.return_value = "Ciao @StefanoCasulli, grazie per aver condiviso il tuo punto di vista su $WDEF.L. Un saluto! 🤝"
+        mock_gen.return_value = "Ciao @StefanoCasulli, grazie per aver condiviso il tuo punto di vista su $PRY.MI. Un saluto! 🤝"
         mock_reply.return_value = {"success": True, "id": "new-reply-id"}
 
         results = ai_comment_responder.process_community_replies(dry_run=False)

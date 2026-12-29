@@ -243,7 +243,7 @@ def generate_holiday_post_text(
                 )
         else:
             other_line = (
-                "European markets (SX7PEX.DE, ENI.MI, WDEF.L) and crypto continue trading normally. "
+                "European markets (SX7PEX.DE, ENI.MI, PRY.MI) and crypto continue trading normally. "
                 "Portfolio stays unleveraged and focused on the long term."
             )
         post_text = (
@@ -279,7 +279,7 @@ def generate_holiday_post_text(
             f"🏖️ EUROPEAN MARKETS CLOSED: {holiday_name.upper()} 🌍\n\n"
             f"Major European exchanges (XETRA, LSE, Euronext, Borsa Italiana) are closed today for {holiday_name}.\n\n"
             f"{other_line}\n\n"
-            "📌 $SX7PEX.DE $ENI.MI $WDEF.L $SPX500"
+            "📌 $SX7PEX.DE $ENI.MI $PRY.MI $SPX500"
         )
 
     return post_text.strip()
@@ -354,7 +354,7 @@ def publish_holiday_meme_session(
                 try:
                     import analytics_tracker
                     holiday_tickers = (
-                        ["SX7PEX.DE", "ENI.MI", "WDEF.L", "SPX500"]
+                        ["SX7PEX.DE", "ENI.MI", "PRY.MI", "SPX500"]
                         if market == "EU"
                         else ["SPX500", "NSDQ100", "PLTR", "NVDA"]
                     )
@@ -421,7 +421,7 @@ def get_equity_holdings_for_earnings() -> List[Tuple[str, str]]:
     """
     excluded_non_equities = {
         "PPFB.DE", "IB01.L", "SX7PEX.DE", "IEUR", "IQQL.DE", "TRX", "SPCX.RTH",
-        "WCLD.L", "WCLD", "INDO.PA", "WDEF.L", "XEON.DE", "MAU.PA", "MELI", "RACE"
+        "WCLD.L", "WCLD", "INDO.PA", "WDEF.L", "WDEF", "XEON.DE", "MAU.PA", "MELI", "RACE"
     }
     candidates: List[Tuple[str, str]] = []
     try:

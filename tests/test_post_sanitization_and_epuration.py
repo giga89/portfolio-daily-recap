@@ -50,7 +50,7 @@ class TestPostSanitizationAndEpuration(unittest.TestCase):
             "🌆 CHIUSURA DEI MERCATI USA\n\n"
             "Wall Street ha chiuso una seduta volatile con l'indice $SPX500 in modesto recupero.\n\n"
             "🤖 Per $NVDA (+3.20%) la domanda di chip per infrastrutture AI resta solida.\n\n"
-            "🛡️ L'asset $WDEF.L ha staccato un ricco dividendo con un yield straordinario per tutti gli investitori.\n\n"
+            "🌴 L'asset $INDO.PA ha staccato un ricco dividendo con un yield straordinario per tutti gli investitori.\n\n"
             "⚖️ Rotazione settoriale favorevole ai titoli difensivi e liquidi del nostro portafoglio.\n\n"
             "Come avete vissuto la seduta di oggi? Parliamone nei commenti! 👇"
         )

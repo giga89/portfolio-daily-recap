@@ -414,7 +414,6 @@ HOLDINGS_DATA = [
     {"ticker": "IEUR", "name": "iShares Core MSCI Europe ETF", "emoji": "🌍", "asset_class": "ETF", "curr": "USD", "sector": "Broad European Equities", "geo": "Europe", "tier": "Core Diversifier", "desc": "Low-cost broad market exposure to 400+ leading multinational corporations across developed Europe."},
     {"ticker": "IQQL.DE", "name": "iShares Listed Private Equity", "emoji": "🔥", "asset_class": "ETF", "curr": "EUR", "sector": "Listed Private Equity", "geo": "Global", "tier": "Alternative Asset", "desc": "Liquid access to the world's premier alternative asset managers and buyout leaders (Blackstone, KKR, Carlyle)."},
     {"ticker": "IB01.L", "name": "iShares $ Treasury 0-1yr ETF", "emoji": "💵", "asset_class": "Fixed Income", "curr": "USD", "sector": "Ultra-Short US Treasuries", "geo": "USA", "tier": "Cash Yield & Dry Powder", "desc": "Ultra-short US government paper yielding risk-free USD interest while preserving dry powder for market corrections."},
-    {"ticker": "WDEF.L", "name": "WisdomTree Europe Defence", "emoji": "🛡️", "asset_class": "ETF", "curr": "GBP", "sector": "European Defence Equity", "geo": "Europe", "tier": "Strategic Defence ETF", "desc": "Targeted exposure to leading European aerospace and defence companies benefiting from structural NATO rearmament."},
 
     # ── Private / Space & Crypto Assets ───────────────────────────────────────
     {"ticker": "ETOR", "name": "eToro Group Ltd", "emoji": "🏛️", "asset_class": "Stock", "curr": "USD", "sector": "Social Investing Platform", "geo": "Global", "tier": "Fintech Ecosystem", "desc": "Pioneering global social investing and multi-asset trading platform with millions of active global users."},
@@ -450,10 +449,9 @@ BASELINE_WEIGHTS: Dict[str, float] = {
     "TRIG.L": 2.0,
     # Strategic ETFs, Gold & Treasuries (25.0%)
     "PPFB.DE": 5.0,
-    "IB01.L": 5.0,
+    "IB01.L": 8.0,
     "SX7PEX.DE": 3.0,
     "IEUR": 7.0,
-    "WDEF.L": 3.0,
     "IQQL.DE": 2.0,
     # Asia & Emerging Markets (8.0%)
     "01211.HK": 2.0,
@@ -504,7 +502,7 @@ def load_portfolio_weights() -> Dict[str, float]:
         "GOOGL": "GOOG",
         "ABT": "ABT.US",
     }
-    PURGED_ASSETS = {"XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "VWCE.L", "IEMG", "NET", "ENI", "DB1.DE", "PYPL", "WCLD", "WCLD.L", "ANT.24-7", "ANT", "MELI", "RACE", "MNODL.L", "NVTKL.L"}
+    PURGED_ASSETS = {"XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX", "VWCE.L", "IEMG", "NET", "ENI", "DB1.DE", "PYPL", "WCLD", "WCLD.L", "ANT.24-7", "ANT", "MELI", "RACE", "MNODL.L", "NVTKL.L", "WDEF.L", "WDEF"}
     weights = {
         ALIAS_MAP.get(k, k): v
         for k, v in weights.items()

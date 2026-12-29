@@ -40,7 +40,7 @@ class TestThematicMicroTopics(unittest.TestCase):
         mock_stock_data = {
             'MRVL': {'daily_change': 4.5, 'company_name': 'Marvell Technology'},
             'PRY.MI': {'daily_change': 3.2, 'company_name': 'Prysmian'},
-            'WDEF.L': {'daily_change': 2.8, 'company_name': 'WisdomTree Europe Defence'},
+            'SX7PEX.DE': {'daily_change': 2.8, 'company_name': 'iShares STOXX Europe 600 Banks'},
             'ENEL.MI': {'daily_change': 1.9, 'company_name': 'Enel'},
             'NVDA': {'daily_change': 0.5, 'company_name': 'NVIDIA'},
         }
@@ -111,7 +111,7 @@ class TestThematicMicroTopics(unittest.TestCase):
             "Nell'agenda macroeconomica di oggi analizziamo i dati sui sussidi di disoccupazione.\n\n"
             "🤖 Per $NVDA i fari sono puntati sui nuovi chip Blackwell.\n\n"
             "Su $PLTR l'attenzione è rivolta alla crescita dei bootcamp AIP.\n\n"
-            "È salito anche $WDEF.L (+2.47%), trainato dai budget per la difesa.\n\n"
+            "È salito anche $PRY.MI (+2.47%), trainato dagli ordini sulle reti elettriche.\n\n"
             "Voi come vi state posizionando? Scrivetelo nei commenti!"
         )
         formatted = ensure_thematic_emojis(raw_post, session_name="US_OPEN")
@@ -126,8 +126,8 @@ class TestThematicMicroTopics(unittest.TestCase):
         self.assertTrue(lines[3].startswith("🤖"))
         # PLTR got 🛡️ from EMOJI_MAP
         self.assertTrue(lines[4].startswith("🛡️"))
-        # WDEF.L got 🛡️ from EMOJI_MAP
-        self.assertTrue(lines[5].startswith("🛡️"))
+        # PRY.MI got 🔌 from EMOJI_MAP
+        self.assertTrue(lines[5].startswith("🔌"))
         # Question kept
         self.assertTrue("?" in lines[6])
 

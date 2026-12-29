@@ -35,7 +35,6 @@
         "ULVR.L": "🧼",
         "VOF.L": "🌏",
         "VOW3.DE": "🚗",
-        "WDEF.L": "🛡️",
         "WMT": "🛒"
     },
     "tickers": {
@@ -178,10 +177,6 @@
         "VOW3.DE": [
             "VOW3.DE",
             "Volkswagen AG"
-        ],
-        "WDEF.L": [
-            "WDEF.L",
-            "WisdomTree Europe Defence UCITS ETF"
         ],
         "WMT": [
             "WMT",

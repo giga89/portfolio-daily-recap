@@ -1,14 +1,14 @@
 {
   "etoro": {
-    "date": "2026-12-28",
-    "source": "community_poll",
-    "session": "Community Poll",
-    "claimed_at": "2026-12-28T11:32:37.069982+00:00"
+    "date": "2026-12-29",
+    "source": "dividend_pay_day",
+    "session": "Dividend Pay Day: $IEUR",
+    "claimed_at": "2026-12-29T08:06:36.248301+00:00"
   },
   "telegram": {
-    "date": "2026-12-28",
-    "source": "recap",
-    "session": "U.S. market close",
-    "claimed_at": "2026-12-28T21:05:06.417648+00:00"
+    "date": "2026-12-29",
+    "source": "copy_trading",
+    "session": "Copy trading post",
+    "claimed_at": "2026-12-29T08:06:29.001409+00:00"
   }
 }

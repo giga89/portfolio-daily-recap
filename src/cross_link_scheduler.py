@@ -6,7 +6,7 @@ Publishes 3 curated, dynamic cross-link comments on an eToro recap post.
 Each comment focuses on EXACTLY ONE SINGLE ASSET from a specific category:
   • Comment 1/3: Single AI & Tech Asset (e.g. $PLTR, $NVDA, $MRVL, $TSM, $MSFT, $GOOG, $AVGO, $AMZN)
   • Comment 2/3: Single Defensive, Healthcare, Energy or Value Asset (e.g. $LLY, $AZN.L, $CCJ, $ENI.MI, $PRY.MI, $ENEL.MI, $VOW3.DE, $ULVR.L)
-  • Comment 3/3: Single ETF & Macro Strategy Asset (e.g. $SX7PEX.DE, $WDEF.L, $INDO.PA, $IEUR)
+  • Comment 3/3: Single ETF & Macro Strategy Asset (e.g. $SX7PEX.DE, $INDO.PA, $IEUR)
 
 Features:
   - Rotates dynamically across sessions and days (or picks top movers).
@@ -225,14 +225,6 @@ ETF_MACRO_PROFILES = {
         "thesis": "Esposizione ai maggiori istituti bancari europei con bilanci solidi, coefficienti patrimoniali elevati (CET1 >15%) e crediti deteriorati contenuti.",
         "driver": "Generosi dividendi e programmi di buyback ricorrenti che sostengono il rendimento totale per gli azionisti.",
         "question": "Preferite esporvi al settore bancario tramite ETF diversificato o tramite la selezione di singoli titoli?"
-    },
-    "WDEF.L": {
-        "name": "WisdomTree Europe Defence ETF",
-        "emoji": "🛡️",
-        "role": "Difesa Strategica & Ri-militarizzazione Europea",
-        "thesis": "Esposizione diretta ai principali campioni europei dell'aerospazio e della difesa (Rheinmetall, Leonardo, BAE Systems, Saab, Thales).",
-        "driver": "Aumento strutturale dei budget di difesa NATO oltre il 2% del PIL e riordino pluriennale delle forniture militari europee.",
-        "question": "Ritenete che il settore della Difesa europea rimarrà un driver di crescita fondamentale per i prossimi anni?"
     },
     "INDO.PA": {
         "name": "Amundi MSCI Indonesia ETF",

@@ -290,7 +290,7 @@ DIVIDEND_PROFILES = {
 }
 
 # Calendar mapping for dividend distribution ex-dates (month, approx_day, tranche_label)
-# NOTE: Accumulating ETFs (e.g. WDEF.L, INDO.PA, IB01.L) and Commodities (PPFB.DE) are EXCLUDED.
+# NOTE: Accumulating ETFs (e.g. INDO.PA, IB01.L) and Commodities (PPFB.DE) are EXCLUDED.
 DIVIDEND_CALENDAR = {
     "BESI.NV": [(4, 28, "Dividendo Annuale")],
     "ENI.MI": [(3, 23, "Tranche 3"), (5, 20, "Saldo"), (9, 21, "Tranche 1"), (11, 20, "Tranche 2")],

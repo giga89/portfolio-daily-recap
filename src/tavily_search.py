@@ -48,7 +48,6 @@ TICKER_NAME_MAP = {
     'VOW3': 'Volkswagen',
     'GLEN': 'Glencore',
     'AZN': 'AstraZeneca',
-    'WDEF': 'WisdomTree Europe Defence ETF',
     'SX7PEX': 'European Banks ETF STOXX 600',
     'IQQL': 'iShares Listed Private Equity ETF',
     'PPFB': 'Physical Gold ETC',
@@ -74,7 +73,6 @@ TICKER_NAME_MAP = {
 
 # Sector / macro news queries for ETFs & ETCs so they get real daily market drivers
 ETF_SECTOR_NEWS_QUERIES: Dict[str, str] = {
-    'WDEF': 'European defence stocks Rheinmetall Leonardo BAE Systems news',
     'SX7PEX': 'European banks stocks UniCredit Intesa Santander ECB news',
     'PPFB': 'gold price spot bullion central banks news',
     'IQQL': 'Blackstone KKR Apollo private equity M&A IPO news',
@@ -143,7 +141,6 @@ TICKER_RELEVANCE_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     'VOW3': ('vow3', 'volkswagen', 'vw ', 'porsche', 'audi'),
     'GLEN': ('glen', 'glencore'),
     'AZN': ('azn', 'astrazeneca', 'tagrisso', 'enhertu'),
-    'WDEF': ('wdef', 'defence', 'defense', 'rheinmetall', 'leonardo', 'bae systems', 'thales', 'saab', 'nato'),
     'SX7PEX': ('sx7pex', 'exv1', 'european bank', 'stoxx 600 banks', 'unicredit', 'intesa', 'santander', 'bnp paribas', 'ecb'),
     'IQQL': ('iqql', 'private equity', 'blackstone', 'kkr', 'apollo', 'carlyle'),
     'PPFB': ('ppfb', 'gold', 'bullion', 'precious metal', 'xau'),

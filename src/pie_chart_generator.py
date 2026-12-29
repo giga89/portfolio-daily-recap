@@ -87,7 +87,6 @@ SECTOR_MAP: dict[str, str] = {
     'IEUR':    'Global ETF',
     'IQQL.DE': 'Global ETF',
     'INDO.PA': 'Global ETF',
-    'WDEF.L': 'Global ETF',
 }
 
 # Maps eToro ticker symbols to geographic labels
@@ -101,7 +100,7 @@ GEO_MAP: dict[str, str] = {
     'AZN.L': 'Europe', 'ENEL.MI': 'Europe', 'ENI.MI': 'Europe',
     'GLEN.L': 'Europe', 'VOW3.DE': 'Europe',
     'PRY.MI': 'Europe', 'SX7PEX.DE': 'Europe',
-    'TRIG.L': 'Europe', 'WDEF.L': 'Europe', 'IEUR': 'Europe',
+    'TRIG.L': 'Europe', 'IEUR': 'Europe',
     'IB01.L': 'USA', 'IQQL.DE': 'Europe',
     # Asia / Pacific
     '2318.HK': 'Asia', '9618.HK': 'Asia', '1919.HK': 'Asia', 'TSM': 'Asia',

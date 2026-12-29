@@ -116,20 +116,35 @@ class TestUniversalDualCheck(unittest.TestCase):
         ok_c, _, _ = verify_and_clean_comment(bad_comment_race, run_ai_review=False)
         self.assertFalse(ok_c, "Comment containing RACE must be rejected")
 
+    def test_purged_asset_wdef_blocked(self):
+        """Purged asset WDEF.L / WisdomTree Europe Defence must be blocked deterministically."""
+        bad_comment_wdef = "Abbiamo $WDEF.L in portafoglio per il settore difesa europeo."
+        is_ok, issues, _ = verify_post_deterministic(bad_comment_wdef)
+        self.assertFalse(is_ok, "WDEF.L should be flagged as critical error")
+        self.assertTrue(any("dismesso" in i or "WDEF" in i for i in issues))
+
+        bad_text_wdef = "WisdomTree Europe Defence beneficia dell'aumento dei budget NATO."
+        is_ok_w, issues_w, _ = verify_post_deterministic(bad_text_wdef)
+        self.assertFalse(is_ok_w, "WisdomTree Europe Defence text should be flagged as critical error")
+        self.assertTrue(any("dismesso" in i or "WDEF" in i for i in issues_w))
+
+        ok_c, _, _ = verify_and_clean_comment(bad_comment_wdef, run_ai_review=False)
+        self.assertFalse(ok_c, "Comment containing WDEF.L must be rejected")
+
     def test_accumulating_etf_comment_blocked(self):
-        """Dividend claims on accumulating ETF WDEF.L must fail deterministic check."""
-        hallucinated_reply = "@copier $WDEF.L è un ottimo ETF che stacca un generoso dividendo trimestrale per i nostri flussi di cassa."
-        is_ok, issues, _ = verify_post_deterministic(hallucinated_reply, primary_ticker="WDEF.L")
-        self.assertFalse(is_ok, "Dividend claim on WDEF.L must fail deterministic check")
+        """Dividend claims on accumulating ETF INDO.PA must fail deterministic check."""
+        hallucinated_reply = "@copier $INDO.PA è un ottimo ETF che stacca un generoso dividendo trimestrale per i nostri flussi di cassa."
+        is_ok, issues, _ = verify_post_deterministic(hallucinated_reply, primary_ticker="INDO.PA")
+        self.assertFalse(is_ok, "Dividend claim on INDO.PA must fail deterministic check")
 
         ok_c, _, audit = verify_and_clean_comment(
             text=hallucinated_reply,
-            user_comment="Ma WDEF paga dividendi?",
+            user_comment="Ma INDO.PA paga dividendi?",
             user_author="copier",
-            primary_ticker="WDEF.L",
+            primary_ticker="INDO.PA",
             run_ai_review=False,
         )
-        self.assertFalse(ok_c, "Hallucinated comment on WDEF.L dividends must be rejected")
+        self.assertFalse(ok_c, "Hallucinated comment on INDO.PA dividends must be rejected")
 
     def test_valid_comment_approved(self):
         """Valid comment on certified dividend payer must pass."""
@@ -149,7 +164,7 @@ class TestUniversalDualCheck(unittest.TestCase):
         """Pre-send network gates in etoro_client must block bad content before API dispatch."""
         res1 = etoro_client.add_post_comment(
             post_id="dummy_post",
-            message="Acquistate $WDEF.L perché paga un dividendo ricco e garantito!"
+            message="Acquistate $INDO.PA perché paga un dividendo ricco e garantito!"
         )
         self.assertFalse(res1["success"], "etoro_client.add_post_comment must block critical error")
         self.assertIn("Pre-send verification gate", res1["error"])
@@ -197,7 +212,7 @@ class TestUniversalDualCheck(unittest.TestCase):
         self.assertNotIn("WDEF", dividend_tracker.DIVIDEND_PROFILES)
         self.assertNotIn("WDEF.L", analytics_tracker.DIVIDEND_BREAKDOWN)
         self.assertNotIn("WDEF", analytics_tracker.DIVIDEND_BREAKDOWN)
-        self.assertEqual(winners_losers_card.SECTOR_TAGS.get("WDEF.L"), "ETF Difesa europea")
+        self.assertNotIn("WDEF.L", winners_losers_card.SECTOR_TAGS)
 
     def test_zero_duplicate_dict_keys_in_codebase(self):
         """AST analysis must find ZERO duplicate keys in dictionary literals across the codebase."""

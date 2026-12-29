@@ -179,7 +179,7 @@
     "title": "JOHN BOGLE E LA RIVOLUZIONE DEGLI ETF",
     "subtitle": "Nel 1976 Wall Street definì i fondi a basso costo 'antiamericani'. Oggi gestiscono trilioni di dollari.",
     "palette": "emerald",
-    "tickers": ["IEUR", "SX7PEX.DE", "WDEF.L"],
+    "tickers": ["IEUR", "SX7PEX.DE", "IQQL.DE"],
     "pillars": [
       {
         "label": "LA FOLLIA DI BOGLE",
@@ -194,10 +194,10 @@
       {
         "label": "NEL NOSTRO PORTAFOGLIO",
         "highlight": "ETF SETTORIALI MIRATI",
-        "text": "Sfruttiamo ETF liquidi per coprire interi settori strategici: Europa ($IEUR), Banche ($SX7PEX.DE) e Difesa Europea ($WDEF.L)."
+        "text": "Sfruttiamo ETF liquidi per coprire interi settori strategici: Europa ($IEUR), Banche ($SX7PEX.DE) e Private Equity ($IQQL.DE)."
       }
     ],
-    "post_content": "Quando John Bogle fondò Vanguard e lanciò il primo fondo indicizzato nel 1976, i banchieri di Wall Street lo definirono pubblicamente \"La Follia di Bogle\" e una minaccia per il capitalismo.\n\nPerché tanto astio?\nPerché Bogle aveva svelato il trucco dell'industria finanziaria tradizionale:\nI fondi attivi delle banche promettono di battere il mercato, ma storicamente l'85-90% di loro fallisce nel farlo su un orizzonte a 10 anni. In compenso, incassano puntualmente il 2% o 3% all'anno di commissioni garantite.\n\nBogle dimostrò che abbattendo i costi di gestione e comprando l'intero mercato, l'investitore comune avrebbe battuto quasi tutti i gestori professionisti.\n\nOggi il mondo degli ETF muove trilioni e ha restituito centinaia di miliardi di risparmi nelle tasche dei cittadini.\n\n🎯 COME LI USIAMO NOI:\nNon compriamo fondi bancari costosi a scatola chiusa. Usiamo ETF specifici e ad alta efficienza per catturare trend interi: come $IEUR per l'azionario europeo di qualità, $SX7PEX.DE per il comparto bancario europeo e $WDEF.L per la difesa e sicurezza europea.\n\n💬 DOMANDA:\nAvete mai controllato nel dettaglio le commissioni (TER + costi di ingresso) dei fondi proposti dalla vostra banca tradizionale? Siete ancora invischiati in prodotti con il 2-3% di costi annui o gestite già i vostri investimenti in autonomia?\nScrivetelo qui sotto! 👇\n\n👉 Scopri la trasparenza su eToro: etoro.com/people/andrearavalli"
+    "post_content": "Quando John Bogle fondò Vanguard e lanciò il primo fondo indicizzato nel 1976, i banchieri di Wall Street lo definirono pubblicamente \"La Follia di Bogle\" e una minaccia per il capitalismo.\n\nPerché tanto astio?\nPerché Bogle aveva svelato il trucco dell'industria finanziaria tradizionale:\nI fondi attivi delle banche promettono di battere il mercato, ma storicamente l'85-90% di loro fallisce nel farlo su un orizzonte a 10 anni. In compenso, incassano puntualmente il 2% o 3% all'anno di commissioni garantite.\n\nBogle dimostrò che abbattendo i costi di gestione e comprando l'intero mercato, l'investitore comune avrebbe battuto quasi tutti i gestori professionisti.\n\nOggi il mondo degli ETF muove trilioni e ha restituito centinaia di miliardi di risparmi nelle tasche dei cittadini.\n\n🎯 COME LI USIAMO NOI:\nNon compriamo fondi bancari costosi a scatola chiusa. Usiamo ETF specifici e ad alta efficienza per catturare trend interi: come $IEUR per l'azionario europeo di qualità, $SX7PEX.DE per il comparto bancario europeo e $IQQL.DE per il private equity quotato.\n\n💬 DOMANDA:\nAvete mai controllato nel dettaglio le commissioni (TER + costi di ingresso) dei fondi proposti dalla vostra banca tradizionale? Siete ancora invischiati in prodotti con il 2-3% di costi annui o gestite già i vostri investimenti in autonomia?\nScrivetelo qui sotto! 👇\n\n👉 Scopri la trasparenza su eToro: etoro.com/people/andrearavalli"
   },
   {
     "episode": 9,
@@ -351,28 +351,28 @@
   },
   {
     "episode": 15,
-    "title": "GEOPOLITICS & THE RETURN OF DEFENSE",
-    "subtitle": "The end of the 'peace dividend': why security and critical infrastructure drive capital spending.",
+    "title": "GEOPOLITICS, GRIDS & ENERGY SECURITY",
+    "subtitle": "Resilient infrastructure, reliable baseload power, and hard assets now drive strategic capital allocation.",
     "palette": "ruby",
-    "tickers": ["WDEF.L", "PRY.MI"],
+    "tickers": ["PRY.MI", "CCJ", "PPFB.DE"],
     "pillars": [
-      {
-        "label": "REGIME SHIFT",
-        "highlight": "2%+ GDP ON DEFENSE",
-        "text": "NATO and European governments launched multi-year defense and modernization budgets backed by long-dated order books."
-      },
       {
         "label": "CRITICAL INFRASTRUCTURE",
         "highlight": "GRIDS & SUBSEA CABLES",
-        "text": "Modern security extends beyond hardware to protecting subsea data cables, power transmission, and energy independence."
+        "text": "Protecting and upgrading subsea data cables, high-voltage power transmission, and grid interconnects is now a national priority."
+      },
+      {
+        "label": "ENERGY INDEPENDENCE",
+        "highlight": "24/7 NUCLEAR BASELOAD",
+        "text": "Geopolitics and AI data center demand accelerated the shift toward secure nuclear fuel supply chains and long-term contracting."
       },
       {
         "label": "IN OUR PORTFOLIO",
-        "highlight": "DEFENSE & GRIDS",
-        "text": "We hold WisdomTree Europe Defence ($WDEF.L, accumulating) alongside global grid-cable leader $PRY.MI."
+        "highlight": "GRIDS, URANIUM & GOLD",
+        "text": "We combine grid-cable leader $PRY.MI with uranium leader $CCJ and allocated physical gold via $PPFB.DE."
       }
     ],
-    "post_content": "For three decades Western economies leaned on the \"peace dividend\" — trimming defense budgets and outsourcing supply chains purely on cost.\n\nThat era is over.\n\nGeopolitics now drives capital allocation directly. European governments have raised defense commitments above 2% of GDP, supporting multi-year industrial backlogs, while safeguarding critical energy grids and subsea cables has become a national priority.\n\n🛡️ OUR POSITIONING:\nLong-term investing means looking at the world as it is. The portfolio pairs European defense exposure via $WDEF.L (accumulating ETF, zero dividends) with grid and subsea-cable leader $PRY.MI."
+    "post_content": "For three decades Western economies optimized supply chains purely on cost — assuming energy, cables, and capital flows would always stay frictionless.\n\nThat era is over.\n\nGeopolitics now drives capital allocation directly. Safeguarding critical energy grids and subsea data cables has become a national priority, while countries race to lock in reliable 24/7 baseload power and insulate reserves against macro volatility.\n\n⚡ OUR POSITIONING:\nLong-term investing means looking at the world as it is. The portfolio pairs global grid and subsea-cable leader $PRY.MI with nuclear fuel leader $CCJ and allocated physical gold via $PPFB.DE as a safe-haven hedge."
   },
   {
     "episode": 16,

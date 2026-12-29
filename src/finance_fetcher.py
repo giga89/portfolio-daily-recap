@@ -346,7 +346,7 @@ def fetch_portfolio_weights_from_bullaware():
                     PURGED_ASSETS = {
                         "XEON.DE", "XEON", "MAU.PA", "MAU", "SPCX.RTH", "SPCX",
                         "VWCE.L", "IEMG", "NET", "ENI", "DB1.DE", "PYPL", "WCLD", "WCLD.L",
-                        "ANT.24-7", "ANT", "MELI", "MNODL.L", "NVTKL.L"
+                        "ANT.24-7", "ANT", "MELI", "MNODL.L", "NVTKL.L", "WDEF.L", "WDEF"
                     }
                     weights = {k: v for k, v in normalized_weights.items() if k not in PURGED_ASSETS and v > 0.001}
 

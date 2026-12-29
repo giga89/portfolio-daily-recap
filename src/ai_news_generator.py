@@ -89,7 +89,7 @@ def _throttle_request(delay: float = 2.0):
 # Valid eToro symbols for tagging (only use these in posts)
 # These are confirmed to exist on eToro platform
 # Exclude Russian stocks (sanctioned/untradeable) and purged/closed assets
-_EXCLUDED_FROM_TAGS = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD'}
+_EXCLUDED_FROM_TAGS = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD', 'WDEF.L', 'WDEF'}
 ETORO_VALID_SYMBOLS = [t for t in PORTFOLIO_TICKERS.keys() if t not in _EXCLUDED_FROM_TAGS]
 
 
@@ -336,7 +336,7 @@ def _get_top_gainers_with_news(
         pref_set = {t.upper() for t in preferred_tickers} | {t.split('.')[0].upper() for t in preferred_tickers}
     
     if stock_data:
-        excluded_gainers = _EXCLUDED_FROM_TAGS | {'IB01.L', 'XEON.DE', 'SPCX.RTH', 'MAU.PA', 'MELI', 'WCLD.L', 'WCLD'}
+        excluded_gainers = _EXCLUDED_FROM_TAGS | {'IB01.L', 'XEON.DE', 'SPCX.RTH', 'MAU.PA', 'MELI', 'WCLD.L', 'WCLD', 'WDEF.L', 'WDEF'}
         pref_positive = []
         pref_other = []
         positive_candidates = []
@@ -378,7 +378,7 @@ def _get_top_gainers_with_news(
     
     # Fallback to key portfolio movers if stock_data is empty or simulated
     if not candidates:
-        default_order = ['MRVL', 'PRY.MI', 'WDEF.L', 'ENEL.MI', '1919.HK', 'NVDA', 'TSM', 'CCJ', 'PLTR', 'AZN.L']
+        default_order = ['MRVL', 'PRY.MI', 'SX7PEX.DE', 'ENEL.MI', '1919.HK', 'NVDA', 'TSM', 'CCJ', 'PLTR', 'AZN.L']
         candidates = [
             {
                 'ticker': sym,
@@ -1539,7 +1539,7 @@ def generate_monthly_ai_recap(
     port_monthly_str = f"{portfolio_monthly:+.2f}%" if portfolio_monthly is not None else "N/A"
 
     # Get all portfolio tickers for context with descriptions (exclude Russian stocks and closed/purged assets)
-    excluded_tickers = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD'}
+    excluded_tickers = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD', 'WDEF.L', 'WDEF'}
     portfolio_items = []
     for t, (_, descr) in PORTFOLIO_TICKERS.items():
         if t not in excluded_tickers:
@@ -1549,7 +1549,6 @@ def generate_monthly_ai_recap(
     # CRITICAL ticker annotations - prevent AI hallucinations on specific ETFs
     ticker_notes = """
 CRITICAL TICKER NOTES — READ CAREFULLY BEFORE WRITING:
-- WDEF.L = "WisdomTree Europe Defence UCITS ETF" — this is a DEFENCE/WEAPONS sector ETF (European aerospace & defence companies). It is ACC (accumulation, no dividends paid out). NEVER describe it as dividend-focused, high-yield, or income-generating.
 - IB01.L = iShares $ Treasury Bond 0-1yr UCITS ETF — short-duration US Treasuries, used as cash equivalent / safe-haven.
 - TRIG.L = The Renewables Infrastructure Group — renewable energy infrastructure fund.
 - IQQL.DE = iShares Listed Private Equity UCITS ETF (BlackRock) — tracks the S&P Listed Private Equity Index, exposure to listed private equity companies across financials, industrials and consumer discretionary. NOT a China ETF.
@@ -1794,7 +1793,7 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
         
     EU_TICKERS = [
         'AZN.L', 'ENEL.MI', 'ENI.MI', 'PRY.MI', 'VOW3.DE', 'BESI.NV',
-        'GLEN.L', 'TRIG.L', 'ULVR.L', 'WDEF.L', 'IQQL.DE', 'SX7PEX.DE', 'IEUR',
+        'GLEN.L', 'TRIG.L', 'ULVR.L', 'IQQL.DE', 'SX7PEX.DE', 'IEUR',
         'PPFB.DE'
     ]
     ASIA_EM_TICKERS = [
@@ -1856,7 +1855,7 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             except Exception as sel_err:
                 print(f"   ⚠️ Fresh news selection fallback (EU niche): {sel_err}")
                 niche = ordered_eu_asia_niche[:1]
-            niche1 = niche[0] if len(niche) > 0 else 'WDEF.L'
+            niche1 = niche[0] if len(niche) > 0 else 'IQQL.DE'
 
             # Use heavy European benchmark GER40 (DAX) or SPX500 instead of illiquid ETF
             macro_tag = 'GER40' if (_dt.utcnow().day % 2 == 0) else 'SPX500'
@@ -1960,7 +1959,7 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             tag_instruction = f"- Use exactly {max_tags} $-prefixed tags including {selected_tags_str} and one index ($SPX500 or $NSDQ100)."
 
         # Get all portfolio tickers for context with descriptions (exclude Russian stocks and closed/purged assets)
-        excluded_tickers = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD'}
+        excluded_tickers = {'MNODL.L', 'NVTKL.L', 'ANT.24-7', 'ANT', 'MELI', 'WCLD.L', 'WCLD', 'WDEF.L', 'WDEF'}
         portfolio_items = []
         for t, (_, descr) in PORTFOLIO_TICKERS.items():
             if t not in excluded_tickers:
@@ -2163,10 +2162,8 @@ Focus strictly on macro catalysts, bond auctions, or central bank commentary ahe
         closing_question_instruction = _get_closing_question_instruction(session_upper)
 
         asset_identity_rules = (
-            "- ASSET IDENTITY (STRICT): $WDEF.L is WisdomTree Europe Defence UCITS ETF "
-            "(EU defense/aerospace, accumulating, ZERO dividends). NEVER call it Equity Income or Windows Europe! "
-            "$IQQL.DE is iShares Listed Private Equity UCITS ETF (Private Equity), NOT World Quality. "
-            "Never mention purged tickers: XEON, MAU, SPCX, MELI, WCLD, or ANT.24-7 / Anthropic."
+            "- ASSET IDENTITY (STRICT): $IQQL.DE is iShares Listed Private Equity UCITS ETF (Private Equity), NOT World Quality. "
+            "Never mention purged tickers: XEON, MAU, SPCX, MELI, WCLD, RACE, WDEF, or ANT.24-7 / Anthropic."
         )
 
         anti_platitude_rules = (
@@ -3429,7 +3426,7 @@ STRICT RULES (ENGLISH):
 4. Section "🚀 BULL CASE (UPSIDE)": keep this exact heading line + 2 sharp bullets strictly grounded above.
 5. Section "⚠️ BEAR CASE (DOWNSIDE)": keep this exact heading line + 2 sharp bullets strictly grounded above.
 6. DIVIDEND GUARDRAIL: {dividend_constraint}
-7. IDENTITY GUARDRAIL: Stick strictly to {sector_str}. If $WDEF.L, it is WisdomTree Europe Defence UCITS ETF (EU defense/aerospace, accumulating, ZERO dividends).
+7. IDENTITY GUARDRAIL: Stick strictly to {sector_str}.
 8. Include {primary_tags_str} and {related_tags_str} naturally (max 4 unique cashtags total, no parentheses).
 9. Length: 750-1000 characters max. Zero '#' hashtags. Zero markdown (**asterisks**). Standard USD formatting ($10,000 — never 10.000$).
 10. NO closing call-to-action or comment prompt (no "What do you think?", no "Buy, hold, or pass?", no "Comment below"). End cleanly on your honest takeaway.

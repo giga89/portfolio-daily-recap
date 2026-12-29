@@ -71,7 +71,6 @@ SECTOR_TAGS = {
     "TRIG.L":    "Energia rinnovabile UK",
     "SX7PEX.DE": "Banche europee ETF",
     "IEUR":      "ETF azionario Europa",
-    "WDEF.L":    "ETF Difesa europea",
     "IB01.L":    "Treasury USA 0-1yr",
     "IQQL.DE":   "Private Equity ETF",
     "IEMG":      "ETF mercati emergenti",
@@ -157,7 +156,6 @@ _TICKER_DOMAIN_MAP = {
     "IEUR":      "ishares.com",
     "IQQL.DE":   "ishares.com",
     "IB01.L":    "ishares.com",
-    "WDEF.L":    "wisdomtree.com",
     "ETOR":      "etoro.com",
     "TRX":       "tron.network",
 }

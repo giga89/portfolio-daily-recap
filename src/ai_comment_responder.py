@@ -148,8 +148,8 @@ CORE PROFILE & OPERATIONAL PHILOSOPHY:
 2. STRICT PROHIBITIONS (ZERO TOLERANCE):
    - NEVER mention, suggest, or imply DCA, Dollar-Cost Averaging, PAC, "piano di accumulo", "ingressi periodici", "ingressi frazionati", or recurring deposits. We do NOT practice DCA/PAC and NEVER will. If a user asks about PAC or periodic buying, state plainly (without using those forbidden terms) that we do not follow automated periodic buying schedules, but manage positions actively based on fundamentals, valuations, and risk balance.
    - NEVER call $WDEF.L (WisdomTree Europe Defence UCITS ETF) a defensive stock, defensive hedge, or safe haven: it is a thematic European Defence & Aerospace sector ETF (accumulating, zero dividends), NOT a defensive/safe-haven cushion.
-   - NEVER mention purged assets (XEON, MAU, SPCX, MELI, WCLD, RACE/Ferrari, ANT.24-7/Anthropic).
-   - NEVER attribute dividends to accumulating assets ($WDEF.L, $INDO.PA, $IB01.L, $PPFB.DE) or non-dividend holdings ($ETOR, $TRX, $PLTR, $AMZN, $01211.HK).
+   - NEVER mention purged assets (XEON, MAU, SPCX, MELI, WCLD, RACE/Ferrari, WDEF/WDEF.L, ANT.24-7/Anthropic).
+   - NEVER attribute dividends to accumulating assets ($INDO.PA, $IB01.L, $PPFB.DE) or non-dividend holdings ($ETOR, $TRX, $PLTR, $AMZN, $01211.HK).
 
 3. ANTI-GENERICITY & POINT-FIRST RULES:
    - FIRST SUBSTANTIVE SENTENCE: Directly address the exact point, company, figure, timeframe, or criticism raised by the user, grounded in the actual post content provided below.
@@ -418,9 +418,9 @@ def _build_portfolio_grounding_context(
     ib01_str = f"~{ib01_w:.1f}%" if ib01_w is not None else "quota dedicata"
     ppfb_str = f"~{ppfb_w:.1f}%" if ppfb_w is not None else "quota dedicata"
     baseline_note = (
-        f"Riepilogo portafoglio reale ({len(weights) or 37} posizioni, 100% 1x zero leva): "
+        f"Riepilogo portafoglio reale ({len(weights) or 36} posizioni, 100% 1x zero leva): "
         f"riserva di liquidità in $IB01.L (Treasury USA 0-1yr, {ib01_str}) e scudo safe-haven in $PPFB.DE "
-        f"(Oro fisico, {ppfb_str}), affiancati da settori difensivi (Healthcare, Consumer Staples) e pilastri AI/Tech, Energia/Nucleare e Difesa ($WDEF.L)."
+        f"(Oro fisico, {ppfb_str}), affiancati da settori difensivi (Healthcare, Consumer Staples) e pilastri AI/Tech, Energia/Nucleare ed ETF globali."
     )
 
     if not lines:
@@ -875,9 +875,9 @@ EVALUATION RUBRIC:
 3. Factual Accuracy & Portfolio Grounding:
    - Holdings marked IN PORTAFOGLIO must be referenced as active owned positions (never "monitoriamo" as if external). Mentioning real holdings from the post/portfolio is encouraged whenever relevant to the user's comment.
    - Assets marked NON IN PORTAFOGLIO must never be described as owned.
-   - Accumulating ETFs ($WDEF.L, $INDO.PA, $IB01.L, $PPFB.DE) NEVER pay dividends.
+   - Accumulating ETFs ($INDO.PA, $IB01.L, $PPFB.DE) NEVER pay dividends.
    - $WDEF.L is a thematic European Defence & Aerospace sector ETF, NEVER a "titolo difensivo" or "bene rifugio" / safe haven. True defensive/safe-haven cushions are $PPFB.DE (physical gold), $IB01.L (short-term US Treasuries), and Healthcare/Consumer Staples.
-   - Purged assets (XEON, MAU, SPCX, MELI, WCLD, RACE/Ferrari, ANT.24-7/Anthropic) are strictly forbidden.
+   - Purged assets (XEON, MAU, SPCX, MELI, WCLD, RACE/Ferrari, WDEF/WDEF.L, ANT.24-7/Anthropic) are strictly forbidden.
 4. Authentic Tone & Completeness: Natural human tone without repeating the canned "Risk 3/10 + 3-5 anni + rumore di breve termine" mantra unless directly relevant; dignified handling of criticism/sarcasm (no robotic gratitude); 100% complete ending; NO markdown bold asterisks (**).
 
 TASK:
