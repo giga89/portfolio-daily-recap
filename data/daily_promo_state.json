@@ -1,14 +1,14 @@
 {
   "etoro": {
     "date": "2026-12-29",
-    "source": "dividend_pay_day",
-    "session": "Dividend Pay Day: $IEUR",
-    "claimed_at": "2026-12-29T08:06:36.248301+00:00"
+    "source": "recap",
+    "session": "Stock focus",
+    "claimed_at": "2026-12-29T13:03:07.317372+00:00"
   },
   "telegram": {
     "date": "2026-12-29",
-    "source": "copy_trading",
-    "session": "Copy trading post",
-    "claimed_at": "2026-12-29T08:06:29.001409+00:00"
+    "source": "stock_focus",
+    "session": "Stock focus",
+    "claimed_at": "2026-12-29T13:05:05.907245+00:00"
   }
 }
