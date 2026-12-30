@@ -51,30 +51,30 @@ URL_TEXT = "etoro.com/people/andrearavalli"
 AUTHOR_TEXT = "Andrea Ravalli · Popular Investor"
 
 TICKER_THEMES = {
-    "PLTR": {"sector": "Enterprise AI & Difesa Governativo", "domain": "palantir.com", "thesis": "Dominio nei contratti governativi US e rapida espansione commerciale con AIP.", "driver": "Adozione enterprise di AIP e contratti strategici per difesa e intelligence.", "color": (0, 220, 255)},
-    "NVDA": {"sector": "Chip AI & Acceleratori Grafici", "domain": "nvidia.com", "thesis": "Monopolio dell'ecosistema CUDA e architetture Blackwell per data center.", "driver": "Data Center & Blackwell: domanda trainata dai CSP globali per cluster di calcolo AI.", "color": (118, 185, 0)},
-    "AMD":  {"sector": "Processori Server & Acceleratori AI Data Center", "domain": "amd.com", "thesis": "Principale alternativa a NVIDIA nel calcolo AI con chip Instinct e dominio server EPYC.", "driver": "Adozione cloud degli acceleratori Instinct MI300/MI325X e share-gain server EPYC.", "color": (237, 28, 36)},
-    "MSFT": {"sector": "Cloud Azure & Software Enterprise", "domain": "microsoft.com", "thesis": "Integrazione di OpenAI in tutto l'ecosistema Windows, Office e Azure.", "driver": "Intelligent Cloud & Azure trainano la crescita enterprise con forte monetizzazione AI.", "color": (0, 164, 239)},
-    "AMZN": {"sector": "E-Commerce Globale & Cloud AWS", "domain": "amazon.com", "thesis": "Leadership assoluta di AWS e margini in forte espansione dalla pubblicità.", "driver": "Accelerazione di AWS Cloud e incremento dei margini operativi da pubblicità e logistica.", "color": (255, 153, 0)},
-    "GOOG": {"sector": "Search, Cloud & Intelligenza Artificiale", "domain": "google.com", "thesis": "Fossato difensivo nei motori di ricerca, YouTube e crescita di Google Cloud.", "driver": "Google Cloud in espansione e tenuta solida dei ricavi pubblicitari su Search e YouTube.", "color": (66, 133, 244)},
-    "CCJ":  {"sector": "Uranio & Combustibile Nucleare", "domain": "cameco.com", "thesis": "Deficit strutturale di offerta globale di uranio per la transizione nucleare.", "driver": "Contratti pluriennali a prezzo fisso elevato e sicurezza energetica nucleare globale.", "color": (255, 180, 0)},
-    "LLY":  {"sector": "Farmaceutica & Trattamenti GLP-1", "domain": "lilly.com", "thesis": "Leadership nei farmaci antidiabete e obesità con Mounjaro e Zepbound.", "driver": "Franchise GLP-1 (Mounjaro e Zepbound) ed espansione della capacità produttiva.", "color": (230, 40, 40)},
-    "SX7PEX.DE": {"sector": "ETF Bancario Europeo", "domain": "stoxx.com", "thesis": "Elevati dividendi, solidità patrimoniale e redditività da tassi d'interesse.", "driver": "Redditività da margine di interesse (NII) e distribuzioni record di dividendi.", "color": (70, 130, 240)},
-    "MRVL": {"sector": "Semiconduttori & Networking AI Data Center", "domain": "marvell.com", "thesis": "Leader nei chip ottici ad altissima velocità e silicio custom per hyperscaler.", "driver": "Interconnessioni elettro-ottiche PAM4 per data center e chip custom per cloud.", "color": (0, 90, 180)},
-    "TSM":  {"sector": "Fonderia di Chip Avanzati", "domain": "tsmc.com", "thesis": "Produce oltre il 90% dei chip più avanzati al mondo a 3nm e 2nm.", "driver": "Saturazione produttiva sui nodi avanzati N3/N2 guidata dalla domanda di chip AI.", "color": (220, 50, 50)},
-    "AVGO": {"sector": "Chip Custom & Networking AI", "domain": "broadcom.com", "thesis": "Dominio negli switch per cluster AI e integrazione strategica di VMware.", "driver": "Switch AI Tomahawk/Jericho, chip ASIC proprietari e transizione VMware.", "color": (204, 0, 0)},
-    "VOW3.DE": {"sector": "Leader Automotive Globale", "domain": "volkswagen.com", "thesis": "Portafoglio marchi iconici, transizione software e dividendi generosi.", "driver": "Crescita dei marchi premium e disciplina dei costi nell'elettrificazione.", "color": (0, 70, 150)},
-    "01211.HK": {"sector": "Veicoli Elettrici & Batterie EV", "domain": "byd.com", "thesis": "Integrazione verticale completa dalle batterie alla produzione su larga scala.", "driver": "Espansione delle esportazioni globali ed economie di scala sulle batterie Blade.", "color": (30, 144, 255)},
-    "1211.HK": {"sector": "Veicoli Elettrici & Batterie EV", "domain": "byd.com", "thesis": "Integrazione verticale completa dalle batterie alla produzione su larga scala.", "driver": "Espansione delle esportazioni globali ed economie di scala sulle batterie Blade.", "color": (30, 144, 255)},
-    "WMT": {"sector": "Retail Globale & Logistica Omnicanale", "domain": "walmart.com", "thesis": "Dominio nella grande distribuzione, crescita continua dell'e-commerce e margini dalla pubblicità retail.", "driver": "Crescita costante dell'e-commerce e margini ad alta redditività dal retail advertising.", "color": (0, 113, 206)},
+    "PLTR": {"sector": "Enterprise AI & Defense", "domain": "palantir.com", "thesis": "Dominant U.S. government footprint and rapid commercial AIP adoption.", "driver": "Enterprise AIP rollout and strategic defense/intelligence contracts.", "color": (0, 220, 255)},
+    "NVDA": {"sector": "AI Chips & Accelerators", "domain": "nvidia.com", "thesis": "CUDA software moat and Blackwell data center GPU leadership.", "driver": "Data center Blackwell demand from global cloud hyperscalers.", "color": (118, 185, 0)},
+    "AMD":  {"sector": "Server CPUs & AI Accelerators", "domain": "amd.com", "thesis": "Leading NVIDIA challenger with Instinct accelerators and EPYC server share gains.", "driver": "Cloud adoption of Instinct GPUs and EPYC server growth.", "color": (237, 28, 36)},
+    "MSFT": {"sector": "Azure Cloud & Enterprise Software", "domain": "microsoft.com", "thesis": "OpenAI and Copilot integration across Windows, Office, and Azure.", "driver": "Intelligent Cloud & Azure enterprise AI monetization.", "color": (0, 164, 239)},
+    "AMZN": {"sector": "Global E-Commerce & AWS Cloud", "domain": "amazon.com", "thesis": "AWS cloud leadership paired with expanding high-margin advertising.", "driver": "AWS Cloud growth and retail/logistics margin expansion.", "color": (255, 153, 0)},
+    "GOOG": {"sector": "Search, Cloud & AI", "domain": "google.com", "thesis": "Defensive moat in Search and YouTube alongside growing Google Cloud.", "driver": "Google Cloud expansion and resilient Search/YouTube ad revenue.", "color": (66, 133, 244)},
+    "CCJ":  {"sector": "Uranium & Nuclear Fuel", "domain": "cameco.com", "thesis": "Structural global uranium supply deficit supporting nuclear baseload power.", "driver": "Long-term fixed utility contracts and rising global nuclear demand.", "color": (255, 180, 0)},
+    "LLY":  {"sector": "Pharma & GLP-1 Therapies", "domain": "lilly.com", "thesis": "Global leadership in diabetes and obesity treatments (Mounjaro, Zepbound).", "driver": "GLP-1 franchise growth and manufacturing capacity expansion.", "color": (230, 40, 40)},
+    "SX7PEX.DE": {"sector": "European Banks ETF", "domain": "stoxx.com", "thesis": "Strong capital ratios, high dividends, and solid net interest profitability.", "driver": "Net interest income resilience and shareholder distributions.", "color": (70, 130, 240)},
+    "MRVL": {"sector": "AI Networking & Custom Silicon", "domain": "marvell.com", "thesis": "Leader in high-speed optical interconnects and custom hyperscaler chips.", "driver": "PAM4 electro-optical data center chips and cloud ASIC ramps.", "color": (0, 90, 180)},
+    "TSM":  {"sector": "Leading-Edge Chip Foundry", "domain": "tsmc.com", "thesis": "Manufactures >90% of the world's most advanced 3nm and 2nm silicon.", "driver": "High utilization across leading-edge N3/N2 nodes driven by AI.", "color": (220, 50, 50)},
+    "AVGO": {"sector": "Custom Silicon & AI Networking", "domain": "broadcom.com", "thesis": "Dominant AI cluster switching paired with high-margin VMware software.", "driver": "Tomahawk/Jericho AI switches, custom ASICs, and VMware growth.", "color": (204, 0, 0)},
+    "VOW3.DE": {"sector": "Global Auto & EVs", "domain": "volkswagen.com", "thesis": "Iconic global brands, software transition, and deep valuation discount.", "driver": "Premium brand cash flows and cost discipline in electrification.", "color": (0, 70, 150)},
+    "01211.HK": {"sector": "EVs & Batteries", "domain": "byd.com", "thesis": "Full vertical integration from Blade batteries to global EV manufacturing.", "driver": "Global export expansion and Blade battery scale economies.", "color": (30, 144, 255)},
+    "1211.HK": {"sector": "EVs & Batteries", "domain": "byd.com", "thesis": "Full vertical integration from Blade batteries to global EV manufacturing.", "driver": "Global export expansion and Blade battery scale economies.", "color": (30, 144, 255)},
+    "WMT": {"sector": "Global Retail & Logistics", "domain": "walmart.com", "thesis": "Defensive retail scale, e-commerce growth, and high-margin advertising.", "driver": "Omnichannel e-commerce momentum and retail media profitability.", "color": (0, 113, 206)},
 }
 
 for t, m in PORTFOLIO_ASSETS_METADATA.items():
     catalysts = m.get("upside_catalysts", [])
-    default_driver = catalysts[0] if catalysts else m.get("thesis", "Leadership di mercato e solidità dei flussi di cassa.")
+    default_driver = catalysts[0] if catalysts else m.get("thesis", "Market leadership and durable free cash flow.")
     if t not in TICKER_THEMES:
         TICKER_THEMES[t] = {
-            "sector": m.get("sector", "Settore"),
+            "sector": m.get("sector", "Sector"),
             "domain": m.get("domain", f"{t.lower()}.com"),
             "thesis": m.get("thesis", ""),
             "driver": default_driver,
@@ -206,12 +206,12 @@ def generate_stock_focus_card(
     f_url = _reg_font(15)
 
     # Top Tag
-    badge_text = "🔍 FOCUS ASSET · ANALISI TITOLO"
+    badge_text = "🔍 STOCK FOCUS · EQUITY BRIEF"
     draw.rounded_rectangle([60, 42, 380, 74], radius=16, fill=(20, 32, 60, 220), outline=(*theme_color[:3], 140), width=1)
     draw.text((80, 50), badge_text, fill=(*theme_color[:3], 255), font=f_badge)
 
     if weight_pct is not None:
-        w_text = f"PESO PORTAFOGLIO: {weight_pct:.2f}%"
+        w_text = f"PORTFOLIO WEIGHT: {weight_pct:.2f}%"
         draw.rounded_rectangle([400, 42, 680, 74], radius=16, fill=(19, 198, 54, 30), outline=(19, 198, 54, 150), width=1)
         draw.text((420, 50), w_text, fill=(19, 198, 54, 255), font=f_badge)
 
@@ -236,7 +236,7 @@ def generate_stock_focus_card(
     # Ticker & Name
     draw.text((card_x + 200, card_y + 60), f"${ticker}", fill=(*theme_color[:3], 255), font=f_ticker)
     draw.text((card_x + 200, card_y + 115), comp_name, fill=(255, 255, 255, 250), font=f_title)
-    draw.text((card_x + 200, card_y + 160), f"Settore: {sector_name}", fill=(160, 175, 205, 230), font=f_subtitle)
+    draw.text((card_x + 200, card_y + 160), f"Sector: {sector_name}", fill=(160, 175, 205, 230), font=f_subtitle)
 
     # Divider line
     draw.line([(card_x + 40, card_y + 215), (card_x + card_w - 40, card_y + 215)], fill=(255, 255, 255, 25), width=1)
@@ -247,7 +247,7 @@ def generate_stock_focus_card(
     # Left Column: Tesi di Investimento & Catalizzatori
     bx1, by1 = card_x + 40, card_y + 235
     draw.rounded_rectangle([bx1, by1, bx1 + col_w, by1 + 245], radius=16, fill=(18, 26, 52, 180), outline=(*theme_color[:3], 90), width=1)
-    draw.text((bx1 + 22, by1 + 20), "💡 PERCHÉ È IN PORTAFOGLIO", fill=(*theme_color[:3], 255), font=f_label)
+    draw.text((bx1 + 22, by1 + 20), "💡 WHY IT'S IN THE PORTFOLIO", fill=(*theme_color[:3], 255), font=f_label)
     
     # Wrap text for thesis
     words = thesis_text.split()
@@ -271,12 +271,12 @@ def generate_stock_focus_card(
     # Right Column: Gestione Rischio & Orizzonte
     bx2 = bx1 + col_w + 40
     draw.rounded_rectangle([bx2, by1, bx2 + col_w, by1 + 245], radius=16, fill=(18, 26, 52, 180), outline=(19, 198, 54, 90), width=1)
-    draw.text((bx2 + 22, by1 + 20), "🎯 ORIZZONTE & DISCIPLINA", fill=(19, 198, 54, 255), font=f_label)
+    draw.text((bx2 + 22, by1 + 20), "🎯 HORIZON & DISCIPLINE", fill=(19, 198, 54, 255), font=f_label)
 
     bullets = [
-        ("Strategia:", "Accumulo sui ribassi e posizionamento long-term."),
-        ("Orizzonte:", "Multi-annuale con ribilanciamento periodico."),
-        ("Fattore chiave:", "Solidità dei flussi di cassa e margini operativi."),
+        ("Strategy:", "Active sizing, zero leverage, long-term conviction."),
+        ("Horizon:", "Multi-year with disciplined portfolio rebalancing."),
+        ("Key factor:", "Durable free cash flow and operating margins."),
     ]
     ry = by1 + 55
     for b_title, b_desc in bullets:

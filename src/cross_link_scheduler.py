@@ -11,7 +11,7 @@ Each comment focuses on EXACTLY ONE SINGLE ASSET from a specific category:
 Features:
   - Rotates dynamically across sessions and days (or picks top movers).
   - Highlights specific portfolio thesis, competitive moat and catalysts.
-  - Concludes with an engaging open question to spark comments and discussion on eToro.
+  - English-only, zero CTAs.
 """
 
 import os
@@ -39,90 +39,90 @@ AI_TECH_PROFILES = {
     "PLTR": {
         "name": "Palantir Technologies",
         "emoji": "🛡️",
-        "role": "Piattaforma AIP & Software Difesa Governativo",
-        "thesis": "Forte presenza nei contratti governativi e di intelligence USA, con accelerazione nell'adozione commerciale della piattaforma AIP per le aziende.",
-        "driver": "Margini operativi da Rule of 40 (>60%), bilancio privo di debito, forte cassa netta e Net Retention solida.",
-        "question": "Come valutate la capacità di monetizzazione dell'AIP nel settore privato? Avete $PLTR in portafoglio?"
+        "role": "AIP Platform & Government Defense Software",
+        "thesis": "Deep footprint in U.S. government and intelligence contracts, with accelerating commercial adoption of its AIP platform.",
+        "driver": "Strong Rule-of-40 operating margins (>60%), debt-free balance sheet, net cash cushion, and solid net dollar retention.",
+        "question": "How durable is AIP monetization inside large commercial enterprises?"
     },
     "NVDA": {
         "name": "NVIDIA Corporation",
         "emoji": "🤖",
-        "role": "Chip GPU Data Center & Architetture AI",
-        "thesis": "Leadership de facto delle GPU per il training e l'inferenza AI (Blackwell e roadmap Vera Rubin) con un profondo fossato software creato dall'ecosistema CUDA.",
-        "driver": "Margini lordi superiori al 70% e domanda multi-annuale sostenuta dagli investimenti dei principali hyperscaler mondiali.",
-        "question": "Ritenete che gli investimenti in compute e infrastrutture AI continueranno a battere le stime anche nei prossimi trimestri?"
+        "role": "Data Center GPU Silicon & AI Architectures",
+        "thesis": "De facto leader in AI training and inference GPUs (Blackwell and Vera Rubin roadmap), backed by a deep CUDA software moat.",
+        "driver": "Gross margins above 70% and multi-year compute demand anchored by global hyperscaler capex.",
+        "question": "Will hyperscaler compute capex continue surprising to the upside over the next few quarters?"
     },
     "AMD": {
         "name": "Advanced Micro Devices",
         "emoji": "💻",
-        "role": "Acceleratori Instinct AI & Processori Server EPYC",
-        "thesis": "Principale sfidante credibile di NVIDIA nel calcolo accelerato con gli acceleratori Instinct di nuova generazione (serie MI350/MI400) e leadership nei server EPYC.",
-        "driver": "Adozione cloud da parte di Microsoft, Meta e Oracle e maturazione della piattaforma open source ROCm.",
-        "question": "Credete che AMD riuscirà a erodere quote significative a NVIDIA nel mercato dei chip per l'inferenza AI?"
+        "role": "Instinct AI Accelerators & EPYC Server CPUs",
+        "thesis": "Credible #2 challenger to NVIDIA in accelerated compute with next-gen Instinct accelerators (MI350/MI400) and EPYC server share gains.",
+        "driver": "Cloud adoption across Microsoft, Meta, and Oracle alongside a maturing open-source ROCm software stack.",
+        "question": "Can AMD capture meaningful share in AI inference workloads?"
     },
     "MRVL": {
         "name": "Marvell Technology",
         "emoji": "📊",
-        "role": "Infrastruttura Connettività & Chip Custom AI",
-        "thesis": "Leader nei semiconduttori per data center, interconnessioni ottiche PAM4 ad altissima velocità e silicio custom per hyperscaler.",
-        "driver": "Forte espansione dei ricavi legati all'AI con domanda record per chip elettro-ottici e soluzioni di storage ad alte prestazioni.",
-        "question": "Seguite Marvell tra i titoli strategici per la scalabilità delle reti dei data center AI?"
+        "role": "Data Center Interconnects & Custom AI Silicon",
+        "thesis": "Leader in high-speed PAM4 optical interconnects and custom ASICs enabling large-scale AI clusters.",
+        "driver": "Rapidly expanding AI infrastructure revenue driven by electro-optical connectivity and high-performance storage.",
+        "question": "Is optical networking the underappreciated bottleneck in scaling AI data centers?"
     },
     "TSM": {
         "name": "Taiwan Semiconductor (TSMC)",
         "emoji": "🏭",
-        "role": "Fonderia di Precisione Chip Avanzati",
-        "thesis": "Manifattura di oltre il 90% dei chip più sofisticati al mondo a 3nm e 2nm, con tassi di resa produttiva (yield) nettamente superiori a tutti i concorrenti.",
-        "driver": "Margini operativi oltre il 42% e piano di espansione globale con nuovi stabilimenti in USA, Giappone ed Europa.",
-        "question": "Cosa ne pensate della posizione strategica e del vantaggio competitivo insormontabile di TSMC?"
+        "role": "Leading-Edge Semiconductor Foundry",
+        "thesis": "Manufactures over 90% of the world's most advanced 3nm and 2nm chips with industry-leading yields and execution.",
+        "driver": "Operating margins above 42% and geographic fab expansion across the U.S., Japan, and Europe.",
+        "question": "How defensible is TSMC's leading-edge process moat over the next five years?"
     },
     "MSFT": {
         "name": "Microsoft Corporation",
         "emoji": "💻",
-        "role": "Cloud Azure & Ecosistema OpenAI Enterprise",
-        "thesis": "Integrazione capillare dei modelli di intelligenza artificiale Copilot e Azure OpenAI in tutta la suite Windows, Office 365 e nei sistemi aziendali.",
-        "driver": "Rating creditizio AAA, flussi di cassa solidissimi e crescita costante a doppia cifra del business cloud.",
-        "question": "Pensate che l'integrazione di Copilot e Azure confermi Microsoft come leader indiscusso del software enterprise?"
+        "role": "Azure Cloud & Enterprise AI Ecosystem",
+        "thesis": "Deep integration of Copilot and Azure OpenAI across Windows, Office 365, and mission-critical enterprise workflows.",
+        "driver": "AAA credit rating, massive free cash flow, and steady double-digit cloud growth.",
+        "question": "Is Copilot enterprise distribution enough to keep Azure at the center of AI adoption?"
     },
     "GOOG": {
         "name": "Alphabet (Google)",
         "emoji": "🔍",
         "role": "Search, Google Cloud & Gemini AI",
-        "thesis": "Monopolio globale delle ricerche web (>90%), leadership video con YouTube e accelerazione della divisione Google Cloud spinta dall'AI multimodale Gemini.",
-        "driver": "Fortezza finanziaria con oltre $100B di cassa, dividendi crescenti e massicci programmi di buyback.",
-        "question": "Come vedete il posizionamento di Google nella competizione tra motori di ricerca tradizionali e AI generativa?"
+        "thesis": "Global search dominance (>90% share), YouTube video leadership, and accelerating Google Cloud growth powered by Gemini AI.",
+        "driver": "Fortress balance sheet with >$100B cash, growing dividend, and large ongoing share buybacks.",
+        "question": "How well is Alphabet navigating the shift from traditional search to generative AI?"
     },
     "AVGO": {
         "name": "Broadcom Inc",
         "emoji": "🔌",
-        "role": "Switch di Rete AI & Chip Custom Hyperscaler",
-        "thesis": "Leadership assoluta nelle tecnologie di interconnessione ad altissima velocità (Tomahawk) per data center AI e sinergie software strategiche con VMware.",
-        "driver": "Margini EBITDA record (>60%) e potere di prezzo eccezionale sui componenti hardware custom per big tech.",
-        "question": "Seguite Broadcom come beneficiario fondamentale e 'invisibile' della connettività dei supercomputer AI?"
+        "role": "AI Networking Switches & Hyperscaler Custom Silicon",
+        "thesis": "Dominant share in high-speed AI Ethernet switching (Tomahawk) paired with high-margin VMware enterprise software.",
+        "driver": "Record EBITDA margins (>60%) and strong pricing power on custom silicon for hyperscalers.",
+        "question": "Is custom silicon + networking the cleanest way to play AI infrastructure margins?"
     },
     "AMZN": {
         "name": "Amazon.com Inc",
         "emoji": "📦",
-        "role": "Cloud AWS & Infrastruttura Logistica Globale",
-        "thesis": "Dominio di AWS come spina dorsale di internet e dell'infrastruttura AI, combinato con margini in rapida espansione dal segmento pubblicitario ad alta redditività.",
-        "driver": "Massiccia generazione di Free Cash Flow e continuo incremento dell'efficienza grazie all'automazione e alla robotica.",
-        "question": "Credete che AWS manterrà la sua leadership nel cloud computing rispetto alla concorrenza?"
+        "role": "AWS Cloud & Global Logistics Backbone",
+        "thesis": "AWS cloud and AI backbone paired with rapidly expanding high-margin digital advertising and retail automation.",
+        "driver": "Surging free cash flow driven by fulfillment density and robotics efficiency gains.",
+        "question": "Can AWS retain its cloud infrastructure edge as enterprise AI workloads scale?"
     },
     "BESI.NV": {
         "name": "BE Semiconductor Industries",
         "emoji": "🔬",
-        "role": "Macchinari Hybrid Bonding & Packaging Avanzato",
-        "thesis": "Posizione quasi monopolistica nel packaging die-to-wafer (hybrid bonding) indispensabile per chiplet AI e memorie HBM di prossima generazione.",
-        "driver": "Margini operativi eccellenti e collaborazione strategica con TSMC e le principali fonderie globali.",
-        "question": "Seguite BESI tra i fornitori chiave di macchinari per l'evoluzione dei semiconduttori AI?"
+        "role": "Hybrid Bonding & Advanced Packaging Tools",
+        "thesis": "Near-monopoly position in die-to-wafer hybrid bonding essential for next-gen AI chiplets and HBM memory.",
+        "driver": "Industry-leading operating margins and deep partnerships with TSMC and top global foundries.",
+        "question": "Will advanced packaging become as critical as lithography for AI chip scaling?"
     },
     "ETOR": {
         "name": "eToro Group Ltd",
         "emoji": "🏛️",
-        "role": "Piattaforma Globale di Social & Copy Investing",
-        "thesis": "Modello fintech scalabile su azioni, ETF, crypto e Copy Trading con forte effetto rete globale e crescita degli asset in gestione.",
-        "driver": "Espansione dei volumi operativi, nuovi mercati regolamentati e fidelizzazione della community retail.",
-        "question": "Quali funzionalità ritenete più decisive per il futuro delle piattaforme di social investing?"
+        "role": "Global Social & Copy Investing Platform",
+        "thesis": "Scalable multi-asset fintech spanning equities, ETFs, crypto, and Copy Trading with global network effects.",
+        "driver": "Trading volume expansion, regulated market footprint, and sticky retail community engagement.",
+        "question": "Which product feature matters most for the next phase of social investing?"
     }
 }
 
@@ -130,90 +130,90 @@ DEFENSIVE_VALUE_PROFILES = {
     "LLY": {
         "name": "Eli Lilly & Co",
         "emoji": "💊",
-        "role": "Innovazione Farmaceutica & Trattamenti GLP-1",
-        "thesis": "Leadership mondiale nei trattamenti terapeutici contro obesità e diabete (Mounjaro e Zepbound), con domanda secolare resiliente a qualsiasi ciclo economico.",
-        "driver": "Mercato potenziale superiore a $100B, brevetti protetti per oltre un decennio e massicci investimenti in espansione produttiva.",
-        "question": "Qual è il vostro outlook sul settore sanitario e sui farmaci metabolici di nuova generazione per il lungo periodo?"
+        "role": "Pharma Innovation & GLP-1 Therapies",
+        "thesis": "Global leader in obesity and diabetes treatments (Mounjaro and Zepbound) backed by durable secular demand.",
+        "driver": "Massive addressable market (>$100B), long patent runway, and heavy manufacturing capacity expansion.",
+        "question": "How long can GLP-1 innovation sustain premium healthcare growth rates?"
     },
     "CCJ": {
         "name": "Cameco Corporation",
         "emoji": "⚡",
-        "role": "Estrazione Uranio & Combustibile Nucleare Pulito",
-        "thesis": "Leader mondiale minerario con asset Tier-1 a basso costo (McArthur River), protetto da contratti pluriennali con le maggiori utility nucleari mondiali.",
-        "driver": "Deficit strutturale di offerta primaria e crescente richiesta di energia nucleare continua (baseload) 24/7 per alimentare i data center AI.",
-        "question": "Considerate l'energia nucleare un pilastro indispensabile per la transizione energetica e la sicurezza delle forniture?"
+        "role": "Uranium Mining & Clean Nuclear Fuel",
+        "thesis": "Tier-1 low-cost mining assets (McArthur River) backed by multi-year utility supply contracts.",
+        "driver": "Structural primary supply deficit and growing 24/7 baseload nuclear power demand for AI data centers.",
+        "question": "Is nuclear baseload power becoming unavoidable for grid reliability and AI growth?"
     },
     "ENI.MI": {
         "name": "Eni S.p.A.",
         "emoji": "⛽",
-        "role": "Major Energetica & Strategia Satellitare",
-        "thesis": "Bassi costi di estrazione (break-even Brent <$30), storico impareggiabile nelle nuove scoperte e valorizzazione delle rinnovabili tramite modelli satellitari (Plenitude, Enilive).",
-        "driver": "Dividend yield elevato (>6.5%) con distribuzione trimestrale e programma continuo di riacquisto azioni a tutela degli azionisti.",
-        "question": "Cosa ne pensate della strategia satellitare di Eni per remunerare il capitale e finanziare la decarbonizzazione?"
+        "role": "Integrated Energy Major & Satellite Strategy",
+        "thesis": "Low upstream break-even (<$30 Brent), strong exploration track record, and value unlock via satellite units (Plenitude, Enilive).",
+        "driver": "High dividend yield (>6.5%), quarterly distributions, and ongoing share buybacks.",
+        "question": "Is Eni's satellite model an effective way to fund decarbonization while returning cash?"
     },
     "PRY.MI": {
         "name": "Prysmian S.p.A.",
         "emoji": "🔌",
-        "role": "Cavi per Elettrificazione, Grid & Data Center",
-        "thesis": "Leader mondiale nei cavi ad alta tensione per interconnessioni sottomarine, parchi eolici offshore e cablaggio ad alta densità per data center.",
-        "driver": "Portafoglio ordini record nell'alta tensione, barriere all'entrata elevate e presenza nordamericana consolidata dopo l'integrazione di Encore Wire.",
-        "question": "Avete titoli infrastrutturali nel vostro portafoglio per beneficiare del megatrend decennale dell'elettrificazione?"
+        "role": "Electrification, Power Grids & Subsea Cables",
+        "thesis": "Global leader in high-voltage subsea cables, offshore wind links, and dense data center cabling.",
+        "driver": "Record high-voltage order backlog, high entry barriers, and expanded U.S. scale post-Encore Wire.",
+        "question": "Are grid and cable bottlenecks one of the clearest multi-decade themes?"
     },
     "ULVR.L": {
         "name": "Unilever PLC",
         "emoji": "🧴",
-        "role": "Beni di Largo Consumo & Power Brands Globali",
-        "thesis": "Portafoglio di 30 Power Brands presenti nelle case di miliardi di consumatori ogni giorno, con forte pricing power ed esposizione ai mercati emergenti.",
-        "driver": "Flussi di cassa difensivi e prevedibili, dividendo trimestrale affidabile e disciplina sui margini operativi.",
-        "question": "Ritenete che i colossi dei beni di prima necessità come Unilever siano essenziali per stabilizzare il portafoglio?"
+        "role": "Consumer Staples & Global Power Brands",
+        "thesis": "Portfolio of 30 Power Brands used daily worldwide, combining pricing power with emerging-market reach.",
+        "driver": "Predictable defensive cash flows, reliable quarterly dividend, and tighter margin discipline.",
+        "question": "Do global staples still play a vital stabilizing role alongside high-beta AI stocks?"
     },
     "ENEL.MI": {
         "name": "Enel S.p.A.",
         "emoji": "💡",
-        "role": "Utility Globale & Reti di Distribuzione",
-        "thesis": "Focalizzazione sui mercati strategici core (Italia e Spagna), progressiva riduzione del debito e forte componente di ricavi regolati a bassa volatilità.",
-        "driver": "Politica di dividendi stabili e crescenti, trainata dall'elettrificazione dei consumi civili e industriali.",
-        "question": "Considerate le utility regolate come Enel un ottimo strumento di stabilità e rendimento nei momenti di incertezza?"
+        "role": "Global Utility & Regulated Power Networks",
+        "thesis": "Refocused on core Italy/Spain markets with steady deleveraging and a large base of low-volatility regulated grid revenues.",
+        "driver": "Stable, growing dividend policy backed by long-term power grid electrification.",
+        "question": "Are regulated utilities attractive total-return anchors while rates normalize?"
     },
     "VOW3.DE": {
         "name": "Volkswagen AG",
         "emoji": "🚗",
-        "role": "Leader Automotive Globale & Mobilità Elettrica",
-        "thesis": "Presenza globale capillare con marchi iconici (Porsche, Audi, VW), transizione verso architetture unificate e forte scala produttiva.",
-        "driver": "Valutazioni a forte sconto, piano di efficientamento industriale, disciplina sui costi e remunerazione sostenibile degli azionisti.",
-        "question": "Come valutate il piano di efficientamento e la transizione elettrica del gruppo Volkswagen?"
+        "role": "Global Auto Manufacturer & EV Transition",
+        "thesis": "Global scale across iconic brands (Porsche, Audi, VW), shifting toward unified software/EV architectures.",
+        "driver": "Deep valuation discount, cost-efficiency restructuring plan, and disciplined capital returns.",
+        "question": "Can legacy European automakers close the cost gap with Chinese and U.S. EV peers?"
     },
     "ABBV": {
         "name": "AbbVie Inc",
         "emoji": "💉",
-        "role": "Immunologia, Oncologia & Dividendi",
-        "thesis": "Leader farmaceutico globale che ha completato con successo la transizione post-Humira grazie alla crescita rapida di Skyrizi e Rinvoq.",
-        "driver": "Flussi di cassa liberi robusti e lunga storia di dividendi crescenti (Dividend King).",
-        "question": "Preferite titoli pharma orientati ai dividendi come AbbVie o più growth come Eli Lilly?"
+        "role": "Immunology, Oncology & Dividends",
+        "thesis": "Global pharma leader that successfully navigated the Humira cliff through rapid Skyrizi and Rinvoq growth.",
+        "driver": "Durable free cash flow and Dividend King track record of annual payout increases.",
+        "question": "In healthcare, do dividend growers like AbbVie balance high-multiple biotech risk well?"
     },
     "AZN.L": {
         "name": "AstraZeneca PLC",
         "emoji": "🧬",
-        "role": "Oncologia di Precisione & Malattie Rare",
-        "thesis": "Pipeline oncologica tra le più ricche del settore (ADC e Tagrisso), combinata con la divisione Alexion e forte presenza nei mercati emergenti.",
-        "driver": "Catalizzatori regolatori continui e solida crescita dei ricavi a lungo termine.",
-        "question": "Come valutate il peso dell'oncologia nei portafogli healthcare di lungo periodo?"
+        "role": "Precision Oncology & Rare Diseases",
+        "thesis": "One of the deepest oncology pipelines (ADCs and Tagrisso), paired with Alexion rare-disease durability and EM scale.",
+        "driver": "Continuous regulatory catalysts and steady long-term top-line expansion.",
+        "question": "How attractive is precision oncology as a multi-year core pharma allocation?"
     },
     "GLEN.L": {
         "name": "Glencore PLC",
         "emoji": "⛏️",
-        "role": "Rame, Metalli Critici & Commodity Trading",
-        "thesis": "Esposizione diretta al rame e ai metalli indispensabili per reti elettriche, EV e data center, affiancata da una divisione trading anticiclica.",
-        "driver": "Deficit strutturale di offerta globale di rame e disciplina nella remunerazione del capitale.",
-        "question": "Ritenete il rame una delle materie prime più strategiche per i prossimi dieci anni?"
+        "role": "Copper, Critical Metals & Commodity Trading",
+        "thesis": "Direct copper and transition-metal leverage for grids, EVs, and data centers, buffered by counter-cyclical trading.",
+        "driver": "Structural copper supply constraints and disciplined shareholder capital returns.",
+        "question": "Is copper one of the tightest strategic commodities heading into the next decade?"
     },
     "WMT": {
         "name": "Walmart Inc.",
         "emoji": "🛒",
-        "role": "Retail Difensivo, E-Commerce & Automazione",
-        "thesis": "Scala distributiva senza rivali negli USA, forte potere contrattuale con i fornitori e crescita dei ricavi digitali/advertising ad alto margine.",
-        "driver": "Resilienza anticiclica dei consumi essenziali e miglioramento dei margini grazie all'automazione logistica.",
-        "question": "Considerate Walmart un titolo difensivo efficace anche nelle fasi di pressione sui consumi?"
+        "role": "Defensive Retail, E-Commerce & Automation",
+        "thesis": "Unmatched U.S. distribution scale, supplier leverage, and rising high-margin digital advertising revenue.",
+        "driver": "Counter-cyclical grocery resilience and fulfillment automation lifting operating margins.",
+        "question": "Does Walmart's e-commerce and ad pivot justify a higher defensive multiple?"
     }
 }
 
@@ -221,50 +221,50 @@ ETF_MACRO_PROFILES = {
     "SX7PEX.DE": {
         "name": "iShares STOXX Europe 600 Banks ETF",
         "emoji": "🏛️",
-        "role": "Settore Bancario Europeo ad Alto Rendimento",
-        "thesis": "Esposizione ai maggiori istituti bancari europei con bilanci solidi, coefficienti patrimoniali elevati (CET1 >15%) e crediti deteriorati contenuti.",
-        "driver": "Generosi dividendi e programmi di buyback ricorrenti che sostengono il rendimento totale per gli azionisti.",
-        "question": "Preferite esporvi al settore bancario tramite ETF diversificato o tramite la selezione di singoli titoli?"
+        "role": "High-Yield European Banking Sector",
+        "thesis": "Broad exposure to major European banks with strong CET1 ratios (>15%) and contained credit losses.",
+        "driver": "Generous dividends and recurring share buybacks supporting total shareholder yield.",
+        "question": "Is a diversified bank ETF preferable to picking individual European lenders?"
     },
     "INDO.PA": {
         "name": "Amundi MSCI Indonesia ETF",
         "emoji": "🌴",
-        "role": "Mercati Emergenti & Megatrend Risorse Critiche",
-        "thesis": "Esposizione mirata alla crescita demografica del sud-est asiatico e al ruolo chiave dell'Indonesia nella fornitura globale di nickel e materie prime per batterie.",
-        "driver": "Forte crescita del PIL reale e diversificazione macroeconomica non correlata ai mercati occidentali.",
-        "question": "Cosa ne pensate dell'inserimento di mercati emergenti selezionati per catturare la crescita economica asiatica?"
+        "role": "Emerging Markets & Critical Minerals",
+        "thesis": "Targeted exposure to Southeast Asian demographics and Indonesia's key role in nickel and battery supply chains.",
+        "driver": "Resilient real GDP growth and macro diversification outside Western markets.",
+        "question": "How much weight belongs in selective Asian emerging markets for long-term diversification?"
     },
     "IEUR": {
         "name": "iShares Core MSCI Europe ETF",
         "emoji": "🌍",
-        "role": "Core Azionario Europeo Diversificato",
-        "thesis": "Esposizione completa e bilanciata alle principali multinazionali europee su tutti i settori economici, a valutazioni storicamente attraenti.",
-        "driver": "Ampia diversificazione geografica e settoriale con costi di gestione minimi per un'ottica di lunghissimo periodo.",
-        "question": "Ritenete che le valutazioni più contenute dell'azionario europeo offrano un buon margine di sicurezza rispetto a Wall Street?"
+        "role": "Diversified Core European Equities",
+        "thesis": "Broad, low-cost exposure to leading European multinationals at historically discounted valuations.",
+        "driver": "Wide geographic and sector diversification with minimal management fees.",
+        "question": "Do lower European equity multiples provide a meaningful margin of safety vs Wall Street?"
     },
     "PPFB.DE": {
         "name": "iShares Physical Gold ETC",
         "emoji": "🥇",
-        "role": "Bene Rifugio & Scudo Inflazione / Geopolitica",
-        "thesis": "Esposizione fisica al 100% su lingotti d'oro allocati per decorrelare il portafoglio nei momenti di stress valutario o geopolitico.",
-        "driver": "Acquisti strutturali delle banche centrali e protezione contro l'espansione dei debiti sovrani.",
-        "question": "Che peso ideale assegnate all'oro fisico in un portafoglio bilanciato multi-asset?"
+        "role": "Safe Haven & Inflation / Geopolitical Hedge",
+        "thesis": "100% physically backed allocated gold bars helping decorrelate equity risk during macro or currency stress.",
+        "driver": "Structural central bank accumulation and hedge against sovereign debt expansion.",
+        "question": "What target weight makes sense for physical gold inside a multi-asset portfolio?"
     },
     "IQQL.DE": {
         "name": "iShares Listed Private Equity ETF",
         "emoji": "🔥",
-        "role": "Private Equity & Gestori Alternativi Quotati",
-        "thesis": "Accesso liquido ai maggiori gestori alternativi globali (Blackstone, KKR, Apollo, 3i Group) con esposizione a mercati privati e M&A.",
-        "driver": "Commissioni ricorrenti su asset in gestione e ripresa del ciclo IPO/M&A.",
-        "question": "Utilizzate ETF quotati per esporvi ai mercati privati e al private equity?"
+        "role": "Listed Private Equity & Alternative Managers",
+        "thesis": "Liquid access to global alternative asset managers (Blackstone, KKR, Apollo, 3i Group) and private markets.",
+        "driver": "Recurring fee streams on AUM and cyclical tailwinds from IPO/M&A activity.",
+        "question": "Do listed PE ETFs offer a practical way to access private-market returns?"
     },
     "VOF.L": {
         "name": "VinaCapital Vietnam Opportunity Fund",
         "emoji": "🌏",
-        "role": "Crescita Manifatturiera & Mercati di Frontiera",
-        "thesis": "Esposizione selettiva alle aziende leader del Vietnam, principale hub manifatturiero della diversificazione delle filiere in Asia.",
-        "driver": "Afflussi di investimenti diretti esteri (FDI), crescita del PIL e sviluppo della classe media locale.",
-        "question": "Vedete il Sud-Est Asiatico e il Vietnam come aree ad alto potenziale per i prossimi 5 anni?"
+        "role": "Manufacturing Growth & Frontier Markets",
+        "thesis": "Selective exposure to leading Vietnamese businesses benefiting from Asian supply-chain diversification.",
+        "driver": "Sustained FDI inflows, solid GDP growth, and expanding domestic middle-class consumption.",
+        "question": "Does Vietnam stand out as a top manufacturing-growth market over the next 5 years?"
     }
 }
 
@@ -302,13 +302,11 @@ def select_dynamic_assets(
     def_keys = list(DEFENSIVE_VALUE_PROFILES.keys())
     etf_keys = list(ETF_MACRO_PROFILES.keys())
 
-    # If live market data is provided, optionally prioritize top performers in category
     ai_selected = None
     def_selected = None
     etf_selected = None
 
     if market_data and isinstance(market_data, dict):
-        # Pick top traded / mover if present
         def _best_mover(keys: List[str]) -> Optional[str]:
             valid = []
             for k in keys:
@@ -324,7 +322,6 @@ def select_dynamic_assets(
         def_selected = _best_mover(def_keys)
         etf_selected = _best_mover(etf_keys)
 
-    # Fallback to daily rotation
     if not ai_selected:
         ai_idx = (day_of_year * 2 + session_offset) % len(ai_keys)
         ai_selected = ai_keys[ai_idx]
@@ -346,7 +343,7 @@ def build_dynamic_cross_link_comments(
     market_data: Optional[Dict[str, Any]] = None
 ) -> List[Dict[str, str]]:
     """
-    Generate 3 distinct, highly engaging comments.
+    Generate 3 distinct, concise English comments (zero CTAs).
     Comment 1: Exactly 1 AI/Tech stock
     Comment 2: Exactly 1 Defensive/Value/Energy stock
     Comment 3: Exactly 1 ETF
@@ -361,34 +358,25 @@ def build_dynamic_cross_link_comments(
     p_def = DEFENSIVE_VALUE_PROFILES[def_ticker]
     p_etf = ETF_MACRO_PROFILES[etf_ticker]
 
-    # Comment 1: AI & Tech Focus (1 Single Asset)
-    c1_text = f"""💡 1/3 FOCUS ASSET AI & TECH: ${ai_ticker} ({p_ai['name']}) {p_ai['emoji']}
-↳ Ruolo in portafoglio: {p_ai['role']}
-↳ Tesi fondamentale: {p_ai['thesis']}
-↳ Metriche chiave: {p_ai['driver']}
+    c1_text = f"""💡 1/3 AI & TECH FOCUS: ${ai_ticker} ({p_ai['name']}) {p_ai['emoji']}
+↳ Portfolio role: {p_ai['role']}
+↳ Core thesis: {p_ai['thesis']}
+↳ Key drivers: {p_ai['driver']}"""
 
-💬 {p_ai['question']} 👇"""
+    c2_text = f"""🛡️ 2/3 DEFENSIVE & QUALITY FOCUS: ${def_ticker} ({p_def['name']}) {p_def['emoji']}
+↳ Portfolio role: {p_def['role']}
+↳ Core thesis: {p_def['thesis']}
+↳ Key drivers: {p_def['driver']}"""
 
-    # Comment 2: Defensive / Healthcare / Energy Focus (1 Single Asset)
-    c2_text = f"""🛡️ 2/3 FOCUS ASSET DIFENSIVO & QUALITÀ: ${def_ticker} ({p_def['name']}) {p_def['emoji']}
-↳ Ruolo in portafoglio: {p_def['role']}
-↳ Tesi fondamentale: {p_def['thesis']}
-↳ Metriche chiave: {p_def['driver']}
-
-💬 {p_def['question']} 👇"""
-
-    # Comment 3: ETF & Macro Strategy Focus (1 Single Asset)
-    c3_text = f"""🏛️ 3/3 FOCUS STRATEGIA ETF & RENDIMENTO: ${etf_ticker} ({p_etf['name']}) {p_etf['emoji']}
-↳ Ruolo in portafoglio: {p_etf['role']}
-↳ Tesi fondamentale: {p_etf['thesis']}
-↳ Metriche chiave: {p_etf['driver']}
-
-💬 {p_etf['question']} 👇"""
+    c3_text = f"""🏛️ 3/3 ETF & MACRO FOCUS: ${etf_ticker} ({p_etf['name']}) {p_etf['emoji']}
+↳ Portfolio role: {p_etf['role']}
+↳ Core thesis: {p_etf['thesis']}
+↳ Key drivers: {p_etf['driver']}"""
 
     return [
-        {"name": f"Focus AI (${ai_ticker})", "text": c1_text, "ticker": ai_ticker, "category": "AI"},
-        {"name": f"Focus Difensivo (${def_ticker})", "text": c2_text, "ticker": def_ticker, "category": "Defensive"},
-        {"name": f"Focus ETF (${etf_ticker})", "text": c3_text, "ticker": etf_ticker, "category": "ETF"},
+        {"name": f"AI Focus (${ai_ticker})", "text": c1_text, "ticker": ai_ticker, "category": "AI"},
+        {"name": f"Defensive Focus (${def_ticker})", "text": c2_text, "ticker": def_ticker, "category": "Defensive"},
+        {"name": f"ETF Focus (${etf_ticker})", "text": c3_text, "ticker": etf_ticker, "category": "ETF"},
     ]
 
 
@@ -447,11 +435,9 @@ if __name__ == "__main__":
     target_post = sys.argv[1] if len(sys.argv) > 1 else "41f4c7dc-402a-4ce6-a7fe-49b819f074d2"
     delay = int(sys.argv[2]) if len(sys.argv) > 2 else 5
     
-    # Preview generated dynamic comments
     print("\n📋 PREVIEW OF DYNAMIC 3-TYPE COMMENTS:\n")
     sample_comments = build_dynamic_cross_link_comments(session_name="U.S. market open")
     for i, c in enumerate(sample_comments, 1):
         print(f"--- COMMENT {i} ({c['name']}) ---")
         print(c["text"])
         print()
-

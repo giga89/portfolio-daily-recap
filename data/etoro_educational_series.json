@@ -1,310 +1,359 @@
 [
   {
     "episode": 1,
-    "title": "L'EROSIONE SILENZIOSA DELLA LIQUIDITÀ",
-    "subtitle": "10.000€ sul conto corrente nel 2014 oggi hanno perso oltre il 22% del loro potere d'acquisto reale.",
+    "title": "THE SILENT EROSION OF CASH",
+    "subtitle": "$10,000 left idle in a checking account since 2014 has lost over 22% of its real purchasing power.",
     "palette": "cyan",
-    "tickers": ["IB01", "AMZN", "MSFT"],
+    "tickers": [
+      "IB01.L",
+      "AMZN",
+      "MSFT"
+    ],
     "pillars": [
       {
-        "label": "IL FATTO STORICO",
-        "highlight": "-22% POTERE REALE",
-        "text": "L'inflazione è una tassa invisibile che non fa rumore. Lasciare il capitale fermo in banca garantisce matematicamente una perdita di valore anno dopo anno."
+        "label": "HISTORICAL FACT",
+        "highlight": "-22% REAL VALUE",
+        "text": "Inflation is a quiet tax. Leaving capital idle in cash guarantees a steady erosion of real purchasing power year after year."
       },
       {
-        "label": "LA FALSA SICUREZZA",
-        "highlight": "ZERO RISCHIO = ILLUSIONE",
-        "text": "Molti credono che non investire equivalga a 'zero rischio'. In realtà è l'unico investimento con certezza di perdita al 100% del potere d'acquisto."
+        "label": "FALSE SAFETY",
+        "highlight": "ZERO RISK = ILLUSION",
+        "text": "Many assume holding cash means 'zero risk'. In reality it guarantees a slow, silent loss against rising living costs."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "CASSA ATTIVA + PRICING POWER",
-        "text": "Anche la cassa viene messa al lavoro con Treasury $IB01, uniti ad asset difensivi e pricing power globale ($AMZN, $MSFT) capaci di battere l'inflazione."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "ACTIVE CASH + PRICING POWER",
+        "text": "Even defensive reserves earn yield via short Treasuries ($IB01.L), paired with global pricing-power leaders ($AMZN, $MSFT)."
       }
     ],
-    "post_content": "Tenere 20.000€ sul conto corrente non è prudenza: è una perdita certa al 100%.\n\nSpesso sento dire: \"Preferisco tenere i soldi sul conto, almeno sono al sicuro e non rischio di vederli scendere\".\nMa i numeri storici raccontano una verità completamente diversa:\n\n📉 10.000€ lasciati sul conto corrente nel 2014 oggi hanno un potere d'acquisto reale di poco più di 7.800€. Nessun crollo di borsa, nessuna rapina: semplicemente l'inflazione ha eroso oltre un quinto del tuo lavoro.\n\nLa liquidità ferma non protegge il tuo capitale: lo condanna a una svalutazione silenziosa ogni singolo giorno.\n\n🛡️ COME CI DIFENDIAMO NEL NOSTRO PORTAFOGLIO:\nNel mio portafoglio non lasciamo liquidità improduttiva. Anche la componente prudenziale è allocata su strumenti a brevissimo termine come i Treasury $IB01 che generano rendimento monetario attivo, mentre il motore di crescita è affidato ad aziende con 'pricing power' assoluto — come $AMZN e $MSFT — capaci di alzare i prezzi senza perdere clienti.\n\n💬 DOMANDA PER VOI:\nQuanti mesi di spese mantenete liquidi sul conto prima di investire il resto? Ritenete più rischiosa la volatilità di breve termine dei mercati o la perdita invisibile dell'inflazione?\nScrivetemi la vostra opinione qui sotto! 👇\n\n👉 Segui e copia la strategia: etoro.com/people/andrearavalli"
+    "post_content": "Keeping $20,000 idle in a checking account is not prudence — it is a guaranteed loss in real terms.\n\nMany investors say they prefer leaving cash parked on the sidelines so they never see a drawdown. Yet historical inflation math tells a very different story:\n\n📉 $10,000 left in cash in 2014 holds roughly $7,800 of real purchasing power today. No crash, no headline — just silent compounding in reverse.\n\nIdle cash does not protect capital; it steadily erodes it.\n\n🛡️ OUR APPROACH:\nEven our defensive reserve stays productive in short-duration U.S. Treasuries ($IB01.L, accumulating), while long-term growth relies on businesses with durable pricing power like $AMZN and $MSFT."
   },
   {
     "episode": 2,
-    "title": "PETER LYNCH E LA SPESA AL SUPERMERCATO",
-    "subtitle": "I migliori investimenti non nascono nei report di Wall Street, ma nei prodotti che vedi usare ogni giorno.",
+    "title": "PETER LYNCH & EVERYDAY INVESTING",
+    "subtitle": "Great investments rarely start on Wall Street spreadsheets — they start with products used every day.",
     "palette": "emerald",
-    "tickers": ["LLY", "ULVR"],
+    "tickers": [
+      "LLY",
+      "ULVR.L"
+    ],
     "pillars": [
       {
-        "label": "LA LEZIONE DI LYNCH",
-        "highlight": "+29% ANNUO PER 13 ANNI",
-        "text": "Peter Lynch batteva i giganti di Wall Street osservando cosa faceva la folla nei negozi e quali abitudini quotidiane creavano fatturati indistruttibili."
+        "label": "LYNCH'S LESSON",
+        "highlight": "+29% ANNUALLY (13 YRS)",
+        "text": "Peter Lynch beat Wall Street giants by observing real consumer habits and durable everyday demand before consensus caught on."
       },
       {
-        "label": "IL PRICING POWER",
-        "highlight": "BENI INSOPPRIMIBILI",
-        "text": "Aziende con prodotti irrinunciabili possono aumentare i prezzi proteggendo i margini operativi indipendentemente dalla congiuntura economica."
+        "label": "PRICING POWER",
+        "highlight": "ESSENTIAL PRODUCTS",
+        "text": "Companies selling indispensable goods can protect margins across rate hikes, inflation spikes, and economic slowdowns."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "MONOPOLI SANITARI E CONSUMI",
-        "text": "Siamo esposti a colossi globali dei farmaci GLP-1 ($LLY) e ai marchi indispensabili dei beni di largo consumo come $ULVR."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "HEALTHCARE & STAPLES",
+        "text": "We hold structural leaders in GLP-1 medicine ($LLY) alongside indispensable global consumer brands ($ULVR.L)."
       }
     ],
-    "post_content": "Perché Peter Lynch batteva i migliori analisti di Wall Street andando a fare la spesa con sua moglie?\n\nTra il 1977 e il 1990, Peter Lynch ha generato un mostruoso +29.2% medio annuo alla guida del leggendario Fidelity Magellan Fund.\nIl suo segreto non era un algoritmo segreto: era l'osservazione del mondo reale.\n\n🛒 \"Investi in quello che capisci e vedi attorno a te\".\nLynch capì che quando un consumatore si innamora di un prodotto (dalle ciambelle di Dunkin' Donuts ai collant Hanes), i numeri aziendali rifletteranno quell'entusiasmo mesi prima che gli analisti di Wall Street se ne accorgano.\n\nNel mercato moderno, il principio resta identico: cerchiamo aziende che possiedono un monopolio pratico o prodotti che i clienti continueranno a comprare a prescindere da recessioni o tassi d'interesse.\n\n💊 NEL NOSTRO PORTAFOGLIO:\nEcco perché deteniamo posizioni strutturali nei giganti farmaceutici come $LLY — leader indiscusso nella rivoluzione dei trattamenti contro diabete e obesità con domanda globale insoddisfatta — e nella stabilità difensiva di $ULVR.\n\n💬 DIBATTITO APERTO:\nQuando valutate un titolo, vi fidate più dei multipli di bilancio (P/E, DCF) o della forza palpabile del brand e del monopolio di mercato?\nQual è un'azienda di cui oggi nessuno potrebbe fare a meno? Ditemelo nei commenti! 👇\n\n👉 Scopri l'allocazione completa sul mio profilo: etoro.com/people/andrearavalli"
+    "post_content": "How did Peter Lynch beat Wall Street's best analysts for over a decade?\n\nBetween 1977 and 1990, Lynch compounded the Fidelity Magellan Fund at +29.2% annually. His edge was not a black-box algorithm — it was observing the real economy.\n\n🛒 \"Invest in what you know.\" Real demand often shows up in stores, clinics, and everyday habits months before analyst models catch up.\n\n💊 IN OUR PORTFOLIO:\nThat same principle anchors positions like $LLY (leading global GLP-1 therapies with massive unmet demand) and $ULVR.L (everyday Power Brands with steady global cash flow)."
   },
   {
     "episode": 3,
-    "title": "LA SCOMMESSA DA 1 MILIONE DI BUFFETT",
-    "subtitle": "Nel 2007 Buffett ha sfidato i migliori hedge fund di Wall Street su 10 anni. Il risultato è una pietra miliare.",
+    "title": "BUFFETT'S $1 MILLION BET",
+    "subtitle": "In 2007 Buffett challenged Wall Street's top hedge funds over 10 years. The result settled the debate.",
     "palette": "gold",
-    "tickers": ["MSFT", "IEUR"],
+    "tickers": [
+      "MSFT",
+      "IEUR"
+    ],
     "pillars": [
       {
-        "label": "LA SFIDA DECENNALE",
+        "label": "THE 10-YEAR CHALLENGE",
         "highlight": "+125.8% VS +36.3%",
-        "text": "Un banale indice a basso costo ha polverizzato un paniere di 5 sofisticati fondi speculativi guidati dai trader più pagati di Wall Street."
+        "text": "A simple low-cost index crushed a curated basket of five elite hedge funds across a full decade including 2008."
       },
       {
-        "label": "IL VERO NEMICO",
-        "highlight": "COMMISSIONI & OVERTRADING",
-        "text": "Commissioni di gestione esorbitanti (2% + 20%) e il tentativo costante di fare market timing finiscono per dissanguare i rendimenti del cliente."
+        "label": "THE REAL ENEMY",
+        "highlight": "FEES & OVERTRADING",
+        "text": "Steep 2% + 20% fee layers and constant market-timing attempts quietly drain long-term compounding."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "BASSO TURNOVER STRATEGICO",
-        "text": "Riduciamo l'attrito speculativo: lasciamo correre i campioni di crescita come $MSFT e combiniamo indici europei diversificati ($IEUR)."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "LOW TURNOVER DISCIPLINE",
+        "text": "We minimize friction: let high-quality compounders like $MSFT run alongside efficient broad exposure ($IEUR)."
       }
     ],
-    "post_content": "Nel 2007 Warren Buffett ha scommesso 1.000.000$ contro i gestori di fondi più pagati del mondo. Chi ha stravinto?\n\nLa sfida era semplice: Protégé Partners scelse un paniere di 5 fondi speculativi (Hedge Funds) ultra-selezionati, mentre Buffett scelse un semplice indice S&P 500 a bassissimo costo. Durata: 10 anni (2008-2017), attraverso la peggiore crisi finanziaria dal 1929.\n\n📊 Il risultato finale:\n• S&P 500 (Buffett): +125.8%\n• Media dei 5 Hedge Fund: +36.3%\n\nPerché professionisti pagati milioni all'anno hanno fatto peggio di un indice passivo? Per due ragioni:\n1. Le commissioni feroci: la classica formula '2% fisso + 20% di performance' mangia gran parte dei guadagni composti.\n2. L'over-trading: il tentativo continuo di prevedere i massimi e i minimi fa quasi sempre vendere prima e rientrare troppo tardi.\n\n🎯 LA NOSTRA FILOSOFIA SU ETORO:\nCostruiamo il portafoglio riducendo l'attrito: posizioni solide a basso turnover sui megatrend globali (come $MSFT) abbinate a indici efficienti come $IEUR. Nessuna scommessa a casaccio, ma disciplina matematica di lungo termine.\n\n💬 VOI COME LA PENSATE?\nNei prossimi 5 anni credete che farà meglio un approccio disciplinato e diversificato oppure il trading aggressivo intraday?\nConfrontiamoci qui sotto nei commenti! 👇\n\n👉 Segui la strategia trasparente: etoro.com/people/andrearavalli"
+    "post_content": "In 2007 Warren Buffett wagered $1,000,000 against Protégé Partners that a low-cost S&P 500 index fund would beat five hand-picked hedge funds over ten years.\n\nThrough the 2008 crash and subsequent recovery (2008–2017):\n• S&P 500 (Buffett): +125.8%\n• Five hedge funds average: +36.3%\n\nWhy did elite managers lag so badly?\n1. Fee drag: the classic '2% management + 20% performance' structure strips away compounding.\n2. Overtrading: chasing tops and dodging dips almost always leads to selling low and buying back higher.\n\n🎯 OUR PHILOSOPHY:\nZero management fees on eToro copy trading, low turnover, durable compounders like $MSFT, and efficient regional ETFs like $IEUR."
   },
   {
     "episode": 4,
-    "title": "IL PARADOSSO DEI MASSIMI STORICI",
-    "subtitle": "\"La borsa è ai massimi, aspetto il crollo per entrare\": la frase che fa perdere più denaro in assoluto.",
+    "title": "THE ALL-TIME HIGH PARADOX",
+    "subtitle": "\"Markets are at highs, I will wait for the crash\": the single phrase that costs investors the most.",
     "palette": "ruby",
-    "tickers": ["NVDA", "GOOG", "TSM"],
+    "tickers": [
+      "NVDA",
+      "GOOG",
+      "TSM"
+    ],
     "pillars": [
       {
-        "label": "L'EVIDENZA DEI DATI",
-        "highlight": "+14.6% RENDIMENTO MEDIO",
-        "text": "Studi storici dimostrano che investire ai massimi storici genera a 1, 3 e 5 anni rendimenti statisticamente superiori a quelli nei giorni normali."
+        "label": "THE DATA",
+        "highlight": "+14.6% AVG 1-YR RETURN",
+        "text": "Historical studies show investing at all-time highs actually delivers higher average 1-year returns than investing on random days."
       },
       {
-        "label": "LA TRAPPOLA MENTALE",
-        "highlight": "ASPETTARE IL DIP COSTA CARO",
-        "text": "I bull market durano anni facendo decine di nuovi record; chi aspetta a bordo campo vede il treno allontanarsi del 40% prima di un ritraccio del 10%."
+        "label": "MENTAL TRAP",
+        "highlight": "WAITING COSTS MORE",
+        "text": "Bull markets climb for years printing dozens of highs. Waiting on the sidelines often misses a +40% run before a -10% dip."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "RILANCI E QUALITÀ ASSOLUTA",
-        "text": "Leader come $NVDA, $GOOG e $TSM hanno segnato ripetuti record storici: restiamo esposti alla qualità invece di uscire per paura."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "STAY WITH QUALITY",
+        "text": "Leaders like $NVDA, $GOOG, and $TSM repeatedly hit new highs: we stay focused on fundamentals instead of fear."
       }
     ],
-    "post_content": "La borsa è ai massimi: quanti di voi si sono detti \"Aspetto un ritraccio prima di investire\"?\n\nÈ la trappola psicologica più comune, ma la statistica dimostra l'esatto contrario:\n\n📈 Uno studio di JP Morgan sui dati dal 1970 evidenzia che investire quando l'indice tocca un nuovo Massimo Storico (All-Time High) ha prodotto un rendimento medio a un anno del +14.6%, contro l'11.7% dei giorni ordinari.\n\nPerché succede? Perché i mercati rialzisti non salgono per magia: riflettono la crescita degli utili, dell'innovazione tecnologica e della produttività. Un'azienda eccezionale che tocca un massimo oggi, con ottime probabilità continuerà a espandersi domani.\n\nChi resta liquido in attesa del crollo perfetto finisce per perdersi un rally del +30% o +40%, per poi farsi prendere dal panico e comprare quando i prezzi sono molto più alti.\n\n🤖 COSA FACCIAMO NOI:\nNon cerchiamo di indovinare quando i giganti come $NVDA, $GOOG o $TSM fermeranno la corsa. Manteniamo la barra dritta sui fondamentali e ribilanciamo con metodo, senza mai farci paralizzare dalla paura dei nuovi record.\n\n💬 DOMANDA PER LA COMMUNITY:\nQuando vedete un titolo di valore ai massimi storici, cosa fate? Entrate con un piano programmato o preferite aspettare alla finestra rischiando di perdere il treno?\nScrivetelo nei commenti! 👇\n\n👉 Profilo e posizioni in tempo reale: etoro.com/people/andrearavalli"
+    "post_content": "Whenever stocks print new highs, the most common instinct is: \"I'll wait for a pullback before buying.\"\n\nHistory disagrees.\n\n📈 J.P. Morgan data back to 1970 shows that investing at an all-time high generated an average 1-year return of +14.6%, compared with +11.7% on ordinary days.\n\nWhy? Because strong businesses grow earnings over time — making new highs a symptom of progress, not a ceiling. Waiting for the perfect crash frequently means missing a +30% to +40% rally only to buy back higher.\n\n🤖 OUR APPROACH:\nWe do not try to time tops in leaders like $NVDA, $GOOG, or $TSM. Position sizing and fundamentals guide risk, never headline fear."
   },
   {
     "episode": 5,
-    "title": "CHARLIE MUNGER E I PRIMI 100.000$",
-    "subtitle": "\"I primi 100k sono una salita tremenda. Ma una volta superati, la fisica finanziaria inizia a lavorare per te.\"",
+    "title": "CHARLIE MUNGER & THE FIRST $100K",
+    "subtitle": "\"The first $100,000 is a steep climb. Once you cross it, compounding starts pulling the heavy weight.\"",
     "palette": "violet",
-    "tickers": ["ETOR", "MSFT"],
+    "tickers": [
+      "ETOR",
+      "MSFT"
+    ],
     "pillars": [
       {
-        "label": "LA SOGLIA CRITICA",
-        "highlight": "LA FORZA DI GRAVITÀ CAMBIA",
-        "text": "Su 5.000€ un guadagno del 10% è appena 500€. Ma su 100.000€ quel medesimo 10% genera 10.000€ all'anno senza muovere un dito."
+        "label": "THE THRESHOLD",
+        "highlight": "GRAVITY SHIFTS",
+        "text": "A 10% gain on $5,000 is $500. The exact same 10% on $100,000 generates $10,000 per year automatically."
       },
       {
-        "label": "L'INTERESSE COMPOSTO",
-        "highlight": "CRESCITA ESPONENZIALE",
-        "text": "Nei primi anni conta quasi solo il risparmio e l'accumulo; negli anni successivi i guadagni generati dal capitale superano il risparmio stesso."
+        "label": "COMPOUNDING",
+        "highlight": "EXPONENTIAL CURVE",
+        "text": "Early on, savings discipline drives most progress; later, portfolio returns overtake fresh contributions."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "STRATEGIA REINVESTITA",
-        "text": "Gestiamo il portafoglio su $ETOR puntando alla capitalizzazione progressiva e a colossi con free cash flow dominante come $MSFT."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "COMPOUNDING FOCUS",
+        "text": "Managed transparently on $ETOR, anchored in durable cash-flow generators like $MSFT."
       }
     ],
-    "post_content": "\"I primi 100.000 dollari sono un inferno. Stringete i denti, risparmiate ogni centesimo, ma arrivateci\".\n\nQuesta celebre frase di Charlie Munger (lo storico socio di Warren Buffett) racchiude una delle verità matematiche più importanti dell'educazione finanziaria:\n\n🚀 L'effetto valanga del capitale.\nQuando si inizia a investire con piccoli importi, i progressi sembrano lenti e frustranti. Se hai 3.000€ investiti e fai un eccellente +10% in un anno, guadagni 300€. Una cifra che non cambia la vita.\n\nMa guardate cosa accade man mano che il capitale cresce:\n• Su 100.000€, quel 10% vale 10.000€ (quasi un secondo stipendio).\n• Su 300.000€, vale 30.000€ all'anno.\n\nAll'inizio dell'avventura finanziaria, il 90% della crescita dipende dalla vostra disciplina di risparmio. Ma dopo aver superato la massa critica, è il rendimento composto a fare la parte del leone.\n\n💼 IL NOSTRO APPROCCIO:\nÈ per questo che il Copy Trading su $ETOR ha il massimo impatto se abbinato a versamenti periodici costanti. Rispettiamo la fisica degli investimenti lasciando maturare aziende dall'immensa generazione di cassa come $MSFT.\n\n💬 RACCONTATEMI:\nIn quale fase del vostro percorso vi sentite oggi? Nella salita iniziale di accumulo o state già vedendo l'accelerazione dell'interesse composto? Ditemi la vostra! 👇\n\n👉 Scopri come copiare il portafoglio: etoro.com/people/andrearavalli"
+    "post_content": "\"The first $100,000 is tough — do whatever you have to do to get there.\" Charlie Munger's most famous quote captures the physics of compounding.\n\nAt the start, returns feel slow:\n• +10% on $3,000 = $300.\n• +10% on $100,000 = $10,000.\n• +10% on $300,000 = $30,000.\n\nEarly in the journey, saving discipline matters most. Once critical mass is built, compounding begins doing the heavy lifting.\n\n💼 OUR APPROACH:\nOn $ETOR every position stays unleveraged and focused on durable capital compounders like $MSFT, letting time and earnings growth work uninterrupted."
   },
   {
     "episode": 6,
-    "title": "IL SANTO GRAAL DI RAY DALIO",
-    "subtitle": "Avere 15 titoli tecnologici diversi non è diversificare. Serve decorrelazione reale.",
+    "title": "RAY DALIO'S HOLY GRAIL",
+    "subtitle": "Owning 15 different tech stocks is not diversification. True risk reduction requires low correlation.",
     "palette": "blue",
-    "tickers": ["PPFB.DE", "CCJ", "NVDA", "VOF.L"],
+    "tickers": [
+      "PPFB.DE",
+      "CCJ",
+      "NVDA",
+      "VOF.L"
+    ],
     "pillars": [
       {
-        "label": "LA TEORIA MATEMATICA",
-        "highlight": "-80% RISCHIO A PARITÀ DI RESA",
-        "text": "Ray Dalio ha dimostrato che combinare 15-20 fonti di rendimento non correlate tra loro abbatte la volatilità senza intaccare il rendimento atteso."
+        "label": "THE MATH",
+        "highlight": "UP TO -80% RISK",
+        "text": "Dalio showed that combining 15–20 uncorrelated return streams slashes volatility without sacrificing expected return."
       },
       {
-        "label": "LA FALSA DIVERSIFICAZIONE",
-        "highlight": "CORRELAZIONE NASCOSTA",
-        "text": "Chi possiede 10 titoli tech americani ha un solo fattore di rischio: se il settore scende, tutto il portafoglio crolla all'unisono."
+        "label": "HIDDEN CORRELATION",
+        "highlight": "ONE BIG BET",
+        "text": "Holding 10 U.S. software stocks means owning a single macro factor: when rates jump, they tend to drop together."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "ORO, ENERGIA E FRONTIERA",
-        "text": "Uniamo tech USA ($NVDA) a Oro fisico ($PPFB.DE), combustibile nucleare ($CCJ) e mercati emergenti dinamici ($VOF.L Vietnam)."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "GOLD, ENERGY & FRONTIER",
+        "text": "We balance U.S. AI ($NVDA) with physical gold ($PPFB.DE), uranium ($CCJ), and frontier Asia ($VOF.L)."
       }
     ],
-    "post_content": "Pensate che possedere 10 titoli tech americani diversi significhi essere diversificati?\n\nRay Dalio, fondatore di Bridgewater (il più grande hedge fund del pianeta), ha definito il principio della diversificazione decorrelata come \"Il Santo Graal degli investimenti\".\n\n📐 La regola matematica di Dalio:\nSe inserisci in portafoglio tra 15 e 20 asset con rendimento atteso positivo ma NON correlati tra loro, puoi abbattere il rischio complessivo fino all'80% SENZA ridurre il rendimento potenziale finale.\n\nSe invece compri solo 10 società della Silicon Valley, non hai diversificato: hai fatto una singola scommessa concentrata. Quando cambiano i tassi o il sentiment, tutto il tuo capitale scende contemporaneamente.\n\n🌍 COME APPLICHIAMO QUESTA REGOLA NOI:\nNel nostro portafoglio non ci limitiamo al solito Nasdaq:\n1. Tech & AI per la crescita esponenziale ($NVDA)\n2. Oro fisico come scudo geopolitico e monetario ($PPFB.DE)\n3. Materie prime strategiche per la transizione energetica ($CCJ Uranio)\n4. Mercati emergenti di frontiera ad alta espansione demografica ($VOF.L Vietnam)\n\n💬 DOMANDA D'INGAGGIO:\nNel vostro portafoglio personale avete asset decorrelati (oro, materie prime, mercati emergenti) o siete concentrati quasi al 100% su azioni USA?\nScrivetemi la vostra allocazione nei commenti! 👇\n\n👉 Consulta l'intera allocazione decorrelata: etoro.com/people/andrearavalli"
+    "post_content": "Owning ten different U.S. tech stocks is concentration, not diversification.\n\nRay Dalio called combining uncorrelated return streams \"The Holy Grail of Investing\": pairing 15–20 genuinely independent assets can dramatically lower portfolio volatility without reducing long-term return potential.\n\n🌍 HOW WE APPLY IT:\n1. AI & semiconductors ($NVDA) for secular growth\n2. Physical gold ($PPFB.DE) as a currency and geopolitical hedge\n3. Uranium ($CCJ) for scarce nuclear baseload supply\n4. Frontier Asia ($VOF.L) for demographic and reshoring upside"
   },
   {
     "episode": 7,
-    "title": "IL PREZZO DEL PANICO: PERDERE I 10 GIORNI MIGLIORI",
-    "subtitle": "Uscire dal mercato durante i crolli distrugge quasi il 99% del rendimento complessivo di una vita.",
+    "title": "THE PRICE OF PANIC: MISSING THE 10 BEST DAYS",
+    "subtitle": "Selling during drawdowns can erase most of a lifetime's compounded market gains.",
     "palette": "ruby",
-    "tickers": ["PLTR", "AVGO"],
+    "tickers": [
+      "PLTR",
+      "AVGO"
+    ],
     "pillars": [
       {
-        "label": "LO STUDIO SHOCK",
-        "highlight": "+17.715% VS +91%",
-        "text": "Chi ha mantenuto la posizione dal 1930 al 2020 ha fatto +17.715%. Chi ha perso solo i 10 giorni migliori di ogni decennio è sceso a un misero +91%."
+        "label": "BANK OF AMERICA STUDY",
+        "highlight": "+17,715% VS +91%",
+        "text": "From 1930 to 2020, staying invested returned +17,715%. Missing just the 10 best days per decade cut that to +91%."
       },
       {
-        "label": "LA PARTE PEGGIORE",
-        "highlight": "I GIORNI ORO DOPO IL BARATRO",
-        "text": "Le giornate con i rialzi più vertiginosi della storia si verificano quasi sempre entro 48-72 ore dai ribassi più spaventosi."
+        "label": "THE CRUEL TIMING",
+        "highlight": "BEST DAYS NEAR LOWS",
+        "text": "History's sharpest rebounds almost always cluster within days of the ugliest sell-offs."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "RESILIENZA E CONVIZIONE",
-        "text": "Manteniamo posizioni ad altissima convinzione ($PLTR, $AVGO) senza mai cedere al panico di vendere sui minimi di mercato."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "DISCIPLINED CONVICTION",
+        "text": "High-conviction holdings like $PLTR and $AVGO are sized actively so volatility never forces panic selling."
       }
     ],
-    "post_content": "Vendere le proprie posizioni durante un crollo di mercato è l'errore finanziario più costoso che un investitore possa commettere.\n\nBank of America ha condotto uno studio monumentale sui dati di borsa dal 1930 al 2020.\nI risultati fanno riflettere:\n\n• Rimanendo sempre investiti: rendimento complessivo del +17.715%.\n• Mancando solo i 10 GIORNI MIGLIORI di ciascun decennio: il guadagno crolla a un drammatico +91%.\n\nCapite cosa significa? Perdere una manciata di sedute su 90 anni di storia riduce a zero il potere dell'interesse composto.\nE la beffa è che i giorni migliori non arrivano quando splende il sole: si verificano quasi sempre nel mezzo dei crolli più bui (come a marzo 2020 o fine 2008).\n\nChi vende per panico per \"aspettare che le acque si calmino\" si perde puntualmente il violentissimo rimbalzo iniziale, rientrando solo quando i prezzi sono già schizzati in alto.\n\n🛡️ LA NOSTRA DISCIPLINA:\nSelezioniamo società leader nei loro settori (come $PLTR nella difesa dati o $AVGO nei semiconduttori) per la loro solidità decennale, non per le oscillazioni della settimana. La volatilità è il prezzo d'ingresso per avere rendimenti reali.\n\n💬 CONFRONTO:\nNel marzo 2020 durante il Covid o nel bear market del 2022 cosa avete provato d'istinto: la voglia di vendere tutto e scappare o la tentazione di accumulare a sconto?\nParliamone nei commenti! 👇\n\n👉 Segui la gestione disciplinata: etoro.com/people/andrearavalli"
+    "post_content": "Panic selling during a market drop is one of the costliest mistakes an investor can make.\n\nA Bank of America study covering 1930–2020 found:\n• Staying invested throughout: +17,715%.\n• Missing just the 10 best days of each decade: +91%.\n\nThe cruel twist? Markets rarely deliver their biggest green days during calm rallies — they cluster right inside the scariest drawdowns (like March 2020 or late 2008). Exiting \"until things calm down\" almost guarantees missing the snap-back.\n\n🛡️ OUR DISCIPLINE:\nWe hold leaders like $PLTR and $AVGO unleveraged with capped position sizes so volatility remains tolerable without capitulating at the lows."
   },
   {
     "episode": 8,
-    "title": "JOHN BOGLE E LA RIVOLUZIONE DEGLI ETF",
-    "subtitle": "Nel 1976 Wall Street definì i fondi a basso costo 'antiamericani'. Oggi gestiscono trilioni di dollari.",
+    "title": "JOHN BOGLE & THE ETF REVOLUTION",
+    "subtitle": "In 1976 Wall Street mocked low-cost index funds as 'Bogle's Folly'. Today ETFs hold trillions.",
     "palette": "emerald",
-    "tickers": ["IEUR", "SX7PEX.DE", "IQQL.DE"],
+    "tickers": [
+      "IEUR",
+      "SX7PEX.DE",
+      "IQQL.DE"
+    ],
     "pillars": [
       {
-        "label": "LA FOLLIA DI BOGLE",
-        "highlight": "ZERO SPECULATORI",
-        "text": "Bogle intuì che la maggior parte dei consulenti non batteva il mercato, ma si intascava il 2-3% di costi togliendolo ai clienti."
+        "label": "BOGLE'S FOLLY",
+        "highlight": "ZERO HYPE, LOW COST",
+        "text": "Bogle saw that most high-fee active funds failed to beat benchmarks while quietly collecting 2–3% annually."
       },
       {
-        "label": "LA FORZA DEI COSTI BASSI",
-        "highlight": "PIÙ UTILI NELLE TUE TASCHE",
-        "text": "Un risparmio del 2% annuo di commissioni su un orizzonte di 25 anni raddoppia il capitale netto finale rimasto all'investitore."
+        "label": "THE FEE ADVANTAGE",
+        "highlight": "MORE STAYS WITH YOU",
+        "text": "Saving 2% per year in compounding fee drag over 25 years leaves vastly more net capital in the investor's pocket."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "ETF SETTORIALI MIRATI",
-        "text": "Sfruttiamo ETF liquidi per coprire interi settori strategici: Europa ($IEUR), Banche ($SX7PEX.DE) e Private Equity ($IQQL.DE)."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "TARGETED SECTOR ETFS",
+        "text": "We use liquid ETFs to capture entire themes efficiently: Europe ($IEUR), Banks ($SX7PEX.DE), and Private Equity ($IQQL.DE)."
       }
     ],
-    "post_content": "Quando John Bogle fondò Vanguard e lanciò il primo fondo indicizzato nel 1976, i banchieri di Wall Street lo definirono pubblicamente \"La Follia di Bogle\" e una minaccia per il capitalismo.\n\nPerché tanto astio?\nPerché Bogle aveva svelato il trucco dell'industria finanziaria tradizionale:\nI fondi attivi delle banche promettono di battere il mercato, ma storicamente l'85-90% di loro fallisce nel farlo su un orizzonte a 10 anni. In compenso, incassano puntualmente il 2% o 3% all'anno di commissioni garantite.\n\nBogle dimostrò che abbattendo i costi di gestione e comprando l'intero mercato, l'investitore comune avrebbe battuto quasi tutti i gestori professionisti.\n\nOggi il mondo degli ETF muove trilioni e ha restituito centinaia di miliardi di risparmi nelle tasche dei cittadini.\n\n🎯 COME LI USIAMO NOI:\nNon compriamo fondi bancari costosi a scatola chiusa. Usiamo ETF specifici e ad alta efficienza per catturare trend interi: come $IEUR per l'azionario europeo di qualità, $SX7PEX.DE per il comparto bancario europeo e $IQQL.DE per il private equity quotato.\n\n💬 DOMANDA:\nAvete mai controllato nel dettaglio le commissioni (TER + costi di ingresso) dei fondi proposti dalla vostra banca tradizionale? Siete ancora invischiati in prodotti con il 2-3% di costi annui o gestite già i vostri investimenti in autonomia?\nScrivetelo qui sotto! 👇\n\n👉 Scopri la trasparenza su eToro: etoro.com/people/andrearavalli"
+    "post_content": "When John Bogle launched Vanguard's first index fund in 1976, Wall Street mocked it as \"Bogle's Folly.\"\n\nWhy the backlash? Because Bogle exposed an uncomfortable math problem: over 10-year horizons, 85–90% of high-fee active bank funds lag their benchmark — while still charging 2–3% every single year.\n\nToday ETFs manage trillions and have saved investors hundreds of billions in unnecessary fees.\n\n🎯 HOW WE USE THEM:\nInstead of opaque bank funds, the portfolio deploys focused, liquid ETFs for core themes: broad Europe ($IEUR), European banks ($SX7PEX.DE), and listed private equity ($IQQL.DE)."
   },
   {
     "episode": 9,
-    "title": "LA TRAPPOLA DELL'HOME BIAS",
-    "subtitle": "Investire solo in Italia perché 'è casa nostra' è uno dei peggiori errori di diversificazione statistica.",
+    "title": "THE HOME BIAS TRAP",
+    "subtitle": "Investing only in your home country because it feels familiar is a costly diversification mistake.",
     "palette": "cyan",
-    "tickers": ["PRY.MI", "ENI.MI", "VOF.L", "INDO.PA"],
+    "tickers": [
+      "PRY.MI",
+      "ENI.MI",
+      "VOF.L",
+      "INDO.PA"
+    ],
     "pillars": [
       {
-        "label": "IL DIVARIO STORICO",
-        "highlight": "+400% GLOBALE VS STAGNAZIONE",
-        "text": "Negli ultimi vent'anni mentre gli indici mondiali ed emergenti facevano record, molti indici domestici europei faticavano a ritrovare i massimi del 2007."
+        "label": "HISTORICAL GAP",
+        "highlight": "+400% GLOBAL VS FLAT",
+        "text": "While global and emerging markets reached new highs over the past 20 years, many domestic indices lagged 2007 peaks for nearly two decades."
       },
       {
-        "label": "LA FALSA CONFIDENZA",
-        "highlight": "FAMILIARE NON È SICURO",
-        "text": "Conoscere il nome di un'azienda locale non la rende immune da rischi sistemici, debito sovrano o bassa crescita demografica."
+        "label": "FALSE COMFORT",
+        "highlight": "FAMILIAR ≠ SAFE",
+        "text": "Recognizing a local brand does not shield a stock from sovereign debt, low demographics, or domestic stagnation."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "CAMPIONI LOCALI + MONDO",
-        "text": "Selezioniamo solo eccellenze globali italiane ($PRY.MI, $ENI.MI) e le bilanciamo con i mercati emergenti e di frontiera in Asia ($INDO.PA, $VOF.L)."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "LOCAL LEADERS + WORLD",
+        "text": "We keep global champions ($PRY.MI, $ENI.MI) balanced with high-growth Asian markets ($INDO.PA, $VOF.L)."
       }
     ],
-    "post_content": "Sapete qual è l'errore psicologico più diffuso tra gli investitori europei e italiani? L'Home Bias.\n\nConsiste nel concentrare la maggior parte dei propri risparmi in titoli, BTP e immobili del proprio paese, convinti che ciò che è vicino e familiare sia automaticamente più sicuro.\n\nI dati storici però non perdonano:\nTra il 2007 e il 2024, l'indice italiano (FTSE MIB) ha impiegato quasi due decenni solo per riavvicinare i livelli pre-crisi. Nello stesso identico arco temporale, l'azionario globale e i mercati innovativi hanno registrato crescite del +300% / +500%.\n\nL'Italia rappresenta meno dell'1% della capitalizzazione azionaria mondiale. Perché allocare lì il 70% dei propri risparmi?\n\n🌍 IL NOSTRO APPROCCIO:\nNon rifiutiamo l'Italia a priori: investiamo nelle aziende italiane che competono e dominano a livello mondiale, come $PRY.MI (Prysmian nei cavi energetici) o $ENI.MI (colosso energetico globale). Ma le affianchiamo ai mercati emergenti dinamici che crescono a ritmi elevati in Vietnam ($VOF.L) o in Indonesia ($INDO.PA).\n\n💬 DOMANDA D'INGAGGIO:\nSe doveste guardare onestamente il vostro patrimonio complessivo (compresi immobili e titoli di stato), quanta percentuale è ancora legata all'Italia? Più del 50% o avete già internazionalizzato?\nDitemelo nei commenti! 👇\n\n👉 Visualizza la nostra esposizione globale: etoro.com/people/andrearavalli"
+    "post_content": "One of the most common behavioral errors among European investors is Home Bias — putting most of their net worth into familiar domestic stocks, bonds, and property.\n\nItaly represents under 1% of global equity market cap. Concentrating 70% of savings in a single country adds unnecessary macro risk.\n\nBetween 2007 and 2024, Italy's FTSE MIB took nearly two decades just to revisit pre-crisis highs, while diversified global innovation compounded several hundred percent.\n\n🌍 OUR APPROACH:\nWe happily own world-class Italian multinationals like $PRY.MI and $ENI.MI — paired with dynamic growth markets across Asia like Vietnam ($VOF.L) and Indonesia ($INDO.PA)."
   },
   {
     "episode": 10,
-    "title": "HOWARD MARKS E I CICLI ECONOMICI",
-    "subtitle": "\"Non puoi prevedere il futuro, ma puoi prepararti\": perché materie prime e uranio non vanno ignorati.",
+    "title": "HOWARD MARKS & MARKET CYCLES",
+    "subtitle": "\"You can't predict, you can prepare\": why commodities and uranium deserve attention before the crowd.",
     "palette": "gold",
-    "tickers": ["CCJ", "GLEN.L", "ENI.MI"],
+    "tickers": [
+      "CCJ",
+      "GLEN.L",
+      "ENI.MI"
+    ],
     "pillars": [
       {
-        "label": "LA FILOSOFIA DEL PENDOLO",
-        "highlight": "DALL'EUFORIA ALL'OBLIO",
-        "text": "Howard Marks (Oaktree) insegna che i mercati oscillano continuamente come un pendolo tra ottimismo cieco e pessimismo ingiustificato."
+        "label": "THE PENDULUM",
+        "highlight": "EUPHORIA TO NEGLECT",
+        "text": "Oaktree's Howard Marks teaches that markets swing like a pendulum between blind optimism and excessive pessimism."
       },
       {
-        "label": "IL DEFICIT STRUTTURALE",
-        "highlight": "ENERGIA PER L'INTELLIGENZA",
-        "text": "La transizione ecologica e i datacenter per l'AI richiedono una quantità titanica di energia nucleare e metalli che non si creano dal nulla."
+        "label": "SUPPLY DEFICIT",
+        "highlight": "POWERING AI DEMAND",
+        "text": "Electrification and AI data centers need massive 24/7 nuclear baseload and industrial metals that take years to bring online."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "URANIO E COMMODITIES",
-        "text": "Abbiamo posizioni chiave su Cameco ($CCJ) per l'uranio, colossi estrattivi ($GLEN.L) e stabilità energetica con dividendi ($ENI.MI)."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "URANIUM & REAL ASSETS",
+        "text": "Core exposure in uranium leader $CCJ, industrial metals ($GLEN.L), and cash-generative energy ($ENI.MI)."
       }
     ],
-    "post_content": "La maggior parte delle persone corre a comprare un settore quando è già finito su tutte le prime pagine dei giornali.\n\nHoward Marks, leggendario investitore e co-fondatore di Oaktree Capital, descrive il mercato come un pendolo:\nQuando tutti sono euforici, i prezzi diventano insostenibili; quando un settore viene dimenticato per anni, si creano le opportunità di guadagno asimmetriche più grandi della storia.\n\nPrendiamo l'energia nucleare e l'uranio:\nDopo l'incidente di Fukushima nel 2011, l'uranio è stato abbandonato e i prezzi sono crollati. Per oltre 10 anni nessuno ha aperto nuove miniere.\nOggi cosa succede? Il mondo si rende conto che le rinnovabili intermittenti da sole non bastano e che l'esplosione dei datacenter di Intelligenza Artificiale richiede energia pulita a ciclo continuo 24/7. L'offerta è insufficiente e la domanda è alle stelle.\n\n⚡ NEL NOSTRO PORTAFOGLIO:\nEcco perché siamo investiti con convinzione su $CCJ (Cameco, primo produttore occidentale di uranio), affiancato da materie prime industriali ($GLEN.L) ed energia integrata ad alto rendimento ($ENI.MI). Investiamo sui cicli prima che diventino ovvi per tutti.\n\n💬 COSA NE PENSATE:\nNei vostri investimenti avete mai considerato le materie prime strategiche e l'energia nucleare, oppure preferite rimanere focalizzati esclusivamente sul software e sul tech?\nDite la vostra nei commenti! 👇\n\n👉 Segui l'allocazione energetica su eToro: etoro.com/people/andrearavalli"
+    "post_content": "Most investors buy a sector only after it dominates front-page headlines.\n\nHoward Marks describes markets as a pendulum: euphoria inflates prices, while years of neglect create asymmetric long-term entry points.\n\nAfter Fukushima in 2011, uranium spent a decade starved of new mine capex. Today, grids and AI data centers realize intermittent renewables alone cannot replace reliable 24/7 clean baseload power — colliding straight into tight supply.\n\n⚡ IN OUR PORTFOLIO:\nThat cycle thesis backs uranium leader $CCJ alongside critical metals ($GLEN.L) and integrated energy cash flows ($ENI.MI)."
   },
   {
     "episode": 11,
-    "title": "IL DILEMMA DEI DIVIDENDI: RENDITA O ILLUSIONE?",
-    "subtitle": "La trappola del 'dividend yield' elevato: quando incassare la cedola nasconde un'azienda che non cresce.",
+    "title": "THE DIVIDEND TRAP: INCOME OR ILLUSION?",
+    "subtitle": "Chasing the highest yield often hides a shrinking business eroding its own capital.",
     "palette": "emerald",
-    "tickers": ["ABBV", "ENEL.MI", "ULVR.L"],
+    "tickers": [
+      "ABBV",
+      "ENEL.MI",
+      "ULVR.L"
+    ],
     "pillars": [
       {
-        "label": "L'ILLUSIONE DELLA CEDOLA",
-        "highlight": "NON SONO SOLDI GRATIS",
-        "text": "Quando un'azione stacca un dividendo di 2€, il prezzo del titolo scende esattamente di 2€ il giorno dell'ex-date, subendo anche la ritenuta fiscale."
+        "label": "NOT FREE MONEY",
+        "highlight": "EX-DATE DROP",
+        "text": "When a stock pays a $2 dividend, its share price adjusts down by ~$2 on the ex-dividend date (before withholding taxes)."
       },
       {
-        "label": "DIVIDEND TRAP",
-        "highlight": "YIELD ALTO = RISCHIO ALTO",
-        "text": "Un'azienda con un rendimento da dividendo del 9-10% spesso ha un prezzo crollato e utili insufficienti per sostenere la distribuzione futura."
+        "label": "YIELD TRAP",
+        "highlight": "HIGH YIELD = WARNING",
+        "text": "A 9–10% headline yield often signals a falling stock price and cash flows too tight to sustain future payouts."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "DIVIDEND GROWER VERI",
-        "text": "Puntiamo su campioni storici con payout sostenibile e flussi di cassa in espansione: $ABBV, $ENEL.MI e $ULVR.L."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "DIVIDEND GROWERS",
+        "text": "We focus on sustainable payouts backed by growing free cash flow: $ABBV, $ENEL.MI, and $ULVR.L."
       }
     ],
-    "post_content": "Chi di voi non ama ricevere dividendi accreditati sul conto? È una delle sensazioni più gratificanti per un investitore.\n\nMa attenzione: la caccia cieca al dividendo più alto è una delle trappole più pericolose sul mercato.\n\n⚠️ Due verità fondamentali che pochi spiegano:\n1. Il dividendo non è un guadagno dal nulla: quando una società stacca 1€ di cedola per azione, la sua cassa diminuisce di 1€ e il valore del titolo viene decurtato esattamente di 1€ all'apertura del mercato (ex-dividend date).\n2. Se una società offre un dividendo del 10% annuo mentre il suo business perde quote di mercato e il titolo scende del 15%, state perdendo soldi reali pur festeggiando la cedola.\n\nLa vera ricchezza non la fa chi stacca cedole disperate erodendo il capitale, ma chi fa crescere gli utili e aumenta il dividendo nel tempo (i cosiddetti Dividend Aristocrats).\n\n🏥 NEL NOSTRO PORTAFOGLIO:\nAbbiamo selezionato colossi come $ABBV (oltre 50 anni consecutivi di dividendi crescenti), la stabilità energetica di $ENEL.MI e i marchi indispensabili di $ULVR.L. Aziende solide che distribuiscono cassa reale senza sacrificare la crescita.\n\n💬 DOMANDA PER VOI:\nNel vostro portafoglio preferite la soddisfazione del flusso cedolare periodico oppure società che reinvestono tutti gli utili per massimizzare la crescita del capitale?\nScrivetelo qui sotto! 👇\n\n👉 Scopri tutti i titoli a dividendo del portafoglio: etoro.com/people/andrearavalli"
+    "post_content": "Receiving cash dividends feels great — but chasing the highest headline yield is one of the oldest traps in investing.\n\n⚠️ Two fundamentals worth remembering:\n1. Dividends are not free money: on the ex-dividend date, a company's share price mechanically drops by the payout amount.\n2. A 10% yield on a business losing market share and falling 15% per year still destroys real wealth.\n\nReal compounding comes from Dividend Growers — businesses that raise earnings and free cash flow consistently over decades.\n\n🏥 IN OUR PORTFOLIO:\nWe focus on sustainable payers like $ABBV (50+ years of dividend growth), regulated utility $ENEL.MI, and everyday staple leader $ULVR.L."
   },
   {
     "episode": 12,
-    "title": "JIM SIMONS E IL METODO QUANTITATIVO",
-    "subtitle": "Perché le emozioni umane distruggono i rendimenti e avere regole algoritmiche rigide vince sempre.",
+    "title": "JIM SIMONS & QUANTITATIVE DISCIPLINE",
+    "subtitle": "Why human emotions erode returns — and why strict rule-based discipline beats impulse.",
     "palette": "violet",
-    "tickers": ["PLTR", "MSFT"],
+    "tickers": [
+      "PLTR",
+      "MSFT"
+    ],
     "pillars": [
       {
-        "label": "IL RECORD DEL MEDALLION",
-        "highlight": "+66% LORDO ANNUO",
-        "text": "Jim Simons ha battuto tutti i gestori della storia eliminando totalmente il giudizio emotivo umano in favore di modelli matematici oggettivi."
+        "label": "MEDALLION RECORD",
+        "highlight": "+66% GROSS ANNUALLY",
+        "text": "Jim Simons built the greatest track record in finance by refusing to let human emotion override objective models."
       },
       {
-        "label": "L'ERRORE EMOTIVO",
-        "highlight": "FOMO & PANICO",
-        "text": "L'essere umano medio compra quando ha paura di perdersi il rialzo (ai massimi) e vende quando il panico diventa insopportabile (sui minimi)."
+        "label": "EMOTIONAL BIAS",
+        "highlight": "FOMO & PANIC",
+        "text": "Most investors buy after rallies peak (FOMO) and sell during drawdowns when quality trades at a discount (panic)."
       },
       {
-        "label": "NEL NOSTRO PORTAFOGLIO",
-        "highlight": "SISTEMI E DATI OGGETTIVI",
-        "text": "Combiniamo aziende regine dell'analisi dati ($PLTR, $MSFT) con monitoraggio algoritmico quotidiano per eliminare l'emotività."
+        "label": "IN OUR PORTFOLIO",
+        "highlight": "RULES & DATA LEADERS",
+        "text": "We pair data-infrastructure leaders ($PLTR, $MSFT) with systematic monitoring to remove impulse decisions."
       }
     ],
-    "post_content": "Jim Simons, il matematico scomparso di recente che ha fondato Renaissance Technologies, ha ottenuto il track record più incredibile nella storia dei mercati: oltre il +66% annuo lordo medio tra il 1988 e il 2018 con il suo Medallion Fund.\n\nSapete qual era la sua regola aurea?\n\"Non permettiamo mai a un'opinione umana o a un'emozione di scavalcare il modello matematico\".\n\n🧠 La mente umana è biologicamente programmata per fallire sui mercati finanziari:\n• Proviamo euforia (FOMO) quando un titolo è salito del 100% e compriamo sui massimi.\n• Proviamo terrore quando il mercato corregge del 20% e vendiamo proprio quando le azioni sono a forte sconto.\n\nI migliori investitori non hanno sfere di cristallo: hanno un sistema di regole predefinito e la disciplina ferrea di non violarlo mai.\n\n🤖 IL NOSTRO METODO:\nNel nostro portafoglio utilizziamo monitoraggi quantitativi continui e selezioniamo i colossi mondiali che dominano l'intelligenza dei dati e il cloud computing — come $PLTR e $MSFT. Nessuna decisione presa di pancia sull'onda della notizia del giorno.\n\n💬 VOI: vi ha fregato di più la FOMO sui massimi o la paura di comprare nei crolli? 👇\n\n👉 Segui la strategia basata sui dati: etoro.com/people/andrearavalli"
+    "post_content": "Jim Simons' Medallion Fund achieved the greatest record in market history: over +66% gross annually from 1988 to 2018.\n\nHis golden rule was simple: never let human emotion override the system.\n\n🧠 Our brains are wired to buy high during euphoria (FOMO) and sell low during fear. Great investors do not predict every move — they follow predefined risk rules without breaking them.\n\n🤖 OUR METHOD:\nSystematic data monitoring and position caps keep decisions objective, paired with enterprise data leaders like $PLTR and $MSFT."
   },
   {
     "episode": 13,
     "title": "THE 2000 DOT-COM BUBBLE",
     "subtitle": "The difference between chasing hype and owning businesses that generate real cash flow.",
     "palette": "blue",
-    "tickers": ["AMZN", "GOOG", "MSFT"],
+    "tickers": [
+      "AMZN",
+      "GOOG",
+      "MSFT"
+    ],
     "pillars": [
       {
         "label": "THE 2000 CRASH",
@@ -329,7 +378,9 @@
     "title": "PHYSICAL GOLD VS CENTRAL BANKS",
     "subtitle": "5,000 years of monetary history and why central banks keep accumulating gold.",
     "palette": "gold",
-    "tickers": ["PPFB.DE"],
+    "tickers": [
+      "PPFB.DE"
+    ],
     "pillars": [
       {
         "label": "HISTORICAL CONSTANT",
@@ -354,7 +405,11 @@
     "title": "GEOPOLITICS, GRIDS & ENERGY SECURITY",
     "subtitle": "Resilient infrastructure, reliable baseload power, and hard assets now drive strategic capital allocation.",
     "palette": "ruby",
-    "tickers": ["PRY.MI", "CCJ", "PPFB.DE"],
+    "tickers": [
+      "PRY.MI",
+      "CCJ",
+      "PPFB.DE"
+    ],
     "pillars": [
       {
         "label": "CRITICAL INFRASTRUCTURE",
@@ -379,7 +434,11 @@
     "title": "NASSIM TALEB & ANTIFRAGILITY",
     "subtitle": "You cannot predict Black Swans — but you can build a portfolio designed to endure disorder.",
     "palette": "cyan",
-    "tickers": ["IB01.L", "PPFB.DE", "CCJ"],
+    "tickers": [
+      "IB01.L",
+      "PPFB.DE",
+      "CCJ"
+    ],
     "pillars": [
       {
         "label": "CORE IDEA",
@@ -404,7 +463,11 @@
     "title": "THE WORLD'S CHIP FOUNDRY: TAIWAN",
     "subtitle": "Who physically manufactures the silicon powering global AI?",
     "palette": "emerald",
-    "tickers": ["TSM", "NVDA", "AVGO"],
+    "tickers": [
+      "TSM",
+      "NVDA",
+      "AVGO"
+    ],
     "pillars": [
       {
         "label": "TRUE MONOPOLY",
@@ -429,7 +492,11 @@
     "title": "ACTIVE RISK CONTROL: CASH & GOLD IN PULLBACKS",
     "subtitle": "Why reserves, position caps, and zero leverage protect capital when volatility rises.",
     "palette": "blue",
-    "tickers": ["IB01.L", "PPFB.DE", "ETOR"],
+    "tickers": [
+      "IB01.L",
+      "PPFB.DE",
+      "ETOR"
+    ],
     "pillars": [
       {
         "label": "TACTICAL RESERVE",
@@ -454,7 +521,11 @@
     "title": "SOUTHEAST ASIA & FRONTIER GROWTH",
     "subtitle": "Why young demographics and supply-chain reshoring put frontier markets on the map.",
     "palette": "gold",
-    "tickers": ["VOF.L", "INDO.PA", "01211.HK"],
+    "tickers": [
+      "VOF.L",
+      "INDO.PA",
+      "01211.HK"
+    ],
     "pillars": [
       {
         "label": "DEMOGRAPHIC EDGE",
@@ -479,7 +550,9 @@
     "title": "THE FUTURE OF INVESTING: TRANSPARENT COPY TRADING",
     "subtitle": "Moving from opaque legacy funds to real-time public transparency on eToro.",
     "palette": "violet",
-    "tickers": ["ETOR"],
+    "tickers": [
+      "ETOR"
+    ],
     "pillars": [
       {
         "label": "LEGACY FUNDS",

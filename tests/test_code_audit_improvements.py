@@ -210,9 +210,9 @@ class TestPollTemplatesIntegrity(unittest.TestCase):
 
     def test_economic_calendar_sanitize_macro_poll(self):
         raw = {
-            "title": "Macro #Test della settimana",
-            "options": ["Opzione 1"],
-            "message": "Calendario #Macro della settimana con dati CPI e BCE.",
+            "title": "Macro #Test week ahead",
+            "options": ["Option 1"],
+            "message": "Weekly #Macro calendar with US CPI and ECB.",
         }
         cleaned = economic_calendar._sanitize_macro_poll(raw)
         self.assertNotIn("#", cleaned["title"])

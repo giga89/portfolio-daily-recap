@@ -332,7 +332,7 @@ class TestEventMonitor(unittest.TestCase):
         mock_t_empty.quarterly_income_stmt = pd.DataFrame()
         res_a = earnings_timing.resolve_box3_content("MSFT", "Q1 FY2027", yf_ticker_obj=mock_t_empty)
         self.assertEqual(res_a["mode"], "text")
-        self.assertIn("DRIVER STRATEGICO", res_a["title"])
+        self.assertIn("STRATEGIC DRIVER", res_a["title"])
         self.assertTrue(len(res_a["text"]) > 10)
 
     def test_fiscal_year_deduplication_sync(self):

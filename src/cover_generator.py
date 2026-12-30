@@ -47,12 +47,12 @@ SESSION_PALETTE = {
 }
 
 SESSION_LABELS = {
-    "European market open": "APERTURA MERCATI EU",
-    "U.S. market open":     "APERTURA WALL STREET",
-    "U.S. market close":    "CHIUSURA MERCATI",
-    "Weekly recap (Sat)":   "RECAP SETTIMANALE",
-    "Weekly recap (Sun)":   "CLASSIFICA SETTIMANALE",
-    "Monthly recap":        "RESOCONTO MENSILE",
+    "European market open": "EUROPEAN MARKET OPEN",
+    "U.S. market open":     "WALL STREET OPEN",
+    "U.S. market close":    "MARKET CLOSE",
+    "Weekly recap (Sat)":   "WEEKLY RECAP",
+    "Weekly recap (Sun)":   "WEEKLY LEADERS",
+    "Monthly recap":        "MONTHLY RECAP",
     "Daily recap":          "PORTFOLIO UPDATE",
 }
 
@@ -63,38 +63,37 @@ AUTHOR_TEXT = "Andrea Ravalli"
 CARD_W = 1080
 CARD_H = 1080
 
-# ── Questions shown on the engagement card, keyed by session ────────────────
+# ── Headlines shown on the card, keyed by session (English, zero CTA) ────────
 _CARD_QUESTIONS = {
     "EU_OPEN": [
-        "Quali titoli europei\nstate seguendo oggi?",
-        "Vi aspettate un'apertura\neuropea positiva o negativa?",
-        "C'è qualche notizia EU\nche vi entusiasma\nstamattina?",
+        "European session setup\nKey movers to watch",
+        "European markets opening\nMacro & earnings snapshot",
+        "Morning European brief\nPortfolio focus today",
     ],
     "US_OPEN": [
-        "Vi aspettate una giornata\npositiva per Wall Street?",
-        "Quale titolo USA monitorate\ncon più attenzione oggi?",
-        "Come pensate reagirà\nWall Street alle\nnotizie di oggi?",
+        "Wall Street opening bell\nKey setups today",
+        "U.S. session preview\nTop catalysts in focus",
+        "Pre-market check-in\nPositioning & news",
     ],
     "US_CLOSE": [
-        "Com'è andata\nla vostra giornata?",
-        "Quale movimento di mercato\nvi ha sorpreso\ndi più oggi?",
-        "Soddisfatti dell'andamento\ndel portafoglio oggi?",
-        "Avete domande su qualche\ntitolo in particolare?",
+        "Wall Street closing bell\nSession wrap-up",
+        "Daily market recap\nWinners, laggards & news",
+        "End-of-day snapshot\nKey portfolio moves",
     ],
     "WEEKLY_SAT": [
-        "Qual è stato il titolo\npiù sorprendente\ndella settimana?",
-        "Cosa vi ha colpito di più\nnell'andamento dei mercati\nquesta settimana?",
-        "Siete soddisfatti\ndella settimana\ndel portafoglio?",
+        "Weekly portfolio recap\nKey movers & drivers",
+        "Week in review\nDisciplined compounding",
+        "Weekly market wrap\nRisk & return snapshot",
     ],
     "WEEKLY_SUN": [
-        "Cosa vi aspettate\ndalla prossima settimana?",
-        "Ottimismo o cautela\nper la settimana\nche inizia domani?",
-        "Quale titolo pensate\npotrà sorprendere\nla prossima settimana?",
+        "Week ahead preview\nKey catalysts to watch",
+        "Preparing for Monday\nMacro & earnings slate",
+        "Upcoming week outlook\nPortfolio positioning",
     ],
     "MONTHLY": [
-        "Come valutate il mese\nappena trascorso\nper i vostri investimenti?",
-        "Qual è stato il vostro\nmiglior titolo\ndel mese?",
-        "Quali megatrend monitorerete\ndi più nel mese\nche inizia domani?",
+        "Monthly portfolio recap\nPerformance & allocation",
+        "Month in review\nMacro & equity drivers",
+        "Monthly snapshot\nMegatrends & cash flow",
     ],
 }
 
@@ -271,11 +270,11 @@ def generate_cover(
     perf_color = (60, 210, 80, 255) if portfolio_daily >= 0 else (230, 55, 55, 255)
     perf_text  = f"{portfolio_daily:+.2f}%"
     if "MONTHLY" in session_name.upper():
-        sub_label = "Performance del mese"
+        sub_label = "Monthly performance"
     elif "WEEKLY" in session_name.upper():
-        sub_label = "Performance della settimana"
+        sub_label = "Weekly performance"
     else:
-        sub_label = "Performance di oggi"
+        sub_label = "Today's performance"
 
     # ── Centre: big % number ────────────────────────────────────────────────
     bbox = draw.textbbox((0, 0), perf_text, font=font_perf_big)

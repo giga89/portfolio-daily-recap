@@ -47,56 +47,56 @@ URL_TEXT    = "etoro.com/people/andrearavalli"
 AUTHOR_TEXT = "Andrea Ravalli"
 
 SECTOR_TAGS = {
-    "NVDA":      "Chip AI · semiconduttori",
-    "AMD":       "Chip AI · CPU e GPU Data Center",
-    "MSFT":      "Software · cloud · AI",
-    "AMZN":      "E-commerce · cloud AWS",
-    "GOOG":      "Search · cloud · AI",
-    "LLY":       "Farmaceutica · GLP-1",
-    "PLTR":      "AI governativa · difesa",
-    "AVGO":      "Semiconduttori · networking",
-    "TSM":       "Fonderie chip · Taiwan",
-    "ABBV":      "Farmaceutica · biotech",
-    "ABT.US":    "Dispositivi medici",
-    "HUM":       "Assicurazione sanitaria",
-    "CCJ":       "Uranio · energia nucleare",
-    "NET":       "Sicurezza cloud · CDN",
-    "PYPL":      "Pagamenti digitali",
-    "AZN.L":     "Farmaceutica · oncologia",
-    "ENEL.MI":   "Utility · energia rinnovabile",
-    "ENI.MI":    "Energia · petrolio e gas",
-    "PRY.MI":    "Cavi · energia verde",
+    "NVDA":      "AI Chips · Semiconductors",
+    "AMD":       "AI Chips · Data Center CPUs & GPUs",
+    "MSFT":      "Software · Cloud · AI",
+    "AMZN":      "E-Commerce · AWS Cloud",
+    "GOOG":      "Search · Cloud · AI",
+    "LLY":       "Pharma · GLP-1",
+    "PLTR":      "Enterprise AI · Defense",
+    "AVGO":      "Semiconductors · Networking",
+    "TSM":       "Chip Foundry · Taiwan",
+    "ABBV":      "Pharma · Biotech",
+    "ABT.US":    "Medical Devices",
+    "HUM":       "Healthcare Insurance",
+    "CCJ":       "Uranium · Nuclear Energy",
+    "NET":       "Cloud Security · CDN",
+    "PYPL":      "Digital Payments",
+    "AZN.L":     "Pharma · Oncology",
+    "ENEL.MI":   "Utility · Renewables & Grids",
+    "ENI.MI":    "Energy · Oil & Gas",
+    "PRY.MI":    "Cables · Grid Infrastructure",
     "VOW3.DE":   "Auto · EV",
-    "GLEN.L":    "Materie prime · metalli",
-    "TRIG.L":    "Energia rinnovabile UK",
-    "SX7PEX.DE": "Banche europee ETF",
-    "IEUR":      "ETF azionario Europa",
-    "IB01.L":    "Treasury USA 0-1yr",
+    "GLEN.L":    "Commodities · Metals",
+    "TRIG.L":    "UK Renewable Energy",
+    "SX7PEX.DE": "European Banks ETF",
+    "IEUR":      "Europe Equity ETF",
+    "IB01.L":    "US Treasury 0-1yr",
     "IQQL.DE":   "Private Equity ETF",
-    "IEMG":      "ETF mercati emergenti",
-    "01211.HK":  "Auto elettriche · BYD",
-    "1211.HK":   "Auto elettriche · BYD",
+    "IEMG":      "Emerging Markets ETF",
+    "01211.HK":  "EVs · BYD",
+    "1211.HK":   "EVs · BYD",
     "1919.HK":   "Shipping · COSCO",
-    "2318.HK":   "Assicurazioni · Cina",
-    "BESI.NV":   "Packaging avanzato · chip AI",
+    "2318.HK":   "Insurance · China",
+    "BESI.NV":   "Advanced Packaging · AI Chips",
     "TRX":       "Crypto · TRON",
     "ETOR":      "eToro Group",
-    "PPFB.DE":   "Oro fisico ETC",
-    "ULVR.L":    "Beni di consumo · Unilever",
-    "VOF.L":     "Vietnam · mercati emergenti",
+    "PPFB.DE":   "Physical Gold ETC",
+    "ULVR.L":    "Consumer Staples · Unilever",
+    "VOF.L":     "Vietnam · Frontier Markets",
     "INDO.PA":   "Indonesia · ETF",
-    "WMT":       "Retail · e-commerce",
-    "MRVL":      "Chip custom · ottica AI",
-    "SPCX.RTH":  "SpaceX · aerospazio",
+    "WMT":       "Retail · E-Commerce",
+    "MRVL":      "Custom Chips · AI Optics",
+    "SPCX.RTH":  "SpaceX · Aerospace",
 }
 
 SESSION_LABELS = {
-    "European market open": "APERTURA MERCATI EU",
-    "U.S. market open":     "APERTURA WALL STREET",
-    "U.S. market close":    "CHIUSURA MERCATI",
-    "Weekly recap (Sat)":   "RECAP SETTIMANALE",
-    "Weekly recap (Sun)":   "CLASSIFICA SETTIMANALE",
-    "Monthly recap":        "RESOCONTO MENSILE",
+    "European market open": "EUROPEAN MARKET OPEN",
+    "U.S. market open":     "WALL STREET OPEN",
+    "U.S. market close":    "MARKET CLOSE",
+    "Weekly recap (Sat)":   "WEEKLY RECAP",
+    "Weekly recap (Sun)":   "WEEKLY LEADERS",
+    "Monthly recap":        "MONTHLY RECAP",
     "Daily recap":          "PORTFOLIO UPDATE",
 }
 
@@ -111,9 +111,9 @@ SESSION_METRIC = {
 }
 
 PERIOD_LABELS = {
-    "daily_change":   "DEL GIORNO",
-    "weekly_change":  "DELLA SETTIMANA",
-    "monthly_change": "DEL MESE",
+    "daily_change":   "DAILY",
+    "weekly_change":  "WEEKLY",
+    "monthly_change": "MONTHLY",
 }
 
 _TICKER_DOMAIN_MAP = {
@@ -327,7 +327,7 @@ def generate_winners_losers_card(
         return None
 
     metric = SESSION_METRIC.get(session_name, "daily_change")
-    period_label  = PERIOD_LABELS.get(metric, "DEL GIORNO")
+    period_label  = PERIOD_LABELS.get(metric, "DAILY")
     session_label = SESSION_LABELS.get(session_name, session_name.upper())
 
     # Fetch logos
@@ -419,8 +419,8 @@ def generate_winners_losers_card(
         img = Image.alpha_composite(img, box_layer)
         d = ImageDraw.Draw(img)
 
-        # 1. Left Badge Label (e.g. ▲ MIGLIORE)
-        lbl_text = "▲ MIGLIORE" if is_winner else "▼ PEGGIORE"
+        # 1. Left Badge Label (e.g. ▲ TOP MOVER)
+        lbl_text = "▲ TOP MOVER" if is_winner else "▼ WORST MOVER"
         d.text((BOX_X + 30, y_pos + 20), lbl_text, fill=color_glow, font=f_box_title)
 
         # 2. Logo placement

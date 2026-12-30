@@ -848,40 +848,40 @@ def fetch_dynamic_company_infographic_data(ticker: str) -> dict:
             meta = PORTFOLIO_ASSETS_METADATA.get(clean_ticker, {})
             is_div_paying = meta.get("is_dividend_paying", False)
             div_note = (
-                "NOTA TASSATIVA SUI DIVIDENDI: Questo asset è ad ACCUMULAZIONE (zero dividendi/cedole distribuite). "
-                "NON citare MAI dividendi o cedole nei KPI, pilastri o quote. Usa invece FREE CASH FLOW, MARGINE o CRESCITA."
+                "STRICT DIVIDEND RULE: This asset is ACCUMULATING (zero dividends distributed). "
+                "NEVER mention dividends or yields in KPIs, pillars, or quotes. Use FREE CASH FLOW, MARGIN, or GROWTH instead."
                 if not is_div_paying else
-                f"Politica dividendi certificata: {meta.get('dividend_policy', 'Dividendi regolari')}."
+                f"Certified dividend policy: {meta.get('dividend_policy', 'Regular dividends')}."
             )
 
-            kpi4_label = "KPI 4 (es. GENERAZIONE CASSA)" if not is_div_paying else "KPI 4 (es. DIVIDENDI / CASSA)"
+            kpi4_label = "KPI 4 (e.g. CASH GENERATION)" if not is_div_paying else "KPI 4 (e.g. DIVIDENDS / CASH)"
             http_opts = build_http_options(types, timeout_seconds=55.0)
             client = genai.Client(api_key=api_key, http_options=http_opts) if http_opts else genai.Client(api_key=api_key)
-            prompt = f"""Analizza in profondità l'azienda o ETF {company_name} (${clean_ticker}).
-Settore ufficiale: {meta.get('sector', 'N/A')}.
-Tesi core: {meta.get('thesis', 'N/A')}.
+            prompt = f"""Analyze the company or ETF {company_name} (${clean_ticker}) in ENGLISH.
+Official sector: {meta.get('sector', 'N/A')}.
+Core thesis: {meta.get('thesis', 'N/A')}.
 {div_note}
-Il peso attuale in portafoglio è: {live_weight}.
+Current live portfolio weight: {live_weight}.
 
-Fornisci in formato JSON strutturato (senza markdown extra):
+Return ONLY valid JSON written 100% IN ENGLISH (no extra markdown):
 {{
   "name": "{company_name.upper()}",
-  "tagline": "Slogan aziendale o posizionamento competitivo (max 5 parole)",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Sintesi chiara della tesi di investimento (max 20 parole)",
+  "tagline": "Company slogan or positioning (max 5 words, English)",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Clear summary of the investment thesis (max 20 words, English)",
   "kpis": [
-    {{"label": "KPI 1 (es. CRESCITA RICAVI)", "val": "DATO ATTUALE (es. +25%)", "sub": "breve dettaglio"}},
-    {{"label": "KPI 2 (es. MARGINE OPERATIVO)", "val": "DATO ATTUALE (es. 35%)", "sub": "breve dettaglio"}},
-    {{"label": "PESO IN PORTAFOGLIO", "val": "{live_weight}", "sub": "Allocazione gestita nel portafoglio"}},
-    {{"label": "{kpi4_label}", "val": "DATO ATTUALE (es. $5B+)", "sub": "breve dettaglio"}}
+    {{"label": "KPI 1 (e.g. REVENUE GROWTH)", "val": "CURRENT FIGURE (e.g. +25%)", "sub": "short detail"}},
+    {{"label": "KPI 2 (e.g. OPERATING MARGIN)", "val": "CURRENT FIGURE (e.g. 35%)", "sub": "short detail"}},
+    {{"label": "PORTFOLIO WEIGHT", "val": "{live_weight}", "sub": "Managed portfolio allocation"}},
+    {{"label": "{kpi4_label}", "val": "CURRENT FIGURE (e.g. $5B+)", "sub": "short detail"}}
   ],
   "pillars": [
-    ["Fossato Competitivo:", "Spiegazione del moat o barriere all'entrata in 1 riga."],
-    ["Catalizzatore di Crescita:", "Spiegazione del principale driver di crescita attuale in 1 riga."],
-    ["Solidità e Finanze:", "Spiegazione della salute finanziaria / cash flow in 1 riga."],
-    ["Visione Decennale:", "Perché è un titolo vincente per il lungo termine in 1 riga."]
+    ["Competitive Moat:", "1-line explanation of moat or entry barriers."],
+    ["Growth Catalyst:", "1-line explanation of the main current growth driver."],
+    ["Balance Sheet:", "1-line explanation of financial strength / cash flow."],
+    ["10-Year Vision:", "1-line explanation of why it compounds long term."]
   ],
-  "quote": "Frase iconica sulla visione strategica di lungo termine (max 18 parole).",
+  "quote": "Iconic long-term investing quote (max 18 words, English).",
   "tags": ["#{clean_ticker.replace('.', '_')}", "#Investing", "#Portfolio", "#LongTerm", "#Value"],
   "color": [20, 100, 200]
 }}"""
@@ -908,12 +908,12 @@ Fornisci in formato JSON strutturato (senza markdown extra):
                             parsed = json.loads(res.text)
                             if parsed.get("name") and parsed.get("kpis"):
                                 for k in parsed.get("kpis", []):
-                                    if "PESO" in k.get("label", "").upper():
+                                    if "PESO" in k.get("label", "").upper() or "WEIGHT" in k.get("label", "").upper():
                                         k["val"] = live_weight
                                     # Anti-hallucination check on KPI
                                     if not is_div_paying and ("DIVIDEND" in k.get("label", "").upper() or "CEDOL" in k.get("label", "").upper()):
-                                        k["label"] = "GENERAZIONE CASSA"
-                                        k["sub"] = "NAV ad accumulazione"
+                                        k["label"] = "CASH GENERATION"
+                                        k["sub"] = "Accumulating NAV"
 
                                 # Anti-hallucination check on pillars
                                 if not is_div_paying:
@@ -1167,12 +1167,12 @@ def generate_stock_infographic(
     f_quote = _font(25, bold=True)
     f_quote_red = _font(27, bold=True)
 
-    draw.text((rx + 30, mid_y + 130), "Non investo", fill=(16, 24, 40, 255), font=f_quote)
-    draw.text((rx + 30, mid_y + 168), "per il prossimo", fill=(16, 24, 40, 255), font=f_quote)
-    draw.text((rx + 30, mid_y + 206), "trimestre.", fill=(16, 24, 40, 255), font=f_quote)
+    draw.text((rx + 30, mid_y + 130), "I don't invest", fill=(16, 24, 40, 255), font=f_quote)
+    draw.text((rx + 30, mid_y + 168), "for the next", fill=(16, 24, 40, 255), font=f_quote)
+    draw.text((rx + 30, mid_y + 206), "quarter.", fill=(16, 24, 40, 255), font=f_quote)
     
-    draw.text((rx + 30, mid_y + 270), "Investo per il", fill=(16, 24, 40, 255), font=f_quote)
-    draw.text((rx + 30, mid_y + 310), "prossimo decennio.", fill=(190, 24, 24, 255), font=f_quote_red)
+    draw.text((rx + 30, mid_y + 270), "I invest for the", fill=(16, 24, 40, 255), font=f_quote)
+    draw.text((rx + 30, mid_y + 310), "next decade.", fill=(190, 24, 24, 255), font=f_quote_red)
     
     # Brush underline
     draw.line([(rx + 30, mid_y + 355), (rx + 290, mid_y + 355)], fill=(190, 24, 24, 255), width=3)
@@ -1189,7 +1189,7 @@ def generate_stock_infographic(
     f_tags = _font(14, bold=True)
 
     draw.text((90, bot_y + 25), "ANDREA RAVALLI · POPULAR INVESTOR", fill=(255, 255, 255, 255), font=f_bot_main)
-    draw.text((90, bot_y + 55), "Strategia fondamentale trasparente & orizzonte a lungo termine", fill=(160, 175, 200, 255), font=f_bot_sub)
+    draw.text((90, bot_y + 55), "Transparent fundamental strategy & long-term horizon", fill=(160, 175, 200, 255), font=f_bot_sub)
 
     # Hashtags
     tags_str = " ".join(info.get("tags", [])[:4])

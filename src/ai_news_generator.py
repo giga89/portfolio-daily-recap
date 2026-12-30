@@ -1866,9 +1866,9 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             emoji_niche = EMOJI_MAP.get(niche1) or EMOJI_MAP.get(niche1.split('.')[0]) or '🔹'
             selected_tags_str = f"${fav1}, ${fav2}, ${niche1}, ${macro_tag}"
             tag_instruction = f"""
-- REGOLA ASSOLUTA SUI TAG: devi usare ESATTAMENTE 4 tag con il simbolo $ nel testo: ${fav1}, ${fav2}, ${niche1}, ${macro_tag}. Non uno di meno, non uno di più.
-- Inserisci ${macro_tag} nel Microtema 1 sul quadro macroeconomico. NON aggiungere il simbolo '$' a nessun altro indice (scrivi S&P 500, Nasdaq 100, DAX o Euro Stoxx 50 come testo semplice senza '$').
-- Inserisci ${fav1}, ${fav2} e ${niche1} nei rispettivi microtemi dedicati aprendo direttamente con le news fresche del giorno (rating, accordi, sviluppi operativi delle ultime 24-36h).
+- STRICT TAG RULE: use EXACTLY 4 $-prefixed tags in the post: ${fav1}, ${fav2}, ${niche1}, ${macro_tag}. No more, no fewer.
+- Place ${macro_tag} in Micro-topic 1 on the macro backdrop. Do NOT add '$' to any other index (write S&P 500, Nasdaq 100, DAX, or Euro Stoxx 50 as plain text without '$').
+- Place ${fav1}, ${fav2}, and ${niche1} in their dedicated micro-topics, opening directly with today's fresh news (ratings, deals, or operational developments from the last 24-36h).
 """
         elif is_us_open:
             ordered_us_favs, ordered_us_niche = _get_ordered_rotation_pools(US_TICKERS, excluded_tags=excluded_tags, min_favorites_split=2)
@@ -1931,9 +1931,9 @@ def generate_market_news_recap(max_tags=MAX_TAGS_PER_POST, excluded_tags=None, m
             
             gainers_filtered = [g for g in top_gainers if g['ticker'] != macro_heavy]
             selected_gainers = gainers_filtered[:3] if len(gainers_filtered) >= 3 else top_gainers[:3]
-            g1 = selected_gainers[0] if len(selected_gainers) > 0 else {'ticker': 'NVDA', 'company_name': 'NVIDIA', 'daily_change': 0.0, 'news_snippet': 'NVIDIA guida il sentiment del mercato.'}
-            g2 = selected_gainers[1] if len(selected_gainers) > 1 else {'ticker': 'MSFT', 'company_name': 'Microsoft', 'daily_change': 0.0, 'news_snippet': 'Microsoft consolida le posizioni.'}
-            g3 = selected_gainers[2] if len(selected_gainers) > 2 else {'ticker': 'PLTR', 'company_name': 'Palantir', 'daily_change': 0.0, 'news_snippet': 'Palantir registra volumi importanti.'}
+            g1 = selected_gainers[0] if len(selected_gainers) > 0 else {'ticker': 'NVDA', 'company_name': 'NVIDIA', 'daily_change': 0.0, 'news_snippet': 'NVIDIA drives market sentiment.'}
+            g2 = selected_gainers[1] if len(selected_gainers) > 1 else {'ticker': 'MSFT', 'company_name': 'Microsoft', 'daily_change': 0.0, 'news_snippet': 'Microsoft consolidates recent levels.'}
+            g3 = selected_gainers[2] if len(selected_gainers) > 2 else {'ticker': 'PLTR', 'company_name': 'Palantir', 'daily_change': 0.0, 'news_snippet': 'Palantir sees active trading volume.'}
             for g_item in (g1, g2, g3):
                 if g_item.get('fresh_articles'):
                     fresh_news_by_ticker[g_item['ticker']] = g_item['fresh_articles']
@@ -3113,7 +3113,7 @@ def generate_copy_trading_post(
     perf_context = ""
     if portfolio_perf is not None:
         sign = "+" if portfolio_perf >= 0 else ""
-        perf_context = f"Performance cumulativa portafoglio: {sign}{portfolio_perf:.1f}%"
+        perf_context = f"Cumulative portfolio return: {sign}{portfolio_perf:.1f}%"
 
     tickers_str = ", ".join([f"${t}" for t in theme["tickers"]])
 
@@ -3362,7 +3362,7 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
         weights = fetch_portfolio_weights()
         w = weights.get(ticker, 0.0)
         if w > 0:
-            weight_str = f"- Peso attuale certificato in portafoglio: {w:.2f}%\n"
+            weight_str = f"- Certified live portfolio weight: {w:.2f}%\n"
     except Exception:
         pass
 

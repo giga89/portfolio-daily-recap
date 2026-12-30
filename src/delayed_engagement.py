@@ -58,28 +58,28 @@ def get_copier_stats_text() -> str:
             pass
         if rankings:
             return (
-                f"📌 <b>TRASPARENZA & GESTIONE DEL RISCHIO (Dati Ufficiali eToro)</b>\n\n"
-                f"Per chi sta valutando di copiare questo portafoglio o di inserirlo come pilastro a medio/lungo termine:\n"
-                f"• <b>Risk Score</b>: {risk}/10 (profilo contenuto e disciplinato)\n"
-                f"• <b>Leva finanziaria</b>: 0% (solo azioni reali ed ETF fisici, zero strumenti a leva)\n"
-                f"• <b>Win Ratio posizioni</b>: {win_ratio:.1f}%\n"
-                f"• <b>Performance storica</b>: {gain_pct_str} dal cambio di strategia (2020), {cagr_pct_str} annuo composto\n"
-                f"• <b>Copiers attivi</b>: {copiers} investitori\n\n"
-                f"👉 Copia automatica disponibile a partire da $200 (consigliati $500+ per replicare tutte le posizioni in proporzione esatta)."
+                f"📌 <b>TRANSPARENCY & RISK MANAGEMENT (Official eToro Data)</b>\n\n"
+                f"For investors evaluating this portfolio as a medium/long-term core holding:\n"
+                f"• <b>Risk Score</b>: {risk}/10 (controlled, disciplined profile)\n"
+                f"• <b>Leverage</b>: 0% (real stocks and physical ETFs only, zero leveraged products)\n"
+                f"• <b>Win Ratio</b>: {win_ratio:.1f}%\n"
+                f"• <b>Track record</b>: {gain_pct_str} since strategy change (2020), {cagr_pct_str} annualized\n"
+                f"• <b>Active copiers</b>: {copiers} investors\n\n"
+                f"Copy trading is available from $200 ($500+ recommended to mirror all weights proportionally)."
             )
     except Exception as e:
         print(f"⚠️ Error fetching live trader rankings: {e}")
 
     # Fallback to current baseline stats
     return (
-        "📌 <b>TRASPARENZA & GESTIONE DEL RISCHIO</b>\n\n"
-        "Per chi sta valutando di copiare questo portafoglio o di inserirlo come pilastro a medio/lungo termine:\n"
-        f"• <b>Risk Score</b>: {risk}/10 (profilo contenuto e disciplinato)\n"
-        "• <b>Leva finanziaria</b>: 0% (solo azioni ed ETF reali, zero leva)\n"
-        f"• <b>Win Ratio posizioni</b>: {win_ratio:.1f}%\n"
-        f"• <b>Performance storica</b>: {gain_pct_str} dal cambio di strategia (2020), {cagr_pct_str} annuo composto\n"
-        "• <b>Diversificazione</b>: 3 continenti (USA, Europa, Asia) su megatrend AI, Difensivi ed Energia\n\n"
-        "👉 Copia automatica attiva da $200 senza alcuna commissione di gestione."
+        "📌 <b>TRANSPARENCY & RISK MANAGEMENT</b>\n\n"
+        "For investors evaluating this portfolio as a medium/long-term core holding:\n"
+        f"• <b>Risk Score</b>: {risk}/10 (controlled, disciplined profile)\n"
+        "• <b>Leverage</b>: 0% (real stocks and physical ETFs only, zero leverage)\n"
+        f"• <b>Win Ratio</b>: {win_ratio:.1f}%\n"
+        f"• <b>Track record</b>: {gain_pct_str} since strategy change (2020), {cagr_pct_str} annualized\n"
+        "• <b>Diversification</b>: 3 continents (US, Europe, Asia) across AI, Defensives, and Energy\n\n"
+        "Copy trading starts at $200 with zero management fees."
     )
 
 

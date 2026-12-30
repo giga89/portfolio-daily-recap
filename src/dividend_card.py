@@ -87,7 +87,7 @@ def generate_dividend_card(
     # Defaults
     dps_val = dps_amount or "$0.25 / azione"
     yield_val = div_yield or "1.28%"
-    reinvest_val = reinvest_note or "100% dei proventi viene automaticamente reinvestito nel portafoglio per accelerare l'interesse composto senza commissioni."
+    reinvest_val = reinvest_note or "100% of dividend proceeds remain inside the portfolio to compound long-term without management fees."
     strat_val = strategic_role or "Generazione di cassa reale che protegge il portafoglio nei cicli di mercato e fornisce liquidità costante."
 
     # 1. Base Canvas

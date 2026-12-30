@@ -380,7 +380,7 @@ def publish_dividend_for_ticker(
     _send_event_alert_telegram(
         event_type="DIVIDEND PAY DAY",
         ticker=clean_sym,
-        headline=f"Accredito dividendo: {dps_amount or 'confermato'} ({pay_date})",
+        headline=f"Dividend credited: {dps_amount or 'confirmed'} ({pay_date})",
         post_id=post_id,
     )
 

@@ -129,9 +129,8 @@ def smart_truncate(text: str, max_chars: int = 700) -> str:
 
 
 def _sanitize_macro_poll(data: Dict[str, Any]) -> Dict[str, Any]:
-    """Sanitize poll data to strictly comply with eToro limits and hashtag prohibition."""
-    raw_title = data.get("title") or "Eventi Macro della Settimana: quale guiderà i mercati? 🗓️"
-    title = _clean_no_hashtags(raw_title)[:200].strip()
+    """Sanitize poll data to strictly comply with eToro limits, English-only output, and hashtag prohibition."""
+    raw_title = data.get("title") or "Macro week ahead: which catalyst moves markets most? 🗓️"
     title = smart_truncate(_clean_no_hashtags(raw_title), 200)
 
     raw_options = data.get("options") or []
@@ -144,16 +143,29 @@ def _sanitize_macro_poll(data: Dict[str, Any]) -> Dict[str, Any]:
 
     if len(cleaned_options) < 2:
         cleaned_options = [
-            "Inflazione USA (CPI/PPI)",
-            "Decisione Tassi BCE/Fed",
-            "Dati Occupazione USA",
-            "Altro (nei commenti)",
+            "US Inflation (CPI/PPI)",
+            "Fed / ECB Rate Calls",
+            "Jobs & NFP Data",
+            "Other",
         ]
     cleaned_options = cleaned_options[:4]
 
     raw_message = data.get("message") or ""
-    # Smart truncate cleanly to 700 chars max, leaving abundant space for the footer
+    # Strip any trailing Italian/English voting CTA lines and hashtag artifacts
+    raw_message = re.sub(r'(?im)^.*(?:votate nel sondaggio|vote in the poll|1 tap|👇).*$', '', raw_message)
     message = smart_truncate(_clean_no_hashtags(raw_message), 700)
+
+    # Reject accidental Italian leaks from LLM responses so only English posts publish
+    it_markers = ("calendario macro della settimana", "principali market mover", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "settimana")
+    combined_lower = f"{title}\n{message}".lower()
+    if any(m in combined_lower for m in it_markers):
+        fb = FALLBACK_MACRO_TEMPLATES[datetime.now(timezone.utc).timetuple().tm_yday % len(FALLBACK_MACRO_TEMPLATES)]
+        return {
+            "title": fb["title"][:200],
+            "options": [o[:28].strip() for o in fb["options"][:4]],
+            "message": fb["message"],
+            "tickers": list(fb["tickers"]),
+        }
 
     tickers = data.get("tickers") or ["SPX500", "NSDQ100", "EURUSD"]
     clean_tickers = [t.replace("$", "").strip().upper() for t in tickers if t]
@@ -186,36 +198,33 @@ def fetch_macro_calendar_gemini() -> Optional[Dict[str, Any]]:
 
     today_str = datetime.now(timezone.utc).strftime("%A %d %B %Y")
     prompt = f"""
-Sei un analista finanziario professionista e gestore di portafoglio.
-Data odierna: {today_str}.
+You are a professional financial analyst and portfolio manager.
+Today's date: {today_str}.
 
-Cerca sul web i principali EVENTI MACROECONOMICI (Economic Calendar) previsti per QUESTA SETTIMANA (da lunedì a venerdì) con particolare attenzione a USA ed Europa (es. CPI inflazione USA, decisioni tassi BCE o Federal Reserve, Non-Farm Payrolls, discorsi Powell/Lagarde, PPI, PIL, vendite al dettaglio).
+Search the web for the major MACROECONOMIC EVENTS (Economic Calendar) scheduled for THIS WEEK (Monday through Friday), focusing on the US and Europe (e.g., US CPI inflation, ECB or Federal Reserve rate decisions, Non-Farm Payrolls, Powell/Lagarde remarks, PPI, GDP, retail sales).
 
-Genera un sondaggio d'impatto per il feed social di eToro, strutturato in JSON valido.
-REGOLE TASSATIVE DI FORMATTAZIONE:
-1. 'poll_title': Titolo/domanda del sondaggio (massimo 150 caratteri). Es: "Eventi Macro della Settimana: quale guiderà i mercati? 🗓️"
-2. 'options': Array di esattamente 4 opzioni sintetiche degli eventi più importanti.
-   ATTENZIONE LIMITE RIGIDO ETORO: CIASCUNA OPZIONE DEVE ESSERE AL MASSIMO DI 28 CARATTERI!
-   Esempi validi (<28 car): "Decisione Tassi BCE", "Inflazione USA (CPI)", "Dati Occupazione NFP", "Altro (nei commenti)".
-3. 'message': Il post DEVE essere formattato OBBLIGATORIAMENTE come CALENDARIO GIORNO PER GIORNO con elenco puntato da Lunedì a Venerdì, seguito dalla chiamata all'azione per votare.
-   Esempio di struttura:
-   🗓️ CALENDARIO MACRO DELLA SETTIMANA
+Generate a crisp, factual poll for the eToro social feed in valid JSON, WRITTEN 100% IN ENGLISH.
+STRICT FORMATTING RULES:
+1. 'poll_title': Poll title/question in English (max 150 chars). Example: "Macro week ahead: which catalyst moves markets most? 🗓️"
+2. 'options': Array of exactly 4 concise event options in English.
+   STRICT ETORO LIMIT: EACH OPTION MUST BE AT MOST 28 CHARACTERS!
+   Valid examples (<=28 chars): "ECB Rate Decision", "US Inflation (CPI)", "Jobs Report (NFP)", "Other".
+3. 'message': MUST be formatted as a DAY-BY-DAY CALENDAR from Monday to Friday in ENGLISH:
+   🗓️ WEEKLY MACRO CALENDAR
 
-   I principali market mover da seguire giorno per giorno:
-   ▪️ Lunedì: [sintesi evento o avvio ottava]
-   ▪️ Martedì: [sintesi evento]
-   ▪️ Mercoledì: [sintesi evento]
-   ▪️ Giovedì: [sintesi evento, es. Tassi BCE & PPI USA]
-   ▪️ Venerdì: [sintesi evento, es. Inflazione CPI USA]
+   Key market movers day by day:
+   ▪️ Monday: [concise event or weekly open tone]
+   ▪️ Tuesday: [concise event]
+   ▪️ Wednesday: [concise event]
+   ▪️ Thursday: [concise event, e.g. ECB Rates & US PPI]
+   ▪️ Friday: [concise event, e.g. US CPI Inflation]
 
-   Quale tra questi appuntamenti guiderà maggiormente i mercati — e la reazione sarà al rialzo o al ribasso?
-   Votate nel sondaggio qui sotto con 1 tap! 👇
+   NO call-to-action line (do NOT add "Vote below", "1 tap", "Comment below", or 👇).
+   LENGTH: 350 to 550 characters max (concise, complete sentences, zero truncation).
+   NO HASHTAGS: Never use '#'. Use only cashtags like $SPX500, $NSDQ100 (max 4 unique).
+4. 'tickers': Array of affected market symbols (e.g. ["SPX500", "NSDQ100", "EURUSD"]).
 
-   VINCOLO DI LUNGHEZZA FONDAMENTALE: Il testo del 'message' deve essere tra 400 e 600 caratteri massimi (CONCISO, frasi complete, NESSUNA interruzione o troncamento a metà).
-   DIVIETO ASSOLUTO DI HASHTAG: NON usare MAI il carattere '#' né hashtag (es. NO #eToro, NO #Trading). Usa solo cashtag come $SPX500, $NSDQ100.
-4. 'tickers': Array di simboli relativi ai mercati impattati (es. ["SPX500", "NSDQ100", "EURUSD"]).
-
-Restituisci SOLO il blocco JSON nel seguente formato:
+Return ONLY valid JSON:
 {{
   "poll_title": "...",
   "options": ["...", "...", "...", "..."],

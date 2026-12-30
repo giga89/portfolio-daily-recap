@@ -267,6 +267,39 @@ class TestThirtyDayAuditBugFixes(unittest.TestCase):
         got = etoro_sender.build_etoro_post_text("Tough week for $VOW3.DE , watch ( $SPX500 +0.71% ) and $NVDA .")
         self.assertEqual(got, "Tough week for $VOW3.DE, watch ($SPX500 +0.71%) and $NVDA.")
 
+    def test_economic_calendar_blocks_italian_leak_and_cta(self):
+        import economic_calendar
+        leaked = {
+            "title": "Eventi Macro della Settimana",
+            "options": ["Inflazione USA", "Tassi BCE", "NFP", "Altro"],
+            "message": (
+                "🗓️ CALENDARIO MACRO DELLA SETTIMANA\n\n"
+                "I principali market mover da seguire giorno per giorno:\n"
+                "▪️ Lunedì: Avvio\n"
+                "Votate nel sondaggio qui sotto con 1 tap! 👇"
+            ),
+            "tickers": ["SPX500", "NSDQ100"],
+        }
+        clean = economic_calendar._sanitize_macro_poll(leaked)
+        self.assertNotIn("CALENDARIO MACRO", clean["message"])
+        self.assertNotIn("👇", clean["message"])
+        self.assertIn("MACRO CALENDAR", clean["message"])
+
+    def test_cross_link_and_delayed_and_linkedin_are_english_no_cta(self):
+        import cross_link_scheduler
+        import delayed_engagement
+        import linkedin_sender
+        for c in cross_link_scheduler.build_dynamic_cross_link_comments("U.S. market open"):
+            self.assertNotIn("FOCUS ASSET", c["text"])
+            self.assertNotIn("Ruolo in portafoglio", c["text"])
+            self.assertNotIn("👇", c["text"])
+        stats_txt = delayed_engagement.get_copier_stats_text()
+        self.assertNotIn("TRASPARENZA", stats_txt)
+        self.assertIn("TRANSPARENCY", stats_txt)
+        li_txt = linkedin_sender._format_professional_post("Sample weekly recap.")
+        self.assertNotIn("Questo portfolio è gestito", li_txt)
+        self.assertIn("This portfolio is managed on eToro", li_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

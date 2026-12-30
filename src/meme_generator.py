@@ -356,7 +356,7 @@ def should_use_meme(
 def generate_meme_card(
     portfolio_daily: float = 1.45,
     top_performers: list = None,
-    lang: str = "it",
+    lang: str = "en",
     is_weekend: bool = False,
     is_holiday: bool = False,
     holiday_name: str = None,

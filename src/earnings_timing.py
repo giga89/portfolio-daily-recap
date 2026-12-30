@@ -769,7 +769,7 @@ def resolve_box3_content(
     quarter: str,
     yf_ticker_obj: Optional[Any] = None,
     raw_news: Optional[str] = None,
-    lang: str = "it",
+    lang: str = "en",
 ) -> Dict[str, Any]:
     """
     Resolves Box 3 content following user-specified Option C + B + A fallback sequence:

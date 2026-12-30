@@ -72,13 +72,13 @@ def _format_professional_post(plain_text: str, weekly_stats: dict = None) -> str
     # Add professional footer
     footer = (
         "\n\n" + "─" * 30 + "\n"
-        "Questo portfolio è gestito su eToro con una strategia "
-        "diversificata su megatrend globali (AI, Sanità ed Energia).\n\n"
-        "🌐 Hub & Analisi Dettagliata (Dividendi, Rischio, Simulatore Crescita):\n"
+        "This portfolio is managed on eToro with a diversified strategy "
+        "across global megatrends (AI, Healthcare, and Energy).\n\n"
+        "🌐 Hub & Detailed Analytics (Dividends, Risk, Growth Simulator):\n"
         "https://giga89.github.io/portfolio-daily-recap/\n\n"
-        "🔗 Segui e copia il portfolio: https://www.etoro.com/people/andrearavalli\n"
-        "📩 Iscriviti ad eToro: https://etoro.tw/46qgHLr\n\n"
-        "#Portfolio #Investimenti #ETF #eToro #FinanzaPersonale #Mercati"
+        "🔗 Follow & copy the portfolio: https://www.etoro.com/people/andrearavalli\n"
+        "📩 Join eToro: https://etoro.tw/46qgHLr\n\n"
+        "#Portfolio #Investing #ETF #eToro #PersonalFinance #Markets"
     )
 
     full_post = header + body + footer
