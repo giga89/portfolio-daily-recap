@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T19:26:13.156017+00:00",
+  "updated_at": "2026-12-30T08:33:36.171673+00:00",
   "tickers": {
     "IEUR": {
       "yahoo_ticker": "IEUR",
@@ -81,7 +81,7 @@
     },
     "HUM": {
       "yahoo_ticker": "HUM",
-      "comp_yield_pct": 0.8,
+      "comp_yield_pct": 0.79,
       "annual_dps": 3.54,
       "last_tranche_dps": 0.885,
       "currency": "USD",
@@ -97,7 +97,7 @@
     },
     "SX7PEX.DE": {
       "yahoo_ticker": "EXV1.DE",
-      "comp_yield_pct": 3.96,
+      "comp_yield_pct": 3.95,
       "annual_dps": 1.5104,
       "last_tranche_dps": 0.2112,
       "currency": "EUR",
@@ -126,7 +126,7 @@
     },
     "ULVR.L": {
       "yahoo_ticker": "ULVR.L",
-      "comp_yield_pct": 3.13,
+      "comp_yield_pct": 3.12,
       "annual_dps": 1.5987,
       "last_tranche_dps": 0.3907,
       "currency": "GBP",
@@ -172,7 +172,7 @@
     },
     "GOOG": {
       "yahoo_ticker": "GOOGL",
-      "comp_yield_pct": 0.31,
+      "comp_yield_pct": 0.3,
       "annual_dps": 0.87,
       "last_tranche_dps": 0.22,
       "currency": "USD",
@@ -201,7 +201,7 @@
     },
     "TRIG.L": {
       "yahoo_ticker": "TRIG.L",
-      "comp_yield_pct": 9.36,
+      "comp_yield_pct": 9.38,
       "annual_dps": 0.0755,
       "last_tranche_dps": 0.0189,
       "currency": "GBP",
@@ -217,7 +217,7 @@
     },
     "ENI.MI": {
       "yahoo_ticker": "ENI.MI",
-      "comp_yield_pct": 6.1,
+      "comp_yield_pct": 6.11,
       "annual_dps": 1.53,
       "last_tranche_dps": 0.46,
       "currency": "EUR",
@@ -234,7 +234,7 @@
     },
     "1919.HK": {
       "yahoo_ticker": "1919.HK",
-      "comp_yield_pct": 5.35,
+      "comp_yield_pct": 5.17,
       "annual_dps": 1.001,
       "last_tranche_dps": 0.4969,
       "currency": "HKD",
@@ -296,7 +296,7 @@
     },
     "VOF.L": {
       "yahoo_ticker": "VOF.L",
-      "comp_yield_pct": 2.75,
+      "comp_yield_pct": 2.73,
       "annual_dps": 0.1089,
       "last_tranche_dps": 0.0553,
       "currency": "GBP",
@@ -310,7 +310,7 @@
     },
     "IQQL.DE": {
       "yahoo_ticker": "IQQL.DE",
-      "comp_yield_pct": 3.94,
+      "comp_yield_pct": 3.92,
       "annual_dps": 1.1068,
       "last_tranche_dps": 0.5974,
       "currency": "EUR",
@@ -324,7 +324,7 @@
     },
     "ENEL.MI": {
       "yahoo_ticker": "ENEL.MI",
-      "comp_yield_pct": 4.88,
+      "comp_yield_pct": 4.87,
       "annual_dps": 0.49,
       "last_tranche_dps": 0.26,
       "currency": "EUR",
@@ -354,7 +354,7 @@
     },
     "GLEN.L": {
       "yahoo_ticker": "GLEN.L",
-      "comp_yield_pct": 2.59,
+      "comp_yield_pct": 2.57,
       "annual_dps": 0.1256,
       "last_tranche_dps": 0.0628,
       "currency": "GBP",
@@ -368,7 +368,7 @@
     },
     "01211.HK": {
       "yahoo_ticker": "1211.HK",
-      "comp_yield_pct": 0.74,
+      "comp_yield_pct": 0.69,
       "annual_dps": 0.4114,
       "last_tranche_dps": 0.4114,
       "currency": "HKD",
@@ -381,7 +381,7 @@
     },
     "VOW3.DE": {
       "yahoo_ticker": "VOW3.DE",
-      "comp_yield_pct": 7.56,
+      "comp_yield_pct": 7.51,
       "annual_dps": 5.26,
       "last_tranche_dps": 5.26,
       "currency": "EUR",
@@ -394,7 +394,7 @@
     },
     "2318.HK": {
       "yahoo_ticker": "2318.HK",
-      "comp_yield_pct": 6.07,
+      "comp_yield_pct": 5.98,
       "annual_dps": 3.1448,
       "last_tranche_dps": 1.1335,
       "currency": "HKD",
