@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T05:50:18.023879+00:00",
+  "updated_at": "2026-12-30T13:25:20.180163+00:00",
   "profile": {
     "risk_score": 4,
     "max_daily_risk": 4,
     "max_monthly_risk": 4,
-    "win_rate_1y": 62.0,
-    "trades_1y": 250,
+    "win_rate_1y": 61.5,
+    "trades_1y": 247,
     "copiers": 36,
     "aum_tier": "$50K-$100K",
     "long_pct": 100.0,
     "low_lev_pct": 100.0,
     "peak_to_valley_1y": -12.43,
-    "win_rate_2y": 64.9
+    "win_rate_2y": 64.2
   },
   "benchmarks": {
     "SPX_TR": {
@@ -55,9 +55,9 @@
         "2023": 19.19,
         "2024": 7.69,
         "2025": 19.04,
-        "2026": 8.64
+        "2026": 8.91
       },
-      "cumulative_pct": 67.99
+      "cumulative_pct": 68.41
     },
     "CHINA50": {
       "symbol": "FXI",
