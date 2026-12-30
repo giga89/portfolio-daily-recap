@@ -1,14 +1,14 @@
 {
   "etoro": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "source": "recap",
-    "session": "Stock focus",
-    "claimed_at": "2026-12-29T13:03:07.317372+00:00"
+    "session": "Daily crypto recap",
+    "claimed_at": "2026-12-30T17:03:45.692178+00:00"
   },
   "telegram": {
-    "date": "2026-12-29",
-    "source": "stock_focus",
-    "session": "Stock focus",
-    "claimed_at": "2026-12-29T13:05:05.907245+00:00"
+    "date": "2026-12-30",
+    "source": "crypto_recap",
+    "session": "Daily crypto recap",
+    "claimed_at": "2026-12-30T17:04:19.482405+00:00"
   }
 }
