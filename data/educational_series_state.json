@@ -1,7 +1,7 @@
 {
-  "last_published_episode": 12,
-  "last_published_date": "2026-12-23",
-  "total_published_count": 12,
+  "last_published_episode": 13,
+  "last_published_date": "2026-12-30",
+  "total_published_count": 13,
   "history": [
     {
       "episode": 1,
@@ -74,6 +74,12 @@
       "title": "JIM SIMONS E IL METODO QUANTITATIVO",
       "date": "2026-12-23T10:00:40.749485",
       "post_id": "b59817f0-feb7-11f1-8080-80003a1419a2"
+    },
+    {
+      "episode": 13,
+      "title": "THE 2000 DOT-COM BUBBLE",
+      "date": "2026-12-30T10:00:32.443762",
+      "post_id": "d98f5b70-0437-11f2-8080-800002bfc673"
     }
   ]
 }
