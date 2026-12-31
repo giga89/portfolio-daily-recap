@@ -49,4 +49,4 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
         run: |
-          python src/test_social_connections.py
+          python scripts/test_social_connections.py

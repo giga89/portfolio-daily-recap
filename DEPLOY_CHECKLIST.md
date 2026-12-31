@@ -8,9 +8,9 @@ Prima di fare il commit e push finale, verifica questi punti:
   source venv/bin/activate
   pip install google-genai
   ```
-- [ ] Testato il modulo AI news generator
+- [ ] Eseguita la suite di test completa
   ```bash
-  python test_ai_news.py
+  python3 -m unittest discover -s tests
   ```
 
 ## 🔑 GitHub Secrets

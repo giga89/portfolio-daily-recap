@@ -8,7 +8,7 @@ import os
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
 
 import ai_comment_responder
 import gist_storage
@@ -84,8 +84,17 @@ class TestCommentResponder(unittest.TestCase):
                 "source": "test"
             }
         ]
-        added = gist_storage.upsert_andrea_style_replies(new_replies)
-        print(f"✓ Upsert test returned: {added} new item(s)")
+        from unittest.mock import patch
+        # Fully isolated: never touch the real Gist / local state files.
+        stored = {"andrea_style_archive": []}
+        with patch.object(gist_storage, "load_data", side_effect=lambda: stored), \
+             patch.object(gist_storage, "save_data", return_value=True) as mock_save:
+            added = gist_storage.upsert_andrea_style_replies(new_replies)
+            self.assertEqual(added, 1)
+            mock_save.assert_called_once()
+            # Re-inserting the same reply must be deduplicated
+            added_again = gist_storage.upsert_andrea_style_replies(new_replies)
+            self.assertEqual(added_again, 0)
 
     def test_contextual_fallback_richness_and_follow_ups(self):
         """Verify fallback helper contains zero DCA/PAC and AI unavailable triggers clean None skip."""

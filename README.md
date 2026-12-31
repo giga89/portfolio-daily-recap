@@ -95,7 +95,7 @@ portfolio-daily-recap/
 │   ├── bluesky_sender.py             # Bluesky AT Protocol integration
 │   ├── linkedin_sender.py            # LinkedIn API integration
 │   └── winners_losers_card.py        # Top & Flop visual engagement card generator
-├── test_all_sessions.py              # Test suite for all market sessions
+├── tests/                            # Automated unittest suite (run by CI: python3 -m unittest discover -s tests)
 ├── requirements.txt                  # Python dependencies
 └── README.md                         # This documentation
 ```
@@ -190,8 +190,11 @@ Il processo editoriale e informativo del portafoglio non si affida all'AI in mod
 Run the comprehensive test suite to preview recaps and generate test cards locally:
 
 ```bash
-# 1. Test all sessions simulation
-python3 test_all_sessions.py
+# 1. Run the full automated test suite (all market sessions, cards, verifiers)
+python3 -m unittest discover -s tests
+
+# 1b. Preview English posts for all sessions
+python3 scripts/preview_english_posts.py
 
 # 2. Test Crypto Daily Recap card generation & live data
 python3 src/crypto_card_generator.py
