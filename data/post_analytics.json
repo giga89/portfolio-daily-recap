@@ -1,6 +1,24 @@
 {
-  "last_updated": "2026-12-31T08:56:27.051844+00:00",
+  "last_updated": "2026-12-31T09:01:50.870195+00:00",
   "posts": [
+    {
+      "id": "d0f19340-04f8-11f2-8080-8000009dd705",
+      "platform": "etoro",
+      "session": "Dividend Pay Day: $AVGO",
+      "published_at": "2026-12-31T09:01:50Z",
+      "day_of_week": "Thursday",
+      "hour_utc": 9,
+      "hour_local": 11,
+      "title": "💰 DIVIDEND CREDITED: $AVGO  • Payout: $0.72 per share • Dividend Yield: 0.68% •...",
+      "tickers": [
+        "AVGO"
+      ],
+      "image_type": "dividend_card",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.etoro.com/people/AndreaRavalli"
+    },
     {
       "id": "bca7dbd0-04f6-11f2-8080-80015ebd3926",
       "platform": "etoro",
