@@ -672,7 +672,7 @@ def _publish_monday_posts(
     # 4. Pie chart (if available)
     if pie_chart_path and os.path.exists(pie_chart_path):
         try:
-            caption = "📊 Come è composto il portfolio questa settimana — aggiornato in tempo reale da eToro."
+            caption = "📊 Weekly portfolio allocation — updated live from eToro."
             telegram_sender.send_telegram_photo(pie_chart_path, caption=caption)
             results["telegram_pie_chart"] = True
             print("   ✅ Pie chart sent to Telegram")
@@ -1039,7 +1039,7 @@ def _publish_crypto_recap_post() -> dict:
         try:
             telegram_sender.send_telegram_message(full_text)
             if card_path and os.path.exists(card_path):
-                telegram_sender.send_telegram_photo(card_path, caption="⚡ Flash Crypto del Giorno & Sentiment 🪙")
+                telegram_sender.send_telegram_photo(card_path, caption="⚡ Daily Crypto Snapshot & Sentiment 🪙")
             print("✅ Crypto Daily Recap post published to Telegram")
             results["telegram_crypto_recap"] = True
         except Exception as e:

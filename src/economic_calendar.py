@@ -560,31 +560,31 @@ def get_daily_macro_events_context(focus: str = "EU", target_date: Optional[Any]
         if ev["actual"]:
             details.append(f"uscito: {ev['actual']}")
         if ev["forecast"]:
-            details.append(f"atteso: {ev['forecast']}")
+            details.append(f"est: {ev['forecast']}")
         if ev["previous"]:
-            details.append(f"prec: {ev['previous']}")
+            details.append(f"prev: {ev['previous']}")
         det_str = f" ({', '.join(details)})" if details else ""
         lines.append(
             f"• {ev['time_str']} {ev['tz_abbr']} [{ev['timing_status']} | {ev['country']} | {ev['impact']}]: {ev['title']}{det_str}"
         )
 
     # Also check portfolio earnings today
-    earnings_str = "Nessuna trimestrale del portafoglio prevista oggi."
+    earnings_str = "No portfolio earnings scheduled today."
     try:
         import market_calendar
         todays_earnings = market_calendar.get_earnings_for_session(t_date)
         if todays_earnings:
-            earnings_str = "Trimestrali portafoglio oggi: " + ", ".join(
+            earnings_str = "Portfolio earnings today: " + ", ".join(
                 f"{e['name']} ({e['ticker']})" for e in todays_earnings
             )
     except Exception:
         pass
 
-    if not lines and earnings_str == "Nessuna trimestrale del portafoglio prevista oggi.":
+    if not lines and earnings_str == "No portfolio earnings scheduled today.":
         return ""
 
-    header = f"CALENDARIO MACRO ODIERNO ({t_date.strftime('%d/%m/%Y')}, orari italiani CET/CEST):"
-    body = "\n".join(lines) if lines else "• Nessun dato macro ad alto impatto schedulato per oggi su EUR/GBP/USD."
+    header = f"TODAY'S MACRO CALENDAR ({t_date.strftime('%Y-%m-%d')}, CET/CEST times):"
+    body = "\n".join(lines) if lines else "• No high-impact macro data scheduled today for EUR/GBP/USD."
     return f"{header}\n{body}\n• {earnings_str}"
 
 

@@ -300,6 +300,87 @@ class TestThirtyDayAuditBugFixes(unittest.TestCase):
         self.assertNotIn("Questo portfolio è gestito", li_txt)
         self.assertIn("This portfolio is managed on eToro", li_txt)
 
+    def test_cards_infographics_and_metadata_have_no_italian_markers(self):
+        import glob
+        import json
+        import ai_cover_generator
+        import meme_generator
+        import portfolio_manager
+        import stock_focus_card
+        import stock_focus_infographic
+
+        banned = [
+            "TESI D'INVESTIMENTO",
+            "PESO IN PORTAFOGLIO",
+            "PERCHÉ INVESTO",
+            "MERCATO CRYPTO",
+            "PREZZO SPOT",
+            "MERCATI IN FESTA",
+            "ATTENDENDO IL MERCATO",
+            "GIORNATA DI RELAX",
+            "DIVIDENDO ANNUALE",
+            "SEMESTRALE",
+            "TRIMESTRALE",
+            "ACCONTO",
+            "NESSUN DIVIDENDO",
+            "PER AZIONE",
+            "APERTURA MERCATI EU",
+            "APERTURA WALL STREET",
+            "CHIUSURA MERCATI",
+            "RECAP SETTIMANALE",
+            "CLASSIFICA SETTIMANALE",
+            "DISTRIBUZIONE SEMESTRALE",
+            "DISTRIBUZIONE TRIMESTRALE",
+            "DISTRIBUZIONE ANNUALE",
+            "AZIENDA IN PORTAFOGLIO",
+            "ADD MORE DIVIDEND DIVIDENDS",
+        ]
+
+        def _assert_clean(label: str, text: str):
+            upper = (text or "").upper()
+            for marker in banned:
+                self.assertNotIn(marker, upper, f"{label} still contains Italian marker '{marker}': {text[:160]}")
+
+        for sym, entry in stock_focus_infographic.COMPANY_INFOGRAPHICS.items():
+            _assert_clean(f"COMPANY_INFOGRAPHICS[{sym}]", json.dumps(entry, ensure_ascii=False))
+
+        for path in sorted(glob.glob(os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "data", "infographics_cache", "*.json"
+        ))):
+            with open(path, encoding="utf-8") as fh:
+                payload = json.load(fh)
+            _assert_clean(os.path.basename(path), json.dumps(payload, ensure_ascii=False))
+
+        for sym, meta in portfolio_manager.PORTFOLIO_ASSETS_METADATA.items():
+            _assert_clean(f"PORTFOLIO_ASSETS_METADATA[{sym}]", json.dumps(meta, ensure_ascii=False))
+
+        for sym, prof in dividend_tracker.DIVIDEND_PROFILES.items():
+            _assert_clean(f"DIVIDEND_PROFILES[{sym}]", json.dumps(prof, ensure_ascii=False))
+
+        for sym, entries in dividend_tracker.DIVIDEND_CALENDAR.items():
+            for _, _, tranche in entries:
+                _assert_clean(f"DIVIDEND_CALENDAR[{sym}]", tranche)
+                self.assertNotEqual(tranche.upper(), "SALDO", f"DIVIDEND_CALENDAR[{sym}] still uses 'Saldo'")
+
+        for mood, items in meme_generator.MEME_CATALOG.items():
+            for item in items:
+                _assert_clean(f"MEME_CATALOG[{mood}].title", item.get("title", ""))
+                _assert_clean(f"MEME_CATALOG[{mood}].en_top", item.get("en_top", ""))
+                _assert_clean(f"MEME_CATALOG[{mood}].en_bottom", item.get("en_bottom", ""))
+
+        for sym, theme in stock_focus_card.TICKER_THEMES.items():
+            _assert_clean(f"TICKER_THEMES[{sym}]", json.dumps(theme, ensure_ascii=False))
+
+        for sess, style in ai_cover_generator.SESSION_STYLES.items():
+            _assert_clean(f"SESSION_STYLES[{sess}]", style.get("overlay_label", ""))
+
+        # Verify non-equity sector guard terms are preserved for earnings filtering
+        for etf_sym in ("INDO.PA", "SX7PEX.DE", "IEUR", "IQQL.DE", "IB01.L"):
+            self.assertIn("ETF", portfolio_manager.PORTFOLIO_ASSETS_METADATA[etf_sym]["sector"])
+        self.assertIn("Safe Haven", portfolio_manager.PORTFOLIO_ASSETS_METADATA["PPFB.DE"]["sector"])
+        self.assertIn("Blockchain", portfolio_manager.PORTFOLIO_ASSETS_METADATA["TRX"]["sector"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -103,7 +103,7 @@ MEME_CATALOG = {
         },
         {
             "template": "two_bus_passengers.jpg",
-            "title": "DUE MODI DI VIVERE LA GIORNATA",
+            "title": "TWO WAYS TO INVEST",
             "top_text": "CHI GUARDA IL GRAFICO AD 1 MINUTO CON ANSIA",
             "bottom_text": "CHI FA COPY TRADING A BASSO RISCHIO E DORME SERENO",
             "en_top": "DAY TRADERS STRESSED OVER 1-MIN CANDLES",
@@ -168,7 +168,7 @@ MEME_CATALOG = {
             "title": "TOUGH CHOICE",
             "top_text": "COMPRARE ALTRE AZIONI REAL ESTATE & ENERGIA",
             "bottom_text": "O RAFFORZARE I COMPOUNDER TECH SULLA PARITÀ?",
-            "en_top": "ADD MORE DIVIDEND DIVIDENDS",
+            "en_top": "ADD MORE DIVIDEND PAYERS",
             "en_bottom": "OR ACCUMULATE CORE TECH LEADERS ON FLAT DAYS?",
             "mood_emoji": "🤔",
             "badge_color": "#F59E0B"
@@ -273,7 +273,7 @@ MEME_CATALOG = {
     "HOLIDAY": [
         {
             "template": "pablo_escobar.jpg",
-            "title": "MERCATI IN FESTA",
+            "title": "MARKET HOLIDAY",
             "top_text": "IO CHE ASPETTO CHE RIAPRA IL MERCATO",
             "bottom_text": "MENTRE LA BORSA È IN VACANZA PER {holiday_name}",
             "en_top": "ME WAITING FOR MARKETS TO REOPEN",
@@ -283,7 +283,7 @@ MEME_CATALOG = {
         },
         {
             "template": "waiting_skeleton.jpg",
-            "title": "ATTENDENDO IL MERCATO",
+            "title": "WAITING FOR THE BELL",
             "top_text": "QUANDO LA BORSA È CHIUSA PER FESTIVITÀ",
             "bottom_text": "E TU NON VEDI L'ORA CHE RIAPRA DOMANI",
             "en_top": "WHEN MARKETS ARE CLOSED FOR HOLIDAY",
@@ -293,7 +293,7 @@ MEME_CATALOG = {
         },
         {
             "template": "two_bus_passengers.jpg",
-            "title": "GIORNATA DI RELAX SUI MERCATI",
+            "title": "HOLIDAY MODE ON",
             "top_text": "I DAY TRADER CHE NON SANNO COSA FARE SENZA BORSA",
             "bottom_text": "I LONG-TERM INVESTOR CHE SI GODONO LA FESTIVITÀ",
             "en_top": "DAY TRADERS STRESSED WITHOUT LIVE CANDLES",
@@ -478,8 +478,7 @@ def generate_meme_card(
     content_bottom = H - footer_h - 12
 
     # 1. Top Punchline Text
-    h_display = holiday_name or "la Festività"
-    h_display = clean_text_for_rendering(holiday_name or "la Festività")
+    h_display = clean_text_for_rendering(holiday_name or "the Holiday")
     raw_top = meme_data["en_top"] if lang == "en" else meme_data["top_text"]
     try:
         top_text = raw_top.format(holiday_name=h_display)

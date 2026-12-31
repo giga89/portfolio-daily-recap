@@ -430,7 +430,7 @@ def get_equity_holdings_for_earnings() -> List[Tuple[str, str]]:
             if sym in excluded_non_equities:
                 continue
             sector = meta.get("sector", "")
-            if any(term in sector for term in ["ETF", "Safe Haven", "Titoli di Stato", "Blockchain"]):
+            if any(term in sector for term in ["ETF", "Safe Haven", "Titoli di Stato", "Treasury", "Fixed Income", "Blockchain"]):
                 continue
             yf_sym = meta.get("yahoo_ticker", sym.replace(".US", "").replace(".NV", ".AS"))
             candidates.append((sym, yf_sym))

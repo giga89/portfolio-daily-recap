@@ -451,11 +451,11 @@ def _get_top_gainers_with_news(
             content = (best_r.get("content") or "").strip().replace("\n", " ")
             title = best_r.get("title", "")
             pub_date = str(best_r.get("published_date", ""))[:16]
-            date_tag = f" [Fonte: {pub_date}]" if pub_date else ""
-            cand['news_snippet'] = f"Notizia fresca del giorno{date_tag}: {title}. Sintesi: {content[:260]}"
+            date_tag = f" [Source: {pub_date}]" if pub_date else ""
+            cand['news_snippet'] = f"Fresh today's news{date_tag}: {title}. Summary: {content[:260]}"
             cand['fresh_articles'] = fresh_articles[:3]
             verified_gainers.append(cand)
-            print(f"   ✅ Top Gainer {len(verified_gainers)}/{count}: ${sym} ({cand['daily_change']:+.2f}%) con notizia FRESCA verificata.")
+            print(f"   ✅ Top Gainer {len(verified_gainers)}/{count}: ${sym} ({cand['daily_change']:+.2f}%) with verified FRESH news.")
             if len(verified_gainers) >= count:
                 break
         elif fallback_articles:
@@ -463,13 +463,13 @@ def _get_top_gainers_with_news(
             content = (best_r.get("content") or "").strip().replace("\n", " ")
             title = best_r.get("title", "")
             pub_date = str(best_r.get("published_date", ""))[:16]
-            date_tag = f" [Fonte: {pub_date}]" if pub_date else ""
-            cand['news_snippet'] = f"Notizia recente{date_tag}: {title}. Sintesi: {content[:260]}"
+            date_tag = f" [Source: {pub_date}]" if pub_date else ""
+            cand['news_snippet'] = f"Recent news{date_tag}: {title}. Summary: {content[:260]}"
             cand['fresh_articles'] = fallback_articles[:3]
             fallback_48h_gainers.append(cand)
-            print(f"   🕒 Candidato ${sym} ({cand['daily_change']:+.2f}%) con notizia 36-48h, tengo come riserva.")
+            print(f"   🕒 Candidate ${sym} ({cand['daily_change']:+.2f}%) has 36-48h news, keeping as fallback.")
         else:
-            print(f"   ⏭️ Salto ${sym} ({cand['daily_change']:+.2f}%): nessuna notizia fresca del giorno trovata, passo al successivo...")
+            print(f"   ⏭️ Skipping ${sym} ({cand['daily_change']:+.2f}%): no fresh today's news found, moving to next...")
 
     # Promote 36-48h news gainers if < count strict 36h gainers found
     if len(verified_gainers) < count and fallback_48h_gainers:
@@ -486,8 +486,8 @@ def _get_top_gainers_with_news(
             if cand not in verified_gainers:
                 cand['is_fallback_no_news'] = True
                 cand['news_snippet'] = (
-                    "Nessuna news societaria breaking nelle ultime 36h: spiega il movimento odierno "
-                    "attraverso il contesto di settore, flussi di mercato e variazione % certificata senza inventare notizie."
+                    "No breaking company news in the last 36h: explain today's move "
+                    "through sector context, market flows, and the verified % change without inventing news."
                 )
                 verified_gainers.append(cand)
                 if len(verified_gainers) >= count:
@@ -3083,19 +3083,19 @@ def generate_copy_trading_post(
         five_y_gain = rankings_data.get("fiveYearGain", 0.0) * 100
         weeks = rankings_data.get("weeksSinceRegistration", 0)
         years = round(weeks / 52, 1) if weeks else 0
-        cg_line = f"- Rendimento medio copiatori: {copiers_gain * 100:+.1f}%\n" if copiers_gain is not None else ""
+        cg_line = f"- Average copier return: {copiers_gain * 100:+.1f}%\n" if copiers_gain is not None else ""
         rankings_context = (
-            f"STATISTICHE UFFICIALI eToro (da API al {today_str}):\n"
-            f"- Copiatori attivi: {copiers}\n"
+            f"OFFICIAL eToro STATS (from API as of {today_str}):\n"
+            f"- Active copiers: {copiers}\n"
             f"{cg_line}"
-            f"- Asset in gestione (AUM): ~${aum:,.0f}\n"
+            f"- Assets under management (AUM): ~${aum:,.0f}\n"
             f"- Status: Popular Investor Elite\n"
-            f"- Punteggio di Rischio: {risk}/10\n"
+            f"- Risk Score: {risk}/10\n"
             f"- Win Ratio: {win_ratio:.1f}%\n"
-            f"- Rendimento YTD {curr_year}: {ytd_gain:+.2f}%\n"
-            f"- Rendimento 5 Anni: {five_y_gain:+.1f}%\n"
-            f"- Anni di presenza su eToro: ~{years} anni\n"
-            f"- Profilo Leva: 100% posizioni a zero/bassa leva (no trading con leva speculativa)\n"
+            f"- YTD {curr_year} return: {ytd_gain:+.2f}%\n"
+            f"- 5-Year return: {five_y_gain:+.1f}%\n"
+            f"- Track record on eToro: ~{years} years\n"
+            f"- Leverage profile: 100% zero/low-leverage positions (no speculative leveraged trading)\n"
         )
 
     # Build gain history context (last 12 months)
@@ -3108,7 +3108,7 @@ def generate_copy_trading_post(
             gain = entry.get("gain", entry.get("value", 0.0))
             sign = "+" if float(gain) >= 0 else ""
             lines.append(f"  {month}: {sign}{float(gain):.1f}%")
-        gain_context = "GUADAGNO MENSILE (ultimi 12 mesi):\n" + "\n".join(lines)
+        gain_context = "MONTHLY RETURNS (last 12 months):\n" + "\n".join(lines)
 
     perf_context = ""
     if portfolio_perf is not None:
@@ -3333,16 +3333,16 @@ def generate_stock_focus_post(ticker: str = None) -> tuple[str, str]:
     primary_tags_str = " ".join(primary_tags)
     related_tags_str = " ".join(related_tags)
 
-    sector_str = meta.get("sector", "Settore")
+    sector_str = meta.get("sector", "Sector")
     asset_class_str = meta.get("asset_class", "Stock")
     thesis_str = meta.get("thesis", "")
-    dividend_policy_str = meta.get("dividend_policy", "Nessuna informazione")
+    dividend_policy_str = meta.get("dividend_policy", "Information not available")
     is_dividend = meta.get("is_dividend_paying", False)
     upsides = meta.get("upside_catalysts", [])
     downsides = meta.get("downside_risks", [])
 
-    upsides_formatted = "\n".join([f"• {u}" for u in upsides]) if upsides else "• Crescita fondamentale e posizionamento competitivo"
-    downsides_formatted = "\n".join([f"• {d}" for d in downsides]) if downsides else "• Rischi macroeconomici e di settore"
+    upsides_formatted = "\n".join([f"• {u}" for u in upsides]) if upsides else "• Fundamental growth and competitive positioning"
+    downsides_formatted = "\n".join([f"• {d}" for d in downsides]) if downsides else "• Macroeconomic and sector-specific risks"
 
     print(f"📌 Generating Stock Focus post for {ticker} ({company_name})...")
     print(f"   Sector: {sector_str} | Asset Class: {asset_class_str} | Div Paying: {is_dividend}")

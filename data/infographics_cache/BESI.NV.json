@@ -1,49 +1,49 @@
 {
   "name": "BE SEMICONDUCTOR INDUSTRIES N.V.",
-  "tagline": "Leader Mondiale nell'Hybrid Bonding",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Pioniere del packaging 3D e hybrid bonding, abilitatore chiave per memorie HBM4 e chip AI di nuova generazione.",
+  "tagline": "Global Leader in Hybrid Bonding",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Pioneer in 3D packaging and hybrid bonding enabling next-gen HBM4 memory and AI chips.",
   "kpis": [
     {
-      "label": "MARGINE LORDO",
+      "label": "GROSS MARGIN",
       "val": "~64-65%",
-      "sub": "Redditività al vertice del settore"
+      "sub": "Top-tier sector profitability"
     },
     {
-      "label": "ORDER INTAKE AI",
+      "label": "AI ORDER INTAKE",
       "val": "+30% YoY",
-      "sub": "Forte domanda sistemi Hybrid Bonding"
+      "sub": "Strong hybrid bonding demand"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "0.26%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
-      "label": "PAYOUT DIVIDENDO",
+      "label": "DIVIDEND PAYOUT",
       "val": "60-100%",
-      "sub": "Elevato ritorno di cassa agli azionisti"
+      "sub": "High shareholder cash return"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Monopolio quasi de facto nella tecnologia di Hybrid Bonding ad altissima precisione (<100nm)."
+      "Competitive Moat:",
+      "Near-monopoly position in ultra-precise sub-100nm hybrid bonding systems."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Adozione di massa dell'Hybrid Bonding nelle architetture HBM4 e chiplet AI entro il 2026."
+      "Growth Catalyst:",
+      "Mass adoption of hybrid bonding across HBM4 memory and advanced AI chiplets."
     ],
     [
-      "Solidità e Finanze:",
-      "Modello di business asset-light con elevato free cash flow e dividendi regolari e generosi."
+      "Balance Sheet:",
+      "Asset-light model generating high free cash flow and regular annual dividends."
     ],
     [
-      "Visione Decennale:",
-      "Infrastruttura indispensabile per superare i limiti fisici della legge di Moore nell'era dell'AI."
+      "10-Year Vision:",
+      "Indispensable equipment enabler pushing beyond traditional Moore's Law limits."
     ]
   ],
-  "quote": "Senza l'advanced packaging di BESI, la prossima generazione di chip AI non potrà superare il memory wall.",
+  "quote": "Without BESI's advanced packaging, next-gen AI chips cannot overcome the memory wall.",
   "tags": [
     "#BESI_NV",
     "#Semiconductors",

@@ -171,14 +171,14 @@ def generate_stock_focus_card(
         return output_path
 
     info = TICKER_THEMES.get(ticker, {
-        "sector": "Azienda in Portafoglio",
+        "sector": "Portfolio Holding",
         "domain": f"{ticker.lower()}.com",
-        "thesis": "Titolo selezionato con tesi di crescita fondamentale e vantaggio competitivo.",
+        "thesis": "Selected holding backed by fundamental growth and a durable competitive moat.",
         "color": (0, 200, 255),
     })
 
     theme_color = info.get("color", (0, 200, 255))
-    sector_name = info.get("sector", "Settore")
+    sector_name = info.get("sector", "Sector")
     thesis_text = info.get("thesis", "")
     comp_name = company_name or ticker
 

@@ -1,49 +1,49 @@
 {
   "name": "ISHARES LISTED PRIVATE EQUITY UCITS ETF USD (DIST)",
-  "tagline": "Il Private Equity Diventa Liquido",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Esposizione liquida ai colossi globali del private equity, generatori di alpha e fee da performance nel lungo periodo.",
+  "tagline": "Private Equity Made Liquid",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Liquid access to global private equity giants generating durable fee income and long-term alpha.",
   "kpis": [
     {
       "label": "DIVIDEND YIELD",
       "val": "~3.50%",
-      "sub": "Distribuzione semestrale certificata"
+      "sub": "Semi-annual cash payout"
     },
     {
-      "label": "TER (COSTI TOTALI)",
+      "label": "ETF TER (FEE)",
       "val": "0.75%",
-      "sub": "Costo annuo di gestione ETF"
+      "sub": "Annual management fee"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "1.35%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
-      "label": "AUM STRUMENTO",
+      "label": "FUND AUM",
       "val": "$1.0B+",
-      "sub": "Replica fisica S&P Listed Private Equity"
+      "sub": "Physical S&P PE replication"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Monopolio di relazioni e capitali bloccati a lungo termine che garantiscono fee stabili e visibili."
+      "Competitive Moat:",
+      "Long-term locked-up capital and deep relationships securing visible management fees."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Espansione costante della domanda istituzionale e retail verso private equity, direct lending e infrastrutture."
+      "Growth Catalyst:",
+      "Rising institutional and wealth allocation to private equity, credit, and infrastructure."
     ],
     [
-      "Solidità e Finanze:",
-      "Solidi margini operativi generati da commissioni di gestione fisse amplificati da performance fee sulle exit."
+      "Balance Sheet:",
+      "Recurring fee margins amplified by performance carry during exit cycles."
     ],
     [
-      "Visione Decennale:",
-      "Strumento strategico ideale per beneficiare del premio di rendimento privato godendo di liquidità di borsa immediata."
+      "10-Year Vision:",
+      "Strategic vehicle capturing private-market returns with daily exchange liquidity."
     ]
   ],
-  "quote": "Catturare il valore del capitale privato globale con la flessibilità e trasparenza di un ETF quotato.",
+  "quote": "Accessing global private capital with the transparency and liquidity of a listed ETF.",
   "tags": [
     "#IQQL_DE",
     "#PrivateEquity",

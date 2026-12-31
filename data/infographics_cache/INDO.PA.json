@@ -1,49 +1,49 @@
 {
   "name": "AMUNDI MSCI INDONESIA UCITS ETF ACC",
-  "tagline": "Il motore emergente del Sud-est",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Esposizione strategica alla principale economia del Sud-est asiatico, trainata da demografia favorevole e transizione energetica globale.",
+  "tagline": "Southeast Asia's Growth Engine",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Targeted exposure to Southeast Asia's largest economy, powered by young demographics and critical minerals.",
   "kpis": [
     {
-      "label": "CRESCITA PIL INDONESIA",
+      "label": "INDONESIA GDP GROWTH",
       "val": "+5.0%",
-      "sub": "Forte crescita economica strutturale"
+      "sub": "Strong structural expansion"
     },
     {
-      "label": "TER (COSTO ETF)",
+      "label": "ETF TER (FEE)",
       "val": "0.45%",
-      "sub": "Costo di gestione annuo competitivo"
+      "sub": "Competitive annual expense"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "2.44%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
-      "label": "SETTORE DOMINANTE",
+      "label": "DOMINANT SECTOR",
       "val": "55%+",
-      "sub": "Forte esposizione al settore finanziario"
+      "sub": "Financials & banking core"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Replica efficiente dell'indice MSCI Indonesia, coprendo le aziende leader con massima liquidità."
+      "Competitive Moat:",
+      "Efficient replication of the MSCI Indonesia Index across the most liquid leaders."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Leadership globale nel nichel e integrazione verticale nella filiera delle batterie per veicoli elettrici."
+      "Growth Catalyst:",
+      "Global nickel leadership and vertical integration in EV battery supply chains."
     ],
     [
-      "Solidità e Finanze:",
-      "Banche indonesiane altamente redditizie e debito pubblico nazionale tra i più bassi dei mercati emergenti."
+      "Balance Sheet:",
+      "Highly profitable domestic banks and low sovereign debt relative to EM peers."
     ],
     [
-      "Visione Decennale:",
-      "L'ascesa della classe media e la digitalizzazione guideranno l'Indonesia tra le prime economie mondiali entro il 2030."
+      "10-Year Vision:",
+      "Rising middle class and digitalization position Indonesia among top global economies."
     ]
   ],
-  "quote": "Catturare la crescita della più dinamica economia del Sud-est asiatico attraverso i suoi campioni nazionali.",
+  "quote": "Capturing the rise of Southeast Asia's most dynamic economy through its national champions.",
   "tags": [
     "#INDO_PA",
     "#EmergingMarkets",

@@ -1,49 +1,49 @@
 {
   "name": "TRON",
-  "tagline": "Leader globale nel regolamento USDT",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Infrastruttura blockchain dominante per volume USDT, con transazioni ultra-rapide, commissioni minime e un modello economico deflazionistico.",
+  "tagline": "Global Leader in USDT Settlement",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Dominant blockchain network for USDT volume featuring fast finality, low fees, and deflationary tokenomics.",
   "kpis": [
     {
-      "label": "VOLUME TRANSAZIONI USDT",
-      "val": "$10B+ Giornalieri",
-      "sub": "Leader assoluto nel regolamento di stablecoin"
+      "label": "USDT DAILY VOLUME",
+      "val": "$10B+ Daily",
+      "sub": "Stablecoin settlement leader"
     },
     {
-      "label": "TASSO DI BURN (DEFLAZIONE)",
-      "val": "~2.5% Annuo",
-      "sub": "Riduzione costante dell'offerta circolante di TRX"
+      "label": "BURN RATE (DEFLATION)",
+      "val": "~2.5% / yr",
+      "sub": "Steady TRX supply reduction"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "9.85%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
-      "label": "FREE CASH FLOW (REVENUE)",
-      "val": "$1.2B+ Annualizzati",
-      "sub": "Generati dalle fee di transazione della rete"
+      "label": "NETWORK FEE REVENUE",
+      "val": "$1.2B+ / yr",
+      "sub": "Driven by on-chain activity"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Effetto di rete insuperabile come standard globale per il trasferimento di USDT a basso costo."
+      "Competitive Moat:",
+      "Powerful network effect as the global standard for low-cost USDT transfers."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Adozione di massa nei mercati emergenti per rimesse e pagamenti transfrontalieri quotidiani."
+      "Growth Catalyst:",
+      "Mass emerging-market adoption for remittances and everyday digital payments."
     ],
     [
-      "Solidità e Finanze:",
-      "Modello altamente profittevole con zero debito e accumulo continuo di valore tramite token burn."
+      "Balance Sheet:",
+      "Highly profitable network model with zero debt and ongoing deflationary burn."
     ],
     [
-      "Visione Decennale:",
-      "Infrastruttura finanziaria decentralizzata fondamentale per l'integrazione globale delle valute digitali."
+      "10-Year Vision:",
+      "Core decentralized settlement rail bridging digital currencies worldwide."
     ]
   ],
-  "quote": "TRON ridefinisce il trasferimento di valore globale, rendendo i pagamenti digitali istantanei, economici e accessibili a tutti.",
+  "quote": "TRON enables instant, low-cost global value transfer across everyday digital payments.",
   "tags": [
     "#TRX",
     "#Stablecoin",

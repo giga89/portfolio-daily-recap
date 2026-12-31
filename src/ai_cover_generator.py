@@ -39,7 +39,7 @@ SESSION_STYLES = {
         "mood": "fresh start, anticipation, opportunity",
         "accent_color": "blue and gold tones",
         "icon": "sunrise over European cityscape",
-        "overlay_label": "APERTURA MERCATI EU 🌍",
+        "overlay_label": "EUROPEAN MARKET OPEN 🌍",
     },
     "U.S. market open": {
         "time_of_day": "bright midday",
@@ -47,7 +47,7 @@ SESSION_STYLES = {
         "mood": "energy, momentum, action",
         "accent_color": "electric blue and green tones",
         "icon": "Wall Street bull, trading floor energy",
-        "overlay_label": "APERTURA WALL STREET 🗽",
+        "overlay_label": "WALL STREET OPEN 🗽",
     },
     "U.S. market close": {
         "time_of_day": "dramatic sunset / dusk",
@@ -55,7 +55,7 @@ SESSION_STYLES = {
         "mood": "reflection, results, summary of the day",
         "accent_color": "warm orange, purple and dark blue tones",
         "icon": "closing bell, sunset over financial district",
-        "overlay_label": "CHIUSURA MERCATI 📈",
+        "overlay_label": "U.S. MARKET CLOSE 📈",
     },
     "Weekly recap (Sat)": {
         "time_of_day": "calm weekend morning",
@@ -63,7 +63,7 @@ SESSION_STYLES = {
         "mood": "analysis, review, perspective",
         "accent_color": "calm teal and silver tones",
         "icon": "world markets overview, weekly calendar",
-        "overlay_label": "RECAP SETTIMANALE 📊",
+        "overlay_label": "WEEKLY RECAP 📊",
     },
     "Weekly recap (Sun)": {
         "time_of_day": "Sunday evening, preparing for the week",
@@ -71,7 +71,7 @@ SESSION_STYLES = {
         "mood": "strategic planning, outlook, confidence",
         "accent_color": "deep navy and gold tones",
         "icon": "chess pieces on financial chart, strategic thinking",
-        "overlay_label": "CLASSIFICA SETTIMANALE 🏆",
+        "overlay_label": "WEEKLY LEADERS 🏆",
     },
 }
 

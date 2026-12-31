@@ -1,49 +1,49 @@
 {
   "name": "ALPHABET INC.",
-  "tagline": "Leader globale dell'informazione e AI",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Dominio incontrastato nella ricerca web, infrastruttura cloud scalabile e accelerazione nell'integrazione dell'intelligenza artificiale generativa.",
+  "tagline": "Global Leader in Search & AI",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Dominant web search franchise, scalable cloud infrastructure, and accelerating generative AI adoption.",
   "kpis": [
     {
-      "label": "CRESCITA RICAVI (YOY)",
+      "label": "REVENUE GROWTH (YOY)",
       "val": "+15%",
-      "sub": "Trainata da Search e Cloud"
+      "sub": "Driven by Search and Cloud"
     },
     {
-      "label": "MARGINE OPERATIVO",
+      "label": "OPERATING MARGIN",
       "val": "32%",
-      "sub": "Efficienza strutturale in aumento"
+      "sub": "Rising structural efficiency"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "3.71%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
       "label": "FREE CASH FLOW (TTM)",
       "val": "$69B+",
-      "sub": "Massiccia generazione di cassa netta"
+      "sub": "Massive net cash generation"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Incontrastata leadership globale nei motori di ricerca con oltre il 90% di quota di mercato."
+      "Competitive Moat:",
+      "Over 90% global search market share paired with YouTube's video ecosystem."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Espansione di Google Cloud e monetizzazione dei servizi AI generativi su scala enterprise."
+      "Growth Catalyst:",
+      "Google Cloud expansion and enterprise monetization of Gemini AI services."
     ],
     [
-      "Solidità e Finanze:",
-      "Bilancio eccezionale con una posizione di cassa netta che consente massicci investimenti in R&D."
+      "Balance Sheet:",
+      "Net-cash fortress funding heavy R&D, AI infrastructure, and buybacks."
     ],
     [
-      "Visione Decennale:",
-      "Infrastruttura tecnologica proprietaria pronta a guidare la transizione globale verso l'intelligenza artificiale."
+      "10-Year Vision:",
+      "Proprietary full-stack AI infrastructure built to lead the next computing cycle."
     ]
   ],
-  "quote": "Organizzare l'informazione mondiale rendendola universalmente accessibile e utile attraverso l'innovazione tecnologica continua.",
+  "quote": "Organizing the world's information and making it universally useful through relentless innovation.",
   "tags": [
     "#GOOGL",
     "#ArtificialIntelligence",

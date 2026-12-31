@@ -200,13 +200,13 @@ class TestEuOpenFixes(unittest.TestCase):
                 target_date=date(2026, 11, 17),
             )
 
-        self.assertIn("17/11/2026", ctx)
+        self.assertIn("2026-11-17", ctx)
         self.assertIn("11:00 CET", ctx)
         self.assertIn("German ZEW Economic Sentiment", ctx)
         self.assertIn("14:30 CET", ctx)
         self.assertIn("Core Retail Sales m/m", ctx)
         self.assertNotIn("Waller Speaks", ctx)
-        self.assertIn("Trimestrali portafoglio oggi: NVIDIA (NVDA)", ctx)
+        self.assertIn("Portfolio earnings today: NVIDIA (NVDA)", ctx)
 
 
 if __name__ == "__main__":

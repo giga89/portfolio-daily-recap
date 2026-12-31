@@ -337,28 +337,28 @@ def auto_ingest_earnings_via_search(
         http_opts = build_http_options(types, timeout_seconds=45.0)
         client = genai.Client(api_key=api_key, http_options=http_opts) if http_opts else genai.Client(api_key=api_key)
 
-        prompt = f"""Sei un revisore finanziario istituzionale rigoroso.
-Il tuo compito è verificare se la società {company_name} (ticker ${clean_sym}) ha GIÀ pubblicato ufficialmente i risultati finanziari trimestrali per il {quarter}.
+        prompt = f"""You are a rigorous institutional financial auditor.
+Your task is to verify whether {company_name} (ticker ${clean_sym}) has ALREADY officially released quarterly financial results for {quarter}.
 
-Contesto notizie / comunicati disponibili:
-{news_context or 'Nessun testo fornito; usa Google Search se necessario.'}
+Available news / press releases:
+{news_context or 'No text provided; use Google Search if needed.'}
 
-REGOLE TASSATIVE:
-1. Se i risultati NON sono stati ancora rilasciati ufficialmente, rispondi ESCLUSIVAMENTE con:
+STRICT RULES:
+1. If results have NOT yet been officially released, respond EXCLUSIVELY with:
 {{"is_officially_released": false, "reason": "Not yet released"}}
 
-2. Se sono stati pubblicati, estrai con la massima precisione:
-- Valuta ufficiale del titolo: '{curr_sym}'
-- eps_actual: Utile per azione consuntivo (es. '{curr_sym}3.82', '{curr_sym}0.10', '{curr_sym}2.79'). Specifica se adjusted o GAAP se presente. MAI usare placeholder come $1.85.
-- eps_est: Stima del consensus analisti (es. '{curr_sym}3.73', oppure null se assente).
-- eps_beat: true se eps_actual >= eps_est, altrimenti false.
-- eps_diff_pct: Percentuale di sorpresa rispetto alle stime (es. '+2.4% Surprise', oppure null).
-- rev_actual: Ricavi totali consuntivi (es. '{curr_sym}17.4B', '{curr_sym}619M', '{curr_sym}15.4B').
-- rev_growth: Crescita percentuale YoY dei ricavi rispetto allo stesso trimestre dell'anno precedente (es. '+10.3% YoY', oppure null).
-- operational_highlight: Massimo 60 caratteri con un dato operativo o di segmento concreto (es. 'Vendite farmaco X +45% a {curr_sym}4.1B').
-- confidence_score: Valore numerico tra 0.0 e 1.0 indicante il grado di certezza.
+2. If released, extract with maximum precision:
+- Official listing currency: '{curr_sym}'
+- eps_actual: Actual earnings per share (e.g. '{curr_sym}3.82', '{curr_sym}0.10', '{curr_sym}2.79'). Specify adjusted or GAAP if stated. NEVER use placeholders like $1.85.
+- eps_est: Analyst consensus estimate (e.g. '{curr_sym}3.73', or null if unavailable).
+- eps_beat: true if eps_actual >= eps_est, otherwise false.
+- eps_diff_pct: Surprise percentage vs estimate (e.g. '+2.4% Surprise', or null).
+- rev_actual: Actual total revenue (e.g. '{curr_sym}17.4B', '{curr_sym}619M', '{curr_sym}15.4B').
+- rev_growth: YoY revenue growth vs the same quarter last year (e.g. '+10.3% YoY', or null).
+- operational_highlight: Max 60 characters with a concrete operational or segment metric (e.g. 'Drug X sales +45% to {curr_sym}4.1B').
+- confidence_score: Numeric value between 0.0 and 1.0 indicating certainty.
 
-Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (nessun commento markdown o testo prima/dopo):
+Respond EXCLUSIVELY with a valid JSON object (no markdown fences or text before/after):
 {{
   "is_officially_released": true,
   "quarter": "{quarter}",
@@ -693,7 +693,9 @@ def verify_option_c_highlights(ticker: str, lines: list) -> Tuple[bool, list, st
             "cloud", "azure", "aws", "gpu", "blackwell", "chip", "mounjaro", "zepbound",
             "glp-1", "data center", "ricavi", "margini", "cassa", "fcf", "ebitda", "ebit",
             "utile", "buyback", "dividendo", "contratti", "aip", "retail", "server", "nodi",
-            "fonderia", "rame", "eolico", "solare", "spedizioni", "volumi", "pre-market"
+            "fonderia", "rame", "eolico", "solare", "spedizioni", "volumi", "pre-market",
+            "revenue", "margins", "cash", "earnings", "dividend", "contracts", "nodes",
+            "foundry", "copper", "wind", "solar", "shipments", "volumes", "backlog", "guidance"
         ])
         if not (has_number or has_business_entity):
             return False, [], f"Bullet lacks concrete quantitative or business entity: '{text}'"
@@ -727,16 +729,16 @@ def extract_option_c_bullets(ticker: str, quarter: str, raw_news: Optional[str] 
 
         http_opts = build_http_options(types, timeout_seconds=45.0)
         client = genai.Client(api_key=api_key, http_options=http_opts) if http_opts else genai.Client(api_key=api_key)
-        prompt = f"""Sei un analista finanziario istituzionale. Estrai ESATTAMENTE 2 sintetici punti elenco operativi sui risultati trimestrali appena pubblicati per ${ticker} ({quarter}).
-News / Contesto: {raw_news or 'Trimestrale appena pubblicata'}
+        prompt = f"""You are an institutional equity research analyst. Extract EXACTLY 2 concise operational highlight bullets on the just-released quarterly results for ${ticker} ({quarter}).
+News / Context: {raw_news or 'Earnings just released'}
 
-REGOLE TASSATIVE:
-- Massimo 60 caratteri per punto.
-- Punto 1: Focus su prodotto/divisione chiave o crescita segmento principale.
-- Punto 2: Focus su margini, efficienza industriale o generazione di cassa.
-- ZERO opinioni, ZERO frasi vaghe, ZERO 'commenti del management'.
-- DEVI citare o un numero/percentuale o il nome specifico di un prodotto/divisione.
-- Rispondi SOLO con 2 righe, ciascuna che inizia con '• '."""
+STRICT RULES:
+- Maximum 60 characters per bullet.
+- Bullet 1: Focus on key product/division performance or primary segment growth.
+- Bullet 2: Focus on margins, industrial efficiency, or cash flow generation.
+- ZERO opinions, ZERO vague filler, ZERO 'management commentary'.
+- MUST cite either a specific number/percentage or a specific product/division name.
+- Respond ONLY with 2 lines, each starting with '• '."""
         for model_name in FAST_GEMINI_MODELS:
             try:
                 cfg_kwargs = {"temperature": 0.1, "max_output_tokens": 500}
@@ -838,7 +840,7 @@ def resolve_box3_content(
         from portfolio_manager import PORTFOLIO_ASSETS_METADATA
         meta = PORTFOLIO_ASSETS_METADATA.get(clean_sym, {})
         catalysts = meta.get("upside_catalysts", [])
-        driver_text = catalysts[0] if catalysts else meta.get("thesis", "Leadership di mercato e solidità dei flussi di cassa.")
+        driver_text = catalysts[0] if catalysts else meta.get("thesis", "Market leadership and durable free cash flow.")
 
     return {
         "mode": "text",

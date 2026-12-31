@@ -244,7 +244,7 @@ def publish_dividend_digest(
     _send_event_alert_telegram(
         event_type="DIVIDEND PAY DAY DIGEST",
         ticker=", ".join(tickers),
-        headline=f"{len(valid)} dividendi consolidati in un unico post",
+        headline=f"{len(valid)} dividends consolidated in one post",
         post_id=post_id,
     )
     return {"success": ok_etoro, "post_id": post_id, "tickers": tickers, "etoro": ok_etoro, "card": card_path}
@@ -448,7 +448,7 @@ def check_and_publish_earnings(dry_run: bool = False, lookback_days: int = 3) ->
                 print(f"   ℹ️ Earnings post for ${ticker} ({quarter_str}) already published. Skipping.")
                 continue
 
-            print(f"🎯 Verified Corporate Earnings released for ${ticker} ({quarter_str}): EPS {data['eps_actual']} (vs {data['eps_est'] or 'N/D'}), Rev: {data['rev_actual'] or 'In corso'}")
+            print(f"🎯 Verified Corporate Earnings released for ${ticker} ({quarter_str}): EPS {data['eps_actual']} (vs {data['eps_est'] or 'N/A'}), Rev: {data['rev_actual'] or 'Pending'}")
 
             # Resolve Box 3 content via Option C + B + A Fallback with rigid verification
             box3_data = earnings_timing.resolve_box3_content(
@@ -631,7 +631,7 @@ def publish_earnings_for_ticker(
     _send_event_alert_telegram(
         event_type="EARNINGS RELEASE",
         ticker=clean_sym,
-        headline=f"Risultati {quarter}: EPS {eps_actual} (vs {eps_est}), Ricavi {rev_actual}",
+        headline=f"Q: {quarter} results: EPS {eps_actual} (vs {eps_est}), Rev {rev_actual}",
         post_id=post_id,
     )
 

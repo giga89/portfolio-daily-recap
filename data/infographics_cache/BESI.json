@@ -1,49 +1,49 @@
 {
   "name": "BESI",
-  "tagline": "Leader globale nell'Advanced Packaging",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Dominio tecnologico nell'hybrid bonding e packaging avanzato per chip AI a elevate prestazioni.",
+  "tagline": "Global Leader in Advanced Packaging",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Technology leadership in hybrid bonding and advanced packaging for high-performance AI chips.",
   "kpis": [
     {
-      "label": "MARGINE LORDO",
+      "label": "GROSS MARGIN",
       "val": "~65%",
-      "sub": "Efficienza produttiva al vertice"
+      "sub": "Top-tier production efficiency"
     },
     {
-      "label": "MARGINE OPERATIVO",
+      "label": "OPERATING MARGIN",
       "val": "~38%",
-      "sub": "Redditività strutturale eccellente"
+      "sub": "Strong structural profitability"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "0.11%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
       "label": "FREE CASH FLOW",
-      "val": "Elevato",
-      "sub": "Forte conversione del cassa"
+      "val": "High",
+      "sub": "Strong cash conversion"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Monopolio di fatto e brevetti chiave nella tecnologia di Hybrid Bonding per la produzione di microchip."
+      "Competitive Moat:",
+      "De facto leadership and key patents in hybrid bonding for leading-edge chipmaking."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Esplosione della domanda di chiplet e memoria HBM per infrastrutture di Intelligenza Artificiale."
+      "Growth Catalyst:",
+      "Surging demand for chiplets and HBM memory across AI data center infrastructure."
     ],
     [
-      "Solidità e Finanze:",
-      "Bilancio estremamente solido con eccellente generazione di cassa e assenza di debito netto."
+      "Balance Sheet:",
+      "Strong balance sheet with robust cash generation and zero net debt."
     ],
     [
-      "Visione Decennale:",
-      "Fornitore insostituibile per i grandi fonderie nella transizione verso architetture di chip 3D."
+      "10-Year Vision:",
+      "Essential supplier to global foundries transitioning to 3D chiplet architectures."
     ]
   ],
-  "quote": "L'architettura del futuro dei chiplet dipende dalla precisione assoluta dei nostri sistemi avanzati.",
+  "quote": "The future of chiplet architecture relies on the sub-micron precision of advanced packaging.",
   "tags": [
     "#BESI",
     "#Semiconductors",

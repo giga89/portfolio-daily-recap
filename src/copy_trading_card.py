@@ -229,7 +229,7 @@ def generate_copy_dashboard_card(
 
     track_desc_en = f"Cumulative gain since 2020 ({cagr_str})" if cagr_str else "Verified track record since 2020"
     track_desc_it = f"Rendimento totale dal 2020 ({cagr_str})" if cagr_str else "Storico verificato dal 2020"
-    win_str = f"{win_rate:.1f}%" if (win_rate is not None and win_rate > 0) else "N/D"
+    win_str = f"{win_rate:.1f}%" if (win_rate is not None and win_rate > 0) else "N/A"
     copiers_display = f"{copiers_count}" if copiers_count > 0 else "Live"
 
     if lang == "en":

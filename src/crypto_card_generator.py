@@ -233,12 +233,12 @@ def generate_crypto_card(
 
     # Main title
     title_y = top_y + 36
-    draw.text((60, title_y), "MERCATO CRYPTO & SENTIMENT", fill=(255, 255, 255), font=f_title)
+    draw.text((60, title_y), "CRYPTO MARKET & SENTIMENT", fill=(255, 255, 255), font=f_title)
 
     # Sentiment Pill Badge (Fear & Greed)
     sentiment = crypto_data.get("sentiment", {})
     sent_score = sentiment.get("score", 50)
-    sent_cls = sentiment.get("classification_it", "Neutrale")
+    sent_cls = sentiment.get("classification_en") or sentiment.get("classification", "Neutral")
 
     sent_text = f"FEAR & GREED: {sent_score}/100 · {sent_cls.upper()}"
     bb_s = draw.textbbox((0, 0), sent_text, font=f_sent_val)
@@ -317,13 +317,13 @@ def generate_crypto_card(
         draw.line([(bx + 18, by + 76), (bx + CARD_BOX_W - 18, by + 76)], fill=(45, 55, 90, 150), width=1)
 
         # Price section
-        draw.text((bx + 20, by + 88), "PREZZO SPOT", fill=(130, 145, 180), font=f_vol_lbl)
+        draw.text((bx + 20, by + 88), "SPOT PRICE", fill=(130, 145, 180), font=f_vol_lbl)
         price_str = c.get("price_formatted", f"${c.get('price_usd', 0):,.2f}")
         draw.text((bx + 20, by + 106), price_str, fill=(245, 248, 255), font=f_price)
 
         # 24h Volume section
         vol_x = bx + (CARD_BOX_W // 2) + 10
-        draw.text((vol_x, by + 88), "VOLUME 24H", fill=(130, 145, 180), font=f_vol_lbl)
+        draw.text((vol_x, by + 88), "24H VOLUME", fill=(130, 145, 180), font=f_vol_lbl)
         vol_str = c.get("volume_formatted", "$0.00")
         draw.text((vol_x, by + 106), vol_str, fill=(0, 220, 255), font=f_price)
 
@@ -331,15 +331,15 @@ def generate_crypto_card(
         draw.line([(bx + 18, by + 155), (bx + CARD_BOX_W - 18, by + 155)], fill=(45, 55, 90, 150), width=1)
         low_s = c.get("low_formatted", "$0")
         high_s = c.get("high_formatted", "$0")
-        range_str = f"Range 24h: {low_s} — {high_s}"
+        range_str = f"24h Range: {low_s} — {high_s}"
         draw.text((bx + 20, by + 168), range_str, fill=(160, 175, 210), font=f_vol_val)
 
         # eToro tag hint
         if raw_sym == "TRX":
-            e_tag = "Disponibile su eToro · In Portafoglio"
+            e_tag = "Available on eToro · Held in Portfolio"
             tag_color = (0, 220, 255)
         else:
-            e_tag = "Disponibile su eToro · Spot & Copy"
+            e_tag = "Available on eToro · Spot & Copy"
             tag_color = (120, 140, 180)
         draw.text((bx + 20, by + 195), e_tag, fill=tag_color, font=f_vol_lbl)
 

@@ -161,7 +161,7 @@ def generate_story_image(
 
     # ── Top performers (if provided) ─────────────────────────────────
     if top_performers:
-        ax.text(0.5, 0.435, "TOP 3 DI OGGI", color="#8B9BB4",
+        ax.text(0.5, 0.435, "TODAY'S TOP 3", color="#8B9BB4",
                 ha="center", va="center", fontsize=13, fontweight="bold",
                 transform=ax.transAxes, zorder=6)
 
@@ -191,7 +191,7 @@ def generate_story_image(
             transform=ax.transAxes, zorder=6)
 
     # ── eToro CTA section ─────────────────────────────────────────────
-    ax.text(0.5, 0.185, "👤  Segui il mio portfolio su eToro", color="#8B9BB4",
+    ax.text(0.5, 0.185, "👤  Follow my portfolio on eToro", color="#8B9BB4",
             ha="center", va="center", fontsize=13,
             transform=ax.transAxes, zorder=6)
     ax.text(0.5, 0.155, ETORO_PROFILE, color="#4299E1",
@@ -207,7 +207,7 @@ def generate_story_image(
         transform=ax.transAxes, zorder=6
     )
     ax.add_patch(btn)
-    ax.text(0.5, 0.11, f"🎁  Non sei su eToro? Iscriviti gratis →",
+    ax.text(0.5, 0.11, f"🎁  New to eToro? Join for free →",
             color="#90CDF4", ha="center", va="center",
             fontsize=12, fontweight="bold",
             transform=ax.transAxes, zorder=7)
@@ -338,7 +338,7 @@ def generate_post_image(
             transform=ax.transAxes, zorder=5)
 
     # ── eToro section ─────────────────────────────────────────────────
-    ax.text(0.5, 0.27, "👤  Segui il mio portfolio", color="#8B9BB4",
+    ax.text(0.5, 0.27, "👤  Follow my portfolio", color="#8B9BB4",
             ha="center", va="center", fontsize=13,
             transform=ax.transAxes, zorder=5)
     ax.text(0.5, 0.235, ETORO_PROFILE, color="#4299E1",
@@ -354,7 +354,7 @@ def generate_post_image(
         transform=ax.transAxes, zorder=5
     )
     ax.add_patch(ref_btn)
-    ax.text(0.5, 0.178, "🎁  Non sei su eToro? Iscriviti gratis!",
+    ax.text(0.5, 0.178, "🎁  New to eToro? Join for free!",
             color="#90CDF4", ha="center", va="center",
             fontsize=13, fontweight="bold",
             transform=ax.transAxes, zorder=6)
@@ -367,7 +367,7 @@ def generate_post_image(
         (0, 0), 1, 0.10,
         color="#0D1117", alpha=1.0, transform=ax.transAxes, zorder=7
     ))
-    ax.text(0.5, 0.06, "Portfolio automaticamente diversificato", color="#2D3748",
+    ax.text(0.5, 0.06, "Automatically diversified portfolio", color="#2D3748",
             ha="center", va="center", fontsize=11,
             transform=ax.transAxes, zorder=8)
     ax.text(0.5, 0.03, "@andrearavalli  •  eToro Copy Investor", color="#2D3748",

@@ -1,49 +1,49 @@
 {
   "name": "ISHARES CORE MSCI EUROPE ETF",
-  "tagline": "L'Europa al miglior prezzo",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Esposizione completa e a basso costo alle migliori multinazionali europee, scambiate a multipli storicamente a sconto.",
+  "tagline": "Quality Europe at a Discount",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Broad, low-cost exposure to leading European multinationals trading at discounted historical multiples.",
   "kpis": [
     {
       "label": "EXPENSE RATIO",
       "val": "0.09%",
-      "sub": "Costo annuo tra i più bassi sul mercato"
+      "sub": "Among the lowest annual fees"
     },
     {
-      "label": "P/E MEDIO",
+      "label": "AVERAGE P/E",
       "val": "~14.5x",
-      "sub": "Sconto significativo rispetto all'S&P 500"
+      "sub": "Notable discount vs S&P 500"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "4.50%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
       "label": "DIVIDEND YIELD",
       "val": "~2.5%",
-      "sub": "Distribuzione semestrale diversificata"
+      "sub": "Semi-annual diversified payout"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Accesso diretto a campioni globali europei (ASML, Novo Nordisk, LVMH) con un singolo strumento."
+      "Competitive Moat:",
+      "Single-ticket access to global European leaders (ASML, Novo Nordisk, LVMH)."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Rivalutazione dei multipli azionari europei e ripresa della domanda globale nei settori lusso e industriale."
+      "Growth Catalyst:",
+      "Potential multiple re-rating and global demand recovery across luxury and industrials."
     ],
     [
-      "Solidità e Finanze:",
-      "Ampia diversificazione su oltre 1.000 titoli large, mid e small cap con bilanci solidi e flussi di cassa stabili."
+      "Balance Sheet:",
+      "Broad diversification across 1,000+ large, mid, and small caps with resilient cash flow."
     ],
     [
-      "Visione Decennale:",
-      "Pilastro fondamentale per la diversificazione geografica, offrendo protezione valutaria e rendimenti da dividendo sostenibili."
+      "10-Year Vision:",
+      "Core geographic diversifier offering currency balance and sustainable income."
     ]
   ],
-  "quote": "Investire in Europa significa acquistare leader globali di alta qualità a valutazioni da saldo.",
+  "quote": "Investing in Europe means owning global quality leaders at reasonable valuations.",
   "tags": [
     "#IEUR",
     "#Investing",

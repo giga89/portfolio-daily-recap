@@ -1,49 +1,49 @@
 {
   "name": "VINACAPITAL VIETNAM OPPORTUNITY FUND LIMITED",
-  "tagline": "Vietnam: Crescita, Manifattura, Consumi, China+1",
-  "title": "TESI D'INVESTIMENTO & HIGHLIGHTS",
-  "subtitle": "Fondo chiuso sul Vietnam, capitalizza crescita secolare, China+1 e consumi classe media.",
+  "tagline": "Vietnam: Growth, Manufacturing & China+1",
+  "title": "INVESTMENT THESIS & HIGHLIGHTS",
+  "subtitle": "Closed-end Vietnam fund capturing secular growth, China+1 reshoring, and rising middle-class consumption.",
   "kpis": [
     {
-      "label": "SETTORE / FOCUS",
-      "val": "Frontier Market Vietnam",
-      "sub": "Esposizione a un'economia in forte crescita"
+      "label": "SECTOR / FOCUS",
+      "val": "Frontier Vietnam",
+      "sub": "High-growth Asian economy"
     },
     {
       "label": "DIVIDEND YIELD",
       "val": "~1.5%",
-      "sub": "Distribuzione semestrale, buyback attivo"
+      "sub": "Semi-annual payout & buybacks"
     },
     {
-      "label": "PESO IN PORTAFOGLIO",
+      "label": "PORTFOLIO WEIGHT",
       "val": "1.21%",
-      "sub": "Allocazione gestita nel portafoglio"
+      "sub": "Managed portfolio allocation"
     },
     {
-      "label": "STRATEGIA CORE",
-      "val": "China+1 & Consumi",
-      "sub": "Manifattura e classe media vietnamita"
+      "label": "CORE STRATEGY",
+      "val": "China+1 & Consumer",
+      "sub": "Manufacturing & middle class"
     }
   ],
   "pillars": [
     [
-      "Fossato Competitivo:",
-      "Accesso privilegiato e gestione esperta di opportunità uniche nel mercato vietnamita."
+      "Competitive Moat:",
+      "Local access and active sourcing across private and listed Vietnamese leaders."
     ],
     [
-      "Catalizzatore di Crescita:",
-      "Transizione manifatturiera globale verso il Vietnam e rapida espansione della classe media."
+      "Growth Catalyst:",
+      "Global manufacturing diversification into Vietnam and expanding domestic demand."
     ],
     [
-      "Solidità e Finanze:",
-      "Fondo chiuso con gestione attiva e buyback per ottimizzare il valore per gli azionisti."
+      "Balance Sheet:",
+      "Actively managed closed-end structure using buybacks to narrow NAV discounts."
     ],
     [
-      "Visione Decennale:",
-      "Il Vietnam è posizionato per una crescita economica sostenuta come hub manifatturiero e di consumo."
+      "10-Year Vision:",
+      "Positioned for multi-year expansion as a regional manufacturing and consumer hub."
     ]
   ],
-  "quote": "Il Vietnam, prossimo gigante asiatico, capitalizza la transizione manifatturiera e l'espansione dei consumi.",
+  "quote": "Vietnam stands out as a key Asian growth engine fueled by manufacturing and demographics.",
   "tags": [
     "#VOF_L",
     "#Investing",

@@ -74,21 +74,21 @@ def generate_dividend_card(
         return output_path
 
     info = TICKER_THEMES.get(ticker, {
-        "sector": "Azienda in Portafoglio",
+        "sector": "Portfolio Holding",
         "domain": f"{ticker.lower()}.com",
-        "thesis": "Titolo generatore di flussi di cassa solidi e dividendi sostenibili.",
+        "thesis": "Cash-generative holding with sustainable dividend distributions.",
         "color": (0, 230, 118),
     })
 
     theme_color = info.get("color", (0, 230, 118))
-    sector_name = info.get("sector", "Settore")
+    sector_name = info.get("sector", "Sector")
     comp_name = company_name or ticker
 
     # Defaults
-    dps_val = dps_amount or "$0.25 / azione"
+    dps_val = dps_amount or "$0.25 / share"
     yield_val = div_yield or "1.28%"
     reinvest_val = reinvest_note or "100% of dividend proceeds remain inside the portfolio to compound long-term without management fees."
-    strat_val = strategic_role or "Generazione di cassa reale che protegge il portafoglio nei cicli di mercato e fornisce liquidità costante."
+    strat_val = strategic_role or "Real cash generation providing steady liquidity and downside resilience across market cycles."
 
     # 1. Base Canvas
     img = Image.new("RGBA", (CARD_W, CARD_H), (*C_BG, 255))
@@ -260,12 +260,12 @@ if __name__ == "__main__":
     generate_dividend_card(
         ticker="WMT",
         company_name="Walmart Inc",
-        pay_date="08 Set 2026",
-        dps_amount="$0.25 / azione",
+        pay_date="Sep 08, 2026",
+        dps_amount="$0.25 / share",
         div_yield="1.28%",
-        reinvest_note="100% del dividendo viene automaticamente reinvestito nel portafoglio per comprare ulteriori quote e alimentare il compounding.",
-        strategic_role="Leader mondiale difensivo della grande distribuzione, con cash flow resiliente e oltre 50 anni di crescita ininterrotta del dividendo.",
+        reinvest_note="100% of dividend proceeds remain inside the portfolio to buy additional shares and fuel long-term compounding.",
+        strategic_role="Defensive global retail leader with resilient free cash flow and 50+ consecutive years of dividend growth.",
         weight_pct=4.12,
         output_path="output/dividend_card_wmt.png",
-        lang="it",
+        lang="en",
     )

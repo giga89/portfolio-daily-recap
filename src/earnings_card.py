@@ -82,23 +82,23 @@ def generate_earnings_card(
         return output_path
 
     info = TICKER_THEMES.get(ticker, {
-        "sector": "Azienda in Portafoglio",
+        "sector": "Portfolio Holding",
         "domain": f"{ticker.lower()}.com",
-        "thesis": "Titolo strategico con tesi fondamentale solida.",
+        "thesis": "Strategic holding backed by a solid fundamental thesis.",
         "color": (0, 200, 255),
     })
 
     theme_color = info.get("color", (0, 200, 255))
-    sector_name = info.get("sector", "Settore")
+    sector_name = info.get("sector", "Sector")
     comp_name = company_name or ticker
 
     # Real metrics formatting without hallucinated mock defaults
-    eps_val = eps_actual or "N/D"
-    eps_sub = f"vs stima {eps_est}" if eps_est else "Consensus analisti"
+    eps_val = eps_actual or "N/A"
+    eps_sub = f"vs {eps_est} est." if eps_est else "Analyst consensus"
     eps_beat_str = eps_diff_pct or ("Beat" if eps_beat else "Miss")
 
-    rev_val = rev_actual or "In rilascio"
-    rev_sub = f"YoY {rev_growth_yoy}" if rev_growth_yoy else "Dato in consolidamento"
+    rev_val = rev_actual or "Pending"
+    rev_sub = f"{rev_growth_yoy} YoY" if rev_growth_yoy else "Reported revenue"
 
     # Box 3 resolution (Option C + B + A Fallback sequence)
     b3 = box3_data or {}
@@ -107,8 +107,8 @@ def generate_earnings_card(
     b3_metric = b3.get("metric")
     b3_sub = b3.get("sub", "")
     b3_lines = b3.get("lines", [])
-    b3_text = b3.get("text") or guidance_text or info.get("driver") or info.get("thesis", "Leadership di mercato e solidità dei flussi di cassa.")
-    thesis_val = thesis_impact or info.get("thesis", "Rafforza la leadership di mercato e la marginalità.")
+    b3_text = b3.get("text") or guidance_text or info.get("driver") or info.get("thesis", "Market leadership and durable free cash flow.")
+    thesis_val = thesis_impact or info.get("thesis", "Reinforces market leadership and long-term margin durability.")
 
     # 1. Base Canvas
     img = Image.new("RGBA", (CARD_W, CARD_H), (*C_BG, 255))
@@ -322,9 +322,9 @@ if __name__ == "__main__":
         rev_actual="$15.8B",
         rev_est="$15.4B",
         rev_growth_yoy="+28% YoY",
-        guidance_text="Crescita trainata dai chip custom per AI data center e accelerazione della piattaforma VMware Cloud.",
-        thesis_impact="La forte domanda di ASIC proprietari e networking rafforza la leadership di marginalità a lungo termine.",
+        guidance_text="Growth driven by custom AI data center silicon and accelerating VMware Cloud adoption.",
+        thesis_impact="Strong demand for custom ASICs and AI networking reinforces long-term margin leadership.",
         weight_pct=5.84,
         output_path="output/earnings_card_avgo.png",
-        lang="it",
+        lang="en",
     )
