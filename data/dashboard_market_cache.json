@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-01T13:14:37.173749+00:00",
+  "updated_at": "2027-01-01T19:26:52.705345+00:00",
   "profile": {
     "risk_score": 4,
-    "max_daily_risk": 0,
-    "max_monthly_risk": 0,
+    "max_daily_risk": 4,
+    "max_monthly_risk": 4,
     "win_rate_1y": 62.3,
     "trades_1y": 252,
     "copiers": 36,
@@ -11,7 +11,7 @@
     "long_pct": 100.0,
     "low_lev_pct": 160.0,
     "peak_to_valley_1y": -12.43,
-    "win_rate_2y": 65.4
+    "win_rate_2y": 64.7
   },
   "benchmarks": {
     "SPX_TR": {
