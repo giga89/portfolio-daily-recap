@@ -1,14 +1,14 @@
 {
   "etoro": {
-    "date": "2027-01-01",
-    "source": "holiday_meme",
-    "session": "Holiday Meme (New Year's Day)",
-    "claimed_at": "2027-01-01T08:20:49.979376+00:00"
+    "date": "2027-01-02",
+    "source": "recap",
+    "session": "Copy trading post",
+    "claimed_at": "2027-01-02T11:01:51.063436+00:00"
   },
   "telegram": {
-    "date": "2027-01-01",
-    "source": "stock_focus",
-    "session": "Stock focus",
-    "claimed_at": "2027-01-01T13:04:59.507341+00:00"
+    "date": "2027-01-02",
+    "source": "copy_trading",
+    "session": "Copy trading post",
+    "claimed_at": "2027-01-02T11:03:06.949807+00:00"
   }
 }
